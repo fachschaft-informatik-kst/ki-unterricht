@@ -380,6 +380,119 @@ def _schwimmbad_bild(eingaben, gewichte, bias):
             ' (ab 0: Ja)</figcaption></figure>')
 
 
+def _live_grenzgrafik(w1, w2, bias, ziele, achsen=('x₁', 'x₂'), aktuell=None):
+    """Vier Zielpunkte, aktuelle Gerade und Vorhersageflächen als leichtes SVG."""
+    import base64
+    from html import escape
+
+    lo, hi = -.35, 1.35
+    left, top, size = 52, 15, 192
+    px = lambda x: left + (x-lo)/(hi-lo)*size
+    py = lambda y: top + (hi-y)/(hi-lo)*size
+    wert = lambda punkt: w1*punkt[0] + w2*punkt[1] + bias
+    ecken = [(lo,lo), (hi,lo), (hi,hi), (lo,hi)]
+    positive = []
+    schnitte = []
+    # Schneide das Quadrat mit der Halbebene Summe >= 0.
+    # Funktioniert auch für senkrechte Geraden und Grenzen ausserhalb des Bildes.
+    for a, b in zip(ecken, ecken[1:]+ecken[:1]):
+        va, vb = wert(a), wert(b)
+        if va >= 0:
+            positive.append(a)
+        if (va >= 0) != (vb >= 0):
+            t = va/(va-vb)
+            punkt = (a[0]+t*(b[0]-a[0]), a[1]+t*(b[1]-a[1]))
+            positive.append(punkt)
+            schnitte.append(punkt)
+        if va == 0:
+            schnitte.append(a)
+    schnitte = list(dict.fromkeys(tuple(round(v, 10) for v in p) for p in schnitte))
+    svg = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 253" '
+        'font-family="Helvetica,Arial,sans-serif" font-size="12">',
+        '<rect width="270" height="253" fill="#fff"/>',
+        f'<rect x="{left}" y="{top}" width="{size}" height="{size}" fill="#f3dfd3"/>'
+    ]
+    if positive:
+        polygon = ' '.join(f'{px(x):.3f},{py(y):.3f}' for x,y in positive)
+        svg.append(f'<polygon points="{polygon}" fill="#d7ebe3"/>')
+    for t in (0,1):
+        x,y = px(t),py(t)
+        svg.extend([
+            f'<line x1="{x}" y1="{top}" x2="{x}" y2="{top+size}" stroke="#fff"/>',
+            f'<line x1="{left}" y1="{y}" x2="{left+size}" y2="{y}" stroke="#fff"/>',
+            f'<text x="{x}" y="{top+size+15}" text-anchor="middle">{t}</text>',
+            f'<text x="{left-8}" y="{y+4}" text-anchor="end">{t}</text>'
+        ])
+    svg.append(f'<rect x="{left}" y="{top}" width="{size}" height="{size}" fill="none" stroke="#a9b8c5"/>')
+    hat_grenze = w1 != 0 or w2 != 0
+    if hat_grenze and len(schnitte) >= 2:
+        # Bei einer Ecke kann derselbe Schnitt doppelt vorkommen; die
+        # äussersten Schnittpunkte bestimmen das sichtbare Liniensegment.
+        a,b = max(((a,b) for a in schnitte for b in schnitte),
+                  key=lambda paar: sum((u-v)**2 for u,v in zip(*paar)))
+        svg.append(f'<line x1="{px(a[0])}" y1="{py(a[1])}" x2="{px(b[0])}" '
+                   f'y2="{py(b[1])}" stroke="#263b43" stroke-width="2.5"/>')
+    for (x,y), ziel in zip(((0,0),(0,1),(1,0),(1,1)), ziele):
+        vorhersage = int(wert((x,y)) >= 0)
+        cx,cy = px(x),py(y)
+        farbe = '#176c63' if ziel else '#be572b'
+        if aktuell == (x,y):
+            svg.append(f'<circle cx="{cx}" cy="{cy}" r="17" fill="none" '
+                       'stroke="#263b43" stroke-width="2" stroke-dasharray="3 2"/>')
+        svg.append(f'<circle cx="{cx}" cy="{cy}" r="11" fill="{farbe}" '
+                   'stroke="#fff" stroke-width="1.5"/>')
+        svg.append(f'<text x="{cx}" y="{cy+4}" fill="#fff" font-weight="bold" '
+                   f'text-anchor="middle">{ziel}</text>')
+        if vorhersage != ziel:
+            svg.append(f'<text x="{cx+13}" y="{cy-10}" fill="#a12d28" '
+                       'font-size="15" font-weight="bold">×</text>')
+    svg.extend([
+        f'<text x="{left+size/2}" y="246" text-anchor="middle">{escape(achsen[0])}</text>',
+        f'<text x="14" y="{top+size/2}" text-anchor="middle" '
+        f'transform="rotate(-90 14 {top+size/2})">{escape(achsen[1])}</text>',
+        '</svg>'
+    ])
+    if w2 != 0:
+        formel = f'{escape(achsen[1])} = {(-w1/w2):g} · {escape(achsen[0])} + {(-bias/w2):g}'
+    elif w1 != 0:
+        formel = f'{escape(achsen[0])} = {-bias/w1:g} (senkrechte Gerade)'
+    else:
+        formel = f'Beide Gewichte = 0: überall Ausgabe {int(bias >= 0)}, keine trennende Gerade.'
+    if hat_grenze and len(schnitte) < 2:
+        formel += (' · Grenze berührt nur den Bildrand.' if schnitte else
+                   f' · Grenze ausserhalb des Bildes, hier überall Ausgabe {int(wert(ecken[0]) >= 0)}.')
+    bild = base64.b64encode(''.join(svg).encode('utf-8')).decode('ascii')
+    return ('<figure style="margin:12px 0;min-width:0">'
+            f'<img alt="Entscheidungsgrenze: {escape(formel, quote=True)}" '
+            f'src="data:image/svg+xml;base64,{bild}" '
+            'style="width:100%;max-width:320px;height:auto;display:block;margin:auto"/>'
+            '<figcaption style="font-size:13px;line-height:1.5">'
+            '<span style="color:#176c63">■</span> Ausgabe 1 · '
+            '<span style="color:#be572b">■</span> Ausgabe 0 · '
+            'Punktzahl = Ziel · <span style="color:#a12d28">×</span> falsch<br>'
+            f'<strong>Gerade:</strong> {formel}</figcaption></figure>')
+
+
+def _schwimmbad_mit_grenze(eingaben, gewichte, bias):
+    s, f, p = eingaben
+    w_s, w_f, w_p = gewichte
+    effektiv = w_p*p+bias
+    ziele = [_alltag_ziel(x,y,p) for x,y in ((0,0),(0,1),(1,0),(1,1))]
+    return (
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));'
+        'gap:16px;align-items:start">'
+        '<div style="min-width:0">' + _schwimmbad_bild(eingaben, gewichte, bias) + '</div>'
+        '<div style="min-width:0">'
+        f'<strong>Entscheidungsgrenze bei P = {p}</strong><br>'
+        f'<span style="font-size:13px">Sonne S / Freund:innen F; Prüfung festgehalten.</span>'
+        + _live_grenzgrafik(w_s,w_f,effektiv,ziele,('S','F'),(s,f)) +
+        f'<div style="font-size:13px">0 = {w_s:g} · S + ({w_f:g}) · F '
+        f'+ ({w_p:g}) · {p} + ({bias:g})<br>'
+        f'Für die Gerade: 0 = {w_s:g} · S + ({w_f:g}) · F + ({effektiv:g}). '
+        'Gestrichelter Ring = gewählte Eingabe.</div></div></div>')
+
+
 def live_alltag():
     """Schwimmbad-Neuron als Live-Schaubild mit Parametern und Wahrheitstabelle."""
     labels = [('Sonne',2.), ('Freund:innen',2.), ('Prüfung',-1.), ('Bias',-1.)]
@@ -397,7 +510,7 @@ def live_alltag():
     def update(_=None):
         w_s,w_f,w_p,b = (w.value for w in sliders)
         aktuell = tuple(int(w.value) for w in eingaben)
-        bild.value = _schwimmbad_bild(aktuell, (w_s,w_f,w_p), b)
+        bild.value = _schwimmbad_mit_grenze(aktuell, (w_s,w_f,w_p), b)
         rows=[]
         korrekt=0
         for sonne in (0,1):
@@ -558,7 +671,11 @@ def live_gatter(aufgabe='AND'):
             s=x1*w1.value+x2*w2.value+b.value
             y=int(s>=0);correct+=y==target[i]
             rows.append((x1,x2,f'{s:+.1f}',y,target[i],'✓' if y==target[i] else '✗'))
-        diagramme.value=_neuron_vier_faelle(gate.value,w1.value,w2.value,b.value)
+        diagramme.value=(_neuron_vier_faelle(gate.value,w1.value,w2.value,b.value)
+                         + '<div style="max-width:420px"><strong>Entscheidungsgrenze</strong>'
+                         + _live_grenzgrafik(w1.value,w2.value,b.value,target)
+                         + f'<div style="font-size:13px">0 = {w1.value:g} · x₁ + '
+                           f'({w2.value:g}) · x₂ + ({b.value:g})</div></div>')
         result.value=(f'<p><strong>{gate.value}: {correct}/4 richtig.</strong> '
                       'Grün ✓ = Ausgabe stimmt mit Ziel überein. Ändern Sie einen Regler.</p>'
                      +_live_tabelle(('x₁','x₂','Summe','Neuron','Gatter-Ziel','Prüfung'),rows))
