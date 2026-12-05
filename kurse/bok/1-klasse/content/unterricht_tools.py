@@ -453,10 +453,9 @@ def _live_grenzgrafik(w1, w2, bias, ziele, achsen=('x₁', 'x₂'), aktuell=None
         f'transform="rotate(-90 14 {top+size/2})">{escape(achsen[1])}</text>',
         '</svg>'
     ])
-    if w2 != 0:
-        formel = f'{escape(achsen[1])} = {(-w1/w2):g} · {escape(achsen[0])} + {(-bias/w2):g}'
-    elif w1 != 0:
-        formel = f'{escape(achsen[0])} = {-bias/w1:g} (senkrechte Gerade)'
+    if hat_grenze:
+        formel = (f'{w1:g} · {escape(achsen[0])} + ({w2:g}) · '
+                  f'{escape(achsen[1])} + ({bias:g}) = 0')
     else:
         formel = f'Beide Gewichte = 0: überall Ausgabe {int(bias >= 0)}, keine trennende Gerade.'
     if hat_grenze and len(schnitte) < 2:
@@ -485,11 +484,12 @@ def _schwimmbad_mit_grenze(eingaben, gewichte, bias):
         '<div style="min-width:0">' + _schwimmbad_bild(eingaben, gewichte, bias) + '</div>'
         '<div style="min-width:0">'
         f'<strong>Entscheidungsgrenze bei P = {p}</strong><br>'
-        f'<span style="font-size:13px">Sonne S / Freund:innen F; Prüfung festgehalten.</span>'
+        f'<span style="font-size:13px">Sonne S / Freund:innen F; '
+        f'{"mit Prüfung" if p else "ohne Prüfung"}.</span>'
         + _live_grenzgrafik(w_s,w_f,effektiv,ziele,('S','F'),(s,f)) +
-        f'<div style="font-size:13px">0 = {w_s:g} · S + ({w_f:g}) · F '
-        f'+ ({w_p:g}) · {p} + ({bias:g})<br>'
-        f'Für die Gerade: 0 = {w_s:g} · S + ({w_f:g}) · F + ({effektiv:g}). '
+        f'<div style="font-size:13px">Prüfung und Bias zusammen: '
+        f'{p} · ({w_p:g}) + ({bias:g}) = {effektiv:g}.<br>'
+        'Auf der Gerade ergibt die Rechnung 0. '
         'Gestrichelter Ring = gewählte Eingabe.</div></div></div>')
 
 
@@ -674,8 +674,7 @@ def live_gatter(aufgabe='AND'):
         diagramme.value=(_neuron_vier_faelle(gate.value,w1.value,w2.value,b.value)
                          + '<div style="max-width:420px"><strong>Entscheidungsgrenze</strong>'
                          + _live_grenzgrafik(w1.value,w2.value,b.value,target)
-                         + f'<div style="font-size:13px">0 = {w1.value:g} · x₁ + '
-                           f'({w2.value:g}) · x₂ + ({b.value:g})</div></div>')
+                         + '</div>')
         result.value=(f'<p><strong>{gate.value}: {correct}/4 richtig.</strong> '
                       'Grün ✓ = Ausgabe stimmt mit Ziel überein. Ändern Sie einen Regler.</p>'
                      +_live_tabelle(('x₁','x₂','Summe','Neuron','Gatter-Ziel','Prüfung'),rows))
