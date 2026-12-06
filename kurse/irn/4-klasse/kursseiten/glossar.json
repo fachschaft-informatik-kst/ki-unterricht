@@ -304,10 +304,10 @@
       "gruppe": "Lernarten",
       "begriff": "Erfahrungsschatz",
       "basis": "Das, was ein System aus Beispielen gelernt und behalten hat.",
-      "vertieft": "Die gespeicherten Ergebnisse des Lernens, bei einem künstlichen neuronalen Netz die gelernten Gewichte und Bias-Werte. Er ist nicht dasselbe wie die Trainingsdaten, aus denen er entstanden ist.",
-      "beispiel": "Nach einem Lernschritt stecken die Zahlen w₁ = 0.4, w₂ = 0.4 und b = −0.3 im Erfahrungsschatz des Neurons.",
-      "frage": "Ist der Erfahrungsschatz dasselbe wie die Trainingsbilder?",
-      "antwort": "Nein. Die Trainingsbilder sind die Erfahrungen. Der Erfahrungsschatz ist das, was das Netz daraus als Zahlen behalten hat."
+      "vertieft": "Die gespeicherten Ergebnisse des Lernens, bei einem Entscheidungsbaum zum Beispiel die gelernten Verzweigungen mit ihren Fragen. Er ist nicht dasselbe wie die Trainingsdaten, aus denen er entstanden ist.",
+      "beispiel": "Ein Spamfilter mit Entscheidungsbaum lernt aus markierten E-Mails die neue Verzweigung «Enthält die E-Mail das Wort ‹Gewinn›? Ja → Spam». Diese Verzweigung gehört nun zu seinem Erfahrungsschatz.",
+      "frage": "Ist der Erfahrungsschatz dasselbe wie die Trainingsdaten?",
+      "antwort": "Nein. Die Trainingsdaten sind die Erfahrungen. Der Erfahrungsschatz ist das, was das System daraus behalten hat, zum Beispiel die Verzweigungen eines Entscheidungsbaums."
     },
     {
       "id": "lernrate",
