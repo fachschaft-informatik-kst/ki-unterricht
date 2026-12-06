@@ -1,11 +1,10 @@
-"""Prüft die generierten Word-Dokumente für Lernende (scripts/build_student_documents.py).
+"""Prüft generierte Lernendenmaterialien für alle Kurse.
 
-* Je Doppellektion und AVIVA-Phase genau ein .docx, passend zu den aktuellen
-  Phasenüberschriften im Materialkoffer (sonst: ``make dokumente`` ausführen).
-* Keine Lehrpersonenhinweise, Selbstkontrollen oder Lösungen in den Dokumenten.
-* Das ZIP enthält genau dieselben Dateien.
+BOK und Vorlagen: ein druckfreundliches HTML pro Doppellektion mit fünf
+AVIVA-Kapiteln, ohne Lehrpersonenhinweise. IRN: bestehende Word-Prüfung
+(je Phase ein Dokument plus ZIP), unverändert inhaltlich.
 
-Nur Standardbibliothek, damit die Prüfung ohne python-docx läuft.
+Nur Python-Standardbibliothek erforderlich.
 """
 from __future__ import annotations
 

@@ -28,7 +28,7 @@ help:
 		'make test-browser  Build und alle Browserpruefungen inklusive Python, Training und ZIP' \
 		'make test-all      Alle Pruefungen nacheinander (entspricht dem Nachtlauf der CI)' \
 		'make new-chapter SECTION=einstieg NUMMER=3a TITLE="..." AFTER=030' \
-		'make dokumente     Word-Dokumente je AVIVA-Phase und ZIP fuer alle Kurse und Vorlagen (DOKUMENTE_KURS=irn/4-klasse)' \
+		'make dokumente     BOK/Vorlagen: HTML je DL; IRN: Word je AVIVA-Phase (DOKUMENTE_KURS=bok/1-klasse)' \
 		'make install       Alle lokalen Python- und npm-Abhaengigkeiten installieren' \
 		'make clean         Lokale Build-Dateien und Umgebungen loeschen' \
 		'PORT=8080 make     Alternativen lokalen Port verwenden'
@@ -61,7 +61,7 @@ $(DOCS_STAMP): requirements-docs.txt $(PREVIEW_STAMP)
 
 install-preview: $(PREVIEW_STAMP)
 
-# Word documents for students, one per AVIVA phase (SVG via Playwright/Chromium).
+# Student materials: one HTML per DL for BOK/templates; Word per AVIVA phase for IRN.
 dokumente: $(DOCS_STAMP) $(BROWSER_STAMP)
 	$(VENV_PY) scripts/build_student_documents.py --course $(DOKUMENTE_KURS)
 	$(VENV_PY) tests/check_student_documents.py
