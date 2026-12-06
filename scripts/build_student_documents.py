@@ -956,6 +956,9 @@ def answer_spaces(phase: Phase, points: dict[str, tuple[int, float, float]]) -> 
 
 
 def build(course: str) -> Path:
+    if course.startswith(("bok/", "_vorlagen/")):
+        subprocess.run(["node", str(ROOT / "scripts/build_lesson_documents.mjs"), "--course", course], check=True)
+        return ROOT / "kurse" / course / "lehrperson/dokumente"
     base = ROOT / "kurse" / course
     profile = course_profile(course)
     label, accent = profile["label"], profile["accent"]

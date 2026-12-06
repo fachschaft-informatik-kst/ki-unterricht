@@ -184,6 +184,7 @@ assert(solutions.entries[0].courseLink.endsWith("/bok/1-klasse/#feld-"+solutions
 // Student Word documents: route, whitelist index and download of large files.
 assert.deepEqual(parseTeacher("/teacher/irn/4-klasse/dokumente"),{course:"irn/4-klasse",kind:"dokumente"});
 assert.equal(parseDocumentDownload("/teacher/dokumente/DL01_1_Ankommen.docx"),"DL01_1_Ankommen.docx");
+assert.equal(parseDocumentDownload("/teacher/dokumente/DL01_Arbeitsmaterial.html"),"DL01_Arbeitsmaterial.html");
 assert.equal(parseDocumentDownload("/teacher/dokumente/IRN_4-Klasse_Alle_Dokumente.zip"),"IRN_4-Klasse_Alle_Dokumente.zip");
 for(const bad of ["/teacher/dokumente/..%2Fmusterloesungen.md","/teacher/dokumente/x.md",
   "/teacher/dokumente/a%2Fb.docx","/teacher/dokumente/.hidden.docx","/teacher/dokumente/%E0.docx"])

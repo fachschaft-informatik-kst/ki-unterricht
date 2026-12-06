@@ -50,10 +50,12 @@ async function serveStudentDocument(req,env,url,file,active){
   const course=await listedDocumentCourse(token,slug,file);
   if(!course)return fail(404,"Dokument nicht gefunden.");
   const bytes=await readTeacherFile(token,documentPath(course,file),github,REPO);
+  const html=file.endsWith(".html");
   return new Response(req.method==="HEAD"?null:bytes,{headers:{...headers,
-    "Content-Type":file.endsWith(".zip")?"application/zip":DOCX_TYPE,
+    "Content-Type":html?"text/html; charset=utf-8":file.endsWith(".zip")?"application/zip":DOCX_TYPE,
+    "Content-Security-Policy":html?"default-src 'none'; style-src 'unsafe-inline'; img-src https://fachschaft-informatik-kst.github.io data:; sandbox allow-popups allow-top-navigation-by-user-activation":headers["Content-Security-Policy"],
     "Content-Length":String(bytes.length),
-    "Content-Disposition":'attachment; filename="'+file+'"'}});
+    "Content-Disposition":(html?"inline":"attachment")+'; filename="'+file+'"'}});
 }
 async function secret(env){
   const bytes=from64url(env.SESSION_KEY||"");
