@@ -319,6 +319,31 @@ const ROOT=path.resolve(__dirname,"..");
       "Phase download must not overflow on mobile");
     assert.equal(await page.locator(".lesson-link").count(),10);
     assert(await page.locator(".lesson-sidebar").isVisible(),"Mobile DL navigation must remain visible");
+    // Render the actual BOK worksheets with Chromium's print media, not the teacher portal.
+    // Check A4, no web navigation and no horizontal overflow; page counts are advisory.
+    const printPage=await browser.newPage({viewport:{width:673,height:1010}});
+    await printPage.emulateMedia({media:"print"});
+    const pageCounts=[];
+    for(const grade of [1,4]){
+      const dir=path.join(ROOT,"kurse","bok",grade+"-klasse","lehrperson","dokumente");
+      for(const file of fs.readdirSync(dir).filter(f=>f.endsWith("_Arbeitsmaterial.html"))){
+        await printPage.setContent(fs.readFileSync(path.join(dir,file),"utf8"));
+        assert.equal(await printPage.locator("a, nav, script").count(),0,file+" must be print-first");
+        assert(await printPage.locator(".exercise").count()>0,file+" must have exercises");
+        assert(await printPage.locator(".answer .line").count()>0,file+" must provide writing space");
+        assert(await printPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),
+          file+" must fit the A4 text width");
+        const pdf=await printPage.pdf({preferCSSPageSize:true,displayHeaderFooter:false});
+        const pages=(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length;
+        assert(pages>0,file+" must print at least one page");
+        const mediaBox=/\/MediaBox\s*\[0\s+0\s+([\d.]+)\s+([\d.]+)\]/.exec(pdf.toString("latin1"));
+        assert(mediaBox&&Math.abs(Number(mediaBox[1])-595)<2&&Math.abs(Number(mediaBox[2])-842)<2,
+          file+" must print in A4 portrait format");
+        pageCounts.push(grade+"-"+file.slice(2,4)+": "+pages);
+      }
+    }
+    await printPage.close();
+    console.log("PASS BOK worksheet A4 print rendering: "+pageCounts.join(", "));
     console.log("PASS teacher browser: course switch, DL navigation, AVIVA role colors, kit and precise solutions");
   }finally{
     if(browser)await browser.close();
