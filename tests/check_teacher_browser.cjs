@@ -83,8 +83,8 @@ const ROOT=path.resolve(__dirname,"..");
           documents:documentsOf(base.course).filter(d=>d.dl===number)}:
         kind==="dokumente"?{...base,documents:documentsOf(base.course),zip:irn?irnZip:null}:
         kind==="materialien"?{...base,intro:"",
-          documents:irn&&realIrnMaterials||base.course.endsWith("1-klasse")?
-            documentsOf(base.course).filter(d=>d.dl===number):[],zip:irn?irnZip:null,
+          documents:irn&&!realIrnMaterials?[]:
+            documentsOf(base.course).filter(d=>d.dl===number),zip:irn?irnZip:null,
           sections:[{title:"DL "+number,
           markdown:base.course==="bok/4-klasse"||realIrnMaterials&&base.course==="irn/4-klasse"&&number>=irnStart?
             materialFor(number,base.course):"## Doppellektion "+number+"\n\nMaterial für DL "+number+
@@ -174,6 +174,9 @@ const ROOT=path.resolve(__dirname,"..");
         "DL "+String(n).padStart(2,"0")),number);
       assert.equal(await page.locator(".material-phase").count(),5,"Five AVIVA cards for DL "+number);
       assert.equal(await page.locator(".material-phase-nav a").count(),5);
+      const htmlBar=page.locator(".material-documents .material-phase-download");
+      assert.equal(await htmlBar.count(),1,"BOK4 material kit offers one HTML document per DL");
+      assert.match(await htmlBar.first().getAttribute("href"),new RegExp("DL"+String(number).padStart(2,"0")+"_Arbeitsmaterial\\.html"));
       assert.deepEqual(await page.locator(".material-phase-label").allTextContents(),
         materialLessons[number-1].phases.map(p=>p.phase+" · "+p.minutes+" Min."));
       assert.equal(await page.locator(".material-table-scroll").count()>0,true);
