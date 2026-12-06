@@ -29,6 +29,7 @@ help:
 		'make test-all      Alle Pruefungen nacheinander (entspricht dem Nachtlauf der CI)' \
 		'make new-chapter SECTION=einstieg NUMMER=3a TITLE="..." AFTER=030' \
 		'make dokumente     BOK/Vorlagen: HTML je DL; IRN: Word je AVIVA-Phase (DOKUMENTE_KURS=bok/1-klasse)' \
+		'make musterloesungen  Importierbare JSON-Dateien für BOK/Vorlagen erzeugen' \
 		'make install       Alle lokalen Python- und npm-Abhaengigkeiten installieren' \
 		'make clean         Lokale Build-Dateien und Umgebungen loeschen' \
 		'PORT=8080 make     Alternativen lokalen Port verwenden'
@@ -116,6 +117,7 @@ test: build
 	$(VENV_PY) tests/check_new_lesson_cli.py
 	$(VENV_PY) tests/check_materials.py
 	$(VENV_PY) tests/check_student_documents.py
+	$(VENV_PY) scripts/build_solution_json.py --check
 	$(VENV_PY) tests/check_testbilder.py
 	$(VENV_PY) tests/check_admin.py
 	$(VENV_PY) tests/check_course_model.py
