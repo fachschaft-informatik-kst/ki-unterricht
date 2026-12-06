@@ -10,7 +10,7 @@
       "lesson": "Was ist KI?",
       "title": "Was ist KI?",
       "phase": 0,
-      "phaseName": "Alle AVIVA-Phasen",
+      "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL01_Arbeitsmaterial.html",
       "bytes": null
@@ -20,7 +20,7 @@
       "lesson": "Wie lernt KI?",
       "title": "Wie lernt KI?",
       "phase": 0,
-      "phaseName": "Alle AVIVA-Phasen",
+      "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL02_Arbeitsmaterial.html",
       "bytes": null
@@ -30,7 +30,7 @@
       "lesson": "Wie entscheidet ein Neuron?",
       "title": "Wie entscheidet ein Neuron?",
       "phase": 0,
-      "phaseName": "Alle AVIVA-Phasen",
+      "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL03_Arbeitsmaterial.html",
       "bytes": null
@@ -40,7 +40,7 @@
       "lesson": "Warum mehrere Neuronen?",
       "title": "Warum mehrere Neuronen?",
       "phase": 0,
-      "phaseName": "Alle AVIVA-Phasen",
+      "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL04_Arbeitsmaterial.html",
       "bytes": null
@@ -50,7 +50,7 @@
       "lesson": "Ihr Projekt starten und die Arbeit planen",
       "title": "Ihr Projekt starten und die Arbeit planen",
       "phase": 0,
-      "phaseName": "Alle AVIVA-Phasen",
+      "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL05_Arbeitsmaterial.html",
       "bytes": null
@@ -60,7 +60,7 @@
       "lesson": "Untersuchen und Entscheidungen begründen",
       "title": "Untersuchen und Entscheidungen begründen",
       "phase": 0,
-      "phaseName": "Alle AVIVA-Phasen",
+      "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL06_Arbeitsmaterial.html",
       "bytes": null
@@ -70,7 +70,7 @@
       "lesson": "Das Projekt abschliessen und die Arbeit überprüfen",
       "title": "Das Projekt abschliessen und die Arbeit überprüfen",
       "phase": 0,
-      "phaseName": "Alle AVIVA-Phasen",
+      "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL07_Arbeitsmaterial.html",
       "bytes": null
@@ -80,7 +80,7 @@
       "lesson": "Ein fremdes Bildmodell kritisch prüfen",
       "title": "Ein fremdes Bildmodell kritisch prüfen",
       "phase": 0,
-      "phaseName": "Alle AVIVA-Phasen",
+      "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL08_Arbeitsmaterial.html",
       "bytes": null
@@ -90,7 +90,7 @@
       "lesson": "Wie entstehen Sprachmodelle?",
       "title": "Wie entstehen Sprachmodelle?",
       "phase": 0,
-      "phaseName": "Alle AVIVA-Phasen",
+      "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL09_Arbeitsmaterial.html",
       "bytes": null
@@ -100,7 +100,7 @@
       "lesson": "Wer trägt die Folgen?",
       "title": "Wer trägt die Folgen?",
       "phase": 0,
-      "phaseName": "Alle AVIVA-Phasen",
+      "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL10_Arbeitsmaterial.html",
       "bytes": null

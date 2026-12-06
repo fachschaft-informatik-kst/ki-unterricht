@@ -10,7 +10,7 @@
       "lesson": "Was ist KI – und wie lernt sie?",
       "title": "Was ist KI – und wie lernt sie?",
       "phase": 0,
-      "phaseName": "Alle AVIVA-Phasen",
+      "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL01_Arbeitsmaterial.html",
       "bytes": null
@@ -20,7 +20,7 @@
       "lesson": "Wie entscheidet ein Neuron?",
       "title": "Wie entscheidet ein Neuron?",
       "phase": 0,
-      "phaseName": "Alle AVIVA-Phasen",
+      "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL02_Arbeitsmaterial.html",
       "bytes": null
@@ -30,7 +30,7 @@
       "lesson": "Warum mehrere Neuronen?",
       "title": "Warum mehrere Neuronen?",
       "phase": 0,
-      "phaseName": "Alle AVIVA-Phasen",
+      "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL03_Arbeitsmaterial.html",
       "bytes": null
@@ -40,7 +40,7 @@
       "lesson": "Bildprojekt starten: Ziffern, Buchstaben und faire Daten",
       "title": "Bildprojekt starten: Ziffern, Buchstaben und faire Daten",
       "phase": 0,
-      "phaseName": "Alle AVIVA-Phasen",
+      "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL04_Arbeitsmaterial.html",
       "bytes": null
@@ -50,7 +50,7 @@
       "lesson": "Bildprojekt: A/B-Versuch und Abschluss",
       "title": "Bildprojekt: A/B-Versuch und Abschluss",
       "phase": 0,
-      "phaseName": "Alle AVIVA-Phasen",
+      "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL05_Arbeitsmaterial.html",
       "bytes": null
@@ -60,7 +60,7 @@
       "lesson": "Fachgespräch und Fremdmodellprüfung",
       "title": "Fachgespräch und Fremdmodellprüfung",
       "phase": 0,
-      "phaseName": "Alle AVIVA-Phasen",
+      "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL06_Arbeitsmaterial.html",
       "bytes": null
@@ -70,7 +70,7 @@
       "lesson": "Sprachmodelle: vom Kontext zur Textvorhersage",
       "title": "Sprachmodelle: vom Kontext zur Textvorhersage",
       "phase": 0,
-      "phaseName": "Alle AVIVA-Phasen",
+      "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL07_Arbeitsmaterial.html",
       "bytes": null
@@ -80,7 +80,7 @@
       "lesson": "KI und Gesellschaft: Wer trägt die Folgen?",
       "title": "KI und Gesellschaft: Wer trägt die Folgen?",
       "phase": 0,
-      "phaseName": "Alle AVIVA-Phasen",
+      "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL08_Arbeitsmaterial.html",
       "bytes": null
