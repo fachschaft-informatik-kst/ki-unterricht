@@ -9,7 +9,8 @@ assert.deepEqual(parseTeacher("/teacher/bok/4-klasse/planung"),{course:"bok/4-kl
 assert.deepEqual(parseTeacher("/teacher/irn/1-klasse/musterloesungen"),{course:"irn/1-klasse",kind:"musterloesungen"});
 assert.equal(parseTeacher("/teacher/bok/1-klasse/../../api/session"),null);
 assert.match(teacherShell({course:"bok/1-klasse",kind:"materialien"}),/Lehrpersonenbereich/);
-assert.equal(Object.keys(DOWNLOADS).length,4);
+assert.equal(Object.keys(DOWNLOADS).length,5);
+assert.equal(DOWNLOADS["musterloesungen.json"],"lehrperson/dokumente/musterloesungen.json");
 async function route(path,opts={}){
   return backend.fetch(new Request("https://teacher-editor.example"+path,opts),env);
 }
@@ -263,6 +264,17 @@ try{
   assert.equal((await route("/teacher/downloads/Arbeitsblatt_Perzeptron_Lsg.md?course=unknown",{
     headers:{Cookie:"ki_session="+session}
   })).status,404);
+
+  // Model answers: authenticate and serve the exact selected course's JSON.
+  const modelPath="/teacher/downloads/musterloesungen.json?course=bok%2F1-klasse";
+  const modelSource=bySlug["bok/1-klasse"].courseRoot+"/"+DOWNLOADS["musterloesungen.json"];
+  sources.set(modelSource,readFileSync(new URL("../"+modelSource,import.meta.url),"utf8"));
+  assert.equal((await route(modelPath)).status,302);
+  const modelResponse=await route(modelPath,{headers:{Cookie:"ki_session="+session}});
+  assert.equal(modelResponse.status,200,await modelResponse.clone().text());
+  assert.match(modelResponse.headers.get("Content-Type"),/application\/json/);
+  assert.equal((await modelResponse.json()).schema,JSON.parse(sources.get(modelSource)).schema);
+  assert.equal((await route("/teacher/downloads/musterloesungen.json?course=unknown",{headers:{Cookie:"ki_session="+session}})).status,404);
 
   // Word documents: session download, signed short-lived link for the local Word app.
   const docRoot=bySlug["irn/4-klasse"].courseRoot+"/lehrperson/dokumente/";
