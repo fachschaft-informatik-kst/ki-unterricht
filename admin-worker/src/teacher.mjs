@@ -14,7 +14,7 @@ export function parseTeacher(path){
   return m?{course:m[1],kind:m[2]}:null;
 }
 // Generated student documents (scripts/build_student_documents.py) of one course.
-export const DOCUMENT_FILE=/^[A-Za-z0-9][A-Za-z0-9_.-]{0,100}\.(?:docx|zip)$/;
+export const DOCUMENT_FILE=/^[A-Za-z0-9][A-Za-z0-9_.-]{0,100}\.(?:docx|html|zip)$/;
 export const documentIndexPath=profile=>profile.courseRoot+"/lehrperson/dokumente/dokumente.json";
 export const documentPath=(profile,file)=>profile.courseRoot+"/lehrperson/dokumente/"+file;
 export const documentUrl=(course,file)=>"/teacher/dokumente/"+encodeURIComponent(file)+
@@ -41,10 +41,12 @@ export async function loadDocuments(token,profile,github,repo){
   catch(error){if(error.status===404)return null;throw error;}
   // Courses copied from kurse/_vorlagen keep the template index until regenerated.
   const origin=data?.course===profile.slug||data?.course==="_vorlagen/"+profile.grade+"-klasse";
-  if(data?.version!==1||!origin||!Array.isArray(data.documents))
+  if(![1,2].includes(data?.version)||!origin||!Array.isArray(data.documents))
     throw Error("Dokumentverzeichnis ungültig.");
+  const html=data.version===2;
   const documents=data.documents.filter(d=>Number.isInteger(d.dl)&&Number.isInteger(d.phase)&&
-    DOCUMENT_FILE.test(d.file||"")&&d.file.endsWith(".docx")).map(d=>({
+    DOCUMENT_FILE.test(d.file||"")&&d.file.endsWith(html?".html":".docx")&&
+    (html?d.phase===0:d.phase>=1&&d.phase<=5)).map(d=>({
     dl:d.dl,phase:d.phase,phaseName:String(d.phaseName||""),minutes:Number(d.minutes)||null,
     title:String(d.title||""),lesson:String(d.lesson||""),file:d.file,bytes:Number(d.bytes)||null,
     url:documentUrl(profile.slug,d.file)}));

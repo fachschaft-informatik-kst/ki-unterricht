@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>DL 03 · Wie entscheidet ein Neuron?</title><style>*{box-sizing:border-box}
+html{background:#ececec;color:#161616}
+body{margin:0;font:11pt/1.42 Arial,Helvetica,sans-serif}
+main{width:210mm;max-width:100%;margin:12px auto 24px;padding:14mm 16mm;background:#fff}
+header{margin-bottom:5mm}
+.meta{display:flex;justify-content:space-between;gap:3mm;border-bottom:.6pt solid #555;padding-bottom:2mm;font-size:9pt;color:#333}
+h1{font-size:19pt;line-height:1.16;letter-spacing:-.2pt;margin:4mm 0 4mm}
+.identity{display:grid;grid-template-columns:2fr 1fr;gap:9mm;font-size:10pt;margin-bottom:4mm}
+.identity>div{display:flex;align-items:baseline;gap:2mm}
+.identity span{border-bottom:.65pt solid #777;flex:1;height:4mm}
+.hint{font-size:9.5pt;line-height:1.35;color:#333;margin:0}
+.exercise{margin:0 0 5mm;break-inside:avoid;page-break-inside:avoid}
+h2{font-size:12pt;line-height:1.25;margin:0 0 1.6mm;break-after:avoid;page-break-after:avoid}
+.number{font-weight:700}
+.exercise p{margin:0 0 2mm;orphans:3;widows:3;overflow-wrap:break-word}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:2mm 0 3mm;font-size:10pt}
+th,td{border:.65pt solid #777;text-align:left;vertical-align:top;padding:1.7mm 2mm;overflow-wrap:break-word}
+th{font-weight:700}td{min-height:8mm;height:9mm}td.blank{height:12mm}
+thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}
+.answer{margin:1mm 0 0;break-inside:avoid}
+.line{height:7mm;border-bottom:.5pt solid #aaa}
+.checks{list-style:none;margin:2mm 0 1mm;padding:0;font-size:10pt}
+.checks li{display:flex;gap:2mm;margin:1.5mm 0;break-inside:avoid}
+.checkbox{flex:0 0 3mm;width:3mm;height:3mm;border:.65pt solid #444;margin-top:.6mm}
+@page{size:A4;margin:15mm 16mm 15mm}
+@media print{html,body{background:#fff;color:#111}main{width:auto;max-width:none;padding:0;margin:0}.exercise{break-inside:avoid;page-break-inside:avoid}h1,h2{break-after:avoid}table{break-inside:avoid}}
+@media screen and (max-width:650px){main{padding:8mm 5mm;margin:0 auto}.meta{flex-wrap:wrap}.identity{gap:4mm}h1{font-size:17pt}table{font-size:9pt}th,td{padding:1mm}}</style></head><body><main><header><div class="meta"><span>Informatik · Künstliche Intelligenz · 4. Klasse</span><span>Arbeitsblatt 03</span></div><h1>Wie entscheidet ein Neuron?</h1><div class="identity"><div>Name: <span></span></div><div>Datum: <span></span></div></div><p class="hint">Arbeiten Sie mit der geöffneten Kursseite. Halten Sie hier Ihre Rechnungen, Beobachtungen und Stichworte fest. Verbindliche Journal-Einträge und digitale Aufgaben bleiben auf der Kursseite.</p></header><section class="exercise"><h2><span class="number">1.</span> Zwei Sensoren</h2><p>Ein Signal soll bei AND nur angehen, wenn beide Sensoren aktiv sind. Bei OR genügt mindestens einer. Ergänzen Sie die Tabelle.</p><table><thead><tr><th scope="col">Sensor 1</th><th scope="col">Sensor 2</th><th scope="col">AND</th><th scope="col">OR</th></tr></thead><tbody><tr><td>0</td><td>0</td><td class="blank"></td><td class="blank"></td></tr><tr><td>0</td><td>1</td><td class="blank"></td><td class="blank"></td></tr><tr><td>1</td><td>0</td><td class="blank"></td><td class="blank"></td></tr><tr><td>1</td><td>1</td><td class="blank"></td><td class="blank"></td></tr></tbody></table></section>
+<section class="exercise"><h2><span class="number">2.</span> Das Schwimmbad-Neuron</h2><p>Experiment 1 im Neuron-Labor: Verändern Sie mit der Klasse die Gewichte für Sonne, Freund:innen und Prüfung morgen. Was bewirkt ein negatives Gewicht? Was verändert der Bias?</p><div class="answer" aria-label="Platz für handschriftliche Antworten"><div class="line"></div><div class="line"></div><div class="line"></div></div></section>
+<section class="exercise"><h2><span class="number">3.</span> Rechnen von Hand</h2><p>Für AND gelten w₁ = 1, w₂ = 1 und b = −1.5. Berechnen Sie die Summe und die Ausgabe für alle vier Eingaben. Ab Summe 0 ist die Ausgabe 1.</p><table><thead><tr><th scope="col">x₁</th><th scope="col">x₂</th><th scope="col">Rechnung der Summe</th><th scope="col">Ausgabe</th></tr></thead><tbody><tr><td>0</td><td>0</td><td class="blank"></td><td class="blank"></td></tr><tr><td>0</td><td>1</td><td class="blank"></td><td class="blank"></td></tr><tr><td>1</td><td>0</td><td class="blank"></td><td class="blank"></td></tr><tr><td>1</td><td>1</td><td class="blank"></td><td class="blank"></td></tr></tbody></table></section>
+<section class="exercise"><h2><span class="number">4.</span> AND und OR einstellen</h2><p>Experiment 2: Finden Sie je eine passende Einstellung und prüfen Sie alle vier Fälle. Beobachten Sie die Trennlinie: Welche Punkte liegen auf der Ja-Seite?</p><table><thead><tr><th scope="col">Regel</th><th scope="col">Gewicht w₁</th><th scope="col">Gewicht w₂</th><th scope="col">Bias</th></tr></thead><tbody><tr><td>AND</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr><tr><td>OR</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr></tbody></table><div class="answer" aria-label="Platz für handschriftliche Antworten"><div class="line"></div><div class="line"></div></div></section>
+<section class="exercise"><h2><span class="number">5.</span> Ein Neuron lernt</h2><p>Experiment 3: Wählen Sie OR. Sagen Sie vor dem nächsten Beispiel voraus, ob korrigiert wird. Rechnen Sie die erste tatsächliche Korrektur nach. Welcher Wert bleibt gleich und warum?</p><table><thead><tr><th scope="col">Parameter</th><th scope="col">Vorher</th><th scope="col">Änderung</th><th scope="col">Nachher</th></tr></thead><tbody><tr><td>w₁</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr><tr><td>w₂</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr><tr><td>Bias</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr></tbody></table><div class="answer" aria-label="Platz für handschriftliche Antworten"><div class="line"></div><div class="line"></div><div class="line"></div></div></section>
+<section class="exercise"><h2><span class="number">6.</span> Zwei Merksätze</h2><p>Erklären Sie den Unterschied zwischen Entscheiden und Lernen. Was bleibt beim Prüfen gleich, was wird beim Lernen angepasst?</p><div class="answer" aria-label="Platz für handschriftliche Antworten"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div></section></main></body></html>

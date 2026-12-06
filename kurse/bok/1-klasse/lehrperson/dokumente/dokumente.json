@@ -1,411 +1,89 @@
 {
-  "version": 1,
+  "version": 2,
   "course": "bok/1-klasse",
-  "generator": "scripts/build_student_documents.py",
-  "zip": {
-    "file": "BOK_1-Klasse_Alle_Dokumente.zip",
-    "bytes": 1519912
-  },
+  "generator": "scripts/build_lesson_documents.mjs",
+  "format": "html",
+  "zip": null,
   "documents": [
     {
       "dl": 1,
       "lesson": "Was ist KI – und wie lernt sie?",
-      "phase": 1,
-      "phaseName": "Ankommen",
-      "minutes": 5,
-      "title": "Zwei Roboter vergleichen",
-      "file": "DL01_1_Ankommen.docx",
-      "bytes": 39002
-    },
-    {
-      "dl": 1,
-      "lesson": "Was ist KI – und wie lernt sie?",
-      "phase": 2,
-      "phaseName": "Vorwissen aktivieren",
-      "minutes": 10,
-      "title": "Regeln und Gegenbeispiele",
-      "file": "DL01_2_Vorwissen_aktivieren.docx",
-      "bytes": 39025
-    },
-    {
-      "dl": 1,
-      "lesson": "Was ist KI – und wie lernt sie?",
-      "phase": 3,
-      "phaseName": "Informieren",
-      "minutes": 20,
-      "title": "KI-Begriffe und Labels",
-      "file": "DL01_3_Informieren.docx",
-      "bytes": 39005
-    },
-    {
-      "dl": 1,
-      "lesson": "Was ist KI – und wie lernt sie?",
-      "phase": 4,
-      "phaseName": "Verarbeiten",
-      "minutes": 45,
-      "title": "Einmal selbst Lernen mit Labels erfahren",
-      "file": "DL01_4_Verarbeiten.docx",
-      "bytes": 39247
-    },
-    {
-      "dl": 1,
-      "lesson": "Was ist KI – und wie lernt sie?",
-      "phase": 5,
-      "phaseName": "Auswerten",
-      "minutes": 10,
-      "title": "Vom Label zum Neuron",
-      "file": "DL01_5_Auswerten.docx",
-      "bytes": 39048
+      "title": "Was ist KI – und wie lernt sie?",
+      "phase": 0,
+      "phaseName": "Arbeitsblatt",
+      "minutes": 90,
+      "file": "DL01_Arbeitsmaterial.html",
+      "bytes": null
     },
     {
       "dl": 2,
       "lesson": "Wie entscheidet ein Neuron?",
-      "phase": 1,
-      "phaseName": "Ankommen",
-      "minutes": 6,
-      "title": "Warnsignal vermuten",
-      "file": "DL02_1_Ankommen.docx",
-      "bytes": 39096
-    },
-    {
-      "dl": 2,
-      "lesson": "Wie entscheidet ein Neuron?",
-      "phase": 2,
-      "phaseName": "Vorwissen aktivieren",
-      "minutes": 2,
-      "title": "Eingabe und Label",
-      "file": "DL02_2_Vorwissen_aktivieren.docx",
-      "bytes": 38990
-    },
-    {
-      "dl": 2,
-      "lesson": "Wie entscheidet ein Neuron?",
-      "phase": 3,
-      "phaseName": "Informieren",
-      "minutes": 22,
-      "title": "Gewicht, Bias und Lernschritt",
-      "file": "DL02_3_Informieren.docx",
-      "bytes": 39146
-    },
-    {
-      "dl": 2,
-      "lesson": "Wie entscheidet ein Neuron?",
-      "phase": 4,
-      "phaseName": "Verarbeiten",
-      "minutes": 50,
-      "title": "Gatter einstellen und selbst rechnen",
-      "file": "DL02_4_Verarbeiten.docx",
-      "bytes": 55793
-    },
-    {
-      "dl": 2,
-      "lesson": "Wie entscheidet ein Neuron?",
-      "phase": 5,
-      "phaseName": "Auswerten",
-      "minutes": 10,
-      "title": "Gewichte, Bias und Lernen sichern",
-      "file": "DL02_5_Auswerten.docx",
-      "bytes": 39231
+      "title": "Wie entscheidet ein Neuron?",
+      "phase": 0,
+      "phaseName": "Arbeitsblatt",
+      "minutes": 90,
+      "file": "DL02_Arbeitsmaterial.html",
+      "bytes": null
     },
     {
       "dl": 3,
       "lesson": "Warum mehrere Neuronen?",
-      "phase": 1,
-      "phaseName": "Ankommen",
-      "minutes": 5,
-      "title": "Neue Herausforderung: XOR entdecken",
-      "file": "DL03_1_Ankommen.docx",
-      "bytes": 54958
-    },
-    {
-      "dl": 3,
-      "lesson": "Warum mehrere Neuronen?",
-      "phase": 2,
-      "phaseName": "Vorwissen aktivieren",
-      "minutes": 3,
-      "title": "Einzelnes Neuron in Erinnerung rufen",
-      "file": "DL03_2_Vorwissen_aktivieren.docx",
-      "bytes": 39053
-    },
-    {
-      "dl": 3,
-      "lesson": "Warum mehrere Neuronen?",
-      "phase": 3,
-      "phaseName": "Informieren",
-      "minutes": 22,
-      "title": "XOR-Grenze und Zwischenschicht",
-      "file": "DL03_3_Informieren.docx",
-      "bytes": 39254
-    },
-    {
-      "dl": 3,
-      "lesson": "Warum mehrere Neuronen?",
-      "phase": 4,
-      "phaseName": "Verarbeiten",
-      "minutes": 47,
-      "title": "Netzlösung nachvollziehen und erklären",
-      "file": "DL03_4_Verarbeiten.docx",
-      "bytes": 54526
-    },
-    {
-      "dl": 3,
-      "lesson": "Warum mehrere Neuronen?",
-      "phase": 5,
-      "phaseName": "Auswerten",
-      "minutes": 13,
-      "title": "Mehrschichtige Netze sichern",
-      "file": "DL03_5_Auswerten.docx",
-      "bytes": 39421
+      "title": "Warum mehrere Neuronen?",
+      "phase": 0,
+      "phaseName": "Arbeitsblatt",
+      "minutes": 90,
+      "file": "DL03_Arbeitsmaterial.html",
+      "bytes": null
     },
     {
       "dl": 4,
       "lesson": "Bildprojekt starten: Ziffern, Buchstaben und faire Daten",
-      "phase": 1,
-      "phaseName": "Ankommen",
-      "minutes": 5,
-      "title": "Die Grenzen des Ziffernnetzes vermuten",
-      "file": "DL04_1_Ankommen.docx",
-      "bytes": 39067
-    },
-    {
-      "dl": 4,
-      "lesson": "Bildprojekt starten: Ziffern, Buchstaben und faire Daten",
-      "phase": 2,
-      "phaseName": "Vorwissen aktivieren",
-      "minutes": 5,
-      "title": "Das Netz ist kein Alleskönner",
-      "file": "DL04_2_Vorwissen_aktivieren.docx",
-      "bytes": 39082
-    },
-    {
-      "dl": 4,
-      "lesson": "Bildprojekt starten: Ziffern, Buchstaben und faire Daten",
-      "phase": 3,
-      "phaseName": "Informieren",
-      "minutes": 15,
-      "title": "Vom Ziffernnetz zur Datenfrage",
-      "file": "DL04_3_Informieren.docx",
-      "bytes": 39029
-    },
-    {
-      "dl": 4,
-      "lesson": "Bildprojekt starten: Ziffern, Buchstaben und faire Daten",
-      "phase": 4,
-      "phaseName": "Verarbeiten",
-      "minutes": 55,
-      "title": "Daten fair aufteilen und Projekt planen",
-      "file": "DL04_4_Verarbeiten.docx",
-      "bytes": 39266
-    },
-    {
-      "dl": 4,
-      "lesson": "Bildprojekt starten: Ziffern, Buchstaben und faire Daten",
-      "phase": 5,
-      "phaseName": "Auswerten",
-      "minutes": 10,
-      "title": "Vor dem Training kontrollieren",
-      "file": "DL04_5_Auswerten.docx",
-      "bytes": 39134
+      "title": "Bildprojekt starten: Ziffern, Buchstaben und faire Daten",
+      "phase": 0,
+      "phaseName": "Arbeitsblatt",
+      "minutes": 90,
+      "file": "DL04_Arbeitsmaterial.html",
+      "bytes": null
     },
     {
       "dl": 5,
-      "lesson": "Geführtes Bildprojekt: A/B vergleichen und abschliessen",
-      "phase": 1,
-      "phaseName": "Ankommen",
-      "minutes": 5,
-      "title": "Datenweg prüfen",
-      "file": "DL05_1_Ankommen.docx",
-      "bytes": 39082
-    },
-    {
-      "dl": 5,
-      "lesson": "Geführtes Bildprojekt: A/B vergleichen und abschliessen",
-      "phase": 2,
-      "phaseName": "Vorwissen aktivieren",
-      "minutes": 5,
-      "title": "T1/T2, V1 und P1/P2 klären",
-      "file": "DL05_2_Vorwissen_aktivieren.docx",
-      "bytes": 39109
-    },
-    {
-      "dl": 5,
-      "lesson": "Geführtes Bildprojekt: A/B vergleichen und abschliessen",
-      "phase": 3,
-      "phaseName": "Informieren",
-      "minutes": 10,
-      "title": "Den fairen A/B-Versuch starten",
-      "file": "DL05_3_Informieren.docx",
-      "bytes": 39033
-    },
-    {
-      "dl": 5,
-      "lesson": "Geführtes Bildprojekt: A/B vergleichen und abschliessen",
-      "phase": 4,
-      "phaseName": "Verarbeiten",
-      "minutes": 60,
-      "title": "Geführten Versuch vollständig durchführen",
-      "file": "DL05_4_Verarbeiten.docx",
-      "bytes": 39309
-    },
-    {
-      "dl": 5,
-      "lesson": "Geführtes Bildprojekt: A/B vergleichen und abschliessen",
-      "phase": 5,
-      "phaseName": "Auswerten",
-      "minutes": 10,
-      "title": "Abgabe vor dem Fachgespräch",
-      "file": "DL05_5_Auswerten.docx",
-      "bytes": 39127
+      "lesson": "Bildprojekt: A/B-Versuch und Abschluss",
+      "title": "Bildprojekt: A/B-Versuch und Abschluss",
+      "phase": 0,
+      "phaseName": "Arbeitsblatt",
+      "minutes": 90,
+      "file": "DL05_Arbeitsmaterial.html",
+      "bytes": null
     },
     {
       "dl": 6,
-      "lesson": "Fachgespräch und geführte Fremdmodellprüfung",
-      "phase": 1,
-      "phaseName": "Ankommen",
-      "minutes": 3,
-      "title": "Direkt starten",
-      "file": "DL06_1_Ankommen.docx",
-      "bytes": 39062
-    },
-    {
-      "dl": 6,
-      "lesson": "Fachgespräch und geführte Fremdmodellprüfung",
-      "phase": 2,
-      "phaseName": "Vorwissen aktivieren",
-      "minutes": 2,
-      "title": "Eigene Ergebnisse bereithalten",
-      "file": "DL06_2_Vorwissen_aktivieren.docx",
-      "bytes": 39067
-    },
-    {
-      "dl": 6,
-      "lesson": "Fachgespräch und geführte Fremdmodellprüfung",
-      "phase": 3,
-      "phaseName": "Informieren",
-      "minutes": 2,
-      "title": "Fremdcheck in vier Fragen",
-      "file": "DL06_3_Informieren.docx",
-      "bytes": 39033
-    },
-    {
-      "dl": 6,
-      "lesson": "Fachgespräch und geführte Fremdmodellprüfung",
-      "phase": 4,
-      "phaseName": "Verarbeiten",
-      "minutes": 80,
-      "title": "Fachgespräche und Fremdcheck parallel",
-      "file": "DL06_4_Verarbeiten.docx",
-      "bytes": 39362
-    },
-    {
-      "dl": 6,
-      "lesson": "Fachgespräch und geführte Fremdmodellprüfung",
-      "phase": 5,
-      "phaseName": "Auswerten",
-      "minutes": 3,
-      "title": "Fremdcheck sichern",
-      "file": "DL06_5_Auswerten.docx",
-      "bytes": 39106
+      "lesson": "Fachgespräch und Fremdmodellprüfung",
+      "title": "Fachgespräch und Fremdmodellprüfung",
+      "phase": 0,
+      "phaseName": "Arbeitsblatt",
+      "minutes": 90,
+      "file": "DL06_Arbeitsmaterial.html",
+      "bytes": null
     },
     {
       "dl": 7,
       "lesson": "Sprachmodelle: vom Kontext zur Textvorhersage",
-      "phase": 1,
-      "phaseName": "Ankommen",
-      "minutes": 5,
-      "title": "Texte als Wortvorhersage",
-      "file": "DL07_1_Ankommen.docx",
-      "bytes": 38993
-    },
-    {
-      "dl": 7,
-      "lesson": "Sprachmodelle: vom Kontext zur Textvorhersage",
-      "phase": 2,
-      "phaseName": "Vorwissen aktivieren",
-      "minutes": 20,
-      "title": "Papierexperiment mit wenig/viel Kontext",
-      "file": "DL07_2_Vorwissen_aktivieren.docx",
-      "bytes": 39058
-    },
-    {
-      "dl": 7,
-      "lesson": "Sprachmodelle: vom Kontext zur Textvorhersage",
-      "phase": 3,
-      "phaseName": "Informieren",
-      "minutes": 10,
-      "title": "Papagei-Modell und Statistik",
-      "file": "DL07_3_Informieren.docx",
-      "bytes": 39008
-    },
-    {
-      "dl": 7,
-      "lesson": "Sprachmodelle: vom Kontext zur Textvorhersage",
-      "phase": 4,
-      "phaseName": "Verarbeiten",
-      "minutes": 45,
-      "title": "Lernstrecke und Transfer zu Netzen",
-      "file": "DL07_4_Verarbeiten.docx",
-      "bytes": 39320
-    },
-    {
-      "dl": 7,
-      "lesson": "Sprachmodelle: vom Kontext zur Textvorhersage",
-      "phase": 5,
-      "phaseName": "Auswerten",
-      "minutes": 10,
-      "title": "Was können Sprachmodelle? Was nicht?",
-      "file": "DL07_5_Auswerten.docx",
-      "bytes": 39057
+      "title": "Sprachmodelle: vom Kontext zur Textvorhersage",
+      "phase": 0,
+      "phaseName": "Arbeitsblatt",
+      "minutes": 90,
+      "file": "DL07_Arbeitsmaterial.html",
+      "bytes": null
     },
     {
       "dl": 8,
       "lesson": "KI und Gesellschaft: Wer trägt die Folgen?",
-      "phase": 1,
-      "phaseName": "Ankommen",
-      "minutes": 5,
-      "title": "Eine Streitfrage entdecken",
-      "file": "DL08_1_Ankommen.docx",
-      "bytes": 38933
-    },
-    {
-      "dl": 8,
-      "lesson": "KI und Gesellschaft: Wer trägt die Folgen?",
-      "phase": 2,
-      "phaseName": "Vorwissen aktivieren",
-      "minutes": 5,
-      "title": "An das Bildprojekt anknüpfen",
-      "file": "DL08_2_Vorwissen_aktivieren.docx",
-      "bytes": 38951
-    },
-    {
-      "dl": 8,
-      "lesson": "KI und Gesellschaft: Wer trägt die Folgen?",
-      "phase": 3,
-      "phaseName": "Informieren",
-      "minutes": 45,
-      "title": "Dokumentation: Chancen und Risiken von KI",
-      "file": "DL08_3_Informieren.docx",
-      "bytes": 38994
-    },
-    {
-      "dl": 8,
-      "lesson": "KI und Gesellschaft: Wer trägt die Folgen?",
-      "phase": 4,
-      "phaseName": "Verarbeiten",
-      "minutes": 27,
-      "title": "Erst allein, dann in Gruppen und im Plenum",
-      "file": "DL08_4_Verarbeiten.docx",
-      "bytes": 39211
-    },
-    {
-      "dl": 8,
-      "lesson": "KI und Gesellschaft: Wer trägt die Folgen?",
-      "phase": 5,
-      "phaseName": "Auswerten",
-      "minutes": 8,
-      "title": "Persönliches Fazit und Themenrückblick",
-      "file": "DL08_5_Auswerten.docx",
-      "bytes": 39047
+      "title": "KI und Gesellschaft: Wer trägt die Folgen?",
+      "phase": 0,
+      "phaseName": "Arbeitsblatt",
+      "minutes": 90,
+      "file": "DL08_Arbeitsmaterial.html",
+      "bytes": null
     }
   ]
 }

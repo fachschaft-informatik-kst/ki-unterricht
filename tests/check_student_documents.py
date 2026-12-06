@@ -1,11 +1,10 @@
-"""Prüft die generierten Word-Dokumente für Lernende (scripts/build_student_documents.py).
+"""Prüft generierte Lernendenmaterialien für alle Kurse.
 
-* Je Doppellektion und AVIVA-Phase genau ein .docx, passend zu den aktuellen
-  Phasenüberschriften im Materialkoffer (sonst: ``make dokumente`` ausführen).
-* Keine Lehrpersonenhinweise, Selbstkontrollen oder Lösungen in den Dokumenten.
-* Das ZIP enthält genau dieselben Dateien.
+BOK und Vorlagen: ein A4-Arbeitsblatt pro Doppellektion mit fachlichen Aufgaben,
+Schreibflächen und ohne AVIVA-Phasenbeschriftungen, Navigation oder Lösungen. IRN: bestehende Word-Prüfung
+(je Phase ein Dokument plus ZIP), unverändert inhaltlich.
 
-Nur Standardbibliothek, damit die Prüfung ohne python-docx läuft.
+Nur Python-Standardbibliothek erforderlich.
 """
 from __future__ import annotations
 
@@ -58,8 +57,32 @@ def check(course: str) -> int:
     folder = base / "lehrperson/dokumente"
     index = json.loads((folder / "dokumente.json").read_text(encoding="utf-8"))
     grade = course.split("/")[-1]
-    # Copies of a template keep the template index until `make dokumente` runs.
-    assert index["version"] == 1 and index["course"] in (course, "_vorlagen/" + grade), course
+    # Copies of a template keep the template index until regenerated.
+    assert index["version"] in (1, 2) and index["course"] in (course, "_vorlagen/" + grade), course
+    if index["version"] == 2:
+        assert course.startswith(("bok/", "_vorlagen/")), course
+        docs = index["documents"]
+        plan = lessons(base)
+        assert len(docs) == len(plan), f"{course}: je DL genau ein HTML"
+        assert [d["dl"] for d in docs] == [lesson["number"] for lesson in plan]
+        assert all(d["file"] == f"DL{d['dl']:02d}_Arbeitsmaterial.html" and d["phase"] == 0 for d in docs)
+        assert {d["file"] for d in docs} == {p.name for p in folder.glob("*.html")}
+        assert not list(folder.glob("*.docx")) and not list(folder.glob("*.zip")), course
+        worksheets = json.loads((base / "lehrperson/arbeitsblaetter.json").read_text(encoding="utf-8"))
+        from html import escape
+        for d, lesson in zip(docs, plan):
+            source = (folder / d["file"]).read_text(encoding="utf-8")
+            assert "<!doctype html>" in source and "@page{size:A4" in source, d["file"]
+            assert escape(d["lesson"], quote=False) in source, d["file"]
+            assert "Name:" in source and "Datum:" in source and 'class="line"' in source, d["file"]
+            assert not re.search(r"<(?:a|nav|script)(?:\s|>)|\bhref\s*=|Phase \d von|AVIVA", source), d["file"]
+            assert not re.search(r"<h[23][^>]*>\s*(?:Ankommen|Vorwissen aktivieren|Informieren|Verarbeiten|Auswerten)\b", source), d["file"]
+            assert not TEACHER_ONLY.search(source), d["file"]
+            tasks = worksheets[lesson["id"]]
+            assert len(tasks) == source.count('class="exercise"'), d["file"]
+            assert sum(t.get("lines", 0) for t in tasks) == source.count('class="line"'), d["file"]
+            assert sum("table" in t for t in tasks) == source.count("<table>"), d["file"]
+        return len(docs)
     docs = index["documents"]
     plan = lessons(base)
     # Every DL needs its five phases exactly once.
@@ -118,7 +141,7 @@ def main() -> None:
                 "_vorlagen/1-klasse", "_vorlagen/4-klasse"}
     assert required <= set(COURSES), f"Dokumente fehlen für {sorted(required - set(COURSES))}"
     total = sum(check(course) for course in COURSES)
-    print(f"PASS student documents: {total} Word-Dokumente in {len(COURSES)} Kursen/Vorlagen, Verzeichnis und ZIP aktuell, ohne Lehrpersonenhinweise")
+    print(f"PASS student documents: {total} Arbeitsmaterialien (HTML pro DL für BOK/Vorlagen, Word pro Phase für IRN)")
 
 
 if __name__ == "__main__":

@@ -81,10 +81,10 @@ const ROOT=path.resolve(__dirname,"..");
       }
       const data=kind==="planung"?{...base,lesson:fakeLesson(number),
           documents:documentsOf(base.course).filter(d=>d.dl===number)}:
-        kind==="dokumente"?{...base,documents:irn?irnDocuments:[],zip:irn?irnZip:null}:
+        kind==="dokumente"?{...base,documents:documentsOf(base.course),zip:irn?irnZip:null}:
         kind==="materialien"?{...base,intro:"",
-          documents:irn&&realIrnMaterials||base.course.endsWith("1-klasse")?
-            documentsOf(base.course).filter(d=>d.dl===number):[],zip:irn?irnZip:null,
+          documents:irn&&!realIrnMaterials?[]:
+            documentsOf(base.course).filter(d=>d.dl===number),zip:irn?irnZip:null,
           sections:[{title:"DL "+number,
           markdown:base.course==="bok/4-klasse"||realIrnMaterials&&base.course==="irn/4-klasse"&&number>=irnStart?
             materialFor(number,base.course):"## Doppellektion "+number+"\n\nMaterial für DL "+number+
@@ -142,9 +142,10 @@ const ROOT=path.resolve(__dirname,"..");
     }
     assert.equal(await page.locator(".role-legend span").count(),5);
     const planDoc=page.locator(".phase-table th.phase .phase-doc-link");
-    assert.equal(await planDoc.count(),1,"AVIVA phase cell links its Word document");
-    assert.match(decodeURIComponent(await planDoc.getAttribute("href")),
-      /^\/teacher\/dokumente\/DL03_1_Ankommen\.docx\?course=bok\/4-klasse$/);
+    assert.equal(await planDoc.count(),0,"BOK AVIVA has no per-phase Word downloads");
+    const lessonHtml=page.locator(".aviva-content .intro-note a[href$='course=bok%2F4-klasse']");
+    assert.equal(await lessonHtml.count(),1,"AVIVA provides one HTML handout for the entire DL");
+    assert.match(await lessonHtml.getAttribute("href"),/DL03_Arbeitsmaterial\.html/);
     await page.locator("#lessonNav a[data-dl='6']").click();
     await page.locator(".lesson-heading h2").filter({hasText:"DL 06"}).waitFor();
     assert.match(page.url(),/dl=6/);
@@ -173,6 +174,9 @@ const ROOT=path.resolve(__dirname,"..");
         "DL "+String(n).padStart(2,"0")),number);
       assert.equal(await page.locator(".material-phase").count(),5,"Five AVIVA cards for DL "+number);
       assert.equal(await page.locator(".material-phase-nav a").count(),5);
+      const htmlBar=page.locator(".material-documents .material-phase-download");
+      assert.equal(await htmlBar.count(),1,"BOK4 material kit offers one HTML document per DL");
+      assert.match(await htmlBar.first().getAttribute("href"),new RegExp("DL"+String(number).padStart(2,"0")+"_Arbeitsmaterial\\.html"));
       assert.deepEqual(await page.locator(".material-phase-label").allTextContents(),
         materialLessons[number-1].phases.map(p=>p.phase+" · "+p.minutes+" Min."));
       assert.equal(await page.locator(".material-table-scroll").count()>0,true);
@@ -258,21 +262,18 @@ const ROOT=path.resolve(__dirname,"..");
           "rgb("+irnTheme.slice(1).match(/../g).map(value=>parseInt(value,16)).join(", ")+")");
       }
     }
-    // 1st grade material has no phase sections: one bar with five documents, top right (BOK 1; IRN 1 has no plans).
+    // First-year BOK material has no phase sections: one top-right HTML document for the whole DL.
     await page.goto(origin+"/teacher/bok/1-klasse/materialien?dl=3");
     await page.locator(".material-documents").waitFor();
     const bar=page.locator(".material-documents .material-phase-download");
-    assert.equal(await bar.count(),5);
-    assert.match(await bar.first().innerText(),/1 · Ankommen/);
+    assert.equal(await bar.count(),1,"One handout for all five AVIVA phases");
+    assert.match(await bar.first().innerText(),/Arbeitsblatt/);
     const section=await page.locator(".materials-content").boundingBox();
     const barBox=await page.locator(".material-documents").boundingBox();
     assert(barBox.x+barBox.width>section.x+section.width-60&&barBox.y<section.y+80,
       "Document bar must sit in the top-right corner of the material section");
-    const boxes=await Promise.all([0,1,2,3,4].map(i=>bar.nth(i).boundingBox()));
-    assert(boxes.every((box,i)=>!i||box.y>=boxes[i-1].y+boxes[i-1].height-1),"Phase links must not overlap");
-    for(let i=0;i<5;i++)
-      assert.match(decodeURIComponent(await bar.nth(i).getAttribute("href")),
-        new RegExp("^/teacher/dokumente/DL03_"+(i+1)+"_.+\\.docx\\?course=bok/1-klasse$"));
+    assert.match(decodeURIComponent(await bar.first().getAttribute("href")),
+      /^\/teacher\/dokumente\/DL03_Arbeitsmaterial\.html\?course=bok\/1-klasse$/);
 
     // «Alle Dokumente»: overview of every generated file and one ZIP download.
     await page.goto(origin+"/teacher/irn/4-klasse/materialien?dl="+irnStart);
@@ -309,14 +310,40 @@ const ROOT=path.resolve(__dirname,"..");
       "Document overview must not overflow on mobile");
     await page.locator("#teacherCourseSelect").selectOption("bok/4-klasse");
     await page.waitForURL("**/teacher/bok/4-klasse/dokumente?dl=1");
-    await page.locator(".lesson-heading h2").filter({hasText:"Alle Dokumente"}).waitFor();
-    assert.match(await page.locator("#teacherContent").innerText(),/noch keine Dokumente/);
+    await page.locator(".lesson-heading h2").filter({hasText:"Arbeitsmaterial pro Doppellektion"}).waitFor();
+    assert.equal(await page.locator(".document-group").count(),10,"One BOK4 HTML document for each DL");
+    assert.equal(await page.locator(".document-group a[href$='course=bok%2F4-klasse']").count(),10);
     await page.goto(origin+"/teacher/irn/4-klasse/materialien?dl="+irnStart);
     await page.locator(".material-phase-download").first().waitFor();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,
       "Phase download must not overflow on mobile");
     assert.equal(await page.locator(".lesson-link").count(),10);
     assert(await page.locator(".lesson-sidebar").isVisible(),"Mobile DL navigation must remain visible");
+    // Render the actual BOK worksheets with Chromium's print media, not the teacher portal.
+    // Check A4, no web navigation and no horizontal overflow; page counts are advisory.
+    const printPage=await browser.newPage({viewport:{width:673,height:1010}});
+    await printPage.emulateMedia({media:"print"});
+    const pageCounts=[];
+    for(const grade of [1,4]){
+      const dir=path.join(ROOT,"kurse","bok",grade+"-klasse","lehrperson","dokumente");
+      for(const file of fs.readdirSync(dir).filter(f=>f.endsWith("_Arbeitsmaterial.html"))){
+        await printPage.setContent(fs.readFileSync(path.join(dir,file),"utf8"));
+        assert.equal(await printPage.locator("a, nav, script").count(),0,file+" must be print-first");
+        assert(await printPage.locator(".exercise").count()>0,file+" must have exercises");
+        assert(await printPage.locator(".answer .line").count()>0,file+" must provide writing space");
+        assert(await printPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),
+          file+" must fit the A4 text width");
+        const pdf=await printPage.pdf({preferCSSPageSize:true,displayHeaderFooter:false});
+        const pages=(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length;
+        assert(pages>0,file+" must print at least one page");
+        const mediaBox=/\/MediaBox\s*\[0\s+0\s+([\d.]+)\s+([\d.]+)\]/.exec(pdf.toString("latin1"));
+        assert(mediaBox&&Math.abs(Number(mediaBox[1])-595)<2&&Math.abs(Number(mediaBox[2])-842)<2,
+          file+" must print in A4 portrait format");
+        pageCounts.push(grade+"-"+file.slice(2,4)+": "+pages);
+      }
+    }
+    await printPage.close();
+    console.log("PASS BOK worksheet A4 print rendering: "+pageCounts.join(", "));
     console.log("PASS teacher browser: course switch, DL navigation, AVIVA role colors, kit and precise solutions");
   }finally{
     if(browser)await browser.close();

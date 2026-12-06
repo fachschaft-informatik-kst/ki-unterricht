@@ -1,0 +1,852 @@
+{
+  "10": [
+    {
+      "title": "Gleiche Regeln, faire Folgen?",
+      "prompt": "Nehmen Sie zur Anfangsthese Stellung. Wählen Sie eine Beobachtung aus einer früheren Doppellektion und nennen Sie eine mögliche Folge für Betroffene.",
+      "lines": 3
+    },
+    {
+      "title": "Einen Fall auswählen",
+      "prompt": "Wählen Sie einen Fall der Kursseite. Wer ist betroffen und welcher Beleg ist besonders wichtig?",
+      "lines": 3
+    },
+    {
+      "title": "Opacity, Scale, Damage",
+      "prompt": "Beurteilen Sie Ihren Fall mit den drei Kriterien. Begründen Sie die Einschätzung mit konkreten Beobachtungen.",
+      "table": {
+        "head": [
+          "Kriterium",
+          "Beobachtung / Begründung"
+        ],
+        "rows": [
+          [
+            "Opacity",
+            ""
+          ],
+          [
+            "Scale",
+            ""
+          ],
+          [
+            "Damage",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Rückkopplung und Gegenmassnahme",
+      "prompt": "Erklären Sie eine Rückkopplung in Ihrem Fall. Entwickeln Sie eine konkrete Massnahme, ein messbares Erfolgskriterium und einen Zielkonflikt.",
+      "lines": 4
+    },
+    {
+      "title": "Argumente und Urteil",
+      "prompt": "Formulieren Sie das stärkste Argument, das stärkste Gegenargument und ein begründetes eigenes Urteil zur Leitfrage.",
+      "lines": 4,
+      "table": {
+        "head": [
+          "Argument dafür",
+          "Argument dagegen"
+        ],
+        "rows": [
+          [
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Rückblick",
+      "prompt": "Nennen Sie Beispiele aus drei Doppellektionen, bei denen Vorhersagen falsch sein können. Welche Erkenntnis nehmen Sie mit und welche Frage bleibt offen?",
+      "lines": 4
+    }
+  ],
+  "01": [
+    {
+      "title": "Wann ist ein System intelligent?",
+      "prompt": "Betrachten Sie die beiden Roboter. Notieren Sie ein eigenes Kriterium für Intelligenz und vergleichen Sie beide Systeme.",
+      "lines": 3
+    },
+    {
+      "title": "Katze oder Hund?",
+      "prompt": "Schreiben Sie fünf Wenn-dann-Regeln für die Bilderkennung. Tauschen Sie das Blatt wie besprochen und prüfen Sie zwei Regeln mit Gegenbeispielen.",
+      "table": {
+        "head": [
+          "Wenn …",
+          "Dann …"
+        ],
+        "rows": [
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Regeln auf die Probe stellen",
+      "prompt": "Welche zwei Gegenbeispiele widerlegen Regeln? Warum sind handgeschriebene Regeln bei Bildern schwierig?",
+      "lines": 4
+    },
+    {
+      "title": "Regeln, Daten und KI-Begriffe",
+      "prompt": "Bearbeiten Sie die Zuordnungen auf der Kursseite. Begründen Sie die Grenzfälle regelbasierte KI / Automatisierung und Entscheidungsbaum / Deep Learning.",
+      "lines": 4
+    },
+    {
+      "title": "Fall «Schulweg»",
+      "prompt": "Was sollte das selbstfahrende Taxi tun? Vergleichen Sie die Argumente: Welches Robotergesetz ist betroffen und wer bestimmt, was Schaden ist?",
+      "lines": 3
+    },
+    {
+      "title": "Die Leitfrage beantworten",
+      "prompt": "Erklären Sie feste Regeln und Lernen aus Daten anhand eines eigenen Beispiels. Würden Sie Ihr Kriterium für Intelligenz ändern?",
+      "lines": 3
+    }
+  ],
+  "02": [
+    {
+      "title": "Was hilft beim Lernen?",
+      "prompt": "Vergleichen Sie ein Motiv mit und ohne Klassenname. Worin unterscheiden sich die Entscheidungsregeln von Schachprogramm und Spamfilter?",
+      "lines": 3
+    },
+    {
+      "title": "EVA am Spamfilter",
+      "prompt": "Ergänzen Sie Eingabe, Erfahrungsschatz und Ausgabe am Beispiel Spamfilter.",
+      "table": {
+        "head": [
+          "Eingabe",
+          "Erfahrungsschatz",
+          "Ausgabe"
+        ],
+        "rows": [
+          [
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Drei Memory-Runden",
+      "prompt": "Spielen Sie die drei Runden gemäss Kursseite. Halten Sie fest, welche Information oder Rückmeldung beim Lernen hilft und was Sie beobachten.",
+      "table": {
+        "head": [
+          "Runde",
+          "Lernsignal",
+          "Beobachtung"
+        ],
+        "rows": [
+          [
+            "Mit Labels",
+            "",
+            ""
+          ],
+          [
+            "Nach Ähnlichkeit",
+            "",
+            ""
+          ],
+          [
+            "Treffer / Fehlversuch",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "NIM beobachten",
+      "prompt": "Verfolgen Sie die NIM-Lernstrecke. Welche Veränderung nach Gewinn oder Verlust haben Sie tatsächlich beobachtet? Wie unterscheidet sich das vom Memory?",
+      "lines": 3
+    },
+    {
+      "title": "Lernarten vergleichen",
+      "prompt": "Ordnen Sie NIM und das Bildprojekt begründet zu. Erklären Sie anhand einer neuen Anwendung in zwei bis drei Sätzen, wie KI lernt.",
+      "lines": 4
+    }
+  ],
+  "03": [
+    {
+      "title": "Zwei Sensoren",
+      "prompt": "Ein Signal soll bei AND nur angehen, wenn beide Sensoren aktiv sind. Bei OR genügt mindestens einer. Ergänzen Sie die Tabelle.",
+      "table": {
+        "head": [
+          "Sensor 1",
+          "Sensor 2",
+          "AND",
+          "OR"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "",
+            ""
+          ],
+          [
+            "0",
+            "1",
+            "",
+            ""
+          ],
+          [
+            "1",
+            "0",
+            "",
+            ""
+          ],
+          [
+            "1",
+            "1",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Das Schwimmbad-Neuron",
+      "prompt": "Experiment 1 im Neuron-Labor: Verändern Sie mit der Klasse die Gewichte für Sonne, Freund:innen und Prüfung morgen. Was bewirkt ein negatives Gewicht? Was verändert der Bias?",
+      "lines": 3
+    },
+    {
+      "title": "Rechnen von Hand",
+      "prompt": "Für AND gelten w₁ = 1, w₂ = 1 und b = −1.5. Berechnen Sie die Summe und die Ausgabe für alle vier Eingaben. Ab Summe 0 ist die Ausgabe 1.",
+      "table": {
+        "head": [
+          "x₁",
+          "x₂",
+          "Rechnung der Summe",
+          "Ausgabe"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "",
+            ""
+          ],
+          [
+            "0",
+            "1",
+            "",
+            ""
+          ],
+          [
+            "1",
+            "0",
+            "",
+            ""
+          ],
+          [
+            "1",
+            "1",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "AND und OR einstellen",
+      "prompt": "Experiment 2: Finden Sie je eine passende Einstellung und prüfen Sie alle vier Fälle. Beobachten Sie die Trennlinie: Welche Punkte liegen auf der Ja-Seite?",
+      "lines": 2,
+      "table": {
+        "head": [
+          "Regel",
+          "Gewicht w₁",
+          "Gewicht w₂",
+          "Bias"
+        ],
+        "rows": [
+          [
+            "AND",
+            "",
+            "",
+            ""
+          ],
+          [
+            "OR",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Ein Neuron lernt",
+      "prompt": "Experiment 3: Wählen Sie OR. Sagen Sie vor dem nächsten Beispiel voraus, ob korrigiert wird. Rechnen Sie die erste tatsächliche Korrektur nach. Welcher Wert bleibt gleich und warum?",
+      "lines": 3,
+      "table": {
+        "head": [
+          "Parameter",
+          "Vorher",
+          "Änderung",
+          "Nachher"
+        ],
+        "rows": [
+          [
+            "w₁",
+            "",
+            "",
+            ""
+          ],
+          [
+            "w₂",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Bias",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Zwei Merksätze",
+      "prompt": "Erklären Sie den Unterschied zwischen Entscheiden und Lernen. Was bleibt beim Prüfen gleich, was wird beim Lernen angepasst?",
+      "lines": 4
+    }
+  ],
+  "04": [
+    {
+      "title": "Schwimmbad-Rätsel",
+      "prompt": "Es gibt morgen keine Prüfung. Sie gehen schwimmen, wenn entweder die Sonne scheint oder Freund:innen mitkommen, aber nicht beides. Ergänzen Sie die gewünschte XOR-Ausgabe und testen Sie ein einzelnes Neuron.",
+      "lines": 1,
+      "table": {
+        "head": [
+          "Sonne",
+          "Freund:innen",
+          "XOR-Ziel",
+          "Ausgabe im Versuch"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "",
+            ""
+          ],
+          [
+            "0",
+            "1",
+            "",
+            ""
+          ],
+          [
+            "1",
+            "0",
+            "",
+            ""
+          ],
+          [
+            "1",
+            "1",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Warum reicht ein Neuron nicht?",
+      "prompt": "Schreiben Sie die vier Bedingungen an w₁, w₂ und b für XOR auf (Ausgabe 1 bei Summe ≥ 0, sonst 0). Welche Bedingungen widersprechen sich? Nutzen Sie die Entscheidungsgrenze zur Erklärung.",
+      "lines": 5
+    },
+    {
+      "title": "Mehrere Neuronen kombinieren",
+      "prompt": "Experiment 1 im Notebook «Neuronale Netze»: Verfolgen Sie OR, NAND und die Ausgabe von AND für alle vier S/F-Fälle bei P = 0. Vergleichen Sie danach für S = 1 und F = 0 die Ausgabe bei P = 0 und P = 1.",
+      "lines": 2,
+      "table": {
+        "head": [
+          "S",
+          "F",
+          "OR",
+          "NAND",
+          "Ausgabe"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "",
+            "",
+            ""
+          ],
+          [
+            "0",
+            "1",
+            "",
+            "",
+            ""
+          ],
+          [
+            "1",
+            "0",
+            "",
+            "",
+            ""
+          ],
+          [
+            "1",
+            "1",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Gewichte verändern",
+      "prompt": "Experiment 2: Ändern Sie nur ein Gewicht oder den Bias bei OR oder NAND. Was geschieht mit der Entscheidungsgrenze und den vier Ergebnissen? Stellen Sie die Startwerte wieder her.",
+      "lines": 3
+    },
+    {
+      "title": "Ein Netz lernt XOR",
+      "prompt": "Experiment 3: Vergleichen Sie die Trefferzahlen für 1, 2 und 4 versteckte Neuronen bei gleichem Startwert. Welche Beobachtung stützt Ihre Erklärung?",
+      "lines": 2,
+      "table": {
+        "head": [
+          "Versteckte Neuronen",
+          "Startwert",
+          "Richtig (von 4)"
+        ],
+        "rows": [
+          [
+            "1",
+            "",
+            ""
+          ],
+          [
+            "2",
+            "",
+            ""
+          ],
+          [
+            "4",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Transfer zum Bildprojekt",
+      "prompt": "Was kann eine Zwischenschicht leisten? Welcher Teil des Bildmodells lernt später aus den eigenen beschrifteten Bildern und welcher bleibt fest?",
+      "lines": 3
+    }
+  ],
+  "05": [
+    {
+      "title": "Unser Ziel",
+      "prompt": "Wie lässt sich beurteilen, ob ein Modell wirklich neue Bilder erkennt? Formulieren Sie eine Vermutung. Was lernt im Bildprojekt und was bleibt unverändert?",
+      "lines": 3
+    },
+    {
+      "title": "Daten fair aufteilen",
+      "prompt": "Bearbeiten Sie den SOL-Lernpfad und die Notebook-Versuche mit Kopien und neuen Bildern. Halten Sie eine Beobachtung fest und erklären Sie die drei Datenrollen.",
+      "lines": 3,
+      "table": {
+        "head": [
+          "Datenrolle",
+          "Funktion"
+        ],
+        "rows": [
+          [
+            "Training",
+            ""
+          ],
+          [
+            "Validierung",
+            ""
+          ],
+          [
+            "Test",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Thema und Klassen",
+      "prompt": "Notieren Sie Thema und zwei Klassen. Was möchten Sie untersuchen? Lassen Sie die Klassen gemäss Kursseite freigeben.",
+      "lines": 3
+    },
+    {
+      "title": "Unser Datenplan",
+      "prompt": "Planen Sie fünf unabhängige Exemplare pro Klasse und acht Fotos pro Exemplar. Übertragen Sie den verbindlichen Plan ins Journal.",
+      "table": {
+        "head": [
+          "Gruppe",
+          "Exemplar Klasse 1",
+          "Exemplar Klasse 2"
+        ],
+        "rows": [
+          [
+            "T1",
+            "",
+            ""
+          ],
+          [
+            "T2",
+            "",
+            ""
+          ],
+          [
+            "V1",
+            "",
+            ""
+          ],
+          [
+            "P1",
+            "",
+            ""
+          ],
+          [
+            "P2",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Nächster Schritt",
+      "prompt": "Prüfen Sie die Datenregeln und die Aufnahmebedingungen. Was fehlt noch? Welches Tagesziel und welche Rollen halten Sie im Journal fest?",
+      "lines": 3,
+      "checks": [
+        "Exemplarliste abgenommen",
+        "80 Bilder geplant",
+        "Fotostudio-Übertragung getestet",
+        "Journal / Notebook gesichert"
+      ]
+    }
+  ],
+  "06": [
+    {
+      "title": "Arbeitsstand",
+      "prompt": "Wo stehen Sie im Projekt? Formulieren Sie ein realistisches Tagesziel und die nächste Handlung.",
+      "lines": 3
+    },
+    {
+      "title": "Fair vergleichen",
+      "prompt": "Prüfen Sie die importierten Daten, Exemplare und Labels. Welche einzige Eigenschaft unterscheidet A und B? Welche Einstellungen halten Sie konstant?",
+      "lines": 3
+    },
+    {
+      "title": "A/B mit mehreren Startwerten",
+      "prompt": "Wiederholen Sie den Vergleich auf V1 vor der Auswahl. Tragen Sie die Ergebnisse (richtig von 16) für drei Startwerte ein. Prüfen Sie, ob die Unterschiede stabil sind.",
+      "lines": 2,
+      "table": {
+        "head": [
+          "Startwert",
+          "A (V1)",
+          "B (V1)",
+          "Beobachtung"
+        ],
+        "rows": [
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Auswahl begründen",
+      "prompt": "Welche Variante wählen Sie vor Testeinsicht? Welche alternative Erklärung gibt es? Begründen Sie auch einen allfälligen Gleichstand. Übertragen Sie die Entscheidung in Reflexion 3.",
+      "lines": 4
+    },
+    {
+      "title": "Rückmeldung und nächster Schritt",
+      "prompt": "Tauschen Sie sich mit einem Nachbartandem aus. Notieren Sie eine belegte Stärke, eine Rückfrage und Ihren nächsten Arbeitsschritt.",
+      "lines": 3
+    }
+  ],
+  "07": [
+    {
+      "title": "Vor dem Test",
+      "prompt": "Prüfen Sie Ihre Auswahlbegründung und ob die Testgruppen noch unberührt sind. Notieren Sie fehlende Belege.",
+      "lines": 2,
+      "checks": [
+        "Auswahl vor dem Test dokumentiert",
+        "P1/P2 bisher nicht benutzt",
+        "Keine Optimierung nach Testeinsicht"
+      ]
+    },
+    {
+      "title": "Abschlusstest",
+      "prompt": "Testen Sie die ausgewählte Variante einmal auf P1/P2. Notieren Sie richtig/gesamt über beide Gruppen und untersuchen Sie drei konkrete Beispiele.",
+      "table": {
+        "head": [
+          "Ergebnis / Beispiel",
+          "Vorhersage / richtig",
+          "Beobachtung"
+        ],
+        "rows": [
+          [
+            "P1/P2 gesamt",
+            "",
+            ""
+          ],
+          [
+            "Beispiel 1",
+            "",
+            ""
+          ],
+          [
+            "Beispiel 2",
+            "",
+            ""
+          ],
+          [
+            "Beispiel 3",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Grenzen und Fazit",
+      "prompt": "Was sagen die Ergebnisse über neue Bilder aus? Könnten Hintergrund oder Licht eine Rolle spielen? Welchen nächsten Versuch würden Sie vorschlagen?",
+      "lines": 4
+    },
+    {
+      "title": "Fachgespräch vorbereiten",
+      "prompt": "Erklären Sie sich gegenseitig den Weg vom Foto mit Label über Merkmale und Training bis zur Vorhersage. Welche Entscheidung können Sie mit einem Beleg begründen?",
+      "lines": 3
+    },
+    {
+      "title": "Abgabe kontrollieren",
+      "prompt": "Prüfen Sie den digitalen Stand anhand des Rasters und der Kursseite. Reichen Sie vor DL 8 ein.",
+      "lines": 1,
+      "checks": [
+        "Fünf Reflexionen vollständig",
+        "Journal, Notebook-Ausgaben, Daten und Protokoll im ZIP",
+        "Wiederherstellung geprüft",
+        "ZIP eingereicht; eigene Fotostudio-JSON bereit"
+      ]
+    }
+  ],
+  "08": [
+    {
+      "title": "Dateien und Prüffragen",
+      "prompt": "Bereiten Sie die eigenen und fremden Dateien vor. Notieren Sie die beiden fremden Klassen, die Forschungsfrage und Ihre eigenen Klassen.",
+      "lines": 2,
+      "table": {
+        "head": [
+          "Fremde Klassen",
+          "Eigene Klassen"
+        ],
+        "rows": [
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Daten & Originalergebnisse",
+      "prompt": "Prüfen Sie T1/T2, V1 und P1/P2 auf Unabhängigkeit. Vergleichen Sie Originalwerte und den Nachlauf mit Startwert 11. Welche Beobachtung und offene Frage ergeben sich?",
+      "lines": 2,
+      "table": {
+        "head": [
+          "Beleg",
+          "Original",
+          "Nachlauf"
+        ],
+        "rows": [
+          [
+            "V1-Wert",
+            "",
+            ""
+          ],
+          [
+            "P1/P2-Test",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Vermutung vor dem Fremdtest",
+      "prompt": "Was passiert Ihrer Erwartung nach, wenn ein auf fremden Klassen trainiertes Modell Ihre zwei anderen Klassen sieht?",
+      "lines": 3
+    },
+    {
+      "title": "Fremde Klassen testen",
+      "prompt": "Testen Sie das fremde Modell mit eigenen Bildern. Prüfen Sie Vorhersagen und Trennschärfe sowie mindestens ein Bild je Klasse.",
+      "lines": 2,
+      "table": {
+        "head": [
+          "Eigene Klasse / Bild",
+          "Vorhersage",
+          "Beobachtung"
+        ],
+        "rows": [
+          [
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Reflexion und Rückmeldung",
+      "prompt": "Erklären Sie anhand eines Belegs aus jedem Versuch den Unterschied zwischen neuen Testbildern und neuen Klassen. Welcher nächste Prüfschritt wäre sinnvoll? Nutzen Sie die Notizen für Ihre persönlichen Antworten und die Rückmeldung im Journal.",
+      "lines": 4,
+      "checks": [
+        "Separates ZIP eingereicht",
+        "Fremde Dateien nach Löschregel gelöscht"
+      ]
+    }
+  ],
+  "09": [
+    {
+      "title": "Plausibel oder wahr?",
+      "prompt": "Ergänzen Sie «Heute gehen wir …» auf zwei Arten. Welche Fortsetzung ist plausibel? Können Sie allein daraus wissen, dass sie wahr ist?",
+      "lines": 3
+    },
+    {
+      "title": "Papierexperiment",
+      "prompt": "Schreiben Sie abwechselnd Wörter zum selben Satzanfang, einmal mit zwei, einmal mit vier sichtbaren Wörtern. Vergleichen Sie die beiden Texte.",
+      "lines": 1,
+      "table": {
+        "head": [
+          "Sichtbarer Kontext",
+          "Fortsetzung"
+        ],
+        "rows": [
+          [
+            "2 Wörter",
+            ""
+          ],
+          [
+            "4 Wörter",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Soekia: zuerst vermuten, dann testen",
+      "prompt": "Wie verändern N-Gramm-Länge, Temperatur oder Trainingstext die Ausgabe? Variieren Sie pro Vergleich nur eine Einstellung und führen Sie mehrere Läufe aus. Halten Sie ein plausibles und ein problematisches Beispiel fest.",
+      "lines": 2,
+      "table": {
+        "head": [
+          "Veränderte Einstellung",
+          "Beispielausgabe / Beobachtung"
+        ],
+        "rows": [
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Vom Papagei zum neuronalen Netz",
+      "prompt": "Bearbeiten Sie das Kätzchen-Beispiel. Nennen Sie zwei Unterschiede zwischen einer Wortfolgetabelle und einem neuronalen Sprachmodell.",
+      "lines": 3
+    },
+    {
+      "title": "KI-Aussagen überprüfen",
+      "prompt": "Prüfen Sie die vier Behauptungen im Chatbot-Text auf der Kursseite. Notieren Sie Urteil und unabhängige Quelle.",
+      "table": {
+        "head": [
+          "Aussage Nr.",
+          "Urteil",
+          "Quelle / Beleg"
+        ],
+        "rows": [
+          [
+            "1",
+            "",
+            ""
+          ],
+          [
+            "2",
+            "",
+            ""
+          ],
+          [
+            "3",
+            "",
+            ""
+          ],
+          [
+            "4",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Mein Merksatz",
+      "prompt": "Warum ist eine plausible Antwort nicht automatisch wahr? Vervollständigen Sie: «Ich prüfe KI-Aussagen, indem …».",
+      "lines": 3
+    }
+  ]
+}

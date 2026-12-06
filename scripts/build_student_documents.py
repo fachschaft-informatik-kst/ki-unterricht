@@ -1,29 +1,15 @@
-"""Erzeugt Word-Dokumente (.docx) für Schülerinnen und Schüler, eines je AVIVA-Phase.
+"""Erzeugt Materialien für Lernende: BOK und Vorlagen je DL als HTML, IRN unverändert als Word.
 
-Quelle sind in der 4. Klasse die Materialkoffer-Texte ``kursseiten/<bereich>/materialien.md``,
-in der 1. Klasse die Schüleraufträge der AVIVA-Pläne ``kursseiten/<bereich>/planung.json``. Pro Doppellektion und Phase (Ankommen, Vorwissen aktivieren, Informieren,
-Verarbeiten, Auswerten) entsteht ein Dokument mit den Aufträgen, Tabellen und
-Grafiken dieser Phase. Lehrpersonenhinweise, Selbstkontrollen und Lösungen
-(abgesetzte Kästen, Lösungskarten, geschützte Lösungsdateien) werden nicht
-übernommen.
+BOK und Vorlagen verwenden scripts/build_lesson_documents.mjs: ein druckfreundliches
+A4-Arbeitsblatt pro Doppellektion. Fachliche Aufträge, Tabellen und Schreibflächen
+stehen kurslokal in lehrperson/arbeitsblaetter.json. Titel und Reihenfolge stammen
+aus der aktuellen Planung. Keine AVIVA-Beschriftung, Navigation oder Musterlösungen.
 
-Ausgabe in ``kurse/<kurs>/lehrperson/dokumente/``:
+Für IRN bleibt die bestehende Word-Erzeugung in diesem Modul erhalten: eine
+.docx-Datei pro AVIVA-Phase plus ZIP. Die Grafik-Konvertierung benötigt Playwright,
+Antwortplätze in Word benötigen für die Vermessung LibreOffice und pdftotext.
 
-* ``DLxx_y_<Phase>.docx``  – ein Dokument je Phase
-* ``dokumente.json``       – Verzeichnis für den Lehrpersonenbereich
-* ``<Kurs>_Alle_Dokumente.zip`` – alle Dokumente, nach Doppellektion geordnet
-
-Benutzung::
-
-    make dokumente                       # alle Kurse und Vorlagen
-    make dokumente DOKUMENTE_KURS=irn/4-klasse
-    .venv/bin/python scripts/build_student_documents.py --course _vorlagen/1-klasse
-
-Benötigt python-docx und markdown-it-py (``requirements-docs.txt``), für SVG-Grafiken
-Node.js mit Playwright (``npm ci``) und für den Antwortplatz nach nummerierten Fragen
-LibreOffice und pdftotext (poppler): Ein Layoutlauf misst, wie viel Platz auf der Seite
-bleibt; dieser wird gleichmässig auf die Fragen verteilt (mindestens 120 pt je Frage,
-sonst rutscht die Frage samt Antwortplatz auf die nächste Seite).
+Aufruf: make dokumente DOKUMENTE_KURS=bok/1-klasse (oder irn/4-klasse, alle).
 """
 from __future__ import annotations
 
@@ -956,6 +942,9 @@ def answer_spaces(phase: Phase, points: dict[str, tuple[int, float, float]]) -> 
 
 
 def build(course: str) -> Path:
+    if course.startswith(("bok/", "_vorlagen/")):
+        subprocess.run(["node", str(ROOT / "scripts/build_lesson_documents.mjs"), "--course", course], check=True)
+        return ROOT / "kurse" / course / "lehrperson/dokumente"
     base = ROOT / "kurse" / course
     profile = course_profile(course)
     label, accent = profile["label"], profile["accent"]

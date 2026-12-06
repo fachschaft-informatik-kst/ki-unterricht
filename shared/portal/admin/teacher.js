@@ -96,7 +96,7 @@
     '<span class="wer-r">Ergebnis</span></div>';
   const phaseTable=(lesson,documents=[])=>{
     const rows=(lesson.phases||[]).flatMap((phase,phaseIndex)=>(phase.schritte||[]).map((step,i)=>{
-      const doc=documents.find(d=>d.phase===phaseIndex+1);
+      const doc=documents.find(d=>d.phase===phaseIndex+1&&d.file.endsWith(".docx"));
       const wer=String(step.wer||"");
       return '<tr class="'+roleClass(wer)+'">'+(i===0?
         '<th class="phase" scope="rowgroup" rowspan="'+phase.schritte.length+'"><strong>'+
@@ -129,7 +129,8 @@
       '<p class="lesson-question"><strong>Leitfrage</strong>'+escape(l.question)+'</p>'+
       (l.motivation?'<p class="small-info"><strong>Warum diese Lektion?</strong> '+
         escape(l.motivation)+'</p>':"")+
-      '<h3 class="subheading">Unterrichtsablauf · 90 Minuten</h3>'+legend+
+      '<h3 class="subheading">Unterrichtsablauf · 90 Minuten</h3>'+
+      (data.documents||[]).filter(d=>d.file.endsWith('.html')).map(d=>'<p class="intro-note"><a href="'+escape(d.url)+'" target="_blank" rel="noopener">Arbeitsmaterial für die ganze Doppellektion ansehen / drucken</a></p>').join('')+legend+
       phaseTable(l,data.documents||[])+
       (l.product?'<p class="lesson-output"><strong>Ergebnis am Ende</strong> '+escape(l.product)+'</p>':"")+
       (l.zeit?'<p class="small-info"><strong>Zeitliche Hinweise</strong> '+escape(l.zeit)+'</p>':"")+
@@ -143,14 +144,14 @@
     const section=root.querySelector(".materials-content");
     if(!section)return;
     const bar=document.createElement("nav");
-    bar.className="material-documents";bar.setAttribute("aria-label","Word-Dokumente für Lernende je AVIVA-Phase");
+    bar.className="material-documents";bar.setAttribute("aria-label",docs.some(d=>d.file.endsWith(".html"))?"Arbeitsmaterial für die Doppellektion":"Word-Dokumente für Lernende je AVIVA-Phase");
     const title=document.createElement("p");title.className="material-documents-title";
-    title.textContent="Word-Dokumente für Lernende";bar.append(title);
+    title.textContent=docs.some(d=>d.file.endsWith(".html"))?"Arbeitsmaterial für die Doppellektion":"Word-Dokumente für Lernende";bar.append(title);
     const list=document.createElement("div");list.className="material-documents-list";
     for(const doc of docs){
       const link=documentLink(doc,"material-phase-download");
-      link.querySelector("strong").textContent=doc.phase+" · "+doc.phaseName;
-      link.querySelector("small").textContent=doc.title;
+      link.querySelector("strong").textContent=doc.file.endsWith(".html")?"Arbeitsblatt zur Doppellektion":doc.phase+" · "+doc.phaseName;
+      link.querySelector("small").textContent=doc.file.endsWith(".html")?"Ansehen und drucken":doc.title;
       list.append(link);
     }
     bar.append(list);section.prepend(bar);section.classList.add("has-document-bar");
@@ -186,20 +187,21 @@
   // Visible Word download in the top-right corner of each AVIVA phase.
   function documentLink(doc,className){
     const link=document.createElement("a");
-    link.className=className;link.href=doc.url;link.setAttribute("download",doc.file);
-    link.dataset.wordFile=doc.file;link.title=WORD_HINT;
-    link.setAttribute("aria-label","Word-Dokument für Schülerinnen und Schüler herunterladen: "+
-      doc.phaseName+" · "+doc.title+(doc.bytes?" ("+fileSize(doc.bytes)+")":""));
-    const icon=document.createElement("span");icon.className="doc-icon";icon.setAttribute("aria-hidden","true");icon.textContent="W";
+    link.className=className;link.href=doc.url;
+    const html=doc.file.endsWith(".html");
+    if(html){link.target="_blank";link.rel="noopener noreferrer";link.title="HTML-Arbeitsmaterial ansehen und drucken";}
+    else{link.setAttribute("download",doc.file);link.dataset.wordFile=doc.file;link.title=WORD_HINT;}
+    link.setAttribute("aria-label",(html?"Arbeitsmaterial ansehen und drucken: ":"Word-Dokument herunterladen: ")+doc.title);
+    const icon=document.createElement("span");icon.className="doc-icon";icon.setAttribute("aria-hidden","true");icon.textContent=html?"HTML":"W";
     const label=document.createElement("span");label.className="doc-label";
-    const strong=document.createElement("strong");strong.textContent="Word-Dokument";
-    const small=document.createElement("small");small.textContent="für Lernende · öffnet in Word";
+    const strong=document.createElement("strong");strong.textContent=html?"Arbeitsmaterial DL "+String(doc.dl).padStart(2,"0"):"Word-Dokument";
+    const small=document.createElement("small");small.textContent=html?"A4 · anzeigen / drucken":"für Lernende · öffnet in Word";
     label.append(strong,small);link.append(icon,label);
     return link;
   }
   function formatMaterialWorkshop(data){
     if(!["bok/4-klasse","irn/4-klasse"].includes(course)||kind!=="materialien")return;
-    const documents=new Map((data.documents||[]).map(doc=>[doc.phase,doc]));
+    const documents=new Map((data.documents||[]).filter(doc=>doc.file.endsWith(".docx")).map(doc=>[doc.phase,doc]));
     for(const resource of root.querySelectorAll(".materials-content")){
       resource.classList.add("materials-workshop");
       const quick=document.createElement("nav");
@@ -260,6 +262,14 @@
   }
   function documentsView(data){
     const docs=data.documents||[];
+    if(docs.some(d=>d.file.endsWith(".html"))){
+      const groups=[...new Set([...(data.lessons||[]).map(l=>Number(l.number)),...docs.map(d=>d.dl)])].sort((a,b)=>a-b);
+      return '<div class="lesson-heading"><p class="lesson-kicker">Lernendenmaterialien</p><h2>Arbeitsmaterial pro Doppellektion</h2></div>'+
+        '<p class="intro-note">Je Doppellektion ein druckfertiges A4-Arbeitsblatt für Lernende mit fachlichen Aufträgen, Schreibflächen und Versuchstabellen. Die Kursseite bleibt parallel geöffnet; verbindliche Journal-Einträge und digitale Aufgaben bleiben dort.</p>'+
+        groups.map(dl=>{const d=docs.find(doc=>doc.dl===dl);const title=(data.lessons||[]).find(l=>Number(l.number)===dl)?.title||d?.lesson||'';
+          return '<section class="resource document-group'+(dl===data.selectedNumber?' is-selected':'')+'" id="dokumente-dl-'+escape(dl)+'"><h3>DL '+String(dl).padStart(2,'0')+' · '+escape(title)+'</h3>'+
+            (d?'<p><a class="document-group-link" href="'+escape(d.url)+'" target="_blank" rel="noopener noreferrer">Arbeitsmaterial ansehen / drucken (HTML)</a></p>':'<p>Kein Arbeitsmaterial hinterlegt.</p>')+'</section>';}).join('');
+    }
     const head='<div class="lesson-heading"><p class="lesson-kicker">Word-Dokumente für Schülerinnen und Schüler</p>'+
       '<h2>Alle Dokumente</h2></div>';
     if(!docs.length)return head+'<section class="resource"><p>Für diesen Kurs sind noch keine Dokumente erstellt. '+

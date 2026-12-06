@@ -1,16 +1,6 @@
-# Word-Dokumente für Lernende
+# Arbeitsblätter für Lernende
 
-Ein `.docx` je Doppellektion und AVIVA-Phase (`DLxx_<phase>_<Name>.docx`), dazu
-`BOK_4-Klasse_Alle_Dokumente.zip` und das Verzeichnis `dokumente.json`.
+Ein druckfertiges A4-Arbeitsblatt je Doppellektion, als Begleitung zur geöffneten Kursseite. Fachliche Aufgaben, Arbeitstabellen und Schreibflächen stehen in lehrperson/arbeitsblaetter.json (nach stabiler Lektions-ID). Titel und Reihenfolge stammen aus der aktuellen Planung. Bei fachlichen Änderungen bitte auch die Aufgabenquelle abgleichen.
 
-**Nicht von Hand bearbeiten.** Neu erzeugen mit:
-
-```sh
-make dokumente DOKUMENTE_KURS=bok/4-klasse
-```
-
-Quelle in der 4. Klasse sind die Materialkoffer-Texte `kursseiten/<bereich>/materialien.md`,
-in der 1. Klasse die Schüleraufträge der AVIVA-Pläne `kursseiten/<bereich>/planung.json`
-(mit den Grafiken aus dem Materialkoffer). Lehrpersonenhinweise, Selbstkontrollen und Lösungen
-werden weggelassen. Im geschützten Lehrpersonenbereich erscheinen die Dokumente im
-Materialkoffer, in der AVIVA-Planung und gesammelt unter «Alle Dokumente».
+**Generierte HTML-Dateien nicht von Hand bearbeiten.** Neu erzeugen mit `node scripts/build_lesson_documents.mjs --course bok/4-klasse` oder `make dokumente DOKUMENTE_KURS=bok/4-klasse`.
+IRN behält seine Word-Dateien.
