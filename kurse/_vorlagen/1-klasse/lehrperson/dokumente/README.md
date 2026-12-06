@@ -1,16 +1,7 @@
-# Word-Dokumente für Lernende
+# Arbeitsmaterialien für Lernende
 
-Ein `.docx` je Doppellektion und AVIVA-Phase (`DLxx_<phase>_<Name>.docx`), dazu
-`Vorlage_1-Klasse_Alle_Dokumente.zip` und das Verzeichnis `dokumente.json`.
+Ein druckfreundliches HTML-Dokument je Doppellektion (alle AVIVA-Phasen gemeinsam).
+Die Aufträge stammen aus der AVIVA-Planung; leere Arbeitstabellen aus dem Materialkoffer werden ergänzt. Kursseite, Lernziel und Leitfrage sind verlinkt. Lehrpersonenschritte und Musterlösungen werden ausgelassen.
 
-**Nicht von Hand bearbeiten.** Neu erzeugen mit:
-
-```sh
-make dokumente DOKUMENTE_KURS=_vorlagen/1-klasse
-```
-
-Quelle in der 4. Klasse sind die Materialkoffer-Texte `kursseiten/<bereich>/materialien.md`,
-in der 1. Klasse die Schüleraufträge der AVIVA-Pläne `kursseiten/<bereich>/planung.json`
-(mit den Grafiken aus dem Materialkoffer). Lehrpersonenhinweise, Selbstkontrollen und Lösungen
-werden weggelassen. Im geschützten Lehrpersonenbereich erscheinen die Dokumente im
-Materialkoffer, in der AVIVA-Planung und gesammelt unter «Alle Dokumente».
+**Nicht von Hand bearbeiten.** Erzeugen mit `make dokumente DOKUMENTE_KURS=_vorlagen/1-klasse`.
+IRN behält seine Word-Dateien.
