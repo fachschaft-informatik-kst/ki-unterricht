@@ -12,8 +12,9 @@ import sys
 from pathlib import Path
 
 WORKER = "https://kst-ki-admin.kevin-bohn.workers.dev"
-TEACHER_ONLY = ("unterrichtsplan.html", "materialien.html", "KI_Planung.md", "kurs.json")
+TEACHER_ONLY = ("unterrichtsplan.html", "materialien.html", "KI_Planung.md", "kurs.json", "musterloesungen.json")
 TEACHER_ONLY_DOWNLOADS = (
+    "musterloesungen.json",
     "Arbeitsblatt_Perzeptron_Lsg.md",
     "KI_Bewertungsraster.md",
     "koordinatengitter_perzeptron_and_loesung.svg",

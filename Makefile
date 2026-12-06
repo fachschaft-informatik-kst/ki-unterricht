@@ -16,7 +16,7 @@ BROWSER_STAMP := node_modules/.browser-ready
 DOCS_STAMP := $(VENV)/.docs-ready
 DOKUMENTE_KURS ?= alle
 
-.PHONY: help preview local full build serve install install-preview test test-browser test-all clean new-chapter dokumente
+.PHONY: help preview local full build serve install install-preview test test-browser test-all clean new-chapter dokumente musterloesungen
 
 help:
 	@printf '%s\n' \
@@ -62,6 +62,9 @@ $(DOCS_STAMP): requirements-docs.txt $(PREVIEW_STAMP)
 install-preview: $(PREVIEW_STAMP)
 
 # Student materials: one HTML per DL for BOK/templates; Word per AVIVA phase for IRN.
+musterloesungen: $(PREVIEW_STAMP)
+	$(VENV_PY) scripts/build_solution_json.py
+
 dokumente: $(DOCS_STAMP) $(BROWSER_STAMP)
 	$(VENV_PY) scripts/build_student_documents.py --course $(DOKUMENTE_KURS)
 	$(VENV_PY) tests/check_student_documents.py

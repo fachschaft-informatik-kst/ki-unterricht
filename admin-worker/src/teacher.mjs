@@ -2,6 +2,7 @@
 import courseRegistry from "../../shared/course-sites.json" with {type:"json"};
 export const DEFAULT_COURSES=courseRegistry.courses;
 export const DOWNLOADS={
+  "musterloesungen.json":"lehrperson/dokumente/musterloesungen.json",
   "Arbeitsblatt_Perzeptron_Lsg.md":"worksheets/md/Arbeitsblatt_Perzeptron_Lsg.md",
   "KI_Bewertungsraster.md":"worksheets/md/KI_Bewertungsraster.md",
   "koordinatengitter_perzeptron_and_loesung.svg":"worksheets/md/svg/koordinatengitter_perzeptron_and_loesung.svg",
@@ -277,7 +278,8 @@ export async function teacherData({course,kind},token,github,repo,selected=1,cou
   if(!current)throw Error("Kein Unterrichtsplan vorhanden.");
   const base={kind,course,lessons:lessons.map(l=>({id:l.id,number:l.number,title:l.title,view:l.view,
       ...(l.withoutPlan?{withoutPlan:true}:{})})),
-    selectedNumber:current.number,selectedTitle:current.title};
+    selectedNumber:current.number,selectedTitle:current.title,
+    ...(course.startsWith("bok/")?{solutionJson:"/teacher/downloads/musterloesungen.json?course="+encodeURIComponent(course)}:{})};
   if(current.withoutPlan&&kind!=="dokumente"){
     // Für diese Doppellektion gibt es bewusst keinen Plan, keinen Materialkoffer und keine Musterlösungen.
     return {...base,withoutPlan:true,lesson:null,documents:[],zip:null,intro:"",sections:[],notes:[],entries:[]};
