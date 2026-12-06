@@ -209,6 +209,19 @@ assert.equal(new Set(index.documents.map(d=>d.dl+"-"+d.phase)).size,40,"One docu
 assert.equal(index.documents[0].url,documentUrl("irn/4-klasse","DL03_1_Ankommen.docx"));
 assert.equal(index.documents[0].url,"/teacher/dokumente/DL03_1_Ankommen.docx?course=irn%2F4-klasse");
 assert.match(index.zip.url,/^\/teacher\/dokumente\/IRN_4-Klasse_Alle_Dokumente\.zip\?course=irn%2F4-klasse$/);
+const bokIndex=readFileSync(new URL("../kurse/bok/1-klasse/lehrperson/dokumente/dokumente.json",import.meta.url));
+const bokGithub=async(_t,p)=>{
+  if(p.includes("/contents/kurse/bok/1-klasse/lehrperson/dokumente/dokumente.json"))
+    return {encoding:"base64",content:bokIndex.toString("base64")};
+  throw Object.assign(Error("missing"),{status:404});
+};
+const bokProfile=options.find(c=>c.slug==="bok/1-klasse");
+const htmlDocuments=await loadDocuments("t",bokProfile,bokGithub,"r");
+assert.equal(htmlDocuments.documents.length,8,"One HTML work document per first-year DL");
+assert.equal(new Set(htmlDocuments.documents.map(d=>d.dl)).size,8);
+assert(htmlDocuments.documents.every(d=>d.phase===0&&d.file.endsWith(".html")));
+assert.equal(htmlDocuments.documents[1].url,documentUrl("bok/1-klasse","DL02_Arbeitsmaterial.html"));
+assert.equal(htmlDocuments.zip,null,"HTML courses do not require a Word ZIP");
 assert.equal(await loadDocuments("t",options.find(c=>c.slug==="bok/4-klasse"),docGithub,"r"),null,
   "Courses without documents show an empty area instead of failing");
 assert.equal(new TextDecoder().decode(await readTeacherFile("t","big.zip",docGithub,"r")),"ZIPDATA",
