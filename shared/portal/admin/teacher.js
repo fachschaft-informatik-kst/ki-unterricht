@@ -156,8 +156,11 @@
     }
     bar.append(list);section.prepend(bar);section.classList.add("has-document-bar");
   }
+  function solutionJsonLink(data){
+    return data.solutionJson?'<p class="intro-note"><a href="'+escape(data.solutionJson)+'" download="musterloesungen.json"><strong>Musterlösungen für alle Textfelder herunterladen (JSON)</strong></a> · Lehrpersonen-Datei für den Antwortimport der Kursseite. Nur in einem separaten Browserprofil laden; der Import ersetzt die bisherigen Antworten.</p>':"";
+  }
   function materialsView(data){
-    return heading(data,"Materialkoffer")+
+    return heading(data,"Materialkoffer")+solutionJsonLink(data)+
       (data.intro?'<div class="intro-note">'+markdown.render(data.intro)+'</div>':"")+
       data.sections.map(section=>'<section class="resource materials-content">'+
         '<p class="section-label">Materialien für DL '+escape(data.selectedNumber)+'</p>'+
@@ -265,7 +268,7 @@
     if(docs.some(d=>d.file.endsWith(".html"))){
       const groups=[...new Set([...(data.lessons||[]).map(l=>Number(l.number)),...docs.map(d=>d.dl)])].sort((a,b)=>a-b);
       return '<div class="lesson-heading"><p class="lesson-kicker">Lernendenmaterialien</p><h2>Arbeitsmaterial pro Doppellektion</h2></div>'+
-        '<p class="intro-note">Je Doppellektion ein druckfertiges A4-Arbeitsblatt für Lernende mit fachlichen Aufträgen, Schreibflächen und Versuchstabellen. Die Kursseite bleibt parallel geöffnet; verbindliche Journal-Einträge und digitale Aufgaben bleiben dort.</p>'+
+        solutionJsonLink(data)+'<p class="intro-note">Je Doppellektion ein druckfertiges A4-Arbeitsblatt für Lernende mit fachlichen Aufträgen, Schreibflächen und Versuchstabellen. Die Kursseite bleibt parallel geöffnet; verbindliche Journal-Einträge und digitale Aufgaben bleiben dort.</p>'+
         groups.map(dl=>{const d=docs.find(doc=>doc.dl===dl);const title=(data.lessons||[]).find(l=>Number(l.number)===dl)?.title||d?.lesson||'';
           return '<section class="resource document-group'+(dl===data.selectedNumber?' is-selected':'')+'" id="dokumente-dl-'+escape(dl)+'"><h3>DL '+String(dl).padStart(2,'0')+' · '+escape(title)+'</h3>'+
             (d?'<p><a class="document-group-link" href="'+escape(d.url)+'" target="_blank" rel="noopener noreferrer">Arbeitsmaterial ansehen / drucken (HTML)</a></p>':'<p>Kein Arbeitsmaterial hinterlegt.</p>')+'</section>';}).join('');
@@ -307,7 +310,7 @@
       'aktivieren» oder «Speichern unter» wählen.</p></div>'+groups;
   }
   function solutionsView(data){
-    const header=heading(data,"Musterlösungen")+
+    const header=heading(data,"Musterlösungen")+solutionJsonLink(data)+
       '<p class="intro-note">Die Musterantworten sind Beispiele, keine einzig gültigen Lösungen. '+
       'Beobachtungen und Zahlen aus den Experimenten müssen anhand der eigenen Daten überprüft werden.</p>';
     const answerCards=data.entries.map(entry=>

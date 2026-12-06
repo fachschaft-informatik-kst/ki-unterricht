@@ -173,6 +173,7 @@ assert.equal(plan.lesson.title,"Lernen");
 assert.equal(plan.lessons.length,2);
 const kit=await teacherData({course:"bok/1-klasse",kind:"materialien"},...params,1);
 assert.match(kit.sections[0].markdown,/Mathematikblatt/);
+assert.equal(kit.solutionJson,"/teacher/downloads/musterloesungen.json?course=bok%2F1-klasse");
 const solutions=await teacherData({course:"bok/1-klasse",kind:"musterloesungen"},...params,1);
 assert.equal(solutions.entries.length,1);
 assert.equal(solutions.entries[0].question,"Worin unterscheiden sich Regeln von Lernen?");

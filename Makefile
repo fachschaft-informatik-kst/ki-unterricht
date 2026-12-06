@@ -16,7 +16,7 @@ BROWSER_STAMP := node_modules/.browser-ready
 DOCS_STAMP := $(VENV)/.docs-ready
 DOKUMENTE_KURS ?= alle
 
-.PHONY: help preview local full build serve install install-preview test test-browser test-all clean new-chapter dokumente
+.PHONY: help preview local full build serve install install-preview test test-browser test-all clean new-chapter dokumente musterloesungen
 
 help:
 	@printf '%s\n' \
@@ -29,6 +29,7 @@ help:
 		'make test-all      Alle Pruefungen nacheinander (entspricht dem Nachtlauf der CI)' \
 		'make new-chapter SECTION=einstieg NUMMER=3a TITLE="..." AFTER=030' \
 		'make dokumente     BOK/Vorlagen: HTML je DL; IRN: Word je AVIVA-Phase (DOKUMENTE_KURS=bok/1-klasse)' \
+		'make musterloesungen  Importierbare JSON-Dateien für BOK/Vorlagen erzeugen' \
 		'make install       Alle lokalen Python- und npm-Abhaengigkeiten installieren' \
 		'make clean         Lokale Build-Dateien und Umgebungen loeschen' \
 		'PORT=8080 make     Alternativen lokalen Port verwenden'
@@ -62,6 +63,9 @@ $(DOCS_STAMP): requirements-docs.txt $(PREVIEW_STAMP)
 install-preview: $(PREVIEW_STAMP)
 
 # Student materials: one HTML per DL for BOK/templates; Word per AVIVA phase for IRN.
+musterloesungen: $(PREVIEW_STAMP)
+	$(VENV_PY) scripts/build_solution_json.py
+
 dokumente: $(DOCS_STAMP) $(BROWSER_STAMP)
 	$(VENV_PY) scripts/build_student_documents.py --course $(DOKUMENTE_KURS)
 	$(VENV_PY) tests/check_student_documents.py
@@ -113,6 +117,7 @@ test: build
 	$(VENV_PY) tests/check_new_lesson_cli.py
 	$(VENV_PY) tests/check_materials.py
 	$(VENV_PY) tests/check_student_documents.py
+	$(VENV_PY) scripts/build_solution_json.py --check
 	$(VENV_PY) tests/check_testbilder.py
 	$(VENV_PY) tests/check_admin.py
 	$(VENV_PY) tests/check_course_model.py
