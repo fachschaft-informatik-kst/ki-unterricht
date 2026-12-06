@@ -267,7 +267,7 @@ const ROOT=path.resolve(__dirname,"..");
     await page.locator(".material-documents").waitFor();
     const bar=page.locator(".material-documents .material-phase-download");
     assert.equal(await bar.count(),1,"One handout for all five AVIVA phases");
-    assert.match(await bar.first().innerText(),/Alle AVIVA-Phasen/);
+    assert.match(await bar.first().innerText(),/Arbeitsblatt/);
     const section=await page.locator(".materials-content").boundingBox();
     const barBox=await page.locator(".material-documents").boundingBox();
     assert(barBox.x+barBox.width>section.x+section.width-60&&barBox.y<section.y+80,

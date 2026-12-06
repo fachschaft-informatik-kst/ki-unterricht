@@ -1,9 +1,9 @@
 """Erzeugt Materialien für Lernende: BOK und Vorlagen je DL als HTML, IRN unverändert als Word.
 
 BOK und Vorlagen verwenden scripts/build_lesson_documents.mjs: ein druckfreundliches
-HTML-Dokument mit allen fünf AVIVA-Phasen pro Doppellektion. Schüleraufträge
-stammen aus der aktuellen Planung; passende leere Arbeitstabellen aus dem
-Materialkoffer werden übernommen. Musterlösungen und Lehrpersonenhinweise bleiben weg.
+A4-Arbeitsblatt pro Doppellektion. Fachliche Aufträge, Tabellen und Schreibflächen
+stehen kurslokal in lehrperson/arbeitsblaetter.json. Titel und Reihenfolge stammen
+aus der aktuellen Planung. Keine AVIVA-Beschriftung, Navigation oder Musterlösungen.
 
 Für IRN bleibt die bestehende Word-Erzeugung in diesem Modul erhalten: eine
 .docx-Datei pro AVIVA-Phase plus ZIP. Die Grafik-Konvertierung benötigt Playwright,

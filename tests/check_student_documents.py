@@ -1,7 +1,7 @@
 """Prüft generierte Lernendenmaterialien für alle Kurse.
 
-BOK und Vorlagen: ein druckfreundliches HTML pro Doppellektion mit fünf
-AVIVA-Kapiteln, ohne Lehrpersonenhinweise. IRN: bestehende Word-Prüfung
+BOK und Vorlagen: ein A4-Arbeitsblatt pro Doppellektion mit fachlichen Aufgaben,
+Schreibflächen und ohne AVIVA-Phasenbeschriftungen, Navigation oder Lösungen. IRN: bestehende Word-Prüfung
 (je Phase ein Dokument plus ZIP), unverändert inhaltlich.
 
 Nur Python-Standardbibliothek erforderlich.
@@ -68,11 +68,20 @@ def check(course: str) -> int:
         assert all(d["file"] == f"DL{d['dl']:02d}_Arbeitsmaterial.html" and d["phase"] == 0 for d in docs)
         assert {d["file"] for d in docs} == {p.name for p in folder.glob("*.html")}
         assert not list(folder.glob("*.docx")) and not list(folder.glob("*.zip")), course
-        for d in docs:
+        worksheets = json.loads((base / "lehrperson/arbeitsblaetter.json").read_text(encoding="utf-8"))
+        from html import escape
+        for d, lesson in zip(docs, plan):
             source = (folder / d["file"]).read_text(encoding="utf-8")
-            assert "<!doctype html>" in source and source.count('class="phase"') == 5, d["file"]
-            assert d["lesson"] in source and "Kursseite und interaktive Aufgaben" in source, d["file"]
-            assert "Lehrpersonenhinweis" not in source and "_Lsg" not in source, d["file"]
+            assert "<!doctype html>" in source and "@page{size:A4" in source, d["file"]
+            assert escape(d["lesson"], quote=False) in source, d["file"]
+            assert "Name:" in source and "Datum:" in source and 'class="line"' in source, d["file"]
+            assert not re.search(r"<(?:a|nav|script)(?:\s|>)|\bhref\s*=|Phase \d von|AVIVA", source), d["file"]
+            assert not re.search(r"<h[23][^>]*>\s*(?:Ankommen|Vorwissen aktivieren|Informieren|Verarbeiten|Auswerten)\b", source), d["file"]
+            assert not TEACHER_ONLY.search(source), d["file"]
+            tasks = worksheets[lesson["id"]]
+            assert len(tasks) == source.count('class="exercise"'), d["file"]
+            assert sum(t.get("lines", 0) for t in tasks) == source.count('class="line"'), d["file"]
+            assert sum("table" in t for t in tasks) == source.count("<table>"), d["file"]
         return len(docs)
     docs = index["documents"]
     plan = lessons(base)

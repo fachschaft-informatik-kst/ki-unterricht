@@ -150,7 +150,7 @@
     const list=document.createElement("div");list.className="material-documents-list";
     for(const doc of docs){
       const link=documentLink(doc,"material-phase-download");
-      link.querySelector("strong").textContent=doc.file.endsWith(".html")?"Alle AVIVA-Phasen":doc.phase+" · "+doc.phaseName;
+      link.querySelector("strong").textContent=doc.file.endsWith(".html")?"Arbeitsblatt zur Doppellektion":doc.phase+" · "+doc.phaseName;
       link.querySelector("small").textContent=doc.file.endsWith(".html")?"Ansehen und drucken":doc.title;
       list.append(link);
     }
@@ -195,7 +195,7 @@
     const icon=document.createElement("span");icon.className="doc-icon";icon.setAttribute("aria-hidden","true");icon.textContent=html?"HTML":"W";
     const label=document.createElement("span");label.className="doc-label";
     const strong=document.createElement("strong");strong.textContent=html?"Arbeitsmaterial DL "+String(doc.dl).padStart(2,"0"):"Word-Dokument";
-    const small=document.createElement("small");small.textContent=html?"Alle Phasen · anzeigen / drucken":"für Lernende · öffnet in Word";
+    const small=document.createElement("small");small.textContent=html?"A4 · anzeigen / drucken":"für Lernende · öffnet in Word";
     label.append(strong,small);link.append(icon,label);
     return link;
   }
@@ -265,7 +265,7 @@
     if(docs.some(d=>d.file.endsWith(".html"))){
       const groups=[...new Set([...(data.lessons||[]).map(l=>Number(l.number)),...docs.map(d=>d.dl)])].sort((a,b)=>a-b);
       return '<div class="lesson-heading"><p class="lesson-kicker">Lernendenmaterialien</p><h2>Arbeitsmaterial pro Doppellektion</h2></div>'+
-        '<p class="intro-note">Je Doppellektion ein zusammenhängendes, druckfreundliches HTML-Dokument mit fünf AVIVA-Kapiteln, Aufträgen und Arbeitstabellen. Links führen zur passenden Kursseite; Antworten und Notebook-Arbeit bleiben im digitalen Journal.</p>'+
+        '<p class="intro-note">Je Doppellektion ein druckfertiges A4-Arbeitsblatt für Lernende mit fachlichen Aufträgen, Schreibflächen und Versuchstabellen. Die Kursseite bleibt parallel geöffnet; verbindliche Journal-Einträge und digitale Aufgaben bleiben dort.</p>'+
         groups.map(dl=>{const d=docs.find(doc=>doc.dl===dl);const title=(data.lessons||[]).find(l=>Number(l.number)===dl)?.title||d?.lesson||'';
           return '<section class="resource document-group'+(dl===data.selectedNumber?' is-selected':'')+'" id="dokumente-dl-'+escape(dl)+'"><h3>DL '+String(dl).padStart(2,'0')+' · '+escape(title)+'</h3>'+
             (d?'<p><a class="document-group-link" href="'+escape(d.url)+'" target="_blank" rel="noopener noreferrer">Arbeitsmaterial ansehen / drucken (HTML)</a></p>':'<p>Kein Arbeitsmaterial hinterlegt.</p>')+'</section>';}).join('');
