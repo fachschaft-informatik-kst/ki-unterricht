@@ -13,7 +13,8 @@
       "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL01_Arbeitsmaterial.html",
-      "bytes": null
+      "bytes": null,
+      "solutionFile": "DL01_Musterloesung.html"
     },
     {
       "dl": 2,
@@ -23,7 +24,8 @@
       "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL02_Arbeitsmaterial.html",
-      "bytes": null
+      "bytes": null,
+      "solutionFile": "DL02_Musterloesung.html"
     },
     {
       "dl": 3,
@@ -33,7 +35,8 @@
       "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL03_Arbeitsmaterial.html",
-      "bytes": null
+      "bytes": null,
+      "solutionFile": "DL03_Musterloesung.html"
     },
     {
       "dl": 4,
@@ -43,7 +46,8 @@
       "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL04_Arbeitsmaterial.html",
-      "bytes": null
+      "bytes": null,
+      "solutionFile": "DL04_Musterloesung.html"
     },
     {
       "dl": 5,
@@ -53,7 +57,8 @@
       "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL05_Arbeitsmaterial.html",
-      "bytes": null
+      "bytes": null,
+      "solutionFile": "DL05_Musterloesung.html"
     },
     {
       "dl": 6,
@@ -63,7 +68,8 @@
       "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL06_Arbeitsmaterial.html",
-      "bytes": null
+      "bytes": null,
+      "solutionFile": "DL06_Musterloesung.html"
     },
     {
       "dl": 7,
@@ -73,7 +79,8 @@
       "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL07_Arbeitsmaterial.html",
-      "bytes": null
+      "bytes": null,
+      "solutionFile": "DL07_Musterloesung.html"
     },
     {
       "dl": 8,
@@ -83,7 +90,8 @@
       "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL08_Arbeitsmaterial.html",
-      "bytes": null
+      "bytes": null,
+      "solutionFile": "DL08_Musterloesung.html"
     },
     {
       "dl": 9,
@@ -93,7 +101,8 @@
       "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL09_Arbeitsmaterial.html",
-      "bytes": null
+      "bytes": null,
+      "solutionFile": "DL09_Musterloesung.html"
     },
     {
       "dl": 10,
@@ -103,7 +112,8 @@
       "phaseName": "Arbeitsblatt",
       "minutes": 90,
       "file": "DL10_Arbeitsmaterial.html",
-      "bytes": null
+      "bytes": null,
+      "solutionFile": "DL10_Musterloesung.html"
     }
   ]
 }

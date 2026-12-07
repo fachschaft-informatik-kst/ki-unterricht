@@ -3,7 +3,11 @@
     {
       "title": "Zwei Systeme vergleichen",
       "prompt": "Betrachten Sie die beiden Alltagsroboter auf der Kursseite. Woran erkennen Sie, ob ein System nach festen Regeln arbeitet oder aus Beispielen gelernt hat?",
-      "lines": 3
+      "lines": 3,
+      "context": {
+        "title": "Regeln oder Lernen aus Daten?",
+        "text": "Bei festen Regeln legt ein Mensch das Verhalten fest. Beim maschinellen Lernen werden Modellparameter aus Beispielen bestimmt. Nicht jedes automatische System ist KI; auch regelbasierte KI gibt es."
+      }
     },
     {
       "title": "Wenn-dann-Regeln",
@@ -27,6 +31,10 @@
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Regeln prüfen",
+        "text": "Eine Wenn-dann-Regel verbindet Bedingung und Folge. Bei Bildern können Perspektive, Farbe, Licht oder Hintergrund dieselbe Regel unzuverlässig machen."
       }
     },
     {
@@ -48,11 +56,15 @@
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "KI-Begriffe",
+        "text": "KI ist der Oberbegriff. Beim maschinellen Lernen lernt ein System aus Beispielen. Ein Teil davon arbeitet mit neuronalen Netzen aus vielen Schichten. Generative KI erzeugt neue Inhalte."
       }
     },
     {
       "title": "Drei Lernarten erkunden",
-      "prompt": "Untersuchen Sie Smiley-Spiel, K-Means und NIM. Halten Sie pro Anwendung eine eigene Beobachtung fest: Was steht dem System zum Lernen zur Verfügung?",
+      "prompt": "Untersuchen Sie das Gesichterspiel, den Gruppierungsversuch und das Nim-Spiel. Halten Sie pro Anwendung eine eigene Beobachtung fest: Was steht dem System zum Lernen zur Verfügung?",
       "table": {
         "head": [
           "Anwendung",
@@ -61,39 +73,47 @@
         ],
         "rows": [
           [
-            "Smiley-Spiel",
+            "Gesichterspiel",
             "",
             ""
           ],
           [
-            "K-Means",
+            "Gruppierungsversuch",
             "",
             ""
           ],
           [
-            "NIM",
+            "Nim-Spiel",
             "",
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Drei Lernarten",
+        "text": "Überwachtes Lernen nutzt Beispiele mit richtigen Klassen. Unüberwachtes Lernen sucht Muster oder Gruppen ohne vorgegebene Zielklassen. Verstärkendes Lernen nutzt Rückmeldungen auf Handlungen."
       }
     },
     {
       "title": "Ein eigenes Beispiel",
       "prompt": "Wählen Sie eine Anwendung aus Ihrem Alltag. Welche Lernart könnte dazu passen? Begründen Sie Ihre Vermutung.",
-      "lines": 4
+      "lines": 4,
+      "context": {
+        "title": "Eigene Beispiele begründen",
+        "text": "Entscheidend ist nicht der Name der Anwendung, sondern welche Informationen beim Lernen tatsächlich genutzt werden."
+      }
     }
   ],
   "03": [
     {
       "title": "Zwei Sensoren",
-      "prompt": "Ein Signal soll bei AND nur angehen, wenn beide Sensoren aktiv sind. Bei OR genügt mindestens einer. Ergänzen Sie die Tabelle.",
+      "prompt": "Wann soll die Tür öffnen? Ergänzen Sie die Tabelle für die beiden Regeln.",
       "table": {
         "head": [
           "Sensor 1",
           "Sensor 2",
-          "AND",
-          "OR"
+          "Nur beide",
+          "Mindestens einer"
         ],
         "rows": [
           [
@@ -121,16 +141,56 @@
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Signale und Entscheidungen",
+        "text": "Die Sensoren melden 0 oder 1. Je nach Regel öffnet die Tür, wenn beide Sensoren aktiv sind oder wenn mindestens einer aktiv ist."
       }
     },
     {
       "title": "Das Schwimmbad-Neuron",
-      "prompt": "Experiment 1 im Neuron-Labor: Verändern Sie mit der Klasse die Gewichte für Sonne, Freund:innen und Prüfung morgen. Was bewirkt ein negatives Gewicht? Was verändert der Bias?",
-      "lines": 3
+      "prompt": "Experiment 1 im Neuron-Labor: Verändern Sie die Gewichte für Sonne, Freund:innen und Prüfung morgen. Was bewirkt ein negatives Gewicht? Was bewirkt die Grundeinstellung b? Notieren Sie Start- und verbesserte Werte.",
+      "lines": 3,
+      "context": {
+        "title": "So entscheidet ein Neuron",
+        "text": "Die Eingaben werden mit ihren Gewichten multipliziert. Ein negatives Gewicht wirkt bei Eingabe 1 gegen die Entscheidung. Die Grundeinstellung b wird immer addiert.",
+        "figure": {
+          "file": "neuron_entscheider.svg",
+          "caption": "Schwimmbad-Neuron: Eingaben, Gewichte, Grundeinstellung und Ausgabe wie auf der Kursseite."
+        }
+      },
+      "table": {
+        "head": [
+          "Einstellung",
+          "Sonne",
+          "Freund:innen",
+          "Prüfung",
+          "b",
+          "Richtig / 8"
+        ],
+        "rows": [
+          [
+            "Start",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Verbessert",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
     },
     {
       "title": "Rechnen von Hand",
-      "prompt": "Für AND gelten w₁ = 1, w₂ = 1 und b = −1.5. Berechnen Sie die Summe und die Ausgabe für alle vier Eingaben. Ab Summe 0 ist die Ausgabe 1.",
+      "prompt": "Für die Regel «nur beide» gelten w₁ = 1, w₂ = 1 und b = −1,5. Berechnen Sie die Summe und Ausgabe für die vier Eingaben. Ab Summe 0 ist die Ausgabe 1.",
       "table": {
         "head": [
           "x₁",
@@ -164,39 +224,61 @@
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Rechenregel",
+        "text": "Multiplizieren Sie jede Eingabe mit ihrem Gewicht, addieren Sie die Produkte und die Grundeinstellung.",
+        "formulas": [
+          "Summe = x₁ · w₁ + x₂ · w₂ + b",
+          "Summe ≥ 0 → Ausgabe 1 · Summe < 0 → Ausgabe 0"
+        ]
       }
     },
     {
-      "title": "AND und OR einstellen",
-      "prompt": "Experiment 2: Finden Sie je eine passende Einstellung und prüfen Sie alle vier Fälle. Beobachten Sie die Trennlinie: Welche Punkte liegen auf der Ja-Seite?",
+      "title": "Drei Schwimmbad-Regeln einstellen",
+      "prompt": "Experiment 2: Stellen Sie die drei Regeln der Kursseite ein. Prüfen Sie jeweils alle vier Fälle. Beobachten Sie die Linie: Welche Punkte gehören zur Ja-Seite?",
       "lines": 2,
       "table": {
         "head": [
           "Regel",
           "Gewicht w₁",
           "Gewicht w₂",
-          "Bias"
+          "b",
+          "Richtig / 4"
         ],
         "rows": [
           [
-            "AND",
+            "Nur beide",
+            "",
             "",
             "",
             ""
           ],
           [
-            "OR",
+            "Mindestens eine",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Nicht beide",
+            "",
             "",
             "",
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Entscheidungsgrenze",
+        "text": "Die Linie trennt die Ja- und Nein-Punkte. Mit anderen Gewichten und einer anderen Grundeinstellung verändert sich die Linie. Beobachten Sie das im Versuch."
       }
     },
     {
       "title": "Ein Neuron lernt",
-      "prompt": "Experiment 3: Wählen Sie OR. Sagen Sie vor dem nächsten Beispiel voraus, ob korrigiert wird. Rechnen Sie die erste tatsächliche Korrektur nach. Welcher Wert bleibt gleich und warum?",
-      "lines": 3,
+      "prompt": "Experiment 3: Wählen Sie die Regel «mindestens eine». Notieren Sie Eingaben, Ziel, Ausgabe und Lernrate beim ersten falschen Beispiel. Rechnen Sie die Korrektur nach. Welche Werte bleiben gleich, und warum?",
+      "lines": 4,
       "table": {
         "head": [
           "Parameter",
@@ -218,30 +300,71 @@
             ""
           ],
           [
-            "Bias",
+            "b",
             "",
             "",
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Lernregel: Gewichte und Grundeinstellung korrigieren",
+        "text": "Beim Lernen kennt das Neuron das Ziel. Bei einem Fehler werden die Gewichte aktiver Eingaben und die Grundeinstellung b korrigiert. Bei einer richtigen Ausgabe bleibt alles gleich. Für b gilt Eingang 1. Beispiel aus der Kursgrafik: Ziel 1, Ausgabe 0, Lernrate 1. Das Sonnengewicht steigt von 0 auf 1 und b von −1,5 auf −0,5. Die anderen Gewichte bleiben gleich.",
+        "formulas": [
+          "Fehler = Ziel − Ausgabe",
+          "Neues Gewicht = altes Gewicht + Lernrate × Fehler × Eingabe",
+          "b neu = b alt + Lernrate × Fehler"
+        ],
+        "figure": {
+          "file": "schwimmbad_lernschritt.svg",
+          "caption": "Kursbeispiel: Gleiche Eingaben, neue Gewichte und neue Grundeinstellung."
+        }
       }
     },
     {
       "title": "Zwei Merksätze",
-      "prompt": "Erklären Sie den Unterschied zwischen Entscheiden und Lernen. Was bleibt beim Prüfen gleich, was wird beim Lernen angepasst?",
-      "lines": 4
+      "prompt": "Erklären Sie den Unterschied zwischen Entscheiden und Lernen. Was bleibt beim Prüfen gleich, was wird beim Lernen angepasst? Was bewirkt eine kleinere Lernrate?",
+      "lines": 3,
+      "context": {
+        "title": "Prüfen oder lernen?",
+        "text": "Beim Prüfen bleiben Gewichte und b gleich. Beim Lernen werden sie bei Fehlern angepasst. Die Lernrate bestimmt die Schrittgrösse. Wählen Sie im Lernratenversuch die Regel «keine der beiden» und beobachten Sie die Anzahl Runden."
+      },
+      "table": {
+        "head": [
+          "Lernrate",
+          "Runden bis alle Fälle stimmen"
+        ],
+        "rows": [
+          [
+            "0,05",
+            ""
+          ],
+          [
+            "0,2",
+            ""
+          ],
+          [
+            "0,5",
+            ""
+          ],
+          [
+            "1,0",
+            ""
+          ]
+        ]
+      }
     }
   ],
   "04": [
     {
       "title": "Schwimmbad-Rätsel",
-      "prompt": "Es gibt morgen keine Prüfung. Sie gehen schwimmen, wenn entweder die Sonne scheint oder Freund:innen mitkommen, aber nicht beides. Ergänzen Sie die gewünschte XOR-Ausgabe und testen Sie ein einzelnes Neuron.",
-      "lines": 1,
+      "prompt": "Ergänzen Sie die gewünschte Ausgabe und testen Sie ein einzelnes Neuron. Notieren Sie die höchste erreichte Trefferzahl.",
+      "lines": 2,
       "table": {
         "head": [
           "Sonne",
           "Freund:innen",
-          "XOR-Ziel",
+          "Gewünschte Ausgabe",
           "Ausgabe im Versuch"
         ],
         "rows": [
@@ -270,23 +393,35 @@
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Genau eine Bedingung",
+        "text": "Bei der neuen Schwimmbad-Regel genügt Sonne allein oder Freund:innen allein. Beide zugleich oder keine der beiden Bedingungen führen zu Nein. Morgen steht keine Prüfung an (P = 0)."
       }
     },
     {
       "title": "Warum reicht ein Neuron nicht?",
-      "prompt": "Betrachten Sie die Punkte im Notebook. Welche Fälle lassen sich mit einer einzigen geraden Linie nicht vollständig trennen? Begründen Sie mit der Grafik.",
-      "lines": 3
+      "prompt": "Betrachten Sie die Punkte im interaktiven Versuchsblatt. Welche Fälle lassen sich mit einer einzigen geraden Linie nicht vollständig trennen? Begründen Sie mit der Grafik.",
+      "lines": 3,
+      "context": {
+        "title": "Die Grenze eines einzelnen Neurons",
+        "text": "Ein einzelnes Neuron kann Ja- und Nein-Punkte nur durch eine gerade Linie trennen. Prüfen Sie alle vier Punkte.",
+        "figure": {
+          "file": "xor_gerade.svg",
+          "caption": "Die vier Schwimmbad-Fälle als Punkte."
+        }
+      }
     },
     {
       "title": "Mehrere Neuronen kombinieren",
-      "prompt": "Experiment 1 im Notebook «Neuronale Netze»: Verfolgen Sie OR, NAND und die Ausgabe von AND für alle vier S/F-Fälle bei P = 0. Vergleichen Sie danach für S = 1 und F = 0 die Ausgabe bei P = 0 und P = 1.",
+      "prompt": "Experiment 1: Tragen Sie die Zwischenwerte und die Ausgabe für alle vier S/F-Fälle bei P = 0 ein. Vergleichen Sie danach für S = 1 und F = 0 die Ausgabe bei P = 0 und P = 1.",
       "lines": 2,
       "table": {
         "head": [
           "S",
           "F",
-          "OR",
-          "NAND",
+          "Mindestens eine",
+          "Nicht beide",
           "Ausgabe"
         ],
         "rows": [
@@ -319,16 +454,31 @@
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Zwischenschicht und Ausgabe",
+        "text": "Die erste Zwischenentscheidung prüft, ob mindestens eine Bedingung erfüllt ist. Die zweite prüft, ob nicht beide zugleich erfüllt sind. Die dritte prüft, ob keine Prüfung ansteht. Nur drei Einsen ergeben Ja.",
+        "figure": {
+          "file": "schwimmbad_xor_netz.svg",
+          "caption": "Drei Zwischenentscheidungen und das Ausgabeneuron."
+        }
       }
     },
     {
       "title": "Gewichte verändern",
-      "prompt": "Experiment 2: Ändern Sie nur ein Gewicht oder den Bias bei OR oder NAND. Was geschieht mit der Entscheidungsgrenze und den vier Ergebnissen? Stellen Sie die Startwerte wieder her.",
-      "lines": 3
+      "prompt": "Experiment 2: Ändern Sie nur ein Gewicht oder b bei einer der beiden Zwischenentscheidungen zu Sonne und Freund:innen. Was geschieht mit der Entscheidungsgrenze und den vier Ergebnissen? Stellen Sie die Startwerte wieder her.",
+      "lines": 3,
+      "context": {
+        "title": "Verbindungen haben Gewichte",
+        "text": "Jedes Neuron berechnet seine eigene gewichtete Summe plus Grundeinstellung. Ändern Sie nur einen Parameter, damit Sie Ursache und Wirkung unterscheiden können.",
+        "formulas": [
+          "Summe = Eingaben × zugehörige Gewichte, aufsummiert + Grundeinstellung"
+        ]
+      }
     },
     {
-      "title": "Ein Netz lernt XOR",
-      "prompt": "Experiment 3: Vergleichen Sie die Trefferzahlen für 1, 2 und 4 versteckte Neuronen bei gleichem Startwert. Welche Beobachtung stützt Ihre Erklärung?",
+      "title": "Ein Netz lernt die neue Schwimmbad-Regel",
+      "prompt": "Experiment 3: Vergleichen Sie die Trefferzahlen für 1, 2 und 4 versteckte Neuronen bei gleichem Startwert. Welche Beobachtung stützt Ihre Erklärung? Prüfen Sie auch, ob das Ergebnis bei einem anderen Startwert gleich bleibt.",
       "lines": 2,
       "table": {
         "head": [
@@ -353,23 +503,39 @@
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Lernen mit mehreren Neuronen",
+        "text": "Auch ein Netz lernt aus Beispielen mit bekannten richtigen Klassen. Zwischenschichten können Muster darstellen, die ein einzelnes Neuron nicht erfasst. Vergleichen Sie bei gleichen Einstellungen nur die Zahl versteckter Neuronen."
       }
     },
     {
-      "title": "Transfer zum Bildprojekt",
+      "title": "Übertragung auf das Bildprojekt",
       "prompt": "Was kann eine Zwischenschicht leisten? Welcher Teil des Bildmodells lernt später aus den eigenen beschrifteten Bildern und welcher bleibt fest?",
-      "lines": 3
+      "lines": 3,
+      "context": {
+        "title": "Was lernt unser Bildmodell?",
+        "text": "Das feste Bildnetz liefert 1280 Merkmale je Foto und bleibt unverändert. Nur das kleine Netz dahinter lernt mit den richtigen Klassen, welche Merkmale zu den eigenen Klassen passen.",
+        "figure": {
+          "file": "mobilenet_bruecke.svg",
+          "caption": "Kursgrafik: festes Merkmalsnetz und kleines Netz, das lernt."
+        }
+      }
     }
   ],
   "b05": [
     {
-      "title": "Ziffern und Buchstaben",
-      "prompt": "Untersuchen Sie die Ziffernerkennung und die Anpassung an Buchstaben auf der Kursseite. Was ist eine Eingabe, was ein Label und was die Ausgabe? Was wird beim Anpassen neu gelernt?",
-      "lines": 3
+      "title": "Ziffern und Buchstaben untersuchen",
+      "prompt": "Vermuten Sie zuerst die Ausgabe für A und B. Probieren Sie zwei Ziffern und die beiden Buchstaben im Versuch der Kursseite aus. Weshalb ist die Ziffernvorhersage für einen Buchstaben keine Buchstabenerkennung?",
+      "lines": 3,
+      "context": {
+        "title": "Bilder als Eingaben",
+        "text": "Das trainierte Ziffernnetz erhält Bilder mit 8 × 8 Bildpunkten. Es kennt nur die zehn Ausgabeklassen 0 bis 9. Ein Buchstabe kann deshalb nicht als Buchstabe ausgegeben werden."
+      }
     },
     {
       "title": "Daten fair aufteilen",
-      "prompt": "Führen Sie den Daten-Notebook-Versuch durch. Warum sind Kopien eines Trainingsbilds kein guter Abschlusstest? Wofür dienen Training, Validierung und Test?",
+      "prompt": "Führen Sie den interaktiven Datenversuch durch. Warum sind Kopien eines Trainingsbilds kein guter Abschlusstest? Wofür dienen Training, Validierung und Test?",
       "lines": 3,
       "table": {
         "head": [
@@ -390,16 +556,33 @@
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Drei getrennte Datenrollen",
+        "text": "T1/T2 liefern Beispiele zum Lernen. Mit V1 vergleichen wir Varianten. P1/P2 bleiben bis zum Schluss unberührt. Fotos desselben Exemplars dürfen nicht über diese Rollen verteilt werden.",
+        "flow": [
+          "T1 / T2 · Trainieren",
+          "V1 · Auswählen",
+          "P1 / P2 · Testen"
+        ]
       }
     },
     {
       "title": "Unser Thema",
-      "prompt": "Planen Sie Ihre zwei Klassen gemäss Projektauftrag und Klassenliste. Welche Bildmerkmale soll das Modell unterscheiden? Notieren Sie die beiden Klassen und Ihre Idee.",
-      "lines": 3
+      "prompt": "Planen Sie Ihre zwei Klassen gemäss Projektauftrag und Klassenliste. Notieren Sie, welche Merkmale das Modell unterscheiden soll.",
+      "lines": 3,
+      "context": {
+        "title": "Was lernt unser Bildmodell?",
+        "text": "Das feste Bildnetz liefert 1280 Merkmale je Foto und bleibt unverändert. Nur das kleine Netz dahinter lernt mit den richtigen Klassen, welche Merkmale zu den eigenen Klassen passen.",
+        "figure": {
+          "file": "mobilenet_bruecke.svg",
+          "caption": "Kursgrafik: festes Merkmalsnetz und kleines Netz, das lernt."
+        }
+      }
     },
     {
       "title": "Unser Datenplan",
-      "prompt": "Tragen Sie je ein unabhängiges Exemplar pro Klasse und Gruppe ein. Planen Sie acht Fotos pro Exemplar. Übertragen Sie den verbindlichen Plan ins Journal.",
+      "prompt": "Tragen Sie je ein unabhängiges Exemplar pro Klasse und Gruppe ein. Planen Sie acht Fotos pro Exemplar. Halten Sie den verbindlichen Plan nur im digitalen Journal fest. Diese Tabelle dient der Vorbereitung.",
       "table": {
         "head": [
           "Gruppe",
@@ -433,6 +616,10 @@
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Fünf unabhängige Exemplare je Klasse",
+        "text": "Pro Gruppe ein anderes Exemplar und acht Bilder davon. Beide Klassen sollen unter vergleichbaren Bedingungen aufgenommen werden; P2 dient als Stresstest mit anderem Hintergrund oder Ort."
       }
     },
     {
@@ -443,15 +630,28 @@
         "Keine Exemplare in mehreren Gruppen",
         "Aufnahmebedingungen beider Klassen vergleichbar",
         "P2: anderer Ort oder Hintergrund für beide Klassen",
-        "Exemplarliste abgenommen; Fotostudio getestet"
-      ]
+        "Exemplarliste und Fotosammlung gemäss Kursseite geprüft"
+      ],
+      "context": {
+        "title": "Daten vor dem Training prüfen",
+        "text": "Planen Sie zuerst die fünf Gruppen und die Exemplare. Ordnen Sie danach jedes Bild seiner Klasse und Gruppe zu. Prüfen Sie die Vorschau und sichern Sie die Sammlung gemäss Kursseite."
+      }
     }
   ],
   "b08": [
     {
       "title": "Daten und Ziel",
       "prompt": "Öffnen Sie den Projektstand und prüfen Sie T1/T2, V1 und P1/P2. Was bleibt beim A/B-Vergleich gleich? Was wird gezielt verändert?",
-      "lines": 3
+      "lines": 3,
+      "context": {
+        "title": "Fairer A/B-Vergleich",
+        "text": "A erhält acht Bilder aus T1 pro Klasse. B erhält je vier Bilder aus T1 und T2. Die Bildzahl bleibt gleich; nur die Vielfalt der Exemplare ändert sich. Netz, Epochen, Validierungsdaten und Startwert sind gleich. Startwert: 11.",
+        "flow": [
+          "A · 8 aus T1",
+          "B · 4 aus T1 + 4 aus T2",
+          "Gleiches V1"
+        ]
+      }
     },
     {
       "title": "A/B-Versuch",
@@ -475,12 +675,20 @@
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Überwachtes Training",
+        "text": "Nur das kleine Netz verändert seine Gewichte. Es vergleicht Vorhersagen mit richtigen Klassen. Eine Epoche ist ein Durchlauf durch die Trainingsdaten."
       }
     },
     {
       "title": "Modell auswählen",
-      "prompt": "Welche Variante wählen Sie vor dem Test? Begründen Sie die Wahl mit den beobachteten Validierungswerten. Halten Sie die verbindliche Begründung im Journal fest.",
-      "lines": 3
+      "prompt": "Welche Variante wählen Sie vor dem Test? Begründen Sie die Wahl mit den beobachteten Validierungswerten. Die verbindliche Begründung verfassen Sie nur im digitalen Journal.",
+      "lines": 3,
+      "context": {
+        "title": "Vor dem Test entscheiden",
+        "text": "V1 umfasst 16 Bilder, aber nur ein Exemplar pro Klasse. Ein kleiner Unterschied kann Zufall sein. Wählen Sie eine Variante anhand von V1 und Beobachtungen. B muss nicht besser sein."
+      }
     },
     {
       "title": "Abschlusstest",
@@ -509,6 +717,13 @@
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Unabhängiger Abschlusstest",
+        "text": "Erst nach der Modellwahl werden P1/P2 ausgewertet. Beide Gruppen enthalten neue Exemplare der bekannten Klassen. Nach Testeinsicht keine Parameter mehr optimieren.",
+        "formulas": [
+          "Trefferquote = richtige Vorhersagen ÷ Anzahl Testbilder × 100 %"
+        ]
       }
     },
     {
@@ -517,9 +732,13 @@
       "lines": 3,
       "checks": [
         "Reflexionen vollständig",
-        "Notebook mit Ausgaben, Daten und Protokoll gesichert",
+        "Versuchsblatt mit Ausgaben, Daten und Protokoll gesichert",
         "ZIP über den vorgesehenen Kanal eingereicht"
-      ]
+      ],
+      "context": {
+        "title": "Ergebnisse und Grenzen",
+        "text": "Eine hohe Trefferquote gilt zunächst für die untersuchten Daten. Licht, Hintergrund, wenige Exemplare und Zufall können Ergebnisse beeinflussen. Eine Vermutung über die Ursache ist noch kein Beleg."
+      }
     }
   ],
   "b09": [
@@ -542,36 +761,45 @@
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Zwei Modelle, verschiedene Aufgaben",
+        "text": "Notieren Sie zuerst die Klassen, für die jedes Modell trainiert wurde. Arbeiten Sie mit fremden Dateien getrennt vom eigenen Projektstand."
       }
     },
     {
-      "title": "Originalmodell prüfen",
-      "prompt": "Prüfen Sie die Datenaufteilung, die ursprüngliche Modellwahl und die Originalergebnisse. Führen Sie den Nachlauf gemäss Anleitung durch. Was stimmt überein, was weicht ab?",
+      "title": "Originalmodell prüfen und wiederherstellen",
+      "prompt": "Notieren Sie die ursprünglichen Ergebnisse und prüfen Sie, ob Sie das Modell gemäss Kursseite wiederherstellen konnten. Ein weiterer Vergleich der Nachlaufwerte ist nicht nötig.",
       "lines": 2,
       "table": {
         "head": [
           "Beleg",
-          "Original",
-          "Nachlauf"
+          "Original"
         ],
         "rows": [
           [
             "V1-Wert",
-            "",
             ""
           ],
           [
-            "P1/P2-Test",
-            "",
+            "P1/P2-Ergebnis",
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Originalmodell nachvollziehen",
+        "text": "Prüfen Sie die ursprünglichen Klassen, die getrennten Datengruppen und die Modellwahl. Stellen Sie das Modell mit den fremden Dateien und Startwert 11 wieder her. Übernehmen Sie die ursprüngliche Variante. Keine neue Auswahl und keine Optimierung."
       }
     },
     {
       "title": "Vermutung vor dem Fremdtest",
       "prompt": "Was erwarten Sie, wenn das fremde Modell Ihre beiden anderen Klassen sieht? Notieren Sie Ihre persönliche Vermutung vor dem Versuch.",
-      "lines": 3
+      "lines": 3,
+      "context": {
+        "title": "Eine überprüfbare Vermutung",
+        "text": "Formulieren Sie vor dem Versuch, was Sie erwarten und woran Sie erkennen würden, ob die Vermutung zutrifft."
+      }
     },
     {
       "title": "Eigene Bilder am fremden Modell",
@@ -595,22 +823,35 @@
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Neue Bilder sind nicht neue Klassen",
+        "text": "Das fremde Netz kann nur seine ursprünglichen zwei Klassen ausgeben. Eine gute Trennung Ihrer eigenen Klassen ist deshalb keine richtige Klassifikation dieser Klassen.",
+        "flow": [
+          "Eigene Bilder C / D",
+          "Fremdes trainiertes Netz",
+          "Nur fremde Klassen 1 / 2"
+        ]
       }
     },
     {
       "title": "Persönliches Fazit",
-      "prompt": "Welche Beobachtung aus Originaltest und Fremdtest hilft Ihnen, die Grenzen des Modells zu erklären? Nutzen Sie die Notizen für die Reflexion auf der Kursseite.",
+      "prompt": "Welche Beobachtung aus Originaltest und Fremdtest hilft Ihnen, die Grenzen des Modells zu erklären? Besprechen Sie dies; die verbindliche Reflexion verfassen Sie nur auf der Kursseite.",
       "lines": 3,
       "checks": [
         "Separate Fremdauswertung gesichert und eingereicht",
         "Fremde Dateien nach Anleitung gelöscht"
-      ]
+      ],
+      "context": {
+        "title": "Ergebnisse und Grenzen",
+        "text": "Eine hohe Trefferquote gilt zunächst für die untersuchten Daten. Licht, Hintergrund, wenige Exemplare und Zufall können Ergebnisse beeinflussen. Eine Vermutung über die Ursache ist noch kein Beleg."
+      }
     }
   ],
   "b06": [
     {
       "title": "Wort für Wort",
-      "prompt": "Führen Sie das Papierexperiment zweimal durch: einmal mit zwei, einmal mit vier sichtbaren Wörtern. Notieren Sie die entstandenen Fortsetzungen.",
+      "prompt": "Führen Sie das Papierexperiment zweimal durch: einmal mit zwei, einmal mit vier sichtbaren Wörtern. Notieren Sie die entstandenen Fortsetzungen. Welcher Text klingt sinnvoller, wann bricht der Sinn ab?",
       "lines": 1,
       "table": {
         "head": [
@@ -627,50 +868,90 @@
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Kontext und Wortvorhersage",
+        "text": "Beim Papierexperiment sieht jede Person nur die letzten zwei oder vier Wörter. Das nächste Wort soll zum sichtbaren Zusammenhang passen. Vergleichen Sie die entstandenen Texte."
       }
     },
     {
       "title": "Papagei-Lernstrecke",
-      "prompt": "Testen Sie zwei Vorhersagen mit unterschiedlichem Kontext. Welche Veränderung beobachten Sie? Vergleichen Sie mit dem Papierexperiment.",
+      "prompt": "Bearbeiten Sie mindestens zwei ausgewählte Stationen. Notieren Sie Kontext, Vorhersage und ob die Fortsetzung plausibel und wahr ist. Vergleichen Sie mit dem Papierexperiment.",
       "lines": 2,
       "table": {
         "head": [
-          "Kontext / Eingabe",
-          "Vorhersage"
+          "Station / Satzanfang",
+          "Sichtbare Wörter",
+          "Vorhersage",
+          "Plausibel? / Wahr?"
         ],
         "rows": [
           [
+            "1",
+            "",
             "",
             ""
           ],
           [
+            "2",
+            "",
+            "",
+            ""
+          ],
+          [
+            "3",
+            "",
             "",
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Stochastischer Papagei",
+        "text": "Die vereinfachte Wortvorhersage zählt, welche Wörter nach einem bestimmten Kontext in den Trainingsdaten häufig vorkommen."
       }
     },
     {
       "title": "Vom Papagei zum neuronalen Netz",
       "prompt": "Betrachten Sie die Vergleichsgrafik auf der Kursseite. Wie entsteht bei beiden eine Wortvorhersage? Nennen Sie einen Unterschied.",
-      "lines": 3
+      "lines": 3,
+      "context": {
+        "title": "Wortfolgetabelle und neuronales Sprachmodell",
+        "text": "Das Papagei-Modell zählt Wortfolgen. Das neuronale Netz berechnet die Vorhersage mit gelernten Gewichten in vielen Schichten. Ähnliche Wörter können ähnliche Zahlen haben; so kann das Netz auch bei unbekannten Wortfolgen eine Vorhersage machen.",
+        "figure": {
+          "file": "papagei_vs_netz.svg",
+          "caption": "Kursgrafik: zwei Wege zur nächsten Wortvorhersage."
+        }
+      }
     },
     {
       "title": "Eine Behauptung prüfen",
       "prompt": "Überprüfen Sie die Aussage «Die Schweiz hat 30 Kantone» anhand einer vertrauenswürdigen Quelle. Notieren Sie die geprüfte Aussage und die Quelle.",
-      "lines": 3
+      "lines": 3,
+      "context": {
+        "title": "Plausibilität ist kein Wahrheitsbeweis",
+        "text": "Eine sprachlich überzeugende Aussage kann falsch sein. Prüfen Sie die konkrete Behauptung mit einer unabhängigen, verlässlichen Quelle und dokumentieren Sie, was sie tatsächlich belegt."
+      }
     },
     {
       "title": "Drei Merksätze",
       "prompt": "Vervollständigen Sie: «Mit mehr Kontext …», «Das Modell weiss nicht automatisch …» und «Meine Quelle zeigt …».",
-      "lines": 4
+      "lines": 4,
+      "context": {
+        "title": "Was wir festhalten",
+        "text": "Mehr Kontext kann helfen. Eine Vorhersage aus Daten ist aber keine Garantie für Richtigkeit."
+      }
     }
   ],
   "b10": [
     {
       "title": "Eine erste Position",
       "prompt": "Welche Streitfrage steht im Mittelpunkt? Weshalb betrifft sie Menschen direkt? Notieren Sie Ihre erste Einschätzung.",
-      "lines": 3
+      "lines": 3,
+      "context": {
+        "title": "Betroffene und Folgen",
+        "text": "KI kann Entscheidungen beschleunigen oder Menschen unterstützen. Folgen hängen aber auch von Daten, Zielen, Einsatzbedingungen und Verantwortung ab."
+      }
     },
     {
       "title": "Filmbeobachtung",
@@ -698,6 +979,10 @@
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Beobachtung und Bewertung trennen",
+        "text": "Ein Beleg ist eine tatsächlich gezeigte Szene, Aussage oder Information. Die eigene Einschätzung erklärt, warum sie eine Chance oder ein Risiko zeigt."
       }
     },
     {
@@ -718,6 +1003,10 @@
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Chancen und Risiken",
+        "text": "Wo kann KI Menschen unterstützen? Wo kann sie Fehler machen, Menschen beeinflussen oder benachteiligen? Beziehen Sie Ihre Einschätzung auf eine konkrete Beobachtung aus dem Film."
       }
     },
     {
@@ -739,12 +1028,20 @@
             ""
           ]
         ]
+      },
+      "context": {
+        "title": "Begründete Entscheidung",
+        "text": "Wägen Sie Nutzen und mögliche Schäden ab. Eine Schutzmassnahme sollte konkret sein: Wer setzt sie um, und woran erkennt man, ob sie wirkt?"
       }
     },
     {
       "title": "Mein Fazit",
       "prompt": "Hat sich Ihre Meinung verändert? Welches Argument hat Sie überzeugt? Notieren Sie ausserdem eine Erkenntnis aus dem KI-Themenblock und eine offene Frage.",
-      "lines": 5
+      "lines": 5,
+      "context": {
+        "title": "Meinung überprüfen",
+        "text": "Vergleichen Sie Ihre Anfangsposition mit dem Schlussurteil. Nennen Sie das Argument oder den Beleg, der Ihre Einschätzung verändert oder bestätigt hat."
+      }
     }
   ]
 }

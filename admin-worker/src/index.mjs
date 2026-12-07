@@ -25,7 +25,7 @@ async function listedDocumentCourse(token,slug,file){
   const course=courses.find(c=>c.slug===slug&&c.ready);
   if(!course)return null;
   const index=await loadDocuments(token,course,github,REPO);
-  const listed=index&&(index.zip?.file===file||index.documents.some(d=>d.file===file));
+  const listed=index&&(index.zip?.file===file||index.documents.some(d=>d.file===file||d.solutionFile===file));
   return listed?course:null;
 }
 async function serveStudentDocument(req,env,url,file,active){

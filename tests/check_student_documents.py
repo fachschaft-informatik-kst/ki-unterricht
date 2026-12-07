@@ -66,9 +66,11 @@ def check(course: str) -> int:
         assert len(docs) == len(plan), f"{course}: je DL genau ein HTML"
         assert [d["dl"] for d in docs] == [lesson["number"] for lesson in plan]
         assert all(d["file"] == f"DL{d['dl']:02d}_Arbeitsmaterial.html" and d["phase"] == 0 for d in docs)
-        assert {d["file"] for d in docs} == {p.name for p in folder.glob("*.html")}
+        assert {d["file"] for d in docs} == {p.name for p in folder.glob("*_Arbeitsmaterial.html")}
         assert not list(folder.glob("*.docx")) and not list(folder.glob("*.zip")), course
         worksheets = json.loads((base / "lehrperson/arbeitsblaetter.json").read_text(encoding="utf-8"))
+        solutions = json.loads((base / "lehrperson/arbeitsblatt-loesungen.json").read_text(encoding="utf-8"))
+        assert {d["solutionFile"] for d in docs} == {p.name for p in folder.glob("*_Musterloesung.html")}, course
         from html import escape
         for d, lesson in zip(docs, plan):
             source = (folder / d["file"]).read_text(encoding="utf-8")
@@ -79,7 +81,29 @@ def check(course: str) -> int:
             assert not re.search(r"<h[23][^>]*>\s*(?:Ankommen|Vorwissen aktivieren|Informieren|Verarbeiten|Auswerten)\b", source), d["file"]
             assert not TEACHER_ONLY.search(source), d["file"]
             tasks = worksheets[lesson["id"]]
+            solution = (folder / d["solutionFile"]).read_text(encoding="utf-8")
+            assert len(solutions[lesson["id"]]) == len(tasks), d["file"]
+            assert solution.count("Mögliche Lösung</h3>") == len(tasks), d["file"]
+            assert "<!doctype html>" in solution and "@page{size:A4" in solution
+            assert all(escape(answer, quote=False).replace('"', "&quot;") in solution for answer in solutions[lesson["id"]]), d["file"]
             assert len(tasks) == source.count('class="exercise"'), d["file"]
+            assert len(tasks) == source.count('class="context"'), d["file"]
+            assert all(t.get("context", {}).get("text") for t in tasks), d["file"]
+            assert not re.search(r"\b(?:Bias|Labels?|XOR|NAND|NOR|AND|OR|Opacity|Scale|Damage|WMD|MobileNet|Tokens?|Notebook|Memory|Deep Learning)\b", json.dumps(tasks, ensure_ascii=False)), d["file"]
+            from urllib.parse import unquote
+            embedded = re.findall(r'src="data:image/svg\+xml;charset=utf-8,([^"]+)"', source)
+            figures = [t["context"]["figure"] for t in tasks if "figure" in t["context"]]
+            assert len(embedded) == len(figures), d["file"]
+            for encoded, figure in zip(embedded, figures):
+                original = (base / "assets/grafiken" / figure["file"]).read_text(encoding="utf-8").strip()
+                # Only text labels may change; SVG geometry and styles remain identical.
+                without_labels = lambda value: re.sub(r"(<(?:text|title|desc)\b[^>]*>)[\s\S]*?(</(?:text|title|desc)>)", r"\1\2", value)
+                assert without_labels(unquote(encoded)) == without_labels(original), (d["file"], figure["file"])
+                labels = " ".join(re.findall(r"<(?:text|title|desc)\b[^>]*>([\s\S]*?)</(?:text|title|desc)>", unquote(encoded)))
+                assert not re.search(r"\b(?:Bias|Labels?|XOR|NAND|AND|OR|Opacity|Scale|Damage|WMD|MobileNet)\b", labels), figure["file"]
+            if lesson["id"] == "03":
+                assert "Neues Gewicht = altes Gewicht + Lernrate × Fehler × Eingabe" in source
+                assert "b neu = b alt + Lernrate × Fehler" in source
             assert sum(t.get("lines", 0) for t in tasks) == source.count('class="line"'), d["file"]
             assert sum("table" in t for t in tasks) == source.count("<table>"), d["file"]
         return len(docs)

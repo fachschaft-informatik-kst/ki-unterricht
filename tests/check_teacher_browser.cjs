@@ -312,7 +312,8 @@ const ROOT=path.resolve(__dirname,"..");
     await page.waitForURL("**/teacher/bok/4-klasse/dokumente?dl=1");
     await page.locator(".lesson-heading h2").filter({hasText:"Arbeitsmaterial pro Doppellektion"}).waitFor();
     assert.equal(await page.locator(".document-group").count(),10,"One BOK4 HTML document for each DL");
-    assert.equal(await page.locator(".document-group a[href$='course=bok%2F4-klasse']").count(),10);
+    assert.equal(await page.locator(".document-group a.document-group-link[href$='course=bok%2F4-klasse']").count(),10);
+    // The fixture may still use the legacy index without solutions; when listed, links must be separate.
     await page.goto(origin+"/teacher/irn/4-klasse/materialien?dl="+irnStart);
     await page.locator(".material-phase-download").first().waitFor();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,
@@ -330,6 +331,10 @@ const ROOT=path.resolve(__dirname,"..");
         await printPage.setContent(fs.readFileSync(path.join(dir,file),"utf8"));
         assert.equal(await printPage.locator("a, nav, script").count(),0,file+" must be print-first");
         assert(await printPage.locator(".exercise").count()>0,file+" must have exercises");
+        assert.equal(await printPage.locator(".context").count(),await printPage.locator(".exercise").count(),file+" must include lesson context");
+        await printPage.waitForFunction(()=>[...document.querySelectorAll("figure img")].every(img=>img.complete&&img.naturalWidth>0),null,{timeout:5000});
+        assert(await printPage.locator("figure img").evaluateAll(images=>images.every(img=>img.src.startsWith("data:image/svg+xml")&&img.getBoundingClientRect().width>0)),file+" must embed the original course images offline");
+
         assert(await printPage.locator(".answer .line").count()>0,file+" must provide writing space");
         assert(await printPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),
           file+" must fit the A4 text width");

@@ -86,6 +86,7 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     // canonical /bok/1-klasse/ course page; the old entrypoint is retired.
     await page.locator('a.choice[href="bok/1-klasse/"]').click();
     assert.equal(await page.title(),expectedTitle);
+  await page.addInitScript(()=>document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("details.worksheet-alternative").forEach(el=>el.open=true);}));
     await page.goto('http://127.0.0.1:8770/bok/1-klasse/');
     assert.equal(await page.title(),expectedTitle);
     // A course section can hold several double lessons. Validate navigability

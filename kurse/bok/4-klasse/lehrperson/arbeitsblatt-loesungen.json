@@ -1,0 +1,77 @@
+{
+  "10": [
+    "Gleiche Regeln garantieren keine Fairness, wenn die Daten Nachteile enthalten. Beispiel Bildprojekt: Hintergrund kann falsche Vorhersagen bewirken. Folgen für Betroffene hängen vom Einsatz ab.",
+    "Beispiel Kredit: Anträge aus einem Quartier werden häufiger abgelehnt. Betroffen sind Antragstellende. Entscheidend sind nachvollziehbare Belege über die Entscheidung und ihre Folgen.",
+    "Beispiel Kredit: Nachvollziehbarkeit gering (keine Erklärung), Reichweite hoch bei massenhaftem Einsatz, Schaden hoch bei ungerechter Ablehnung. Wenn ein Kriterium nicht belegt ist, «unklar» notieren.",
+    "Beispiel Kredit: Das Modell lehnt Anträge aus einem Quartier ab. Weniger Finanzierung kann zu Zahlungsproblemen führen. Neue Daten bestätigen scheinbar die ursprüngliche Einschätzung. Massnahme: Einspruch und unabhängige Prüfung; begründete Ablehnungen und Beschwerden vergleichen. Zielkonflikt: Transparenz und Datenschutz.",
+    "Pro: Modelle können Entscheidungen einheitlicher machen. Contra: verzerrte Daten können Nachteile verstärken. Urteil: nur mit Nachvollziehbarkeit, Einspruch und Prüfung der Folgen; konkrete Belege sind nötig.",
+    "Drei Beispiele: feste Regeln decken nicht alle Situationen ab; Bildnetz kann Hintergrund statt Objekt lernen; Sprachmodell kann falsche Fakten ausgeben. Erkenntnis: gute Vorhersagen allein reichen nicht. Offene Frage individuell."
+  ],
+  "01": [
+    "Beispielkriterium: Ein System löst eine Aufgabe, für die ein Mensch Intelligenz braucht. Ein regelbasierter Roboter und ein lernender Roboter können sich im Verhalten ähneln; die Entstehung der Regeln unterscheidet sich.",
+    "Beispielregeln: lange Ohren → Hund; Schnurrhaare → Katze; spitze Ohren → Katze; lange Schnauze → Hund; langer Schwanz → Katze. Die Regeln sind absichtlich unzuverlässig und müssen geprüft werden.",
+    "Gegenbeispiele: Ein Chihuahua kann spitze Ohren haben; ein Hund hat ebenfalls einen langen Schwanz. Perspektive und Rasse verändern sichtbare Merkmale. Feste Regeln reichen nicht für alle Bilder.",
+    "Ampel: keine KI. Schachsuche: regelbasierte KI. Gelernter Entscheidungsbaum: maschinelles Lernen. Tiefes Netz: viele Schichten. Generative KI: neue Inhalte. Ein von Menschen gezeichneter Baum wäre regelbasiert.",
+    "Keine eindeutige Musterentscheidung. Asimovs erstes Gesetz verlangt, Menschen nicht zu schädigen; jede Option kann hier Schaden verursachen. Argumente zu Fahrgast, Kindern und Velofahrenden abwägen; Verantwortung liegt nicht allein beim Modell.",
+    "Beispiel: Zeitschaltuhr folgt Regeln; trainierter Filter lernt aus markierten E-Mails. Ein eigenes Kriterium für Intelligenz begründet bestätigen oder ändern."
+  ],
+  "02": [
+    "Klassenname gibt die richtige Antwort an. Schachprogramm kann vorgegebene Suchregeln nutzen; ein trainierter Filter lernt aus markierten E-Mails.",
+    "Eingabe: neue E-Mail; Erfahrungsschatz: aus Trainingsmails gelernte Parameter; Ausgabe: unerwünschte E-Mail oder nicht.",
+    "Überwacht: richtige Klassen vorgegeben; unüberwacht: nach Ähnlichkeit gruppieren, mehrere plausible Gruppen; verstärkend: Rückmeldung auf Handlungen. Beobachtungen aus den tatsächlich gespielten Runden ergänzen.",
+    "Beim Nim-Spiel können erfolgreiche Züge verstärkt werden, erfolglose verlieren an Gewicht. Die Rückmeldung erfolgt nach Handlungen statt als vorgegebene richtige Klasse. Eigene Beobachtung nennen.",
+    "Nim: verstärkendes Lernen. Bildprojekt: überwachtes Lernen. Beispiel: beschriftete Tierbilder → überwachtes Lernen, da die richtige Klasse beim Training bekannt ist."
+  ],
+  "03": [
+    "Nur beide: 0, 0, 0, 1. Mindestens einer: 0, 1, 1, 1 (Reihenfolge 00, 01, 10, 11).",
+    "Das Neuron entscheidet anhand der gewichteten Summe. Ein negatives Prüfungsgewicht senkt bei Prüfung = 1 die Summe; bei Gewicht 0 beeinflusst die Prüfung die Entscheidung nicht. b legt die Grundeinstellung fest. Beispiel für 8/8 richtige Fälle: Sonne +2, Freund:innen +2, Prüfung −4, b −1 (bei der Regel der Kursseite).",
+    "00: 0 + 0 − 1,5 = −1,5 → 0; 01: 0 + 1 − 1,5 = −0,5 → 0; 10: 1 + 0 − 1,5 = −0,5 → 0; 11: 1 + 1 − 1,5 = 0,5 → 1.",
+    "Mögliche Einstellungen (w₁, w₂, b): nur beide (1, 1, −1,5); mindestens eine (1, 1, −0,5); nicht beide (−1, −1, 1,5). Alle liefern 4/4 richtige Ausgaben. Ja-Punkte: nur beide 11; mindestens eine 01, 10, 11; nicht beide 00, 01, 10. Andere passende Gewichte sind möglich.",
+    "Rechenbeispiel mit Start (0,2; 0,2; −0,5), Lernrate 0,2 und Eingabe (0,1): Summe −0,3 → Ausgabe 0, Ziel 1, Fehler 1. w₁: 0,2 + 0 = 0,2; w₂: 0,2 + 0,2 = 0,4; b: −0,5 + 0,2 = −0,3. Eingabe 0 verändert ihr Gewicht nicht. Bei anderen Startwerten gilt dieselbe Formel; die eigenen Versuchswerte zählen.",
+    "Prüfen: Gewichte und b bleiben gleich. Lernen: Ausgabe mit Ziel vergleichen und bei Fehlern korrigieren. Kleinere Lernrate bedeutet kleinere Korrekturschritte. Beispiel für die Regel «keine der beiden», bei Start (0,2; 0,2; −0,5): 0,05 → 18, 0,2 → 7, 0,5 → 4, 1,0 → 4 Runden (mit letzter Runde ohne Korrektur). Tatsächliche Werte aus dem Versuch übernehmen; grössere Lernrate ist nicht immer besser."
+  ],
+  "04": [
+    "Gewünschte Ausgaben für 00, 01, 10, 11: 0, 1, 1, 0. Ein einzelnes Neuron schafft höchstens drei Fälle. Beispiel: w₁ = w₂ = 1, b = −0,5 ergibt 0, 1, 1, 1.",
+    "00: b < 0; 01: w₂ + b ≥ 0; 10: w₁ + b ≥ 0; 11: w₁ + w₂ + b < 0. Die beiden mittleren Bedingungen ergeben w₁ + w₂ + 2b ≥ 0, also w₁ + w₂ + b ≥ −b > 0. Widerspruch zur letzten Bedingung. Die Ja-Punkte liegen diagonal; eine Gerade reicht nicht.",
+    "Für P = 0 (S,F | mindestens eine | nicht beide | Ausgabe): 00 | 0 | 1 | 0; 01 | 1 | 1 | 1; 10 | 1 | 1 | 1; 11 | 1 | 0 | 0. Bei (1,0,0) sind alle drei Zwischenwerte 1 → 1 + 1 + 1 − 2,5 = 0,5 → Ja. Bei (1,0,1) ist «Keine Prüfung» 0 → −0,5 → Nein.",
+    "Ein verändertes Gewicht ändert den Einfluss der Eingabe; die Grenze kann sich drehen oder verschieben. Bei Änderung von b verschiebt sie sich parallel. Beispiel: b der Entscheidung «mindestens eine» von −0,5 auf −1,5 ändern, dann wird (1,0) fälschlich Nein. Startwerte wiederherstellen.",
+    "Ein verstecktes Neuron genügt nicht für alle vier Fälle. Zwei oder vier können alle vier lösen; das Lernen gelingt nicht bei jedem Startwert. Beispiel (keine Messung): 1 → 3/4, 2 → 4/4, 4 → 4/4. Eigene Trefferzahlen und Startwerte einsetzen.",
+    "Die Zwischenschicht berechnet Teilentscheidungen, die zusammen komplexere Regeln ermöglichen. Beim Bildprojekt liefert das feste Netz 1280 Merkmale pro Foto; nur das kleine Netz dahinter lernt Gewichte und b aus Bildern mit bekannten Klassen."
+  ],
+  "05": [
+    "Das feste Bildnetz liefert 1280 Merkmale. Nur das kleine Netz lernt die eigenen Klassen. Neue unabhängige Exemplare sind für die Beurteilung entscheidend.",
+    "T1/T2: Gewichte lernen. V1: Varianten vergleichen und auswählen. P1/P2: einmaliger unabhängiger Abschlusstest. Kopien desselben Trainingsbilds sind keine unabhängigen Testdaten.",
+    "Beispiel Apfel/Birne: Hilft grössere Vielfalt der Trainingsbilder bei neuen Exemplaren? Vermutung: B könnte besser abschneiden.",
+    "Beispiel: Apfel/Birne. T1: A1/B1; T2: A2/B2; V1: A3/B3; P1: A4/B4; P2: A5/B5. Pro Exemplar acht Fotos, 80 insgesamt. Je Gruppe andere Exemplare, beide Klassen unter vergleichbaren Bedingungen; P2 mit verändertem Hintergrund für beide Klassen.",
+    "Exemplarliste freigeben lassen, 80 Bilder planen, Übertragung testen, Rollen und Tagesziel festhalten, Journal sichern."
+  ],
+  "06": [
+    "Individuell: Datenstand und ein konkretes Tagesziel, z. B. alle Bilder prüfen und A/B auf V1 vergleichen.",
+    "A: acht Fotos aus T1 je Klasse. B: vier aus T1 und vier aus T2 je Klasse. Gleich bleiben Bildzahl, Netz, Epochen, Startwert und V1. Nur die Vielfalt der Exemplare wird gezielt verändert.",
+    "Fiktive Ergebnisse: Start 11: A 11/16, B 14/16; 22: A 12/16, B 13/16; 33: A 13/16, B 12/16. Vorteil nicht in allen Läufen stabil. Alle eigenen Werte angeben.",
+    "Fiktives Beispiel: A 11/16, B 14/16 auf V1. B vor dem Test wählen, weil drei Bilder mehr richtig erkannt werden. Das ist kein allgemeiner Beweis; Licht oder Hintergrund können mitwirken. Bei Gleichstand mit konkreten Beispielen begründen. Beispiel über drei Startwerte: B liegt zweimal vorne und einmal hinten; deshalb vorsichtig urteilen.",
+    "Beispiel: Daten sauber getrennt; Rückfrage: Ist der Hintergrund vergleichbar? Nächster Schritt: Modellwahl vor Test dokumentieren. Eigene Rückmeldung verwenden."
+  ],
+  "07": [
+    "Modellwahl und Begründung vor Test festgehalten; P1/P2 unberührt; keine Optimierung nach Test. Fehlende Belege vor dem Test ergänzen.",
+    "Fiktives Beispiel: 26/32 richtige Vorhersagen = 81,25 %. Apfel → Apfel (richtig), Birne → Apfel (falsch), Birne → Birne (richtig). Nur die tatsächlich beobachteten Bilder und Zahlen verwenden. Keine weitere Optimierung nach Testeinsicht.",
+    "Eine hohe Trefferquote gilt für die geprüften Bilder. Wenige Exemplare, Licht und Hintergrund können das Ergebnis beeinflussen. Nächster Versuch: neue Exemplare unter vergleichbaren Bedingungen untersuchen.",
+    "Foto → Merkmale aus dem festen Netz → kleines trainierbares Netz → Vorhersage. Beim Lernen wird die Vorhersage mit der richtigen Klasse verglichen. Modellwahl mit V1-Werten und konkreten Bildern begründen.",
+    "Alle fünf Reflexionen, eigene Daten, Versuchsausgaben und Protokoll sichern, Wiederherstellung prüfen, fristgerecht abgeben und Fotosammlung bereithalten."
+  ],
+  "08": [
+    "Beispiel: Fremdes Modell Gabel/Löffel, eigene Klassen Apfel/Birne. Das Modell kann nur Gabel oder Löffel ausgeben. Eine Trennung der eigenen Klassen ist keine korrekte Erkennung von Apfel und Birne.",
+    "Fiktiv: Original A 11/16, B 13/16; B gewählt; P1/P2 25/32. Nachlauf mit Startwert 11 ergibt dieselben Werte. Abweichungen mit tatsächlichen Zahlen dokumentieren, keine neue Auswahl.",
+    "Vermutung vor dem Fremdtest: Das Modell kann nur Gabel/Löffel ausgeben; Äpfel und Birnen könnten unterschiedlich oft denselben Ausgaben zugeordnet werden.",
+    "Beispiel: Fremdes Modell Gabel/Löffel, eigene Klassen Apfel/Birne. Das Modell kann nur Gabel oder Löffel ausgeben. Eine Trennung der eigenen Klassen ist keine korrekte Erkennung von Apfel und Birne. Fiktive Ausgaben: Apfel 23/17, Birne 19/21. Bessere Zuordnung: (23+21)/80 = 55 % Trennschärfe, keine Trefferquote für Apfel/Birne. Eigene Zahlen und Bilder übernehmen.",
+    "Beispiel: Fremdes Modell Gabel/Löffel, eigene Klassen Apfel/Birne. Das Modell kann nur Gabel oder Löffel ausgeben. Eine Trennung der eigenen Klassen ist keine korrekte Erkennung von Apfel und Birne. Originaltest: neue Exemplare bekannter Klassen. Fremdtest: richtige Klasse fehlt. Kontrollversuch mit vergleichbarem Hintergrund; Rückmeldung anhand konkreter Beobachtungen."
+  ],
+  "09": [
+    "«Heute gehen wir schwimmen» oder «Heute gehen wir einkaufen» sind plausible Fortsetzungen. Ob jemand tatsächlich schwimmen geht, lässt sich daraus nicht ableiten.",
+    "Beispieltexte (erfunden): zwei Wörter sichtbar: «Am Samstag gehe ich Brot und der Hund …»; vier Wörter: «Am Samstag gehe ich mit Freunden ins Schwimmbad …». Der längere Zusammenhang kann eine passendere Fortsetzung ermöglichen. Eigene Texte beurteilen.",
+    "Nur eine Einstellung je Vergleich verändern. Längere Wortfolge kann zusammenhängender sein, grössere Temperatur kann die Auswahl abwechslungsreicher machen. Fiktiv gelungen: «Die Katze schläft auf dem Sofa.» Problematisch: «Das Kind ist zwölf. Gestern wurde es achtzig.» Eigene Ausgaben und Begründungen verwenden.",
+    "Die Papagei-Tabelle kennt nur bereits beobachtete Wortfolgen. Das Netz kann aus ähnlichen Zahlen für ähnliche Wörter und gelernten Gewichten auch bei neuen Wortfolgen eine Vorhersage machen. Es überprüft keine Fakten.",
+    "1: falsch, vierte Landessprache Rätoromanisch (Bundesverfassung Art. 4). 2: richtig, sieben Bundesratsmitglieder (admin.ch). 3: falsch, Bevölkerungszahl anhand BFS prüfen (Bezugsjahr nennen). 4: nicht belegbar, angegebene Behörde/Quelle nicht nachgewiesen. Eigene Quellen dokumentieren.",
+    "Plausibilität betrifft sprachliche Passung, nicht Wahrheit. Ich prüfe mit einer unabhängigen Quelle und vergleiche die Behauptung mit überprüfbaren Daten."
+  ]
+}

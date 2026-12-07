@@ -50,6 +50,9 @@ def render_fragment(source: str, filename: Path) -> str:
     return re.sub(pattern, lambda m: MARKDOWN.render(m.group(1)), source, flags=re.S)
 
 
+from worksheet_alignment import align_course_section
+
+
 def assemble(pages: Path | None = None, manifest_path: str = "kurse/bok/4-klasse/kursseiten/manifest.json", glossary_path: Path | None = None) -> str:
     pages = PAGES if pages is None else pages
     manifest = json.loads((pages / "manifest.json").read_text(encoding="utf-8"))
@@ -99,6 +102,7 @@ def assemble(pages: Path | None = None, manifest_path: str = "kurse/bok/4-klasse
         lessons = [l for l in course["lessons"] if l["view"] == view]
         if lessons and f"<!-- LESSONS:{view} -->" not in content:
             content = f'<!-- LESSONS:{view} --><!-- /LESSONS:{view} -->' + content
+        content = align_course_section(content, pages.parent, view)
         attrs = f'class="{html.escape(section["class"])}" id="{view}"'
         if section.get("navParent"):
             attrs += f' data-nav="{html.escape(section["navParent"])}"'
