@@ -102,6 +102,24 @@ def main():
             expected_bias=4 if canonical=='schwimmbad_xor_netz.svg' else (
                 2 if canonical=='schwimmbad_lernschritt.svg' else 1)
             assert len(bias_labels)==expected_bias,(diagram,len(bias_labels))
+            if canonical!='schwimmbad_xor_netz.svg':
+                # Single-neuron weights must share the edge's translated/scaled
+                # group. A root-level text with local coordinates is incorrect.
+                panels=svg.findall(f'{ns}g')
+                assert len(panels)==(2 if canonical=='schwimmbad_lernschritt.svg' else 1),diagram
+                for panel in panels:
+                    edges=panel.findall(f'{ns}line')[:3]
+                    weights=panel.findall(f'{ns}text[@class="line-weight"]')
+                    backgrounds=panel.findall(f'{ns}rect[@class="weight-background"]')
+                    assert len(edges)==len(weights)==len(backgrounds)==3,diagram
+                    for edge,label,background in zip(edges,weights,backgrounds):
+                        x1,y1,x2,y2=(float(edge.get(k)) for k in ('x1','y1','x2','y2'))
+                        cx,cy=(x1+x2)/2,(y1+y2)/2
+                        font=float(label.get('font-size'))
+                        assert abs(float(label.get('x'))-cx)<.1,diagram
+                        assert abs(float(label.get('y'))-font*.34-cy)<.1,diagram
+                        assert abs(float(background.get('x'))+float(background.get('width'))/2-cx)<.1,diagram
+                        assert abs(float(background.get('y'))+float(background.get('height'))/2-cy)<.1,diagram
             if canonical=='neuron_entscheider.svg':
                 # The SVG can translate/scale its content. The bias must share
                 # the sum circle's coordinate system, not sit outside its <g>.
