@@ -451,13 +451,30 @@
           "file": "schwimmbad_lernschritt.svg",
           "caption": "Kursbeispiel: Gleiche Eingaben, neue Gewichte und neuer Bias."
         },
-        "explanation": "e = Fehler; y (Ziel) = erwartete Ausgabe; y (Ausgabe) = berechnete Ausgabe; η (Eta) = Lernrate; xᵢ = Eingabe i; wᵢ = zugehöriges Gewicht; b = Bias. Die Indizes alt und neu bezeichnen die Werte vor und nach der Korrektur. Für eine Eingabe 0 bleibt das Gewicht unverändert.",
+        "explanation": "Ist eine Eingabe 0, bleibt ihr Gewicht unverändert. Ist die Ausgabe richtig (e = 0), ändern sich weder Gewichte noch Bias.",
         "mathFormulas": [
           "e = y_{Ziel} − y_{Ausgabe}",
           "w_{i,neu} = w_{i,alt} + η · e · x_{i}",
           "w_{1,neu} = w_{1,alt} + η · e · x_{1}",
           "w_{2,neu} = w_{2,alt} + η · e · x_{2}",
           "b_{neu} = b_{alt} + η · e"
+        ],
+        "mathLabels": [
+          "1. Fehler berechnen",
+          "2. Gewichte korrigieren",
+          "Gewicht 1",
+          "Gewicht 2",
+          "3. Bias korrigieren"
+        ],
+        "mathLegend": [
+          "e | Fehler",
+          "η | Lernrate (Eta)",
+          "y_{Ziel} | erwartete Ausgabe",
+          "y_{Ausgabe} | berechnete Ausgabe",
+          "x_{i} | Eingabe i",
+          "w_{i} | Gewicht zu Eingabe i",
+          "b | Bias",
+          "alt / neu | vor / nach der Korrektur"
         ]
       }
     },

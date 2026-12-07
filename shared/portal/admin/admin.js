@@ -1343,7 +1343,7 @@ function renderWorksheetFields(){
     edit("Vertiefende Erklärung / Beispiel",task.context.explanation,(t,v)=>t.context.explanation=v);
     edit("Auftrag",task.prompt,(t,v)=>t.prompt=v);
     edit("Anzahl Schreiblinien (0–8)",task.lines||0,(t,v)=>t.lines=Math.max(0,Math.min(8,Math.trunc(Number(v)||0))),"number");
-    for(const [key,label] of [["formulas","Formeln"],["mathFormulas","Mathematische Formeln (Index: _{…})"],["flow","Ablaufschritte"]])
+    for(const [key,label] of [["formulas","Formeln"],["mathFormulas","Mathematische Formeln (Index: _{…})"],["mathLabels","Beschriftungen der Formeln (in gleicher Reihenfolge)"],["mathLegend","Symbollegende (Symbol | Bedeutung)"],["flow","Ablaufschritte"]])
       if(task.context[key])edit(label+" (eine Zeile pro Eintrag)",task.context[key].join("\n"),(t,v)=>t.context[key]=v.split("\n").filter(x=>x.trim()));
     if(task.checks)edit("Kontrollliste (eine Zeile pro Eintrag)",task.checks.join("\n"),(t,v)=>t.checks=v.split("\n").filter(x=>x.trim()));
     if(task.context.figure)edit("Bildlegende",task.context.figure.caption,(t,v)=>t.context.figure.caption=v);
