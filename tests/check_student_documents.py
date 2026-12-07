@@ -80,6 +80,18 @@ def check(course: str) -> int:
             assert not TEACHER_ONLY.search(source), d["file"]
             tasks = worksheets[lesson["id"]]
             assert len(tasks) == source.count('class="exercise"'), d["file"]
+            assert len(tasks) == source.count('class="context"'), d["file"]
+            assert all(t.get("context", {}).get("text") for t in tasks), d["file"]
+            from urllib.parse import unquote
+            embedded = re.findall(r'src="data:image/svg\+xml;charset=utf-8,([^"]+)"', source)
+            figures = [t["context"]["figure"] for t in tasks if "figure" in t["context"]]
+            assert len(embedded) == len(figures), d["file"]
+            for encoded, figure in zip(embedded, figures):
+                original = (base / "assets/grafiken" / figure["file"]).read_text(encoding="utf-8").strip()
+                assert unquote(encoded) == original, (d["file"], figure["file"])
+            if lesson["id"] == "03":
+                assert "Neues Gewicht = altes Gewicht + Lernrate × Fehler × Eingabe" in source
+                assert "Neuer Bias = alter Bias + Lernrate × Fehler" in source
             assert sum(t.get("lines", 0) for t in tasks) == source.count('class="line"'), d["file"]
             assert sum("table" in t for t in tasks) == source.count("<table>"), d["file"]
         return len(docs)
