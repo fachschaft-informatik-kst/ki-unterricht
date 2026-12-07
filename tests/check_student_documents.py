@@ -91,9 +91,9 @@ def check(course: str) -> int:
             assert all(t.get("context", {}).get("text") for t in tasks), d["file"]
             # This worksheet intentionally uses the same terms as its course chapter.
             neuron_xor = lesson["id"] == "04" and tasks[0]["title"] == "Ein Neuron entscheidet"
-            terms = r"Labels?|NAND|NOR|AND|Opacity|Scale|Damage|WMD|MobileNet|Tokens?|Memory|Deep Learning"
+            terms = r"Labels?|NOR|Opacity|Scale|Damage|WMD|MobileNet|Tokens?|Memory|Deep Learning"
             if not neuron_xor:
-                terms += r"|Bias|XOR|OR|Notebook"
+                terms += r"|Bias|XOR|OR|NAND|AND|Notebook"
             assert not re.search(r"\b(?:" + terms + r")\b", json.dumps(tasks, ensure_ascii=False)), d["file"]
             if neuron_xor:
                 assert source == (base / "assets/arbeitsblatt-neuron-xor.html").read_text(encoding="utf-8")
