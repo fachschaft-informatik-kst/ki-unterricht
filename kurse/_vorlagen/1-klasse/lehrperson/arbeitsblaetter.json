@@ -59,12 +59,12 @@
       },
       "context": {
         "title": "KI-Begriffe",
-        "text": "KI ist der Oberbegriff. Maschinelles Lernen (ML) ist ein Teil davon; Deep Learning nutzt mehrschichtige neuronale Netze. Generative KI erzeugt neue Inhalte."
+        "text": "KI ist der Oberbegriff. Maschinelles Lernen ist ein Teil davon; Lernen mit tiefen neuronalen Netzen nutzt mehrschichtige neuronale Netze. Generative KI erzeugt neue Inhalte."
       }
     },
     {
       "title": "Drei Lernarten erkunden",
-      "prompt": "Untersuchen Sie Smiley-Spiel, K-Means und NIM. Halten Sie pro Anwendung eine eigene Beobachtung fest: Was steht dem System zum Lernen zur Verfügung?",
+      "prompt": "Untersuchen Sie das Gesichterspiel, den Gruppierungsversuch und das Nim-Spiel. Halten Sie pro Anwendung eine eigene Beobachtung fest: Was steht dem System zum Lernen zur Verfügung?",
       "table": {
         "head": [
           "Anwendung",
@@ -73,17 +73,17 @@
         ],
         "rows": [
           [
-            "Smiley-Spiel",
+            "Gesichterspiel",
             "",
             ""
           ],
           [
-            "K-Means",
+            "Gruppierungsversuch",
             "",
             ""
           ],
           [
-            "NIM",
+            "Nim-Spiel",
             "",
             ""
           ]
@@ -91,7 +91,7 @@
       },
       "context": {
         "title": "Drei Lernarten",
-        "text": "Überwachtes Lernen nutzt Beispiele mit Labels. Unüberwachtes Lernen sucht Muster oder Gruppen ohne vorgegebene Zielklassen. Verstärkendes Lernen nutzt Rückmeldungen auf Handlungen."
+        "text": "Überwachtes Lernen nutzt Beispiele mit Klassenangaben. Unüberwachtes Lernen sucht Muster oder Gruppen ohne vorgegebene Zielklassen. Verstärkendes Lernen nutzt Rückmeldungen auf Handlungen."
       }
     },
     {
@@ -107,13 +107,13 @@
   "03": [
     {
       "title": "Zwei Sensoren",
-      "prompt": "Ein Signal soll bei AND nur angehen, wenn beide Sensoren aktiv sind. Bei OR genügt mindestens einer. Ergänzen Sie die Tabelle.",
+      "prompt": "Ein Signal soll bei UND nur angehen, wenn beide Sensoren aktiv sind. Bei ODER genügt mindestens einer. Ergänzen Sie die Tabelle.",
       "table": {
         "head": [
           "Sensor 1",
           "Sensor 2",
-          "AND",
-          "OR"
+          "UND",
+          "ODER"
         ],
         "rows": [
           [
@@ -144,25 +144,25 @@
       },
       "context": {
         "title": "Signale und Entscheidungen",
-        "text": "Ein Sensor meldet 0 (nicht aktiv) oder 1 (aktiv). AND verlangt beide Signale, OR mindestens eines."
+        "text": "Ein Sensor meldet 0 (nicht aktiv) oder 1 (aktiv). UND verlangt beide Signale, ODER mindestens eines."
       }
     },
     {
       "title": "Das Schwimmbad-Neuron",
-      "prompt": "Experiment 1 im Neuron-Labor: Verändern Sie mit der Klasse die Gewichte für Sonne, Freund:innen und Prüfung morgen. Was bewirkt ein negatives Gewicht? Was verändert der Bias?",
+      "prompt": "Experiment 1 im Neuron-Labor: Verändern Sie mit der Klasse die Gewichte für Sonne, Freund:innen und Prüfung morgen. Was bewirkt ein negatives Gewicht? Was verändert der Grundwert?",
       "lines": 3,
       "context": {
         "title": "So entscheidet ein Neuron",
-        "text": "Eingaben x werden mit Gewichten w multipliziert. Positive Gewichte erhöhen, negative verringern bei aktiver Eingabe die Summe. Der Bias b wird immer addiert.",
+        "text": "Eingaben x werden mit Gewichten w multipliziert. Positive Gewichte erhöhen, negative verringern bei aktiver Eingabe die Summe. Der Grundwert b wird unabhängig von den Eingaben immer addiert.",
         "figure": {
           "file": "neuron_entscheider.svg",
-          "caption": "Schwimmbad-Neuron: Eingaben, Gewichte, Bias und Ausgabe wie auf der Kursseite."
+          "caption": "Schwimmbad-Neuron: Eingaben, Gewichte, Grundwert und Ausgabe wie auf der Kursseite."
         }
       }
     },
     {
       "title": "Rechnen von Hand",
-      "prompt": "Für AND gelten w₁ = 1, w₂ = 1 und b = −1.5. Berechnen Sie die Summe und die Ausgabe für alle vier Eingaben. Ab Summe 0 ist die Ausgabe 1.",
+      "prompt": "Für UND gelten w₁ = 1, w₂ = 1 und b = −1,5. Berechnen Sie die Summe und die Ausgabe für alle vier Eingaben. Ab Summe 0 ist die Ausgabe 1.",
       "table": {
         "head": [
           "x₁",
@@ -199,7 +199,7 @@
       },
       "context": {
         "title": "Rechenregel",
-        "text": "Multiplizieren Sie jede Eingabe mit ihrem Gewicht, addieren Sie die Produkte und den Bias.",
+        "text": "Multiplizieren Sie jede Eingabe mit ihrem Gewicht, addieren Sie die Produkte und den Grundwert.",
         "formulas": [
           "Summe = x₁ · w₁ + x₂ · w₂ + b",
           "Summe ≥ 0 → Ausgabe 1 · Summe < 0 → Ausgabe 0"
@@ -207,7 +207,7 @@
       }
     },
     {
-      "title": "AND und OR einstellen",
+      "title": "UND und ODER einstellen",
       "prompt": "Experiment 2: Finden Sie je eine passende Einstellung und prüfen Sie alle vier Fälle. Beobachten Sie die Trennlinie: Welche Punkte liegen auf der Ja-Seite?",
       "lines": 2,
       "table": {
@@ -215,17 +215,17 @@
           "Regel",
           "Gewicht w₁",
           "Gewicht w₂",
-          "Bias"
+          "Grundwert"
         ],
         "rows": [
           [
-            "AND",
+            "UND",
             "",
             "",
             ""
           ],
           [
-            "OR",
+            "ODER",
             "",
             "",
             ""
@@ -234,12 +234,12 @@
       },
       "context": {
         "title": "Entscheidungsgrenze",
-        "text": "Die Linie trennt Ja- und Nein-Fälle. Wird ein Gewicht verändert, kann sich die Linie drehen oder verschieben. Wird nur der Bias verändert, verschiebt sich die Linie parallel."
+        "text": "Die Linie trennt Ja- und Nein-Fälle. Wird ein Gewicht verändert, kann sich die Linie drehen oder verschieben. Wird nur der Grundwert verändert, verschiebt sich die Linie parallel."
       }
     },
     {
       "title": "Ein Neuron lernt",
-      "prompt": "Experiment 3: Wählen Sie OR. Notieren Sie Eingaben, Ziel, Ausgabe und Lernrate beim ersten falschen Beispiel. Berechnen Sie den Fehler und die neuen Werte mit der Lernregel. Vergleichen Sie mit dem Notebook: Welcher Wert bleibt gleich und warum?",
+      "prompt": "Experiment 3: Wählen Sie die ODER-Regel. Notieren Sie Eingaben, Ziel, Ausgabe und Lernrate beim ersten falschen Beispiel. Berechnen Sie den Fehler und die neuen Werte mit der Lernregel. Vergleichen Sie mit dem interaktiven Versuchsblatt: Welcher Wert bleibt gleich und warum?",
       "lines": 4,
       "table": {
         "head": [
@@ -262,7 +262,7 @@
             ""
           ],
           [
-            "Bias",
+            "Grundwert",
             "",
             "",
             ""
@@ -270,16 +270,16 @@
         ]
       },
       "context": {
-        "title": "Lernregel: Gewichte und Bias korrigieren",
-        "text": "Beim überwachten Lernen ist das richtige Ziel bekannt. Ist die Ausgabe zu klein, wird der Fehler positiv; ist sie zu gross, negativ. Nur aktive Eingaben (1) ändern ihr Gewicht. Der Bias wird bei jedem Fehler korrigiert. Bei Fehler 0 bleibt alles gleich. Beispiel aus der Grafik: Ziel 1, Ausgabe 0, Lernrate 1. Das Sonnengewicht steigt um 1, der Bias ebenfalls. Die Gewichte zu Eingabe 0 bleiben gleich.",
+        "title": "Lernregel: Gewichte und Grundwert korrigieren",
+        "text": "Beim überwachten Lernen ist das richtige Ziel bekannt. Ist die Ausgabe zu klein, wird der Fehler positiv; ist sie zu gross, negativ. Nur aktive Eingaben (1) ändern ihr Gewicht. Der Grundwert wird bei jedem Fehler korrigiert. Bei Fehler 0 bleibt alles gleich. Beispiel aus der Grafik: Ziel 1, Ausgabe 0, Lernrate 1. Das Sonnengewicht steigt um 1, der Grundwert ebenfalls. Die Gewichte zu Eingabe 0 bleiben gleich.",
         "formulas": [
           "Fehler = Ziel − Ausgabe",
           "Neues Gewicht = altes Gewicht + Lernrate × Fehler × Eingabe",
-          "Neuer Bias = alter Bias + Lernrate × Fehler"
+          "Neuer Grundwert = alter Grundwert + Lernrate × Fehler"
         ],
         "figure": {
           "file": "schwimmbad_lernschritt.svg",
-          "caption": "Kursbeispiel: Gleiche Eingaben, neue Gewichte und neuer Bias."
+          "caption": "Kursbeispiel: Gleiche Eingaben, neue Gewichte und neuer Grundwert."
         }
       }
     },
@@ -289,7 +289,7 @@
       "lines": 3,
       "context": {
         "title": "Prüfen oder lernen?",
-        "text": "Beim Prüfen wird nur die Ausgabe berechnet. Beim Lernen werden bei einem Fehler Gewichte und Bias angepasst. Die Lernrate bestimmt die Grösse des Korrekturschritts. Wählen Sie im Lernratenversuch NOR und beobachten Sie die Anzahl Runden."
+        "text": "Beim Prüfen wird nur die Ausgabe berechnet. Beim Lernen werden bei einem Fehler Gewichte und Grundwert angepasst. Die Lernrate bestimmt die Grösse des Korrekturschritts. Wählen Sie im Lernratenversuch die Regel NICHT-ODER und beobachten Sie die Anzahl Runden."
       },
       "table": {
         "head": [
@@ -320,13 +320,13 @@
   "04": [
     {
       "title": "Schwimmbad-Rätsel",
-      "prompt": "Es gibt morgen keine Prüfung. Sie gehen schwimmen, wenn entweder die Sonne scheint oder Freund:innen mitkommen, aber nicht beides. Ergänzen Sie die gewünschte XOR-Ausgabe und testen Sie ein einzelnes Neuron.",
+      "prompt": "Es gibt morgen keine Prüfung. Sie gehen schwimmen, wenn entweder die Sonne scheint oder Freund:innen mitkommen, aber nicht beides. Ergänzen Sie die gewünschte Ausgabe für genau eine Bedingung und testen Sie ein einzelnes Neuron.",
       "lines": 1,
       "table": {
         "head": [
           "Sonne",
           "Freund:innen",
-          "XOR-Ziel",
+          "Ziel: genau eines",
           "Ausgabe im Versuch"
         ],
         "rows": [
@@ -357,33 +357,33 @@
         ]
       },
       "context": {
-        "title": "XOR – genau eine Bedingung",
-        "text": "OR bedeutet mindestens eine Bedingung, XOR genau eine. Im Schwimmbad-Rätsel sollen weder beide noch keine der zwei Bedingungen genügen."
+        "title": "Genau eine Bedingung",
+        "text": "ODER bedeutet mindestens eine Bedingung, das ausschliessliche ODER genau eine. Im Schwimmbad-Rätsel sollen weder beide noch keine der zwei Bedingungen genügen."
       }
     },
     {
       "title": "Warum reicht ein Neuron nicht?",
-      "prompt": "Betrachten Sie die Punkte im Notebook. Welche Fälle lassen sich mit einer einzigen geraden Linie nicht vollständig trennen? Begründen Sie mit der Grafik.",
+      "prompt": "Betrachten Sie die Punkte im interaktiven Versuchsblatt. Welche Fälle lassen sich mit einer einzigen geraden Linie nicht vollständig trennen? Begründen Sie mit der Grafik.",
       "lines": 3,
       "context": {
         "title": "Die Grenze eines einzelnen Neurons",
         "text": "Ein einzelnes Neuron kann Ja- und Nein-Punkte nur durch eine gerade Linie trennen. Prüfen Sie alle vier Punkte.",
         "figure": {
           "file": "xor_gerade.svg",
-          "caption": "Vier XOR-Punkte im Koordinatensystem."
+          "caption": "Vier ausschliessliches ODER-Punkte im Koordinatensystem."
         }
       }
     },
     {
       "title": "Mehrere Neuronen kombinieren",
-      "prompt": "Experiment 1 im Notebook «Neuronale Netze»: Verfolgen Sie OR, NAND und die Ausgabe von AND für alle vier S/F-Fälle bei P = 0. Vergleichen Sie danach für S = 1 und F = 0 die Ausgabe bei P = 0 und P = 1.",
+      "prompt": "Experiment 1 im interaktiven Versuchsblatt «Neuronale Netze»: Verfolgen Sie ODER, NICHT-UND und die Ausgabe von UND für alle vier S/F-Fälle bei P = 0. Vergleichen Sie danach für S = 1 und F = 0 die Ausgabe bei P = 0 und P = 1.",
       "lines": 2,
       "table": {
         "head": [
           "S",
           "F",
-          "OR",
-          "NAND",
+          "ODER",
+          "NICHT-UND",
           "Ausgabe"
         ],
         "rows": [
@@ -419,27 +419,27 @@
       },
       "context": {
         "title": "Zwischenschicht und Ausgabe",
-        "text": "OR meldet 1, wenn mindestens eine Bedingung gilt. NAND meldet 1, solange nicht beide gelten. Ein weiteres Neuron kombiniert die Zwischenwerte mit AND. «Keine Prüfung» wird aus P berechnet.",
+        "text": "ODER meldet 1, wenn mindestens eine Bedingung gilt. NICHT-UND meldet 1, solange nicht beide gelten. Ein weiteres Neuron kombiniert die Zwischenwerte mit UND. «Keine Prüfung» wird aus P berechnet.",
         "figure": {
           "file": "schwimmbad_xor_netz.svg",
-          "caption": "Kursgrafik: OR, NAND und «Keine Prüfung» speisen das Ausgabeneuron."
+          "caption": "Kursgrafik: ODER, NICHT-UND und «Keine Prüfung» speisen das Ausgabeneuron."
         }
       }
     },
     {
       "title": "Gewichte verändern",
-      "prompt": "Experiment 2: Ändern Sie nur ein Gewicht oder den Bias bei OR oder NAND. Was geschieht mit der Entscheidungsgrenze und den vier Ergebnissen? Stellen Sie die Startwerte wieder her.",
+      "prompt": "Experiment 2: Ändern Sie nur ein Gewicht oder den Grundwert bei ODER oder NICHT-UND. Was geschieht mit der Entscheidungsgrenze und den vier Ergebnissen? Stellen Sie die Startwerte wieder her.",
       "lines": 3,
       "context": {
         "title": "Verbindungen haben Gewichte",
-        "text": "Jedes Neuron berechnet seine eigene gewichtete Summe plus Bias. Ändern Sie nur einen Parameter, damit Sie Ursache und Wirkung unterscheiden können.",
+        "text": "Jedes Neuron berechnet seine eigene gewichtete Summe plus Grundwert. Ändern Sie nur einen Parameter, damit Sie Ursache und Wirkung unterscheiden können.",
         "formulas": [
-          "Summe = Eingaben × zugehörige Gewichte, aufsummiert + Bias"
+          "Summe = Eingaben × zugehörige Gewichte, aufsummiert + Grundwert"
         ]
       }
     },
     {
-      "title": "Ein Netz lernt XOR",
+      "title": "Ein Netz lernt das ausschliessliche ODER",
       "prompt": "Experiment 3: Vergleichen Sie die Trefferzahlen für 1, 2 und 4 versteckte Neuronen bei gleichem Startwert. Welche Beobachtung stützt Ihre Erklärung?",
       "lines": 2,
       "table": {
@@ -468,16 +468,16 @@
       },
       "context": {
         "title": "Lernen mit mehreren Neuronen",
-        "text": "Auch ein Netz lernt aus Beispielen mit bekannten Labels. Zwischenschichten können Muster darstellen, die ein einzelnes Neuron nicht erfasst. Vergleichen Sie bei gleichen Einstellungen nur die Zahl versteckter Neuronen."
+        "text": "Auch ein Netz lernt aus Beispielen mit bekannten Klassenangaben. Zwischenschichten können Muster darstellen, die ein einzelnes Neuron nicht erfasst. Vergleichen Sie bei gleichen Einstellungen nur die Zahl versteckter Neuronen."
       }
     },
     {
-      "title": "Transfer zum Bildprojekt",
+      "title": "Übertragung auf das Bildprojekt",
       "prompt": "Was kann eine Zwischenschicht leisten? Welcher Teil des Bildmodells lernt später aus den eigenen beschrifteten Bildern und welcher bleibt fest?",
       "lines": 3,
       "context": {
         "title": "Was lernt unser Bildmodell?",
-        "text": "MobileNet wurde bereits trainiert und wandelt jedes Bild in Merkmale um. Es bleibt unverändert. Nur das kleine Netz lernt mit den Labels, welche Merkmale zu den eigenen Klassen passen.",
+        "text": "Das vortrainierte Bildnetz wandelt jedes Bild in Merkmale um. Es bleibt unverändert. Nur das kleine Netz lernt mit den Klassenangaben, welche Merkmale zu den eigenen Klassen passen.",
         "figure": {
           "file": "mobilenet_bruecke.svg",
           "caption": "Kursgrafik: fester Merkmalsextraktor und trainierbarer Klassifikator."
@@ -488,16 +488,16 @@
   "b05": [
     {
       "title": "Ziffern und Buchstaben",
-      "prompt": "Untersuchen Sie die Ziffernerkennung und die Anpassung an Buchstaben auf der Kursseite. Was ist eine Eingabe, was ein Label und was die Ausgabe? Was wird beim Anpassen neu gelernt?",
+      "prompt": "Untersuchen Sie die Ziffernerkennung und die Anpassung an Buchstaben auf der Kursseite. Was ist eine Eingabe, was eine Klassenangabe und was die Ausgabe? Was wird beim Anpassen neu gelernt?",
       "lines": 3,
       "context": {
         "title": "Bilder als Eingaben",
-        "text": "Ein digitales Bild besteht aus Pixelwerten. Beim überwachten Lernen ist zu jedem Trainingsbild das Label bekannt. Das Netz gibt Werte für mögliche Klassen aus; der höchste Wert entscheidet die Vorhersage."
+        "text": "Ein digitales Bild besteht aus Pixelwerten. Beim überwachten Lernen ist zu jedem Trainingsbild die Klassenangabe bekannt. Das Netz gibt Werte für mögliche Klassen aus; der höchste Wert entscheidet die Vorhersage."
       }
     },
     {
       "title": "Daten fair aufteilen",
-      "prompt": "Führen Sie den Daten-Notebook-Versuch durch. Warum sind Kopien eines Trainingsbilds kein guter Abschlusstest? Wofür dienen Training, Validierung und Test?",
+      "prompt": "Führen Sie den interaktiven Datenversuch durch. Warum sind Kopien eines Trainingsbilds kein guter Abschlusstest? Wofür dienen Training, Validierung und Test?",
       "lines": 3,
       "table": {
         "head": [
@@ -535,7 +535,7 @@
       "lines": 3,
       "context": {
         "title": "Was lernt unser Bildmodell?",
-        "text": "MobileNet wurde bereits trainiert und wandelt jedes Bild in Merkmale um. Es bleibt unverändert. Nur das kleine Netz lernt mit den Labels, welche Merkmale zu den eigenen Klassen passen.",
+        "text": "Das vortrainierte Bildnetz wandelt jedes Bild in Merkmale um. Es bleibt unverändert. Nur das kleine Netz lernt mit den Klassenangaben, welche Merkmale zu den eigenen Klassen passen.",
         "figure": {
           "file": "mobilenet_bruecke.svg",
           "caption": "Kursgrafik: fester Merkmalsextraktor und trainierbarer Klassifikator."
@@ -640,7 +640,7 @@
       },
       "context": {
         "title": "Überwachtes Training",
-        "text": "Nur das kleine Netz verändert seine Gewichte. Es vergleicht Vorhersagen mit Labels. Eine Epoche ist ein Durchlauf durch die Trainingsdaten."
+        "text": "Nur das kleine Netz verändert seine Gewichte. Es vergleicht Vorhersagen mit Klassenangaben. Eine Epoche ist ein Durchlauf durch die Trainingsdaten."
       }
     },
     {
@@ -694,7 +694,7 @@
       "lines": 3,
       "checks": [
         "Reflexionen vollständig",
-        "Notebook mit Ausgaben, Daten und Protokoll gesichert",
+        "Versuchsblatt mit Ausgaben, Daten und Protokoll gesichert",
         "ZIP über den vorgesehenen Kanal eingereicht"
       ],
       "context": {
@@ -836,7 +836,7 @@
       },
       "context": {
         "title": "Kontext und Wortvorhersage",
-        "text": "Ein Sprachmodell schätzt, welches nächste Wort bzw. Token zum bisherigen Kontext passt. Längerer Kontext kann helfen, garantiert aber weder einen sinnvollen noch einen wahren Text."
+        "text": "Ein Sprachmodell schätzt, welches nächste Wort oder Wortteil zum bisherigen Kontext passt. Längerer Kontext kann helfen, garantiert aber weder einen sinnvollen noch einen wahren Text."
       }
     },
     {
@@ -870,7 +870,7 @@
       "lines": 3,
       "context": {
         "title": "Wortfolgetabelle und neuronales Sprachmodell",
-        "text": "Der stochastische Papagei nutzt Häufigkeiten beobachteter Wortfolgen. Ein neuronales Sprachmodell berechnet Vorhersagen aus gelernten Gewichten in vielen Schichten; es arbeitet typischerweise mit Tokens.",
+        "text": "Der stochastische Papagei nutzt Häufigkeiten beobachteter Wortfolgen. Ein neuronales Sprachmodell berechnet Vorhersagen aus gelernten Gewichten in vielen Schichten; es arbeitet typischerweise mit Wortteilen.",
         "figure": {
           "file": "papagei_vs_netz.svg",
           "caption": "Kursgrafik: zwei Wege zur nächsten Wortvorhersage."

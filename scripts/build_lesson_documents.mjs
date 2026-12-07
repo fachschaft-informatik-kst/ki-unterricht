@@ -14,6 +14,18 @@ function renderTable(table){
   return '<table><thead><tr>'+table.head.map(x=>'<th scope="col">'+esc(x)+'</th>').join("")+
     '</tr></thead><tbody>'+table.rows.map(row=>'<tr>'+row.map(x=>'<td'+(x===""?' class="blank"':'')+'>'+esc(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
 }
+// Only translate wording in the worksheet copy; course artwork and layout remain unchanged.
+function germanGraphic(svg){
+  const words=text=>text.replace(/\bBias-Werte\b/g,"Grundwerte").replace(/\bBias\b/g,"Grundwert")
+    .replace(/\bLabels\b/g,"Klassenangaben").replace(/\bLabel\b/g,"Klassenangabe")
+    .replace(/\bMobileNet\b/g,"Merkmalsnetz")
+    .replace(/\bXOR\b/g,"genau eines").replace(/\bNAND\b/g,"NICHT-UND")
+    .replace(/\bAND\b/g,"UND").replace(/\bOR\b/g,"ODER")
+    .replace(/\bOpacity\b/g,"Intransparenz").replace(/\bScale\b/g,"Reichweite")
+    .replace(/\bDamage\b/g,"Schaden").replace(/\bWMD\b/g,"Alle drei")
+    .replace(/\bJob\b/g,"Arbeit");
+  return svg.replace(/(<(?:text|title|desc)\b[^>]*>)([\s\S]*?)(<\/(?:text|title|desc)>)/g,(_,start,text,end)=>start+words(text)+end);
+}
 function renderContext(context,readGraphic){
   if(!context||!context.title||!context.text)throw Error("Fachlicher Kontext fehlt");
   const formulas=context.formulas?.length?'<div class="formulas">'+context.formulas.map(x=>'<div>'+esc(x)+'</div>').join("")+'</div>':"";
@@ -22,7 +34,7 @@ function renderContext(context,readGraphic){
   if(context.figure){
     const {file,caption}=context.figure;
     if(!/^[a-z0-9_]+\.svg$/.test(file)||!caption)throw Error("Ungültige Kursgrafik: "+file);
-    const svg=readGraphic(file).trim();
+    const svg=germanGraphic(readGraphic(file).trim());
     if(!svg.startsWith("<svg")||/<(?:script|foreignObject)\b/i.test(svg))throw Error("Ungültige SVG-Grafik: "+file);
     figure='<figure><img src="data:image/svg+xml;charset=utf-8,'+esc(encodeURIComponent(svg))+'" alt="'+esc(caption)+'"><figcaption>'+esc(caption)+'</figcaption></figure>';
   }
@@ -66,7 +78,7 @@ function build(course){
   for(const file of fs.readdirSync(target))if(/^(DL\d+_.*\.(docx|html)|.*\.zip)$/.test(file))fs.unlinkSync(path.join(target,file));
   for(const {file,html} of generated)fs.writeFileSync(path.join(target,file),html,"utf8");
   fs.writeFileSync(path.join(target,"dokumente.json"),JSON.stringify({version:2,course,generator:"scripts/build_lesson_documents.mjs",format:"html",zip:null,documents},null,2)+"\n");
-  fs.writeFileSync(path.join(target,"README.md"),"# Arbeitsblätter für Lernende\n\nEin druckfertiges A4-Arbeitsblatt je Doppellektion, als Begleitung zur geöffneten Kursseite. Fachliche Aufgaben, Kurztheorie, Formeln, Kursgrafiken, Arbeitstabellen und Schreibflächen stehen in lehrperson/arbeitsblaetter.json (nach stabiler Lektions-ID). Titel und Reihenfolge stammen aus der aktuellen Planung. Die originalen SVG-Grafiken aus assets/grafiken werden als eigenständige Bilder eingebettet; die Arbeitsblätter lassen sich ohne Netzwerk drucken. Bei fachlichen Änderungen bitte auch die Aufgabenquelle abgleichen.\n\n**Generierte HTML-Dateien nicht von Hand bearbeiten.** Neu erzeugen mit `node scripts/build_lesson_documents.mjs --course "+course+"` oder `make dokumente DOKUMENTE_KURS="+course+"`.\nIRN behält seine Word-Dateien.\n");
+  fs.writeFileSync(path.join(target,"README.md"),"# Arbeitsblätter für Lernende\n\nEin druckfertiges A4-Arbeitsblatt je Doppellektion, als Begleitung zur geöffneten Kursseite. Fachliche Aufgaben, Kurztheorie, Formeln, Kursgrafiken, Arbeitstabellen und Schreibflächen stehen in lehrperson/arbeitsblaetter.json (nach stabiler Lektions-ID). Titel und Reihenfolge stammen aus der aktuellen Planung. Die SVG-Grafiken aus assets/grafiken werden mit deutschen Beschriftungen als eigenständige Bilder eingebettet; die Arbeitsblätter lassen sich ohne Netzwerk drucken. Bei fachlichen Änderungen bitte auch die Aufgabenquelle abgleichen.\n\n**Generierte HTML-Dateien nicht von Hand bearbeiten.** Neu erzeugen mit `node scripts/build_lesson_documents.mjs --course "+course+"` oder `make dokumente DOKUMENTE_KURS="+course+"`.\nIRN behält seine Word-Dateien.\n");
   console.log(course+": "+documents.length+" A4-Arbeitsblätter");
 }
 const arg=process.argv.includes("--course")?process.argv[process.argv.indexOf("--course")+1]:"alle";
