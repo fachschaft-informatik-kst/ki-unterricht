@@ -96,7 +96,7 @@ def check(course: str) -> int:
                 assert not re.search(r"\b(?:Bias|Labels?|XOR|NAND|AND|OR|Opacity|Scale|Damage|WMD|MobileNet)\b", labels), figure["file"]
             if lesson["id"] == "03":
                 assert "Neues Gewicht = altes Gewicht + Lernrate × Fehler × Eingabe" in source
-                assert "Neuer Grundwert = alter Grundwert + Lernrate × Fehler" in source
+                assert "b neu = b alt + Lernrate × Fehler" in source
             assert sum(t.get("lines", 0) for t in tasks) == source.count('class="line"'), d["file"]
             assert sum("table" in t for t in tasks) == source.count("<table>"), d["file"]
         return len(docs)

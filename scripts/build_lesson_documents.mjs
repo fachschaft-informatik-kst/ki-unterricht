@@ -16,12 +16,12 @@ function renderTable(table){
 }
 // Only translate wording in the worksheet copy; course artwork and layout remain unchanged.
 function germanGraphic(svg){
-  const words=text=>text.replace(/\bBias-Werte\b/g,"Grundwerte").replace(/\bBias\b/g,"Grundwert")
-    .replace(/\bLabels\b/g,"Klassenangaben").replace(/\bLabel\b/g,"Klassenangabe")
+  const words=text=>text.replace(/\bBias-Werte\b/g,"Werte für b").replace(/\bBias\b/g,"b")
+    .replace(/\bLabels\b/g,"Klassen").replace(/\bLabel\b/g,"Klasse")
     .replace(/\bMobileNet\b/g,"Merkmalsnetz")
     .replace(/\bXOR\b/g,"genau eines").replace(/\bNAND\b/g,"NICHT-UND")
     .replace(/\bAND\b/g,"UND").replace(/\bOR\b/g,"ODER")
-    .replace(/\bOpacity\b/g,"Intransparenz").replace(/\bScale\b/g,"Reichweite")
+    .replace(/\bOpacity\b/g,"Undurchsichtig").replace(/\bScale\b/g,"Reichweite")
     .replace(/\bDamage\b/g,"Schaden").replace(/\bWMD\b/g,"Alle drei")
     .replace(/\bJob\b/g,"Arbeit");
   return svg.replace(/(<(?:text|title|desc)\b[^>]*>)([\s\S]*?)(<\/(?:text|title|desc)>)/g,(_,start,text,end)=>start+words(text)+end);
