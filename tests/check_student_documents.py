@@ -92,11 +92,12 @@ def check(course: str) -> int:
             assert all(t.get("context", {}).get("explanation") for t in tasks), d["file"]
             assert source.count('class="explanation"') == len(tasks), d["file"]
             assert "KI entdecken" not in source, d["file"]
-            # This worksheet intentionally uses the same terms as its course chapter.
+            # Logical operators AND, OR, NAND and XOR are valid technical terms in every worksheet.
+            # The XOR worksheet also preserves the rest of its course terminology.
             neuron_xor = lesson["id"] == "04"
             terms = r"Labels?|NOR|Opacity|Scale|Damage|WMD|MobileNet|Tokens?|Memory|Deep Learning"
             if not neuron_xor:
-                terms += r"|Bias|XOR|OR|NAND|AND|Notebook"
+                terms += r"|Bias|Notebook"
             assert not re.search(r"\b(?:" + terms + r")\b", json.dumps(tasks, ensure_ascii=False)), d["file"]
             if neuron_xor:
                 assert source == (base / "assets/arbeitsblatt-neuron-xor.html").read_text(encoding="utf-8")
@@ -114,7 +115,7 @@ def check(course: str) -> int:
                 if neuron_xor:
                     assert unquote(encoded) == original, figure["file"]
                 else:
-                    assert not re.search(r"\b(?:Bias|Labels?|XOR|NAND|AND|OR|Opacity|Scale|Damage|WMD|MobileNet)\b", labels), figure["file"]
+                    assert not re.search(r"\b(?:Bias|Labels?|Opacity|Scale|Damage|WMD|MobileNet)\b", labels), figure["file"]
             if lesson["id"] == "03":
                 assert "Neues Gewicht = altes Gewicht + Lernrate × Fehler × Eingabe" in source
                 assert "b neu = b alt + Lernrate × Fehler" in source
