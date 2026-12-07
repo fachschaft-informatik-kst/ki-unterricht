@@ -421,7 +421,7 @@
     },
     {
       "title": "Drei Schwimmbad-Regeln einstellen",
-      "prompt": "Experiment 2: Setzen Sie die Prüfung auf 0. Stellen Sie nacheinander AND, OR und NAND ein. Finden Sie jeweils eine andere Einstellung als in Aufgabe 3, die alle vier Fälle richtig entscheidet. Notieren Sie Gewichte und Bias b und beschreiben Sie, welche Punkte auf der Ja-Seite liegen.",
+      "prompt": "Experiment 2 im Neuron-Labor: Wählen Sie nacheinander AND, OR und NAND. Finden Sie für jede Regel eine andere Einstellung als in Aufgabe 3, sodass alle vier Eingabekombinationen richtig entschieden werden. Notieren Sie die Gewichte, den Bias und die Anzahl richtiger Entscheidungen (von vier). Beobachten Sie: Wie verändert sich die Entscheidungsgrenze, wenn Sie ein Gewicht oder den Bias verändern?",
       "lines": 3,
       "table": {
         "head": [
@@ -429,7 +429,7 @@
           "Gewicht w₁",
           "Gewicht w₂",
           "Bias (b)",
-          "Richtig / 4"
+          "Richtige Entscheidungen (von 4)"
         ],
         "rows": [
           [
@@ -463,7 +463,7 @@
     },
     {
       "title": "Ein Neuron lernt",
-      "prompt": "Experiment 3: Wählen Sie «OR». Notieren Sie beim ersten Fehler Eingaben, Ziel, Ausgabe, Lernrate und alte Werte. Berechnen Sie den Fehler und danach jedes neue Gewicht sowie b. Vergleichen Sie mit dem Versuch. Welche Werte bleiben gleich, und warum?",
+      "prompt": "Experiment 3: Wählen Sie «OR». Notieren Sie beim ersten Fehler die Eingaben x₁ und x₂, die erwartete und berechnete Ausgabe, die Lernrate η und die alten Werte. Berechnen Sie mit den Lernformeln den Fehler e, die neuen Gewichte und den neuen Bias. Vergleichen Sie mit dem Versuch. Welche Werte bleiben gleich, und warum?",
       "lines": 4,
       "table": {
         "head": [
@@ -496,16 +496,18 @@
       "context": {
         "title": "Lernregel: Gewichte und Bias korrigieren",
         "text": "Beim Lernen kennt das Neuron das Ziel. Bei einem Fehler werden die Gewichte aktiver Eingaben und der Bias b korrigiert. Bei einer richtigen Ausgabe bleibt alles gleich. Für b gilt Eingang 1. Beispiel aus der Kursgrafik: Ziel 1, Ausgabe 0, Lernrate 1. Das Sonnengewicht steigt von 0 auf 1 und b von −1,5 auf −0,5. Die anderen Gewichte bleiben gleich.",
-        "formulas": [
-          "Fehler = Ziel − Ausgabe",
-          "Neues Gewicht = altes Gewicht + Lernrate × Fehler × Eingabe",
-          "b neu = b alt + Lernrate × Fehler"
-        ],
         "figure": {
           "file": "schwimmbad_lernschritt.svg",
           "caption": "Kursbeispiel: Gleiche Eingaben, neue Gewichte und neuer Bias."
         },
-        "explanation": "Rechnen Sie in dieser Reihenfolge: Ziel minus Ausgabe ergibt den Fehler; multiplizieren Sie ihn mit Lernrate und Eingabe; addieren Sie den Korrekturwert zum alten Gewicht. Für b ist die Eingabe immer 1. Eine Eingabe 0 bewirkt keine Änderung ihres Gewichts."
+        "explanation": "e = Fehler; y (Ziel) = erwartete Ausgabe; y (Ausgabe) = berechnete Ausgabe; η (Eta) = Lernrate; xᵢ = Eingabe i; wᵢ = zugehöriges Gewicht; b = Bias. Die Indizes alt und neu bezeichnen die Werte vor und nach der Korrektur. Für eine Eingabe 0 bleibt das Gewicht unverändert.",
+        "mathFormulas": [
+          "e = y_{Ziel} − y_{Ausgabe}",
+          "w_{i,neu} = w_{i,alt} + η · e · x_{i}",
+          "w_{1,neu} = w_{1,alt} + η · e · x_{1}",
+          "w_{2,neu} = w_{2,alt} + η · e · x_{2}",
+          "b_{neu} = b_{alt} + η · e"
+        ]
       }
     },
     {

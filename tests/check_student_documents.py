@@ -116,9 +116,10 @@ def check(course: str) -> int:
                     assert unquote(encoded) == original, figure["file"]
                 else:
                     assert not re.search(r"\b(?:Labels?|Opacity|Scale|Damage|WMD|MobileNet)\b", labels), figure["file"]
-            if lesson["id"] == "03":
-                assert "Neues Gewicht = altes Gewicht + Lernrate × Fehler × Eingabe" in source
-                assert "b neu = b alt + Lernrate × Fehler" in source
+            for task in tasks:
+                for formula in task.get("context", {}).get("mathFormulas", []):
+                    rendered = re.sub(r"_\{([^{}]+)\}", r"<sub>\1</sub>", escape(formula, quote=False))
+                    assert rendered in source and rendered in solution, d["file"]
             assert sum(t.get("lines", 0) for t in tasks) == source.count('class="line"'), d["file"]
             assert sum(int("table" in t) + len(t.get("subtasks", [])) for t in tasks) == source.count("<table>"), d["file"]
         return len(docs)

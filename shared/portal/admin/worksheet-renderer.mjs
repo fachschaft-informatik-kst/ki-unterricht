@@ -20,6 +20,11 @@ function germanGraphic(svg){
     .replace(/\bJob\b/g,"Arbeit");
   return svg.replace(/(<(?:text|title|desc)\b[^>]*>)([\s\S]*?)(<\/(?:text|title|desc)>)/g,(_,start,text,end)=>start+words(text)+end);
 }
+function renderMathFormulas(formulas){
+  if(!formulas?.length)return "";
+  const math=value=>esc(value).replace(/_\{([^{}]+)\}/g,"<sub>$1</sub>");
+  return '<div class="formulas" style="font-family:Cambria Math,Georgia,serif;font-size:12pt;font-weight:normal;line-height:1.7">'+formulas.map(x=>'<div>'+math(x)+'</div>').join("")+'</div>';
+}
 function renderContext(context,readGraphic){
   if(!context||!context.title||!context.text)throw Error("Fachlicher Kontext fehlt");
   const formulas=context.formulas?.length?'<div class="formulas">'+context.formulas.map(x=>'<div>'+esc(x)+'</div>').join("")+'</div>':"";
@@ -33,7 +38,7 @@ function renderContext(context,readGraphic){
     figure='<figure><img src="data:image/svg+xml;charset=utf-8,'+esc(encodeURIComponent(svg))+'" alt="'+esc(caption)+'"><figcaption>'+esc(caption)+'</figcaption></figure>';
   }
   return '<aside class="context"><h3>'+esc(context.title)+'</h3><p>'+esc(context.text)+'</p>'+
-    (context.explanation?'<p class="explanation">'+esc(context.explanation)+'</p>':"")+formulas+flow+figure+'</aside>';
+    (context.explanation?'<p class="explanation">'+esc(context.explanation)+'</p>':"")+formulas+renderMathFormulas(context.mathFormulas)+flow+figure+'</aside>';
 }
 function renderSubtasks(subtasks){
   return (subtasks??[]).map(part=>'<div style="break-inside:avoid;page-break-inside:avoid;margin-top:3mm"><h3 style="font-size:11pt;margin:0">'+esc(part.title)+'</h3>'+renderTable(part.table)+'</div>').join("");
@@ -93,7 +98,7 @@ function solutionHtml(lesson,number,grade,tasks,solutions){
   const accent=grade===1?":root{--accent:#3653a3;--soft:#edf1fb}":"";
   return '<!doctype html>\n<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+esc(title)+'</title><style>'+CSS+accent+'</style></head><body><main>'+
     '<header><div class="meta"><span>Informatik · Künstliche Intelligenz · '+grade+'. Klasse</span><span>Musterlösung '+String(number).padStart(2,"0")+'</span></div><h1>'+esc(lesson.title)+'</h1><p class="hint">Musterlösungen zum Arbeitsblatt. Bei offenen Aufgaben sind andere begründete Antworten möglich. Zahlenbeispiele sind keine gemessenen Ergebnisse; eigene Versuchswerte verwenden.</p></header>'+
-    tasks.map((task,i)=>'<section class="exercise"><h2><span class="number">'+(i+1)+'.</span> '+esc(task.title)+'</h2><p>'+esc(task.prompt)+'</p><aside class="context"><h3>Mögliche Lösung</h3><p>'+esc(solutions[i])+'</p></aside></section>').join("\n")+'</main></body></html>\n';
+    tasks.map((task,i)=>'<section class="exercise"><h2><span class="number">'+(i+1)+'.</span> '+esc(task.title)+'</h2><p>'+esc(task.prompt)+'</p><aside class="context"><h3>Mögliche Lösung</h3>'+renderMathFormulas(task.context.mathFormulas)+'<p>'+esc(solutions[i])+'</p></aside></section>').join("\n")+'</main></body></html>\n';
 }
 
 export {documentHtml,solutionHtml};
@@ -108,7 +113,7 @@ export function validateWorksheetSource(data,solutions=false){
     for(const t of tasks){
       const c=t?.context;
       if(!str(t?.title)||!str(t?.prompt)||!c||!str(c.title)||!str(c.text)||!str(c.explanation)||!Number.isInteger(t.lines??0)||(t.lines??0)<0||(t.lines??0)>8)throw Error("Ungültiger Auftrag: "+id);
-      for(const key of ["formulas","flow"])if(c[key]!==undefined&&!strings(c[key]))throw Error("Ungültige Erklärung: "+id);
+      for(const key of ["formulas","mathFormulas","flow"])if(c[key]!==undefined&&!strings(c[key]))throw Error("Ungültige Erklärung: "+id);
       if(t.checks!==undefined&&!strings(t.checks))throw Error("Ungültige Kontrollliste: "+id);
       if(c.figure&&(!/^[a-z0-9_]+\.svg$/.test(c.figure.file)||!str(c.figure.caption)))throw Error("Ungültige Kursgrafik: "+id);
       const validTable=table=>table&&strings(table.head)&&table.head.length&&Array.isArray(table.rows)&&table.rows.length&&table.rows.every(row=>strings(row,true)&&row.length===table.head.length)&&tableWidthsValid(table);
