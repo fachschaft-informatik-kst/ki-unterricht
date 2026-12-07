@@ -108,7 +108,7 @@
     "video": "Musterstruktur, falls der Film das belegt: Chance = schnellere Prüfung; Risiko = verzerrte Daten; Beispiel = konkret beobachteter Filmfall.",
     "video_beispiel": "Hier ausschliesslich einen tatsächlich im betrachteten Quarks-Film gezeigten Punkt notieren, z. B. einen im Film belegten Fall unfairer Modellentscheidung.",
     "video_zeit": "Zeitmarke aus dem Film (mm:ss)",
-    "xor_warum": "Geometrisch: Die beiden 1-Punkte (0,1) und (1,0) liegen diagonal gegenüber der beiden 0-Punkte (0,0) und (1,1); keine einzelne Gerade trennt sie. Rechnerisch: Die Bedingungen b < 0, w₂ + b ≥ 0, w₁ + b ≥ 0 und w₁ + w₂ + b < 0 widersprechen sich. Die Lernrate verändert nur die Schritte, nicht die Modellgrenze.",
+    "xor_warum": "Die beiden Ja-Punkte (0,1) und (1,0) liegen diagonal gegenüber, ebenso die Nein-Punkte (0,0) und (1,1). Keine einzelne Gerade trennt sie. Mehr Lernrunden oder eine andere Lernrate ändern die mögliche Form der Entscheidungsgrenze nicht.",
     "xornetz_beob": "Beispielsweise genügten 2 versteckte Neuronen bei einem Startwert; bei einem anderen scheiterte das Training. Ergebnisse nur als Beobachtung eines konkreten Laufs deuten."
   },
   "_hinweis": "Musterlösungen für Lehrpersonen. Beispielwerte und Texte aus Versuchen sind illustrativ, keine tatsächlichen Messungen. Die Datei enthält Textfelder; Import ersetzt den bisherigen Antwortstand. Nur in einem separaten Browserprofil verwenden."

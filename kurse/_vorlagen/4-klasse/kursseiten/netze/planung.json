@@ -4,87 +4,87 @@
       "id": "04",
       "view": "netze",
       "title": "Warum mehrere Neuronen?",
-      "rueckblick": "In Doppellektion 3 haben Sie Gewichte, Bias und das Lernen am Schwimmbad-Neuron untersucht. Jetzt testen wir mit Sonne und Freund:innen (für das XOR-Teilproblem zunächst Prüfung = 0) eine neue Regel: XOR.",
+      "rueckblick": "In Doppellektion 3 haben Sie Gewichte, Bias und das Lernen am Schwimmbad-Neuron untersucht. Jetzt wiederholen wir OR und untersuchen, weshalb die neue Regel XOR nicht mit einer einzelnen Trennlinie lösbar ist (Prüfung zunächst 0).",
       "rueckblick_figur": {
         "src": "grafiken/neuron_entscheider.svg",
         "alt": "Schwimmbad-Neuron: Sonne, Freund:innen und Prüfung werden gewichtet und führen zu einer Ja/Nein-Entscheidung.",
         "caption": "Rückblick: Wie entscheidet das Schwimmbad-Neuron? Was bewirken Gewichte und Bias?"
       },
-      "goal": "Die vier Schwimmbadfälle der XOR-Regel untersuchen, die Grenze eines einzelnen Neurons begründen und die Lösung mit einer Zwischenschicht erklären. Die vollständige Schwimmbadregel ergänzt in der Zwischenschicht die Entscheidung «Keine Prüfung» (Gewicht −1, Bias +0,5). Der Ausgang kombiniert alle drei Zwischenresultate (Bias −2,5).",
+      "goal": "Die OR-Entscheidungsgrenze aus Gewichten und Bias herleiten, die vier XOR-Fälle grafisch und rechnerisch untersuchen und die Lösung mit einer Zwischenschicht erklären.",
       "question": "Leitfrage: Warum braucht die neue Schwimmbadregel XOR mehrere Neuronen?",
       "motivation": "AND und OR kann ein einzelnes Neuron umsetzen. XOR – genau eine Bedingung trifft zu – braucht eine Zwischenschicht.",
-      "product": "Vier untersuchte XOR-Fälle, eine nachvollziehbare Erklärung der Zwischenschicht und eine gesicherte Netzwerk-Rechnung. Die Klasse kann den Unterschied P = 0 versus P = 1 vorrechnen.",
-      "zeit": "XOR-Grenze mit Tafelskizze und Klassen-Rätsel im Notebook «XOR: Ein Neuron» am Beamer, Einführung der Zwischenschicht und Notebook «Neuronale Netze» (Signalweg und vier Fälle) mit Papieraufgabe. Das Lernen mit 1, 2 und 4 versteckten Neuronen zeigt die Lehrperson als Demo. Das Notebook «Neuronale Netze» wird beim Ankommen gestartet. Datenaufteilung ist ausschliesslich SOL-Inhalt von DL5. Als Abschluss dient eine fünfminütige unbenotete Sicherung mit zwei Fragen; offene Punkte vor SOL-Beginn anhand des Lernlabors klären. Beim Hidden Layer wird ein kurzes Gegenbeispiel S = 1, F = 0 mit Prüfung P = 0 und P = 1 gerechnet; dafür entfällt kein Pflichtschritt.",
+      "product": "Ausgefülltes Arbeitsblatt «Vom Neuron zur Trennlinie», eine begründete XOR-Grenze und eine nachvollziehbare Netzwerk-Rechnung.",
+      "zeit": "Arbeitsblatt als roter Faden für Ankommen, Vorwissen und XOR-Analyse. Das Notebook «Neuronale Netze» beim Ankommen starten; XOR-Rätsel am Beamer. Anschliessend wie vorgesehen Netzwerk-Notebook, Papieraufgabe zum Signalweg und Trainingsdemo. Insgesamt 90 Minuten.",
       "phases": [
         {
           "phase": "Ankommen",
-          "titel": "Neue Herausforderung: XOR entdecken",
-          "minutes": 5,
+          "titel": "Vom Neuron zur Trennlinie",
+          "minutes": 4,
           "schritte": [
             {
               "art": "Auftrag",
               "wer": "Tandem",
-              "min": 5,
-              "text": "Schwimmbad-Rätsel (Prüfung = 0): Schwimmen, wenn entweder Sonne scheint oder Freund:innen mitkommen, aber nicht beides. Notieren Sie die Ausgaben für S/F = 00, 01, 10 und 11 (XOR) und vermuten Sie, ob ein einzelnes Neuron alle vier Fälle korrekt löst. Öffnen Sie das Notebook «Neuronale Netze», damit Python im Hintergrund startet. Im vollständigen Netz wird Prüfung morgen als eigene Zwischenentscheidung «Keine Prüfung» ergänzt."
+              "min": 4,
+              "text": "Arbeitsblatt Aufgabe 1: das bekannte Schwimmbad-Neuron mit P = 0 wiederholen und eine Ausgabe berechnen. Notebook «Neuronale Netze» öffnen."
             },
             {
               "art": "Ergebnis",
               "wer": "Ergebnis",
-              "text": "Vier erstmals erarbeitete XOR-Zielwerte und eine Hypothese."
+              "text": "Gewichte, Bias und Aktivierung sind wieder präsent."
             }
           ]
         },
         {
           "phase": "Vorwissen aktivieren",
-          "titel": "Einzelnes Neuron in Erinnerung rufen",
-          "minutes": 3,
+          "titel": "OR und Entscheidungsgrenze",
+          "minutes": 7,
           "schritte": [
             {
               "art": "Auftrag",
-              "wer": "Klasse",
-              "min": 3,
-              "text": "Die Lehrperson ruft eine AND-Zeile mit Gewichten 1/1 und Bias −1.5 auf, die Klasse rechnet mit. Erklären Sie, warum die Gewichte und der Bias für alle Eingabefälle gleich bleiben müssen, und rufen Sie in Erinnerung, woher das Neuron beim Lernen das Ziel kannte (überwachtes Lernen)."
+              "wer": "Tandem",
+              "min": 7,
+              "text": "Arbeitsblatt Aufgaben 2–3: OR-Tabelle ergänzen, die grüne Gerade als Grenze der Ausgabe erklären und die Achsenschnittpunkte aus F = −S + 0,5 berechnen."
             },
             {
               "art": "Ergebnis",
               "wer": "Ergebnis",
-              "text": "Eine geprüfte Neuronenrechnung als Ausgangspunkt für XOR."
+              "text": "Die lineare Trennung bei OR ist verstanden."
             }
           ]
         },
         {
           "phase": "Informieren",
           "titel": "XOR-Grenze und Zwischenschicht",
-          "minutes": 22,
+          "minutes": 19,
           "schritte": [
             {
               "art": "Auftrag",
-              "wer": "Klasse",
-              "min": 5,
-              "text": "XOR-Rätsel am Beamer im Notebook «XOR: Ein Neuron»: Die Klasse sagt zuerst vorher, wie viele der vier Fälle ein Neuron schaffen kann, schlägt dann Gewichte und Bias vor, und die Lehrperson prüft alle vier Fälle. Gemeinsam feststellen: Ein Neuron schafft höchstens 3 von 4."
+              "wer": "Tandem",
+              "min": 4,
+              "text": "Arbeitsblatt Aufgabe 4 und Beginn Aufgabe 5: XOR-Ziele ergänzen und zwei Trennversuche ins Gitter einzeichnen."
             },
             {
-              "art": "Input",
-              "wer": "Lehrperson",
-              "min": 5,
-              "text": "Zeichnet die vier XOR-Punkte an die Tafel; die Klasse versucht, eine Gerade einzuzeichnen, und begründet, warum keine einzelne Gerade die beiden Zielklassen trennt. Die algebraischen Bedingungen nur nennen und nicht vorführen: Das Tandem schreibt sie im Anschluss selbst auf."
+              "art": "Auftrag",
+              "wer": "Klasse",
+              "min": 4,
+              "text": "Notebook «XOR mit einem Neuron» am Beamer: Vorschläge für Gewichte und Bias prüfen; besten festen Parametersatz und Trefferzahl in Aufgabe 5 notieren."
             },
             {
               "art": "Auftrag",
               "wer": "Tandem",
-              "min": 5,
-              "text": "Schreiben Sie für jede der vier XOR-Zeilen die Bedingung an w₁, w₂ und b auf (Ausgabe 1 heisst Summe ≥ 0, Ausgabe 0 heisst Summe < 0) und markieren Sie, welche Bedingungen sich widersprechen. Vergleichen Sie danach mit der Tabelle im Kurskapitel."
+              "min": 4,
+              "text": "Arbeitsblatt Aufgabe 6: vier Bedingungen ergänzen, mittlere addieren und den Widerspruch erklären; mit dem Kurskapitel vergleichen."
             },
             {
               "art": "Input",
               "wer": "Lehrperson",
               "min": 7,
-              "text": "Zeigen Sie die Zwischenschicht mit OR, NAND und «Keine Prüfung» sowie den Ausgang, der alle drei Zwischenwerte kombiniert."
+              "text": "Zeigen Sie die Zwischenschicht mit OR, NAND und «Keine Prüfung» sowie das Ausgabeneuron. Zwei Grenzen lösen das XOR-Teilproblem bei P = 0."
             },
             {
               "art": "Ergebnis",
               "wer": "Ergebnis",
-              "text": "Die Grenze eines Neurons und eine begründete Netzlösung."
+              "text": "Die Grenze eines Neurons ist begründet; mehrere Neuronen sind motiviert."
             }
           ]
         },

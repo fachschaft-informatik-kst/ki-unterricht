@@ -357,85 +357,43 @@
   ],
   "04": [
     {
-      "title": "Schwimmbad-Rätsel",
-      "prompt": "Ergänzen Sie die gewünschte Ausgabe und testen Sie ein einzelnes Neuron. Notieren Sie die höchste erreichte Trefferzahl.",
-      "lines": 2,
-      "table": {
-        "head": [
-          "Sonne",
-          "Freund:innen",
-          "Gewünschte Ausgabe",
-          "Ausgabe im Versuch"
-        ],
-        "rows": [
-          [
-            "0",
-            "0",
-            "",
-            ""
-          ],
-          [
-            "0",
-            "1",
-            "",
-            ""
-          ],
-          [
-            "1",
-            "0",
-            "",
-            ""
-          ],
-          [
-            "1",
-            "1",
-            "",
-            ""
-          ]
-        ]
-      },
+      "title": "Ein Neuron entscheidet",
+      "prompt": "Berechnen Sie die Summe und Ausgabe für S = 0, F = 1.",
+      "lines": 1,
       "context": {
-        "title": "Genau eine Bedingung",
-        "text": "Bei der neuen Schwimmbad-Regel genügt Sonne allein oder Freund:innen allein. Beide zugleich oder keine der beiden Bedingungen führen zu Nein. Morgen steht keine Prüfung an (P = 0)."
-      }
-    },
-    {
-      "title": "Warum reicht ein Neuron nicht?",
-      "prompt": "Betrachten Sie die Punkte im interaktiven Versuchsblatt. Welche Fälle lassen sich mit einer einzigen geraden Linie nicht vollständig trennen? Begründen Sie mit der Grafik.",
-      "lines": 3,
-      "context": {
-        "title": "Die Grenze eines einzelnen Neurons",
-        "text": "Ein einzelnes Neuron kann Ja- und Nein-Punkte nur durch eine gerade Linie trennen. Prüfen Sie alle vier Punkte.",
+        "title": "Schwimmbad-Neuron",
+        "text": "Gehen wir schwimmen? Sonne (S) und Freund:innen (F) sind unsere Eingaben. Für alle Aufgaben gilt: Morgen ist keine Prüfung (P = 0).",
         "figure": {
-          "file": "xor_gerade.svg",
-          "caption": "Die vier Schwimmbad-Fälle als Punkte."
-        }
+          "file": "or_neuron.svg",
+          "caption": "Eingaben, Gewichte, Bias und Aktivierung."
+        },
+        "formulas": [
+          "Gewichtete Summe: z = w₁ · S + w₂ · F + b",
+          "Ausgabe: 1, wenn z ≥ 0; sonst 0. Beim Lernen ändern sich Gewichte und Bias."
+        ]
       }
     },
     {
-      "title": "Mehrere Neuronen kombinieren",
-      "prompt": "Experiment 1: Tragen Sie die Zwischenwerte und die Ausgabe für alle vier S/F-Fälle bei P = 0 ein. Vergleichen Sie danach für S = 1 und F = 0 die Ausgabe bei P = 0 und P = 1.",
-      "lines": 2,
+      "title": "OR – mindestens eine Bedingung",
+      "prompt": "Wofür steht die grüne Gerade?",
+      "lines": 1,
       "table": {
         "head": [
           "S",
           "F",
-          "Mindestens eine",
-          "Nicht beide",
+          "Summe z",
           "Ausgabe"
         ],
         "rows": [
           [
             "0",
             "0",
-            "",
-            "",
-            ""
+            "−0,5",
+            "0"
           ],
           [
             "0",
             "1",
-            "",
             "",
             ""
           ],
@@ -443,83 +401,100 @@
             "1",
             "0",
             "",
-            "",
             ""
           ],
           [
             "1",
             "1",
-            "",
             "",
             ""
           ]
         ]
       },
       "context": {
-        "title": "Zwischenschicht und Ausgabe",
-        "text": "Die erste Zwischenentscheidung prüft, ob mindestens eine Bedingung erfüllt ist. Die zweite prüft, ob nicht beide zugleich erfüllt sind. Die dritte prüft, ob keine Prüfung ansteht. Nur drei Einsen ergeben Ja.",
+        "title": "OR",
+        "text": "Wir gehen schwimmen, wenn die Sonne scheint oder Freund:innen mitkommen (auch wenn beides zutrifft). Ergänzen Sie die Tabelle und vergleichen Sie mit der Grafik.",
         "figure": {
-          "file": "schwimmbad_xor_netz.svg",
-          "caption": "Drei Zwischenentscheidungen und das Ausgabeneuron."
+          "file": "or_trennlinie.svg",
+          "caption": "Ja (1): blau; Nein (0): rot mit Kreuz."
         }
       }
     },
     {
-      "title": "Gewichte verändern",
-      "prompt": "Experiment 2: Ändern Sie nur ein Gewicht oder b bei einer der beiden Zwischenentscheidungen zu Sonne und Freund:innen. Was geschieht mit der Entscheidungsgrenze und den vier Ergebnissen? Stellen Sie die Startwerte wieder her.",
-      "lines": 3,
+      "title": "Was macht die Trennlinie?",
+      "prompt": "Zeichnen Sie eine zweite Gerade ein, die OR ebenfalls richtig trennt. Was passiert, wenn die Gerade über einen Datenpunkt hinweg verschoben wird?",
+      "lines": 2,
       "context": {
-        "title": "Verbindungen haben Gewichte",
-        "text": "Jedes Neuron berechnet seine eigene gewichtete Summe plus Grundeinstellung. Ändern Sie nur einen Parameter, damit Sie Ursache und Wirkung unterscheiden können.",
-        "formulas": [
-          "Summe = Eingaben × zugehörige Gewichte, aufsummiert + Grundeinstellung"
-        ]
+        "title": "Entscheidungsgrenze",
+        "text": "Auf einer Seite liegen die Ja-Punkte, auf der anderen der Nein-Punkt. Die Gewichte bestimmen die Richtung der Geraden mit; der Bias kann sie verschieben."
       }
     },
     {
-      "title": "Ein Netz lernt die neue Schwimmbad-Regel",
-      "prompt": "Experiment 3: Vergleichen Sie die Trefferzahlen für 1, 2 und 4 versteckte Neuronen bei gleichem Startwert. Welche Beobachtung stützt Ihre Erklärung? Prüfen Sie auch, ob das Ergebnis bei einem anderen Startwert gleich bleibt.",
-      "lines": 2,
+      "title": "Genau eine Bedingung",
+      "prompt": "Welche Tabellenzeile ändert sich?",
+      "lines": 1,
       "table": {
         "head": [
-          "Versteckte Neuronen",
-          "Startwert",
-          "Richtig (von 4)"
+          "S",
+          "F",
+          "OR",
+          "XOR"
         ],
         "rows": [
           [
+            "0",
+            "0",
+            "0",
+            ""
+          ],
+          [
+            "0",
             "1",
-            "",
+            "1",
             ""
           ],
           [
-            "2",
-            "",
+            "1",
+            "0",
+            "1",
             ""
           ],
           [
-            "4",
-            "",
+            "1",
+            "1",
+            "1",
             ""
           ]
         ]
       },
       "context": {
-        "title": "Lernen mit mehreren Neuronen",
-        "text": "Auch ein Netz lernt aus Beispielen mit bekannten richtigen Klassen. Zwischenschichten können Muster darstellen, die ein einzelnes Neuron nicht erfasst. Vergleichen Sie bei gleichen Einstellungen nur die Zahl versteckter Neuronen."
+        "title": "XOR",
+        "text": "Neue Regel: Schwimmen nur, wenn genau eine Bedingung zutrifft – Sonne oder Freund:innen. Treffen beide oder keine zu, bleiben wir zu Hause. Ergänzen Sie die Zielwerte und prüfen Sie die Punktgrafik.",
+        "figure": {
+          "file": "xor_gitter.svg",
+          "caption": "Zeichnen Sie Ihre Trennversuche in dieses Gitter."
+        }
       }
     },
     {
-      "title": "Übertragung auf das Bildprojekt",
-      "prompt": "Was kann eine Zwischenschicht leisten? Welcher Teil des Bildmodells lernt später aus den eigenen beschrifteten Bildern und welcher bleibt fest?",
+      "title": "Kann ein einzelnes Neuron XOR lernen?",
+      "prompt": "Warum gelingt (oder misslingt) die vollständige Trennung?",
+      "lines": 2,
+      "context": {
+        "title": "Trennversuch",
+        "text": "Versuchen Sie im Koordinatensystem oben, alle Ja-Punkte mit einer einzigen Gerade von den Nein-Punkten zu trennen. Zeichnen Sie zwei verschiedene Versuche ein. Testen Sie danach gemeinsam im Notebook «XOR mit einem Neuron» verschiedene Gewichte und Bias. Ein Parametersatz muss für alle vier Fälle gelten. Notieren Sie die beste Einstellung.",
+        "formulas": [
+          "w₁ = ________     w₂ = ________     b = ________     Richtig: ____ von 4"
+        ]
+      }
+    },
+    {
+      "title": "Warum mehrere Neuronen?",
+      "prompt": "Vermutung: Wie könnten zwei Trennlinien helfen?",
       "lines": 3,
       "context": {
-        "title": "Was lernt unser Bildmodell?",
-        "text": "Das feste Bildnetz liefert 1280 Merkmale je Foto und bleibt unverändert. Nur das kleine Netz dahinter lernt mit den richtigen Klassen, welche Merkmale zu den eigenen Klassen passen.",
-        "figure": {
-          "file": "mobilenet_bruecke.svg",
-          "caption": "Kursgrafik: festes Merkmalsnetz und kleines Netz, das lernt."
-        }
+        "title": "Vergleich",
+        "text": "Vergleichen Sie OR und XOR. Was ist bei der Anordnung der Ja- und Nein-Punkte anders? Warum helfen auch mehr Lernrunden mit einem einzelnen Neuron nicht?"
       }
     }
   ],

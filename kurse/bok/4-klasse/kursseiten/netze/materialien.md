@@ -1,53 +1,30 @@
 ## Doppellektion 04
 
-**Bereitlegen:** Papier oder [XOR-Gitter](materialien/downloads/koordinatengitter_xor_einfach.svg); Beamer für das XOR-Rätsel; die Lernenden arbeiten im Notebook [Neuronale Netze](materialien/downloads/mehrschichtige_netze.ipynb), das [XOR: Ein Neuron](materialien/downloads/xor_einzelne_neuronen.ipynb) zeigt die Lehrperson am Beamer.
+**Bereitlegen:** [Arbeitsblatt «Vom Neuron zur Trennlinie»](arbeitsblatt-neuron-xor.html) (auch im Materialkoffer unter Arbeitsmaterialien); Beamer für [XOR mit einem Neuron](materialien/downloads/xor_einzelne_neuronen.ipynb); Notebook [Neuronale Netze](materialien/downloads/mehrschichtige_netze.ipynb).
 
-### Ankommen · 5 Min. · Genau eine Taste
+### Ankommen · 4 Min. · Vom Neuron zur Trennlinie
 
-**Tandem · 5 Min.**
+**Tandem · 4 Min.** Arbeitsblatt Aufgabe 1: Gewichte, Bias und Aktivierung am Schwimmbad-Neuron wiederholen. Eine Ausgabe berechnen. Das Notebook «Neuronale Netze» öffnen.
 
-Das Signal geht an, wenn **genau eine** von zwei Tasten aktiv ist. Ergänzen Sie die Zielwerte für 00, 01, 10 und 11. Vermuten Sie, ob das Neuron aus DL3 diese XOR-Regel darstellen kann. Öffnen Sie zudem das Notebook «Neuronale Netze», damit Python im Hintergrund startet.
+### Vorwissen aktivieren · 7 Min. · OR und Entscheidungsgrenze
 
-![Leeres Koordinatengitter mit XOR-Eingaben](materialien/downloads/koordinatengitter_xor_einfach.svg "Ankommen | Tandem")
+**Tandem · 7 Min.** Arbeitsblatt Aufgaben 2–3: OR-Tabelle ausfüllen und mit der grünen Gerade vergleichen. Die Grenzgleichung aus z = 0 herleiten und beide Achsenschnittpunkte berechnen.
 
-### Vorwissen aktivieren · 3 Min. · Ein Parametersatz für alle Fälle
+### Informieren · 19 Min. · XOR-Grenze und Zwischenschicht
 
-**Klasse · 3 Min.**
+**Tandem · 4 Min.** Aufgaben 4–5: XOR-Ziele ergänzen und zwei eigene Trennversuche einzeichnen.
 
-Rechnen Sie gemeinsam für AND die Eingabe (1,1) mit w₁ = w₂ = 1 und b = −1.5. Warum dürfen Sie Gewichte und Bias nicht nach jeder Eingabe passend neu wählen?
+**Klasse · 4 Min.** XOR-Rätsel am Beamer. Gewichte und Bias vorschlagen, für alle vier Fälle testen und besten Parametersatz sowie Trefferzahl auf dem Blatt notieren.
 
-**Merksatzanfang:** «Eine gelernte Entscheidungsfunktion muss …».
-
-### Informieren · 22 Min. · Warum ein Neuron nicht reicht
-
-**Klasse → Lehrperson → Tandem → Lehrperson · 5 / 5 / 5 / 7 Min.**
-
-**Klasse · XOR-Rätsel am Beamer (zuerst vermuten):** Im Notebook «XOR: Ein Neuron» sagt die Klasse zuerst vorher, wie viele der vier Fälle ein Neuron schaffen kann. Dann schlägt sie Gewichte und Bias vor, die Lehrperson prüft alle vier Fälle. Gemeinsam feststellen: höchstens 3 von 4.
-
-**Tafelskizze (Lehrperson · 5 Min.):** Die vier XOR-Punkte mit der Klasse einzeichnen. Die Klasse versucht, eine Gerade einzuzeichnen, und begründet, warum keine einzelne Gerade die beiden Klassen trennt. Die algebraischen Bedingungen nur nennen und nicht vorführen: Das Tandem schreibt sie im Anschluss selbst auf.
-
-**Tandem · 5 Min. · Bedingungstabelle selbst ausfüllen:** Schreiben Sie für jede der vier Zeilen die Bedingung an w₁, w₂ und b auf (Ausgabe 1 heisst Summe ≥ 0, Ausgabe 0 heisst Summe < 0) und markieren Sie, welche Bedingungen sich widersprechen. Vergleichen Sie danach mit der Tafelkarte und dem Kurskapitel.
-
-#### Tafelkarte · Vier Bedingungen für XOR (Lösung zum Vergleichen)
-
-Bei Ausgabe 1 ab Summe 0 müssten gleichzeitig gelten:
-
-| Eingabe | Ziel | Bedingung |
-|---|---:|---|
-| (0,0) | 0 | b < 0 |
-| (0,1) | 1 | w₂ + b ≥ 0 |
-| (1,0) | 1 | w₁ + b ≥ 0 |
-| (1,1) | 0 | w₁ + w₂ + b < 0 |
-
-Aus den mittleren Zeilen folgt w₁ + w₂ + b ≥ −b > 0. Das widerspricht der letzten Zeile. Eine Gerade trennt die diagonal gegenüberliegenden Klassen nicht. Das [einzelne XOR-Neuron](index.html#netze-1) kann mit einem festen Parametersatz höchstens drei der vier Fälle richtig entscheiden.
+**Tandem · 4 Min.** Aufgabe 6: Vier Bedingungen für XOR selbst aufschreiben, mittlere Zeilen addieren und den Widerspruch begründen. Danach mit der Rechnung auf der Kursseite vergleichen. Maximal drei von vier Fällen sind richtig. Ein Parametersatz muss für alle vier Fälle gelten.
 
 #### Tafelkarte · OR und NAND als neue Merkmale (Lehrperson · 7 Min.)
 
 | Neuron | Gewichte | Bias | Bedeutung |
 |---|---|---:|---|
-| h₁ | 1 / 1 | −0.5 | OR der Eingaben |
-| h₂ | −1 / −1 | 1.5 | NAND der Eingaben |
-| Ausgang | 1 / 1 | −1.5 | AND von h₁ und h₂ |
+| h₁ | 1 / 1 | −0,5 | OR der Eingaben |
+| h₂ | −1 / −1 | 1,5 | NAND der Eingaben |
+| Ausgang | 1 / 1 | −1,5 | AND von h₁ und h₂ (bei P = 0) |
 
 ![OR- und NAND-Entscheidungsgrenzen bei XOR](materialien/downloads/koordinatengitter_or_nand_xor.svg "Informieren | Lehrperson")
 
