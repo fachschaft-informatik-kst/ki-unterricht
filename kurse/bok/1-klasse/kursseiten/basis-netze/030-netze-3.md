@@ -4,11 +4,11 @@
   </summary>
   <div class="kapitel-body">
     <!-- MD:START -->
-**Experiment 1 · Schwimmbadnetz:** Wählen Sie nacheinander die vier S/F-Fälle. Schalten Sie P zwischen 0 und 1 um und verfolgen Sie **OR, NAND, «Keine Prüfung» und AND** in derselben Netzgrafik wie in Kapitel 2. Die Tabelle und die farbigen Entscheidungsgebiete ändern sich direkt.
+**Experiment 1 · Schwimmbadnetz:** Prüfen Sie zuerst Aufgabe 7 auf dem Arbeitsblatt bei P = 0. Schalten Sie danach P zwischen 0 und 1 um und verfolgen Sie **OR, NAND, «Keine Prüfung» und AND** in derselben Netzgrafik wie in Kapitel 2. Die Tabelle und die farbigen Entscheidungsgebiete ändern sich direkt.
 
 **Experiment 2 · Gewichte verstehen:** Wählen Sie OR oder NAND und verändern Sie **nur ein Gewicht oder den Bias**. Beobachten Sie: Welche Grenze dreht oder verschiebt sich, und welche Fälle werden falsch? Stellen Sie danach die Startgewichte wieder her.
 
-**Experiment 3 · Lernen:** Vergleichen Sie das **trainierte XOR-Netz** bei P = 0 mit 1, 2 und 4 versteckten Neuronen und mehreren Startwerten. Tragen Sie unten Ihre Resultate ein.
+**Experiment 3 · Lernen:** Vergleichen Sie gemeinsam mit der Lehrperson das **trainierte XOR-Netz** bei P = 0 mit 1, 2 und 4 versteckten Neuronen (Startwert 1). Prüfen Sie bei zwei Neuronen noch Startwert 2. Tragen Sie die beobachteten Resultate unten ein.
 <!-- MD:END -->
     <div class="ki-notebook-block" data-notebook="content/mehrschichtige_netze.ipynb" data-title="Neuronale Netze">
       <!-- MD:START -->
@@ -20,7 +20,7 @@
       <button type="button" class="ki-notebook-launch" data-lab="mehrschichtige_netze.ipynb">Notebook hier öffnen</button>
     </div>
     <label class="field answer"><span>Versuch: Was ändert sich an der Entscheidungsgrenze und den vier Ergebnissen, wenn Sie bei OR oder NAND ein Gewicht bzw. den Bias verändern? Wie wirkt P = 1?</span><textarea data-answer="netz_schwimmbad_grenzen" maxlength="4000" placeholder="Bei einer Gewichtsänderung … / Beim Bias … / Bei P = 1 …" rows="3"></textarea></label>
-    <p><strong>Danach:</strong> Im zweiten Notebook-Experiment lernt ein kleines Netz XOR aus Beispielen; die Gewichte sind dort nicht vorgegeben. Halten Sie die Trefferzahlen und Startwerte im folgenden Protokoll fest.</p>
+    <p><strong>Danach:</strong> In Experiment 3 lernt ein kleines Netz XOR aus Beispielen; die Gewichte sind dort nicht vorgegeben. Halten Sie die Trefferzahlen und Startwerte im folgenden Protokoll fest.</p>
     <div class="protokoll-block">
       <!-- MD:START -->
 ### Mein Protokoll: Lernen mit mehreren Neuronen
@@ -53,19 +53,19 @@
         <table class="typen protokoll">
           <thead>
             <tr>
-              <th>Bei 2 versteckten Neuronen: Startwerte 0 bis 5</th>
+              <th>Bei 2 versteckten Neuronen: Startwerte 1 und 2</th>
               <th>Ihre Beobachtung</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th>Gelingt es immer?</th>
-              <td><select data-answer="xornetz_start" aria-label="Gelingt es bei jedem Startwert?"><option value="">–</option><option value="immer">Ja, immer</option><option value="manchmal">Nur bei manchen Startwerten</option><option value="nie">Nie</option></select></td>
+              <th>Gelingt es bei beiden?</th>
+              <td><select data-answer="xornetz_start" aria-label="Gelingt es bei jedem Startwert?"><option value="">–</option><option value="immer">Ja, beide</option><option value="manchmal">Nur bei einem</option><option value="nie">Bei keinem</option></select></td>
             </tr>
           </tbody>
         </table>
       </div>
-      <label class="field answer"><span>Wie viele versteckte Neuronen benötigt dieses Netzwerk mindestens, um XOR in Ihren Versuchen vollständig zu lösen? Was beobachten Sie bei verschiedenen Startwerten?</span><textarea data-answer="xornetz_beob" maxlength="10000" placeholder="Mindestens … Der Startwert …" rows="3"></textarea></label>
+      <label class="field answer"><span>Mit welcher kleinsten getesteten Zahl versteckter Neuronen gelang XOR in Ihren Versuchen vollständig? Was beobachten Sie bei den getesteten Startwerten?</span><textarea data-answer="xornetz_beob" maxlength="10000" placeholder="Mindestens … Der Startwert …" rows="3"></textarea></label>
     </div>
   </div>
 </details>

@@ -518,85 +518,43 @@
   ],
   "04": [
     {
-      "title": "Schwimmbad-Rätsel",
-      "prompt": "Ergänzen Sie die gewünschte Ausgabe und testen Sie ein einzelnes Neuron. Notieren Sie die höchste erreichte Trefferzahl.",
-      "lines": 2,
-      "table": {
-        "head": [
-          "Sonne",
-          "Freund:innen",
-          "Gewünschte Ausgabe",
-          "Ausgabe im Versuch"
-        ],
-        "rows": [
-          [
-            "0",
-            "0",
-            "",
-            ""
-          ],
-          [
-            "0",
-            "1",
-            "",
-            ""
-          ],
-          [
-            "1",
-            "0",
-            "",
-            ""
-          ],
-          [
-            "1",
-            "1",
-            "",
-            ""
-          ]
-        ]
-      },
+      "title": "Ein Neuron entscheidet",
+      "prompt": "Berechnen Sie die Summe und Ausgabe für S = 0, F = 1.",
+      "lines": 1,
       "context": {
-        "title": "Genau eine Bedingung",
-        "text": "Bei der neuen Schwimmbad-Regel genügt Sonne allein oder Freund:innen allein. Beide zugleich oder keine der beiden Bedingungen führen zu Nein. Morgen steht keine Prüfung an (P = 0)."
-      }
-    },
-    {
-      "title": "Warum reicht ein Neuron nicht?",
-      "prompt": "Schreiben Sie die vier Bedingungen an w₁, w₂ und b für die neue Schwimmbad-Regel auf. Welche Bedingungen widersprechen sich? Nutzen Sie die Entscheidungsgrenze zur Erklärung.",
-      "lines": 5,
-      "context": {
-        "title": "Die Grenze eines einzelnen Neurons",
-        "text": "Die Gerade eines Neurons hat die Gleichung w₁ · x₁ + w₂ · x₂ + b = 0. Ausgabe 1 verlangt Summe ≥ 0, Ausgabe 0 verlangt Summe < 0. Schreiben Sie für jeden Punkt eine Ungleichung.",
+        "title": "Schwimmbad-Neuron",
+        "text": "Gehen wir schwimmen? Sonne (S) und Freund:innen (F) sind unsere Eingaben. Für alle Aufgaben gilt: Morgen ist keine Prüfung (P = 0).",
         "figure": {
-          "file": "xor_gerade.svg",
-          "caption": "Die vier Schwimmbad-Fälle als Punkte."
-        }
+          "file": "or_neuron.svg",
+          "caption": "Eingaben, Gewichte, Bias und Aktivierung."
+        },
+        "formulas": [
+          "Gewichtete Summe: z = w₁ · S + w₂ · F + b",
+          "Ausgabe: 1, wenn z ≥ 0; sonst 0. Beim Lernen ändern sich Gewichte und Bias."
+        ]
       }
     },
     {
-      "title": "Mehrere Neuronen kombinieren",
-      "prompt": "Experiment 1: Tragen Sie die Zwischenwerte und die Ausgabe für alle vier S/F-Fälle bei P = 0 ein. Vergleichen Sie danach für S = 1 und F = 0 die Ausgabe bei P = 0 und P = 1.",
-      "lines": 2,
+      "title": "OR – mindestens eine Bedingung",
+      "prompt": "Wofür steht die grüne Gerade?",
+      "lines": 1,
       "table": {
         "head": [
           "S",
           "F",
-          "Mindestens eine",
-          "Nicht beide",
+          "Summe z",
           "Ausgabe"
         ],
         "rows": [
           [
             "0",
             "0",
-            "",
-            "",
-            ""
+            "−0,5",
+            "0"
           ],
           [
             "0",
             "1",
-            "",
             "",
             ""
           ],
@@ -604,84 +562,181 @@
             "1",
             "0",
             "",
-            "",
             ""
           ],
           [
             "1",
             "1",
-            "",
             "",
             ""
           ]
         ]
       },
       "context": {
-        "title": "Zwischenschicht und Ausgabe",
-        "text": "Die erste Zwischenentscheidung prüft, ob mindestens eine Bedingung erfüllt ist. Die zweite prüft, ob nicht beide zugleich erfüllt sind. Die dritte prüft, ob keine Prüfung ansteht. Nur drei Einsen ergeben Ja.",
+        "title": "OR",
+        "text": "Wir gehen schwimmen, wenn die Sonne scheint oder Freund:innen mitkommen (auch wenn beides zutrifft). Ergänzen Sie die Tabelle und vergleichen Sie mit der Grafik.",
         "figure": {
-          "file": "schwimmbad_xor_netz.svg",
-          "caption": "Drei Zwischenentscheidungen und das Ausgabeneuron."
+          "file": "or_trennlinie.svg",
+          "caption": "Ja (1): blau; Nein (0): rot mit Kreuz."
         }
       }
     },
     {
-      "title": "Gewichte verändern",
-      "prompt": "Experiment 2: Ändern Sie nur ein Gewicht oder b bei einer der beiden Zwischenentscheidungen zu Sonne und Freund:innen. Was geschieht mit der Entscheidungsgrenze und den vier Ergebnissen? Stellen Sie die Startwerte wieder her.",
-      "lines": 3,
+      "title": "So entsteht die Gerade",
+      "prompt": "Berechnen Sie beide Achsenschnittpunkte und beschriften Sie diese in der Grafik. S = 0: F = ________    F = 0: S = ________. Was verändert sich an der Geraden, wenn nur der Bias grösser wird?",
+      "lines": 1,
       "context": {
-        "title": "Verbindungen haben Gewichte",
-        "text": "Jedes Neuron berechnet seine eigene gewichtete Summe plus Grundeinstellung. Ändern Sie nur einen Parameter, damit Sie Ursache und Wirkung unterscheiden können.",
+        "title": "Entscheidungsgrenze",
+        "text": "Die Ausgabe wechselt bei z = 0. Auf der Entscheidungsgrenze gilt deshalb:",
         "formulas": [
-          "Summe = Eingaben × zugehörige Gewichte, aufsummiert + Grundeinstellung"
+          "1 · S + 1 · F − 0,5 = 0    ⇒    S + F = 0,5    ⇒    F = −S + 0,5"
         ]
       }
     },
     {
-      "title": "Ein Netz lernt die neue Schwimmbad-Regel",
-      "prompt": "Experiment 3: Vergleichen Sie die Trefferzahlen für 1, 2 und 4 versteckte Neuronen bei gleichem Startwert. Welche Beobachtung stützt Ihre Erklärung? Prüfen Sie auch, ob das Ergebnis bei einem anderen Startwert gleich bleibt.",
-      "lines": 2,
+      "title": "Genau eine Bedingung",
+      "prompt": "Welche Tabellenzeile ändert sich?",
+      "lines": 1,
       "table": {
         "head": [
-          "Versteckte Neuronen",
-          "Startwert",
-          "Richtig (von 4)"
+          "S",
+          "F",
+          "OR",
+          "XOR"
         ],
         "rows": [
           [
+            "0",
+            "0",
+            "0",
+            ""
+          ],
+          [
+            "0",
             "1",
-            "",
+            "1",
             ""
           ],
           [
-            "2",
-            "",
+            "1",
+            "0",
+            "1",
             ""
           ],
           [
-            "4",
-            "",
+            "1",
+            "1",
+            "1",
             ""
           ]
         ]
       },
       "context": {
-        "title": "Lernen mit mehreren Neuronen",
-        "text": "Auch ein Netz lernt aus Beispielen mit bekannten richtigen Klassen. Zwischenschichten können Muster darstellen, die ein einzelnes Neuron nicht erfasst. Vergleichen Sie bei gleichen Einstellungen nur die Zahl versteckter Neuronen."
+        "title": "XOR",
+        "text": "Neue Regel: Schwimmen nur, wenn genau eine Bedingung zutrifft – Sonne oder Freund:innen. Treffen beide oder keine zu, bleiben wir zu Hause. Ergänzen Sie die Zielwerte und prüfen Sie die Punktgrafik.",
+        "figure": {
+          "file": "xor_gitter.svg",
+          "caption": "Zeichnen Sie Ihre Trennversuche in dieses Gitter."
+        }
       }
     },
     {
-      "title": "Übertragung auf das Bildprojekt",
-      "prompt": "Was kann eine Zwischenschicht leisten? Welcher Teil des Bildmodells lernt später aus den eigenen beschrifteten Bildern und welcher bleibt fest?",
-      "lines": 3,
+      "title": "Kann ein einzelnes Neuron XOR lernen?",
+      "prompt": "Notieren Sie die beste Einstellung. Warum scheitert die vollständige Trennung?",
+      "lines": 2,
       "context": {
-        "title": "Was lernt unser Bildmodell?",
-        "text": "Das feste Bildnetz liefert 1280 Merkmale je Foto und bleibt unverändert. Nur das kleine Netz dahinter lernt mit den richtigen Klassen, welche Merkmale zu den eigenen Klassen passen.",
-        "figure": {
-          "file": "mobilenet_bruecke.svg",
-          "caption": "Kursgrafik: festes Merkmalsnetz und kleines Netz, das lernt."
-        }
+        "title": "Trennversuch",
+        "text": "Zeichnen Sie zwei Trennversuche ins Gitter. Wechseln Sie im ersten Notebook von OR zu XOR, ohne die Gewichte zu verändern. Testen Sie dann andere Einstellungen. Ein Parametersatz gilt für alle vier Fälle.",
+        "formulas": [
+          "w₁ = ________     w₂ = ________     b = ________     Richtig: ____ von 4"
+        ]
       }
+    },
+    {
+      "title": "XOR rechnerisch untersuchen",
+      "prompt": "Addieren Sie die mittleren Bedingungen. Wo entsteht der Widerspruch?",
+      "lines": 2,
+      "table": {
+        "head": [
+          "Eingabe (S, F)",
+          "Ziel",
+          "Bedingung an die Summe"
+        ],
+        "rows": [
+          [
+            "(0,0)",
+            "0",
+            "b < 0"
+          ],
+          [
+            "(0,1)",
+            "1",
+            ""
+          ],
+          [
+            "(1,0)",
+            "1",
+            ""
+          ],
+          [
+            "(1,1)",
+            "0",
+            ""
+          ]
+        ]
+      },
+      "context": {
+        "title": "Vier Bedingungen",
+        "text": "Welche vier Bedingungen müssten gleichzeitig gelten? Ergänzen Sie die Tabelle."
+      }
+    },
+    {
+      "title": "Mehrere Neuronen lösen XOR",
+      "context": {
+        "title": "Zwei Teilentscheidungen",
+        "text": "Bei P = 0: OR prüft «mindestens eine», NAND prüft «nicht beide». AND liefert nur 1, wenn beide Zwischenwerte 1 sind. OR: w₁ = w₂ = 1, b = −0,5; NAND: w₁ = w₂ = −1, b = 1,5; AND: Gewichte 1, 1 und b = −1,5."
+      },
+      "prompt": "Ergänzen Sie die Tabelle vor dem Netzwerk-Notebook und prüfen Sie sie in Experiment 1. Berechnen Sie für (1,1) auch die drei gewichteten Summen.",
+      "table": {
+        "head": [
+          "S",
+          "F",
+          "OR",
+          "NAND",
+          "AND"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "",
+            "",
+            ""
+          ],
+          [
+            "0",
+            "1",
+            "",
+            "",
+            ""
+          ],
+          [
+            "1",
+            "0",
+            "",
+            "",
+            ""
+          ],
+          [
+            "1",
+            "1",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      "lines": 1
     }
   ],
   "05": [

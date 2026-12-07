@@ -176,11 +176,12 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     assert.equal(await activeSubmenus.count(),1);
     assert.equal(await page.locator('#einstieg-3').evaluate(el=>el.open),true);
     await page.locator('.nav > a[href="#basis-ki"]').click();
-    const note=page.locator('[data-basis-answer="regeln_oder_daten"]');
+    const note=page.locator('[data-basis-answer="begriffe"]');
     assert(await page.locator('#basis-ki details.kapitel').count()>0,'DL1 must render its chapters');
     assert.equal(await page.locator('#basis-ki #einstieg-5').count(),0,'Trolley ethics detour must not reappear in first-year DL1');
     assert.equal(await page.locator('#basis-ki img[src*="trolley_problem"]').count(),0,'DL1 must not display the Trolley illustration');
-    assert.equal(await page.locator('#basis-ki #basis-lernen [data-answer="dl1_lernarten_kompakt"]').count(),1,'Labels are now covered within DL1');
+    assert.equal(await page.locator('#basis-ki #basis-lernen [data-answer="dl1_lernarten_kompakt"]').count(),0,'Learning observations belong on the worksheet');
+    assert(await page.locator('#basis-ki #basis-lernen .worksheet-reference').count());
 
     // Glossary access mirrors the advanced course on every first-year DL start.
     for(const topic of ['basis-ki','basis-neuron','basis-netze','basis-daten','basis-abschluss','basis-sprache','basis-gesellschaft'])
@@ -275,10 +276,9 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     await assertCompactFigure('#perzeptron-4 .neuron-detail-learning',1050);
     assert((await page.locator('#perzeptron-4').innerText()).includes('Lernrate'),'DL3 must explain the perceptron learning rule');
     assert((await page.locator('#basis-neuron .ki-notebook-block[data-notebook="content/perzeptron_und_neuronale_netze.ipynb"]').count())>=1,'DL3 has the copied first-year neuron lab');
-    const neuronWeight=page.locator('[data-basis-answer="sw_gs"]');
-    const neuronScore=page.locator('[data-basis-answer="sw_treffer"]');
-    await neuronWeight.fill('2.5');
-    await neuronScore.selectOption('7');
+    const neuronWeight=page.locator('[data-basis-answer="perzeptron"]');
+    await neuronWeight.fill('Die Gewichte werden beim Lernen geändert.');
+    assert.equal(await page.locator('[data-basis-answer="sw_gs"]').count(),0,'No duplicate worksheet inputs');
     await page.locator('.nav > a[href="#basis-netze"]').click();
     await page.waitForFunction(()=>document.querySelector('.nav > a[href="#basis-netze"]')?.getAttribute('aria-expanded')==='true');
     assert.equal(await activeSubmenus.count(),1,'Navigation should show one expanded lesson submenu');
@@ -316,7 +316,7 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     await check.uncheck();
     await page.locator('.nav > a[href="#basis-netze"]').click();
     assert.equal(await page.locator('#basis-abschluss [data-basis-answer="reproduktion"]').count(),1);
-    const xorScore=page.locator('[data-basis-answer="hand_xor_max"]');
+    const xorScore=page.locator('[data-basis-answer="xornetz_1"]');
     await xorScore.selectOption('3');
     await page.locator('.nav > a[href="#basis-sprache"]').click();
     assert.equal(await page.locator('#basis-sprache details.kapitel').count(),7);
@@ -338,8 +338,8 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     assert.equal(await page.locator('.nav > a[href="#basis-sprache"]').getAttribute('aria-expanded'),'true');
     await page.locator('.nav > a[href="#basis-ki"]').click();
     await page.locator('.nav > a[href="#basis-neuron"]').click();
-    assert.equal(await neuronWeight.inputValue(),'2.5','Neuron experiment weight must survive reload');
-    assert.equal(await neuronScore.inputValue(),'7','Selected experiment score must survive reload');
+    assert.equal(await neuronWeight.inputValue(),'Die Gewichte werden beim Lernen geändert.','Neuron reflection must survive reload');
+
     await page.locator('.nav > a[href="#basis-netze"]').click();
     assert.equal(await xorScore.inputValue(),'3','XOR result must survive reload');
     await page.locator('.nav > a[href="#basis-ki"]').click();
@@ -375,7 +375,7 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     const answerData=JSON.parse(fs.readFileSync(answerPath,'utf8'));
     assert.equal(answerData.schema,'kst-ki-basis-v1');
     assert.equal(answerData.answers['ki_zeitstrahl'],'Jüngere Beispiele lernen aus Daten, feste Regeln bleiben wichtig.');
-    assert.equal(answerData.answers['sw_treffer'],'7','Select answers must be included');
+    assert.equal(answerData.answers['xornetz_1'],'3','Select answers must be included');
     await page.locator('.nav > a[href="#basis-ki"]').click();
     await note.fill('Wird durch Antwortdatei ersetzt');
     await timelineAnswer.fill('Noch nicht importiert');
@@ -386,7 +386,7 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     await page.waitForFunction(()=>document.querySelector('#basis-answer-transfer-status')?.textContent?.includes('Antworten wiederhergestellt'));
     assert.equal(await note.inputValue(),'Gesicherte Reflexion im ZIP.');
     assert.equal(await timelineAnswer.inputValue(),'Jüngere Beispiele lernen aus Daten, feste Regeln bleiben wichtig.');
-    assert.equal(await page.locator('[data-basis-answer="sw_treffer"]').inputValue(),'7');
+    assert.equal(await page.locator('[data-basis-answer="xornetz_1"]').inputValue(),'3');
     await page.locator('#basis-import').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"schema":"wrong","answers":{}}')});
     await page.waitForFunction(()=>document.querySelector('#basis-answer-transfer-status')?.textContent?.includes('Keine gültige Antwortdatei'));
     assert.equal(await note.inputValue(),'Gesicherte Reflexion im ZIP.','Invalid import must preserve answers');

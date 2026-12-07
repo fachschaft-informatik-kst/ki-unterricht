@@ -8,7 +8,6 @@ Die alten Antwortschlüssel bleiben zur Wiederherstellung früherer Lernjournale
 
 | Antwortfeld | Erwartungshorizont |
 |---|---|
-| `dl1_lernarten_kompakt` | Smiley-Spiel: Trainiert mit beschrifteten Beispielen «fröhlich» und «traurig», kann neue Zeichnungen falsch einordnen (überwacht). K-Means: Ordnet unbeschriftete Punkte nach Nähe zu Gruppenmittelpunkten (unüberwacht). NIM: Spielzüge und Rückmeldungen nach Erfolg/Misserfolg beeinflussen Entscheidungen (verstärkend). Konkrete Beobachtungen zählen. |
 | `basis-projekt-frage` | Beispiel: Wir nutzen vorbereitete Kreis-/Dreieck-Daten und vermuten, dass abwechslungsreichere Trainingsbilder zu besseren Vorhersagen auf unbekannten Beispielen führen. Kein Beleg für reale Fotos. |
 | `basis-projekt-datenplan` | T1/T2 dienen Training, V1 zur begründeten Modellwahl, P1/P2 nur dem unabhängigen Abschlusstest; identische Exemplare nie zwischen Training und Test aufteilen. |
 | `basis-projekt-fazit` | Ergebnisse nur aus dem tatsächlich ausgeführten Notebook übernehmen. Erklärt, ob die Frage auf den untersuchten Bildern beantwortet wurde, benennt Grenzen (synthetische Daten, wenig Exemplare, Zufall) und nennt einen überprüfbaren nächsten Versuch. |
@@ -32,11 +31,6 @@ Die alten Antwortschlüssel bleiben zur Wiederherstellung früherer Lernjournale
 | `dl1_begriffe_spam` | Maschinelles Lernen (hier ausdrücklich ohne tiefes Netz). |
 | `dl1_begriffe_bilder` | Deep Learning. |
 | `dl1_begriffe_text` | Generative KI. |
-| `regeln_oder_daten` | Auch ein einfaches Programm arbeitet automatisch, ohne zu lernen oder komplexe Entscheidungen zu treffen: eine Zeitschaltuhr befolgt nur feste Regeln. Automatisierung allein ist kein Beleg für KI. |
-| `begriff_bsp_1` | Spamfilter mit gelerntem Entscheidungsbaum – maschinelles Lernen. |
-| `begriff_bsp_2` | Handgeschriebene Ziffern erkennen mit tiefem Netz – Deep Learning. |
-| `begriff_bsp_3` | Schachprogramm mit Suchbaum – regelbasierte KI. |
-| `begriff_bsp_4` | Sprachmodell, das einen Text verfasst – generative KI. |
 | `ki_zeitstrahl` | Frühe symbolische Systeme nutzten handformulierte Regeln; tiefe neuronale Netze lernen viele Merkmale aus Beispieldaten. Regeln bleiben etwa bei Sicherheitsprüfungen wichtig. Die Meilensteine zeigen keinen vollständigen Ersatz von Regeln durch Lernen. |
 | `ki_ordnung` | Archiviertes Antwortfeld; kein aktueller Unterrichtsauftrag. |
 | `typ_bsp_1` | Früheres Feld: regelbasiertes Schachprogramm. |
@@ -48,7 +42,6 @@ Die alten Antwortschlüssel bleiben zur Wiederherstellung früherer Lernjournale
 | `typ_bsp_4` | Früheres Feld: textgenerierendes Sprachmodell. |
 | `typ_4` | Frühere Kategorie: generative KI. |
 | `gesetze` | 1. Bremsen kann Verletzungen vermindern, doch ein Restschaden ist nicht vermeidbar. 2. Asimovs erstes Gesetz entscheidet nicht, wessen Risiko bei konfligierenden Optionen Vorrang haben soll; dafür braucht es Verantwortung, Regeln und gesellschaftliche Abwägung. |
-| `begriffe_saetze` | KI ist der Oberbegriff für Systeme, die Aufgaben intelligent bearbeiten. Maschinelles Lernen bestimmt Muster aus Beispieldaten. Deep Learning ist ML mit mehrschichtigen neuronalen Netzen. Generative KI erzeugt neue Inhalte, zum Beispiel Texte. |
 | `begriffe` | Kriterium (Beispiel): Ein System ist intelligent, wenn es eine Aufgabe löst, für die ein Mensch Intelligenz einsetzen müsste, und mit Neuem zurechtkommt. Eine zeitgesteuerte Ampel führt feste Regeln aus und lernt nicht, sie ist keine KI. Ein Schachprogramm mit festen Regeln kann regelbasierte KI sein, lernt aber nicht aus Daten; ein Spamfilter mit gelerntem Entscheidungsbaum passt sein Modell anhand von Beispielen an. Nicht jedes automatisch arbeitende Programm ist also eine KI. Offen bleibt, wie man bei Grenzfällen KI sinnvoll abgrenzt. |
 
 ## DL 2 · Lernen aus Daten
@@ -73,54 +66,22 @@ Die alten Antwortschlüssel bleiben zur Wiederherstellung früherer Lernjournale
 
 | Antwortfeld | Beispielantwort / Erwartungshorizont |
 |---|---|
-| `neuron_wozu` | Positive Gewichte für Sonne und Freund:innen erhöhen die Schwimmneigung, das negative Prüfungsgewicht senkt sie; Bias legt die Schwelle fest. Bei Prüfungsgewicht 0 hätte die Prüfung keinen Einfluss mehr. |
-| `neuron_gelernt` | Überwachtes Lernen: Das Ziel (Label) ist für das Schwimmbad-Beispiel bekannt. Bei Sonne = 1, Freund:innen = 0 und Prüfung = 0 ist das Ziel Ja (1), das Neuron sagt zunächst Nein (0). Bei Lernrate 1 steigt das Sonnengewicht von 0 auf 1 und der Bias von −1,5 auf −0,5; die anderen Gewichte bleiben wegen ihrer inaktiven Eingaben unverändert. Die Eingaben und die Rechenregel bleiben gleich; das Gelernte steckt in Gewichten und Bias. |
-| `sw_gs` | +2 |
-| `sw_gf` | +2 |
-| `sw_gp` | −1 |
-| `sw_bias` | −1 |
-| `sw_treffer` | 5 von 8 (Startwerte; die Regel «nie vor einer Prüfung» wird teils verletzt). |
-| `sw2_gs` | +2 |
-| `sw2_gf` | +2 |
-| `sw2_gp` | −4 |
-| `sw2_bias` | −1 |
-| `sw2_gefunden` | Ja, 8 von 8; auch andere Gewichtskombinationen sind möglich. |
-| `hand_and_w1` | 1 |
-| `hand_and_w2` | 1 |
-| `hand_and_b` | −1,5 |
-| `hand_and_ok` | Ja, 4 von 4. |
-| `hand_or_w1` | 1 |
-| `hand_or_w2` | 1 |
-| `hand_or_b` | −0,5 |
-| `hand_or_ok` | Ja, 4 von 4. |
-| `hand_nand_w1` | −1 |
-| `hand_nand_w2` | −1 |
-| `hand_nand_b` | 1,5 |
-| `hand_nand_ok` | Ja, 4 von 4. |
-| `lernschritt_selbst` | Mit OR (Start 0,2 / 0,2 / −0,5, Lernrate 0,2) stimmt das erste Beispiel (0,0). Beim zweiten, (0,1) mit Ziel 1, ist die Summe −0,3 und die Ausgabe 0, das Neuron feuert zu wenig: w₂ steigt von 0,2 auf 0,4 und der Bias von −0,5 auf −0,3. w₁ bleibt 0,2, weil der Eingang x₁ = 0 ist (Änderung = Lernrate × (Ziel − Ausgabe) × Eingang). Entscheidend: Gewichte und Bias werden geändert, Eingaben und Ziele bleiben. |
-| `lr_005` | Beispielwert für NOR (Start 0,2/0,2/−0,5): 18 Runden bis alle vier Zeilen stimmen (Runde ohne Korrektur mitgezählt, sonst 17); echte Notebook-Ausgabe prüfen. |
-| `lr_02` | Beispielwert für NOR: 7 Runden (sonst 6); echte Notebook-Ausgabe prüfen. |
-| `lr_05` | Beispielwert für NOR: 4 Runden (sonst 3); echte Notebook-Ausgabe prüfen. |
-| `lr_10` | Beispielwert für NOR: 4 Runden (sonst 3); echte Notebook-Ausgabe prüfen. |
-| `lr_beob` | Eine sehr kleine Lernrate verändert die Parameter langsamer, hier braucht sie viele Runden; mittlere und grosse Lernraten führen schneller ans Ziel. Aus einem Lauf allein lässt sich keine grundsätzlich beste Lernrate bestimmen. |
 | `iris_richtig` | Beispielwert: 27 von 30; echte Notebook-Ausgabe übernehmen. |
 | `iris_gewicht` | Abhängig vom trainierten Versuch; das Merkmal mit dem grösseren Betrag des gelernten Gewichts eintragen und die Ausgabe nennen. |
-| `perzeptron` | Gewicht: Einfluss einer Eingabe; Bias: verschiebt die Schwelle. Beim überwachten Lernen (Beispiele mit Ziel bzw. Label) ändern sich nur Gewichte und Bias. Die Lernregel vergleicht die Ausgabe mit dem Ziel: Bei Ziel 1 und Vorhersage 0 werden die Gewichte aktiver Eingaben erhöht, bei Ziel 0 und Vorhersage 1 gesenkt (Änderung = Lernrate × (Ziel − Ausgabe) × Eingang). Das Neuron korrigiert sich nicht selbst; das Verfahren ändert seine Werte. Das Gelernte steckt in Gewichten und Bias. |
+| `perzeptron` | Beim Entscheiden bleiben Gewichte und Bias gleich; das Neuron berechnet die Ausgabe. Beim überwachten Lernen wird die Ausgabe mit dem bekannten Ziel verglichen und bei einem Fehler werden Gewichte und Bias korrigiert. In diesen Parametern steckt das Gelernte. |
 
 ## DL 4 · XOR und Ziffern
 
 | Antwortfeld | Beispielantwort / Erwartungshorizont |
 |---|---|
-| `hand_xor_max` | Höchstens 3 von 4 Fällen; keine einzelne Gerade trennt alle XOR-Eingaben. |
-| `xor_warum` | Geometrisch: Die beiden 1-Punkte (0,1) und (1,0) liegen diagonal gegenüber der beiden 0-Punkte (0,0) und (1,1); keine einzelne Gerade trennt sie. Rechnerisch: Die Bedingungen b < 0, w₂ + b ≥ 0, w₁ + b ≥ 0 und w₁ + w₂ + b < 0 widersprechen sich. Die Lernrate verändert nur die Schritte, nicht die Modellgrenze. |
-| `netze_zwischenschicht` | (S,F)=(1,0): OR = NAND = 1. P = 0 ergibt «Keine Prüfung» = 1 und Ja; P = 1 ergibt «Keine Prüfung» = 0 und Nein. Der Ausgang kombiniert alle drei Zwischenwerte mit Bias −2,5. |
+| `xor_warum` | Ein einzelnes Neuron hat nur eine gerade Entscheidungsgrenze; die diagonal angeordneten XOR-Ja- und Nein-Punkte lassen sich damit nicht vollständig trennen. |
 | `netz_schwimmbad_grenzen` | Bei Änderung eines Gewichts verändert sich der Einfluss der entsprechenden Eingabe; die Entscheidungsgrenze kann sich drehen oder verschieben. Eine Änderung des Bias verschiebt die Grenze parallel, solange die Gewichte gleich bleiben. Dadurch können einzelne der vier Eingabefälle auf der anderen Seite liegen und eine andere Ausgabe erhalten. Beispiel: Bei OR mit w₁ = w₂ = 1 verschiebt ein Bias von −0,5 auf −1,5 die Grenze so, dass nur noch (1,1) eine 1 ergibt. Bei P = 1 liefert «Keine Prüfung» eine 0; die Schwimmbad-Ausgabe bleibt Nein. Beobachtungen aus dem eigenen Versuch können abweichen. |
 | `xornetz_1` | Beispiel: 3 von 4; der konkrete Notebooklauf zählt. |
 | `xornetz_2` | Beispiel: 4 von 4; der konkrete Notebooklauf zählt. |
 | `xornetz_4` | Beispiel: 4 von 4; der konkrete Notebooklauf zählt. |
 | `xornetz_start` | Nein; das Ergebnis kann mit anderen Startwerten variieren. |
 | `xornetz_beob` | Beispielsweise genügten 2 versteckte Neuronen bei einem Startwert; bei einem anderen scheiterte das Training. Ergebnisse nur als Beobachtung eines konkreten Laufs deuten. |
-| `netze` | Ein einzelnes Neuron hat nur eine gerade Grenze; XOR ist nicht linear trennbar. OR, NAND und «Keine Prüfung» werden in der Zwischenschicht berechnet. (1,1,0): 1+0+1−2,5=−0,5 → Nein. (1,0,1): 1+1+0−2,5=−0,5 → Nein. Ohne Prüfung bei (1,0,0) → Ja. |
+| `netze` | OR schliesst (0,0) aus, NAND schliesst (1,1) aus. AND verbindet die beiden Teilentscheidungen: Nur im gemeinsamen Ja-Gebiet liegt die Ausgabe 1. So entsteht ein Streifen mit zwei Grenzen statt einer einzelnen Geraden. Bei P = 1 verhindert das Zwischenneuron «Keine Prüfung» die Ja-Ausgabe. |
 | `projekt_bereit_check` | Brücke: MobileNet bleibt fest und liefert 1280 Zahlen je Foto; nur das kleine Netz lernt (Gewichte und Bias), Eingaben und Ausgabeklassen bleiben. Die richtige Antwort kennt es aus dem Label, der Klasse jedes Fotos (überwachtes Lernen). Vorschau (Raten erlaubt): Die Testbilder müssen bis zum Schluss ungeöffnet bleiben, sonst sind sie keine neuen Daten. Das wird in DL 5 genau geklärt. Offene Frage zum Beispiel: Wie erkennt man ein Datenleck bei fast gleichen Bildern? |
 | `zif_2` | Beispiel: 55 %; Notebookwert einsetzen. |
 | `zif_4` | Beispiel: 69 %; Notebookwert einsetzen. |
@@ -153,7 +114,6 @@ Die alten Antwortschlüssel bleiben zur Wiederherstellung früherer Lernjournale
 |---|---|
 | `projekt_datencheck` | 1. V1 für den A/B-Vergleich. 2. P1 und P2 für den unabhängigen Abschlusstest nach der Wahl. 3. Nein: Dieselbe Person in T2 und P2 wäre ein Datenleck; neue Personen verwenden. |
 | `datenleck_versuch` | Beispiel: mit Kopien 96 %, mit neuen Bildern 84 %. Kopien sind kein unabhängiger Test. |
-| `drei_werte` | Der Test (einmal, nach der Auswahl, mit neuen Exemplaren). Der Trainingswert ist fast immer hoch, weil das Netz diese Bilder kennt; die Validierung wurde zur Auswahl benutzt und ist dadurch etwas beschönigt; nur der Test ist nach der Auswahl noch unberührt. |
 | `basis-journal-namen` | Beispiel: Mia Muster · Luca Beispiel (fiktive Namen). |
 | `basis-journal-klasse` | Beispiel: 1a · Apfel oder Birne? |
 | `purpose` | Wir unterscheiden Äpfel und Birnen auf Fotos (unsere zwei Labels: «Apfel» und «Birne»). Nützlich etwa als Demonstration einer Sortierhilfe; bei ungewöhnlichen Sorten kann sie irren. |
@@ -185,34 +145,10 @@ Die alten Antwortschlüssel bleiben zur Wiederherstellung früherer Lernjournale
 
 | Antwortfeld | Mögliche Musterantwort |
 |---|---|
-| `basis-sprache-pap_text_a` | Erfundenes Beispiel: «Der Hund rennt und morgen wird …» – der Text verliert früh seinen Zusammenhang. |
-| `basis-sprache-pap_text_b` | Erfundenes Beispiel: «Der Hund rennt durch den Garten und findet …» – länger verständlich. |
-| `basis-sprache-pap_besser` | Im Beispiel B; echten Notebooktext beurteilen. |
-| `basis-sprache-pap_bruch_a` | Beispiel: nach 5 Wörtern. |
-| `basis-sprache-pap_bruch_b` | Beispiel: nach 9 Wörtern. |
-| `basis-sprache-pap_kontext` | Mit mehr sichtbarem Kontext werden Sätze oft zusammenhängender, aber nicht automatisch wahr. |
-| `basis-sprache-pst_1_anfang` | «Der Mond besteht aus» (Beispielsatz). |
-| `basis-sprache-pst_1_kontext` | 2 Wörter (Beispiel). |
-| `basis-sprache-pst_1_wort` | «Käse» (frei erfundene Fortsetzung). |
-| `basis-sprache-pst_1_plausibel` | Nein. |
-| `basis-sprache-pst_1_wahr` | Nein. |
-| `basis-sprache-pst_2_anfang` | «In der Schweiz heisst die Bundesstadt» (Beispielsatz). |
-| `basis-sprache-pst_2_kontext` | 4 Wörter (Beispiel). |
-| `basis-sprache-pst_2_wort` | «Bern» (frei erfundene Fortsetzung). |
-| `basis-sprache-pst_2_plausibel` | Ja. |
-| `basis-sprache-pst_2_wahr` | Ja, im Kontext der Bundesstadt. |
-| `basis-sprache-pst_3_anfang` | «Im Jahr 2030 fliegen alle» (Beispielsatz). |
-| `basis-sprache-pst_3_kontext` | 5 Wörter (Beispiel). |
-| `basis-sprache-pst_3_wort` | «Autos» (frei erfundene Fortsetzung). |
-| `basis-sprache-pst_3_plausibel` | Grammatikalisch möglich, sachlich unbegründet. |
-| `basis-sprache-pst_3_wahr` | Nicht prüfbar als Zukunftsbehauptung; «alle» ist unbelegt. |
-| `basis-sprache-pst_beob` | Mehr Kontext kann helfen, aber ein Satz wie «Der Mond besteht aus Käse» bleibt falsch, auch wenn er grammatikalisch passt. |
 | `basis-sprache-netz_kennt` | Nein, wenn die Wortfolge in der kleinen Papagei-Tabelle nicht vorkommt. |
 | `basis-sprache-netz_warum` | Ein neuronales Netz kann mithilfe gelernter Gewichte Muster auf neue Eingaben übertragen. |
 | `basis-sprache-netz_wahr` | Nein. Ein Sprachmodell prüft nicht automatisch Tatsachen. |
-| `basis-sprache-sprache_netz` | Es berechnet die Vorhersage mit vielen gelernten Gewichten statt einer kleinen Häufigkeitstabelle. Seine Ausgabe kann trotzdem falsch sein. |
-| `basis-sprache-a` | Beispielbeobachtung: Mit längerem Kontext wirkt der Satz verständlicher. Das bedeutet nicht, dass eine Aussage richtig ist. |
-| `basis-sprache-b` | Verbesserter Prompt: «Nenne eine Quelle und kennzeichne Unsicherheit; erfinde keine Fakten.» Faktencheck: Behauptung über Datum in zwei zuverlässigen Quellen nachprüfen. |
+| `basis-sprache-b` | Eine plausible Formulierung beweist nicht, dass eine Aussage stimmt. Ich prüfe wichtige Behauptungen mit unabhängigen verlässlichen Quellen, zum Beispiel einer offiziellen Statistik. |
 | `basis-sprache-soe_variable` | Beispiel: Ich habe die Kontextlänge verändert, während die übrigen Einstellungen gleich blieben. |
 | `basis-sprache-soe_gut_text` | Erfundenes Beispiel: «Die Katze liegt auf dem Sofa und schläft.» |
 | `basis-sprache-soe_gut_beleg` | Der Text enthält eine stimmige Handlung und keine inneren Widersprüche. |
@@ -227,16 +163,8 @@ Die alten Antwortschlüssel bleiben zur Wiederherstellung früherer Lernjournale
 
 | Antwortfeld | Mögliche Musterantwort |
 |---|---|
-| `video_beispiel` | Hier ausschliesslich einen tatsächlich im betrachteten Quarks-Film gezeigten Punkt notieren, z. B. einen im Film belegten Fall unfairer Modellentscheidung. |
-| `video_zeit` | Zeitmarke während des Films ermitteln (mm:ss); nicht erfinden. |
-| `video` | Musterstruktur, falls der Film das belegt: Chance = schnellere Prüfung; Risiko = verzerrte Daten; Beispiel = konkret beobachteter Filmfall. |
 | `basis-gesellschaft-fall` | Beispiel-Streitfrage: «Soll eine KI allein entscheiden, wer einen Kredit erhält?» (Filmbeispiel nur nach echtem Beleg). |
-| `basis-gesellschaft-pro` | 1. Ein System kann Anträge schnell und nach gleichen Kriterien bearbeiten. 2. Eine dokumentierte Prüfung kann menschliche Willkür begrenzen. |
-| `basis-gesellschaft-contra` | 1. Verzerrte Daten können Gruppen benachteiligen. 2. Betroffene verstehen eine Ablehnung ohne Erklärung oft nicht. |
-| `basis-gesellschaft-urteil` | KI darf unterstützen, sollte bei wichtigen Krediten aber nicht allein entscheiden. Unabhängige Kontrollen und Einspruch einführen; Beschwerden und Fehlerquoten regelmässig vergleichen. Gegenargument: Menschen sind ebenfalls fehleranfällig. |
 | `basis-gesellschaft-reflexion` | Ich sehe Chancen bei klar begrenzter Nutzung, aber nach der Debatte ist mir die Einspruchsmöglichkeit wichtiger geworden. |
-| `rueck_erkenntnis` | Gleiche Regeln können trotz ihrer Gleichheit unfair sein, wenn Daten ungleich sind. |
-| `rueck_frage` | Wie lässt sich überprüfen, ob ein Modell verschiedene Gruppen gleich fair behandelt? |
 | `rueck_best` | Mir half der Fall mit unterschiedlichen Perspektiven, Folgen zu erkennen. |
 | `rueck_wunsch` | Ich würde noch einen konkreten, kurzen Faktencheck mit Quellen einbauen. |
 

@@ -31,12 +31,13 @@
     "Prüfen: Gewichte und b bleiben gleich. Lernen: Ausgabe mit Ziel vergleichen und bei Fehlern korrigieren. Kleinere Lernrate bedeutet kleinere Korrekturschritte. Beispiel für die Regel «keine der beiden», bei Start (0,2; 0,2; −0,5): 0,05 → 18, 0,2 → 7, 0,5 → 4, 1,0 → 4 Runden (mit letzter Runde ohne Korrektur). Tatsächliche Werte aus dem Versuch übernehmen; grössere Lernrate ist nicht immer besser."
   ],
   "04": [
-    "Gewünschte Ausgaben für 00, 01, 10, 11: 0, 1, 1, 0. Ein einzelnes Neuron schafft höchstens drei Fälle. Beispiel: w₁ = w₂ = 1, b = −0,5 ergibt 0, 1, 1, 1.",
-    "00: b < 0; 01: w₂ + b ≥ 0; 10: w₁ + b ≥ 0; 11: w₁ + w₂ + b < 0. Die beiden mittleren Bedingungen ergeben w₁ + w₂ + 2b ≥ 0, also w₁ + w₂ + b ≥ −b > 0. Widerspruch zur letzten Bedingung. Die Ja-Punkte liegen diagonal; eine Gerade reicht nicht.",
-    "Für P = 0 (S,F | mindestens eine | nicht beide | Ausgabe): 00 | 0 | 1 | 0; 01 | 1 | 1 | 1; 10 | 1 | 1 | 1; 11 | 1 | 0 | 0. Bei (1,0,0) sind alle drei Zwischenwerte 1 → 1 + 1 + 1 − 2,5 = 0,5 → Ja. Bei (1,0,1) ist «Keine Prüfung» 0 → −0,5 → Nein.",
-    "Ein verändertes Gewicht ändert den Einfluss der Eingabe; die Grenze kann sich drehen oder verschieben. Bei Änderung von b verschiebt sie sich parallel. Beispiel: b der Entscheidung «mindestens eine» von −0,5 auf −1,5 ändern, dann wird (1,0) fälschlich Nein. Startwerte wiederherstellen.",
-    "Ein verstecktes Neuron genügt nicht für alle vier Fälle. Zwei oder vier können alle vier lösen; das Lernen gelingt nicht bei jedem Startwert. Beispiel (keine Messung): 1 → 3/4, 2 → 4/4, 4 → 4/4. Eigene Trefferzahlen und Startwerte einsetzen.",
-    "Die Zwischenschicht berechnet Teilentscheidungen, die zusammen komplexere Regeln ermöglichen. Beim Bildprojekt liefert das feste Netz 1280 Merkmale pro Foto; nur das kleine Netz dahinter lernt Gewichte und b aus Bildern mit bekannten Klassen."
+    "z = 1 · 0 + 1 · 1 − 0,5 = 0,5. Die Summe ist positiv, daher Ausgabe 1.",
+    "Für 00, 01, 10, 11 sind die Summen −0,5; 0,5; 0,5; 1,5 und die Ausgaben 0, 1, 1, 1. Die grüne Gerade ist die Entscheidungsgrenze: Sie trennt die Punkte mit Ausgabe 0 von denen mit Ausgabe 1.",
+    "S = 0 ergibt F = 0,5; F = 0 ergibt S = 0,5. Bei festen Gewichten verschiebt ein grösserer Bias die Gerade parallel nach links/unten. Die Ja-Seite wird grösser.",
+    "XOR-Ziele für 00, 01, 10, 11: 0, 1, 1, 0. Nur bei (1,1) unterscheidet sich die neue Regel von OR.",
+    "Beispiel: w₁ = w₂ = 1, b = −0,5 → 3 von 4 richtig; bei (1,1) fälschlich Ja. Die eigenen Werte können abweichen. Beide Klassen liegen jeweils diagonal gegenüber. Keine einzelne Gerade trennt sie vollständig.",
+    "00: b < 0; 01: w₂ + b ≥ 0; 10: w₁ + b ≥ 0; 11: w₁ + w₂ + b < 0. Addition der mittleren Zeilen: w₁ + w₂ + 2b ≥ 0, also w₁ + w₂ + b ≥ −b > 0. Das widerspricht der letzten Zeile. Mehr Lernrunden ändern daran nichts.",
+    "Für 00: OR 0, NAND 1, AND 0; für 01: 1, 1, 1; für 10: 1, 1, 1; für 11: 1, 0, 0. Bei (1,1) sind die gewichteten Summen 1,5 (OR), −0,5 (NAND), −0,5 (AND). Nur wenn beide Zwischenentscheidungen Ja ergeben, ist die Ausgabe Ja."
   ],
   "05": [
     "Das feste Bildnetz liefert 1280 Merkmale. Nur das kleine Netz lernt die eigenen Klassen. Neue unabhängige Exemplare sind für die Beurteilung entscheidend.",

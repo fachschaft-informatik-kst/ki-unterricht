@@ -179,7 +179,8 @@ const ROOT=path.resolve(__dirname,"..");
       assert.match(await htmlBar.first().getAttribute("href"),new RegExp("DL"+String(number).padStart(2,"0")+"_Arbeitsmaterial\\.html"));
       assert.deepEqual(await page.locator(".material-phase-label").allTextContents(),
         materialLessons[number-1].phases.map(p=>p.phase+" · "+p.minutes+" Min."));
-      assert.equal(await page.locator(".material-table-scroll").count()>0,true);
+      // A valid lesson may refer to its worksheet instead of embedding a second table.
+      assert.equal(await page.locator(".materials-workshop").count(),1);
       if(number===1){
         assert.match(await page.locator(".materials-workshop").innerText(),/Fünf Wenn-dann-Regeln/);
         assert.equal(await page.locator(".material-gallery img").count(),2);

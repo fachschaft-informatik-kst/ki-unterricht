@@ -233,7 +233,11 @@ def xor_lernen(neuronen=2, startwert=1):
     for j in range(neuronen):
         wj = netz.coefs_[0][:, j]; bj = netz.intercepts_[0][j]
         if abs(wj[1]) > 1e-6: ax.plot(xs, -(wj[0] * xs + bj) / wj[1], '--', color='#526fa0', lw=1)
-    _punkte(ax, _EINGABEN, y)
+    ax.scatter(_EINGABEN[y == 1, 0], _EINGABEN[y == 1, 1], c='#2865a0', marker='o', s=100, label='Ziel Ja (1)')
+    ax.scatter(_EINGABEN[y == 0, 0], _EINGABEN[y == 0, 1], facecolors='none', edgecolors='#ad4934', marker='o', s=100, linewidths=2, label='Ziel Nein (0)')
+    ax.scatter(_EINGABEN[y == 0, 0], _EINGABEN[y == 0, 1], c='#ad4934', marker='x', s=50)
+    ax.set(xlabel='Sonne (S)', ylabel='Freund:innen (F)', xticks=[0,.5,1], yticks=[0,.5,1], aspect='equal')
+    ax.legend(loc='upper left'); ax.grid(alpha=.15)
     ax.set(xlim=(-.4, 1.4), ylim=(-.4, 1.4))
     richtig = int(np.sum(netz.predict(_EINGABEN) == y))
     ax.set_title(f'{neuronen} versteckte Neuronen: {richtig} von 4 richtig')
@@ -380,7 +384,7 @@ def _schwimmbad_bild(eingaben, gewichte, bias):
             ' (ab 0: Ja)</figcaption></figure>')
 
 
-def _live_grenzgrafik(w1, w2, bias, ziele, achsen=('x₁', 'x₂'), aktuell=None):
+def _live_grenzgrafik(w1, w2, bias, ziele, achsen=('x₁', 'x₂'), aktuell=None, gleichung=True, xor_stil=False):
     """Vier Zielpunkte, aktuelle Gerade und Vorhersageflächen als leichtes SVG."""
     import base64
     from html import escape
@@ -432,7 +436,7 @@ def _live_grenzgrafik(w1, w2, bias, ziele, achsen=('x₁', 'x₂'), aktuell=None
         a,b = max(((a,b) for a in schnitte for b in schnitte),
                   key=lambda paar: sum((u-v)**2 for u,v in zip(*paar)))
         svg.append(f'<line x1="{px(a[0])}" y1="{py(a[1])}" x2="{px(b[0])}" '
-                   f'y2="{py(b[1])}" stroke="#263b43" stroke-width="2.5"/>')
+                   f'y2="{py(b[1])}" stroke="{"#176c63" if xor_stil else "#263b43"}" stroke-width="2.5"/>')
     for (x,y), ziel in zip(((0,0),(0,1),(1,0),(1,1)), ziele):
         vorhersage = int(wert((x,y)) >= 0)
         cx,cy = px(x),py(y)
@@ -440,13 +444,22 @@ def _live_grenzgrafik(w1, w2, bias, ziele, achsen=('x₁', 'x₂'), aktuell=None
         if aktuell == (x,y):
             svg.append(f'<circle cx="{cx}" cy="{cy}" r="17" fill="none" '
                        'stroke="#263b43" stroke-width="2" stroke-dasharray="3 2"/>')
-        svg.append(f'<circle cx="{cx}" cy="{cy}" r="11" fill="{farbe}" '
-                   'stroke="#fff" stroke-width="1.5"/>')
-        svg.append(f'<text x="{cx}" y="{cy+4}" fill="#fff" font-weight="bold" '
-                   f'text-anchor="middle">{ziel}</text>')
-        if vorhersage != ziel:
-            svg.append(f'<text x="{cx+13}" y="{cy-10}" fill="#a12d28" '
-                       'font-size="15" font-weight="bold">×</text>')
+        if xor_stil:
+            if ziel:
+                svg.append(f'<circle cx="{cx}" cy="{cy}" r="8" fill="#2865a0"/>')
+            else:
+                svg.append(f'<circle cx="{cx}" cy="{cy}" r="8" fill="white" stroke="#ad4934" stroke-width="2"/>')
+                svg.append(f'<path d="M{cx-4} {cy-4}l8 8m0 -8l-8 8" stroke="#ad4934" stroke-width="1.5"/>')
+            if vorhersage != ziel:
+                svg.append(f'<circle cx="{cx}" cy="{cy}" r="13" fill="none" stroke="#d18a24" stroke-width="2" stroke-dasharray="3 2"/>')
+        else:
+            svg.append(f'<circle cx="{cx}" cy="{cy}" r="11" fill="{farbe}" '
+                       'stroke="#fff" stroke-width="1.5"/>')
+            svg.append(f'<text x="{cx}" y="{cy+4}" fill="#fff" font-weight="bold" '
+                       f'text-anchor="middle">{ziel}</text>')
+            if vorhersage != ziel:
+                svg.append(f'<text x="{cx+13}" y="{cy-10}" fill="#a12d28" '
+                           'font-size="15" font-weight="bold">×</text>')
     svg.extend([
         f'<text x="{left+size/2}" y="246" text-anchor="middle">{escape(achsen[0])}</text>',
         f'<text x="14" y="{top+size/2}" text-anchor="middle" '
@@ -461,6 +474,10 @@ def _live_grenzgrafik(w1, w2, bias, ziele, achsen=('x₁', 'x₂'), aktuell=None
     if hat_grenze and len(schnitte) < 2:
         formel += (' · Grenze berührt nur den Bildrand.' if schnitte else
                    f' · Grenze ausserhalb des Bildes, hier überall Ausgabe {int(wert(ecken[0]) >= 0)}.')
+    if not gleichung:
+        formel = 'Die grüne Gerade trennt die vorhergesagten Ausgaben.' if hat_grenze else f'Überall Ausgabe {int(bias >= 0)}.'
+    legende = ('Blauer Punkt = Ziel 1 · rotes Kreuz = Ziel 0 · orangefarbener Rand = falsche Vorhersage<br>'
+               if xor_stil else 'Punktzahl = Ziel · × = falsch<br>')
     bild = base64.b64encode(''.join(svg).encode('utf-8')).decode('ascii')
     return ('<figure style="margin:12px 0;min-width:0">'
             f'<img alt="Entscheidungsgrenze: {escape(formel, quote=True)}" '
@@ -469,7 +486,7 @@ def _live_grenzgrafik(w1, w2, bias, ziele, achsen=('x₁', 'x₂'), aktuell=None
             '<figcaption style="font-size:13px;line-height:1.5">'
             '<span style="color:#176c63">■</span> Ausgabe 1 · '
             '<span style="color:#be572b">■</span> Ausgabe 0 · '
-            'Punktzahl = Ziel · <span style="color:#a12d28">×</span> falsch<br>'
+            f'{legende}'
             f'<strong>Gerade:</strong> {formel}</figcaption></figure>')
 
 
@@ -652,15 +669,15 @@ def _neuron_vier_faelle(aufgabe, w1, w2, bias):
             'gap:12px;max-width:1010px">' + ''.join(karten) + '</div>')
 
 
-def live_gatter(aufgabe='AND'):
+def live_gatter(aufgabe='AND', xor_vergleich=False, gleichung=True):
     """Vier neuronale Einzelfälle und Wahrheitstabelle reagieren auf Gewichte und Bias."""
     weight=lambda title,value:widgets.FloatSlider(value=value,min=-3,max=3,step=.5,description=title,
        style={'description_width':'105px'},layout=widgets.Layout(width='min(100%, 420px)'),continuous_update=False)
-    w1,w2,b=(weight('Gewicht x₁',1.),weight('Gewicht x₂',1.),weight('Bias',-1.5))
+    w1,w2,b=(weight('Gewicht x₁',1.),weight('Gewicht x₂',1.),weight('Bias',-.5 if xor_vergleich else -1.5))
     # XOR is introduced only in DL4. The AND-based DL3 exercise must not
     # offer the new problem ahead of the next lesson.
     optionen=('AND','OR','NAND','NOR') if aufgabe!='XOR' else ('XOR','AND','OR','NAND','NOR')
-    gate=widgets.Dropdown(options=optionen,value=aufgabe,description='Gatter',
+    gate=widgets.Dropdown(options=('OR','XOR') if xor_vergleich else optionen,value=aufgabe,description='Gatter',
       style={'description_width':'105px'},layout=widgets.Layout(width='250px'))
     diagramme=widgets.HTML(layout=widgets.Layout(width='100%'))
     result=widgets.HTML(layout=widgets.Layout(width='100%'))
@@ -673,7 +690,7 @@ def live_gatter(aufgabe='AND'):
             rows.append((x1,x2,f'{s:+.1f}',y,target[i],'✓' if y==target[i] else '✗'))
         diagramme.value=(_neuron_vier_faelle(gate.value,w1.value,w2.value,b.value)
                          + '<div style="max-width:420px"><strong>Entscheidungsgrenze</strong>'
-                         + _live_grenzgrafik(w1.value,w2.value,b.value,target)
+                         + _live_grenzgrafik(w1.value,w2.value,b.value,target, ('S','F') if xor_vergleich else ('x₁','x₂'), gleichung=gleichung, xor_stil=xor_vergleich)
                          + '</div>')
         result.value=(f'<p><strong>{gate.value}: {correct}/4 richtig.</strong> '
                       'Grün ✓ = Ausgabe stimmt mit Ziel überein. Ändern Sie einen Regler.</p>'

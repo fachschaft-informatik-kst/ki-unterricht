@@ -89,7 +89,15 @@ def check(course: str) -> int:
             assert len(tasks) == source.count('class="exercise"'), d["file"]
             assert len(tasks) == source.count('class="context"'), d["file"]
             assert all(t.get("context", {}).get("text") for t in tasks), d["file"]
-            assert not re.search(r"\b(?:Bias|Labels?|XOR|NAND|NOR|AND|OR|Opacity|Scale|Damage|WMD|MobileNet|Tokens?|Notebook|Memory|Deep Learning)\b", json.dumps(tasks, ensure_ascii=False)), d["file"]
+            # This worksheet intentionally uses the same terms as its course chapter.
+            neuron_xor = lesson["id"] == "04" and tasks[0]["title"] == "Ein Neuron entscheidet"
+            terms = r"Labels?|NOR|Opacity|Scale|Damage|WMD|MobileNet|Tokens?|Memory|Deep Learning"
+            if not neuron_xor:
+                terms += r"|Bias|XOR|OR|NAND|AND|Notebook"
+            assert not re.search(r"\b(?:" + terms + r")\b", json.dumps(tasks, ensure_ascii=False)), d["file"]
+            if neuron_xor:
+                assert source == (base / "assets/arbeitsblatt-neuron-xor.html").read_text(encoding="utf-8")
+                assert source.count('class="xor-page"') == 2
             from urllib.parse import unquote
             embedded = re.findall(r'src="data:image/svg\+xml;charset=utf-8,([^"]+)"', source)
             figures = [t["context"]["figure"] for t in tasks if "figure" in t["context"]]
@@ -100,7 +108,10 @@ def check(course: str) -> int:
                 without_labels = lambda value: re.sub(r"(<(?:text|title|desc)\b[^>]*>)[\s\S]*?(</(?:text|title|desc)>)", r"\1\2", value)
                 assert without_labels(unquote(encoded)) == without_labels(original), (d["file"], figure["file"])
                 labels = " ".join(re.findall(r"<(?:text|title|desc)\b[^>]*>([\s\S]*?)</(?:text|title|desc)>", unquote(encoded)))
-                assert not re.search(r"\b(?:Bias|Labels?|XOR|NAND|AND|OR|Opacity|Scale|Damage|WMD|MobileNet)\b", labels), figure["file"]
+                if neuron_xor:
+                    assert unquote(encoded) == original, figure["file"]
+                else:
+                    assert not re.search(r"\b(?:Bias|Labels?|XOR|NAND|AND|OR|Opacity|Scale|Damage|WMD|MobileNet)\b", labels), figure["file"]
             if lesson["id"] == "03":
                 assert "Neues Gewicht = altes Gewicht + Lernrate × Fehler × Eingabe" in source
                 assert "b neu = b alt + Lernrate × Fehler" in source

@@ -1,84 +1,40 @@
 ## Doppellektion 04
 
-**Bereitlegen:** Papier oder [XOR-Gitter](materialien/downloads/koordinatengitter_xor_einfach.svg); Beamer für das XOR-Rätsel; die Lernenden arbeiten im Notebook [Neuronale Netze](materialien/downloads/mehrschichtige_netze.ipynb), das [XOR: Ein Neuron](materialien/downloads/xor_einzelne_neuronen.ipynb) zeigt die Lehrperson am Beamer.
+**Bereitlegen:** [Arbeitsblatt «Vom Neuron zur Trennlinie»](arbeitsblatt-neuron-xor.html) (auch im Materialkoffer unter Arbeitsmaterialien); Beamer für [XOR mit einem Neuron](materialien/downloads/xor_einzelne_neuronen.ipynb); Notebook [Neuronale Netze](materialien/downloads/mehrschichtige_netze.ipynb).
 
-### Ankommen · 5 Min. · Genau eine Taste
+### Ankommen · 4 Min. · Vom Neuron zur Trennlinie
 
-**Tandem · 5 Min.**
+**Tandem · 4 Min.** Arbeitsblatt Aufgabe 1: Gewichte, Bias und Aktivierung am Schwimmbad-Neuron wiederholen. Eine Ausgabe berechnen. Das Notebook «Neuronale Netze» öffnen.
 
-Das Signal geht an, wenn **genau eine** von zwei Tasten aktiv ist. Ergänzen Sie die Zielwerte für 00, 01, 10 und 11. Vermuten Sie, ob das Neuron aus DL3 diese XOR-Regel darstellen kann. Öffnen Sie zudem das Notebook «Neuronale Netze», damit Python im Hintergrund startet.
+### Vorwissen aktivieren · 7 Min. · OR und Entscheidungsgrenze
 
-![Leeres Koordinatengitter mit XOR-Eingaben](materialien/downloads/koordinatengitter_xor_einfach.svg "Ankommen | Tandem")
+**Tandem · 7 Min.** Arbeitsblatt Aufgaben 2–3: OR-Tabelle ausfüllen und mit der grünen Gerade vergleichen. Die Grenzgleichung aus z = 0 herleiten und beide Achsenschnittpunkte berechnen.
 
-### Vorwissen aktivieren · 3 Min. · Ein Parametersatz für alle Fälle
+### Informieren · 24 Min. · Vom XOR-Problem zur Netzlösung
 
-**Klasse · 3 Min.**
+**Tandem · 5 Min.** Aufgaben 4–5: XOR-Ziele ergänzen, Trennversuche zeichnen.
 
-Rechnen Sie gemeinsam für AND die Eingabe (1,1) mit w₁ = w₂ = 1 und b = −1.5. Warum dürfen Sie Gewichte und Bias nicht nach jeder Eingabe passend neu wählen?
+**Klasse · 5 Min.** Erstes Notebook: OR prüfen, nur zu XOR wechseln und dieselbe Gerade beobachten. Danach Gewichte und Bias verändern, bestes Ergebnis auf dem Blatt notieren.
 
-**Merksatzanfang:** «Eine gelernte Entscheidungsfunktion muss …».
+**Tandem · 4 Min.** Aufgabe 6: Vier Bedingungen ergänzen und rechnerischen Widerspruch erklären.
 
-### Informieren · 22 Min. · Warum ein Neuron nicht reicht
+**Lehrperson · 10 Min.** Kursseite: OR und NAND als zwei Grenzen bei P = 0 kombinieren, dann die Prüfung als dritte Teilentscheidung ergänzen.
 
-**Klasse → Lehrperson → Tandem → Lehrperson · 5 / 5 / 5 / 7 Min.**
+### Verarbeiten · 45 Min. · Netz untersuchen und lernen lassen
 
-**Klasse · XOR-Rätsel am Beamer (zuerst vermuten):** Im Notebook «XOR: Ein Neuron» sagt die Klasse zuerst vorher, wie viele der vier Fälle ein Neuron schaffen kann. Dann schlägt sie Gewichte und Bias vor, die Lehrperson prüft alle vier Fälle. Gemeinsam feststellen: höchstens 3 von 4.
+**Tandem · 8 Min.** Arbeitsblatt Aufgabe 7: Zwischenentscheidungen und Ausgabe eintragen, für (1,1) auch die Summen berechnen. Experiment 1 im [Netzwerk-Kapitel](index.html#netze-3) zur Kontrolle verwenden.
 
-**Tafelskizze (Lehrperson · 5 Min.):** Die vier XOR-Punkte mit der Klasse einzeichnen. Die Klasse versucht, eine Gerade einzuzeichnen, und begründet, warum keine einzelne Gerade die beiden Klassen trennt. Die algebraischen Bedingungen nur nennen und nicht vorführen: Das Tandem schreibt sie im Anschluss selbst auf.
+**Tandem · 17 Min.** Experimente 1–2: Prüfung ein- und ausschalten, genau einen Parameter ändern, Fehlklassifikation beobachten, Startwerte wiederherstellen. Beobachtung auf der Kursseite festhalten.
 
-**Tandem · 5 Min. · Bedingungstabelle selbst ausfüllen:** Schreiben Sie für jede der vier Zeilen die Bedingung an w₁, w₂ und b auf (Ausgabe 1 heisst Summe ≥ 0, Ausgabe 0 heisst Summe < 0) und markieren Sie, welche Bedingungen sich widersprechen. Vergleichen Sie danach mit der Tafelkarte und dem Kurskapitel.
+**Tandem · 20 Min.** Experiment 3: Training mit 1, 2 und 4 versteckten Neuronen bei Startwert 1 vergleichen. Bei zwei Neuronen zusätzlich Startwerte 0–5 testen. Trefferzahlen und Beobachtung nur auf der Kursseite notieren.
 
-#### Tafelkarte · Vier Bedingungen für XOR (Lösung zum Vergleichen)
+### Auswerten · 10 Min. · Sicherung vor dem Projekt
 
-Bei Ausgabe 1 ab Summe 0 müssten gleichzeitig gelten:
-
-| Eingabe | Ziel | Bedingung |
-|---|---:|---|
-| (0,0) | 0 | b < 0 |
-| (0,1) | 1 | w₂ + b ≥ 0 |
-| (1,0) | 1 | w₁ + b ≥ 0 |
-| (1,1) | 0 | w₁ + w₂ + b < 0 |
-
-Aus den mittleren Zeilen folgt w₁ + w₂ + b ≥ −b > 0. Das widerspricht der letzten Zeile. Eine Gerade trennt die diagonal gegenüberliegenden Klassen nicht. Das [einzelne XOR-Neuron](index.html#netze-1) kann mit einem festen Parametersatz höchstens drei der vier Fälle richtig entscheiden.
-
-#### Tafelkarte · OR und NAND als neue Merkmale (Lehrperson · 7 Min.)
-
-| Neuron | Gewichte | Bias | Bedeutung |
-|---|---|---:|---|
-| h₁ | 1 / 1 | −0.5 | OR der Eingaben |
-| h₂ | −1 / −1 | 1.5 | NAND der Eingaben |
-| Ausgang | 1 / 1 | −1.5 | AND von h₁ und h₂ |
-
-![OR- und NAND-Entscheidungsgrenzen bei XOR](materialien/downloads/koordinatengitter_or_nand_xor.svg "Informieren | Lehrperson")
-
-### Verarbeiten · 47 Min. · Vom Versuch zum Signalweg
-
-**Tandem → Tandem → Klasse · 27 / 15 / 5 Min.**
-
-1. Öffnen Sie das [Netzwerk-Kapitel](index.html#netze-2) und arbeiten Sie im Notebook «Neuronale Netze». Verfolgen Sie OR → NAND → AND und lösen Sie die vier XOR-Fälle mit dem Netz. Der Abschnitt «Selbstcheck · Ein anderer Fall» entfällt, dafür folgt die Papieraufgabe.
-2. Rechnen Sie im Tandem einen zusätzlichen Eingabefall vollständig durch (Tabelle unten).
-3. **Klasse · Demo am Beamer:** Die Lehrperson lässt das Netz mit 1, 2 und 4 versteckten Neuronen lernen (überwachtes Lernen: Zu den vier Eingaben sind die XOR-Zielwerte als Labels bekannt). Mehr Neuronen garantieren in einem einzelnen Trainingslauf keinen Erfolg.
-
-| Eingabe | OR: Summe / h₁ | NAND: Summe / h₂ | Ausgang: Summe / y | XOR-Ziel |
-|---|---|---|---|---|
-| (0,0) | ____________________ | ____________________ | ____________________ | 0 |
-| (0,1) | ____________________ | ____________________ | ____________________ | 1 |
-| (1,0) | ____________________ | ____________________ | ____________________ | 1 |
-| (1,1) | ____________________ | ____________________ | ____________________ | 0 |
-
-![Leeres Gitter für die Skizze der Zwischenschicht](materialien/downloads/koordinatengitter_or_nand_xor_leer.svg "Verarbeiten | Tandem")
-
-> **Kontrolle für (0,1):** OR-Summe 0.5 → 1; NAND-Summe 0.5 → 1; Ausgangssumme 0.5 → 1. Die Zwischenschicht berechnet neue Merkmale; sie ist nicht nur «mehr Rechenleistung».
-
-Kein drittes Notebook in dieser Lektion: [Ziffernerkennung](index.html#netze-5) · [eigenständiges Ziffern-Notebook](materialien/downloads/ziffernerkennung.ipynb). Auch das Ziffernnetz lernt überwacht (zu jedem Bild ist die richtige Ziffer bekannt); nur die Ausgabe wird mit dem Label verglichen, die versteckten Neuronen bekommen keine eigenen Labels.
-
-### Auswerten · 13 Min. · Sicherung vor dem Projekt
-
-**Tandem → Einzeln → Klasse → Lehrperson · 2 / 5 / 4 / 2 Min.**
+**Tandem → Einzeln → Klasse → Lehrperson · 1 / 5 / 2 / 2 Min.**
 
 Erklären Sie einander mündlich die XOR-Grenze und den Signalweg. Schreiben Sie danach allein auf der Kursseite (Kapitel 4, unbenotet):
 
-1. **Netz:** Warum scheitert ein einzelnes Neuron bei XOR, und wie löst die Zwischenschicht das Problem? Erklären Sie die Ausgaben von OR, NAND und AND für (1,1).
+1. **Netz:** Warum kann ein Netz mit mehreren Neuronen Entscheidungen treffen, die ein einzelnes Neuron nicht treffen kann? Erklären Sie die Kombination der beiden Entscheidungsgrenzen.
 2. **Brücke:** Im Projekt liefert ein fertiges Netz 1280 Zahlen je Foto. Welcher Teil lernt, welcher bleibt fest, und woher kennt der lernende Teil die richtige Antwort (Label, überwachtes Lernen)?
 3. **Vorschau (Raten erlaubt):** Welche Bilder sollten erst ganz am Schluss für eine unabhängige Prüfung geöffnet werden, und warum?
 
