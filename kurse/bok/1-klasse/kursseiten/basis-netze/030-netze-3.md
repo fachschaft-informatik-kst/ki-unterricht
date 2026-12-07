@@ -4,7 +4,7 @@
   </summary>
   <div class="kapitel-body">
     <!-- MD:START -->
-**Experiment 1 · Schwimmbadnetz:** Prüfen Sie zuerst Aufgabe 7 auf dem Arbeitsblatt bei P = 0. Schalten Sie danach P zwischen 0 und 1 um und verfolgen Sie **OR, NAND, «Keine Prüfung» und AND** in derselben Netzgrafik wie in Kapitel 2. Die Tabelle und die farbigen Entscheidungsgebiete ändern sich direkt.
+**Experiment 1 · Schwimmbadnetz:** Testen Sie bei P = 0 alle vier Kombinationen von Sonne und Freund:innen. Schalten Sie danach P zwischen 0 und 1 um und verfolgen Sie **OR, NAND, «Keine Prüfung» und AND** in derselben Netzgrafik wie in Kapitel 2. Die Tabelle und die farbigen Entscheidungsgebiete ändern sich direkt.
 
 **Experiment 2 · Gewichte verstehen:** Wählen Sie OR oder NAND und verändern Sie **nur ein Gewicht oder den Bias**. Beobachten Sie: Welche Grenze dreht oder verschiebt sich, und welche Fälle werden falsch? Stellen Sie danach die Startgewichte wieder her.
 
