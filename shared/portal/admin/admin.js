@@ -1343,22 +1343,27 @@ function renderWorksheetFields(){
     edit("Vertiefende Erklärung / Beispiel",task.context.explanation,(t,v)=>t.context.explanation=v);
     edit("Auftrag",task.prompt,(t,v)=>t.prompt=v);
     edit("Anzahl Schreiblinien (0–8)",task.lines||0,(t,v)=>t.lines=Math.max(0,Math.min(8,Math.trunc(Number(v)||0))),"number");
-    for(const [key,label] of [["formulas","Formeln"],["flow","Ablaufschritte"]])
+    for(const [key,label] of [["formulas","Formeln"],["mathFormulas","Mathematische Formeln (Index: _{…})"],["flow","Ablaufschritte"]])
       if(task.context[key])edit(label+" (eine Zeile pro Eintrag)",task.context[key].join("\n"),(t,v)=>t.context[key]=v.split("\n").filter(x=>x.trim()));
     if(task.checks)edit("Kontrollliste (eine Zeile pro Eintrag)",task.checks.join("\n"),(t,v)=>t.checks=v.split("\n").filter(x=>x.trim()));
     if(task.context.figure)edit("Bildlegende",task.context.figure.caption,(t,v)=>t.context.figure.caption=v);
-    if(task.table){
+    const editTable=(sourceTable,tableOf,label)=>{
       const table=document.createElement("table");table.className="worksheet-edit-table";body.append(table);
-      [task.table.head,...task.table.rows].forEach((row,r)=>{
+      [sourceTable.head,...sourceTable.rows].forEach((row,r)=>{
         const tr=document.createElement("tr");table.append(tr);
         row.forEach((value,c)=>{
           const cell=document.createElement(r?"td":"th"),input=document.createElement("textarea");
-          input.rows=2;input.value=value;input.setAttribute("aria-label","Tabelle, Zeile "+(r+1)+", Spalte "+(c+1));
-          input.addEventListener("input",()=>update(i,t=>(r?t.table.rows[r-1]:t.table.head)[c]=input.value));
+          input.rows=2;input.value=value;input.setAttribute("aria-label",label+", Zeile "+(r+1)+", Spalte "+(c+1));
+          input.addEventListener("input",()=>update(i,t=>{const target=tableOf(t);(r?target.rows[r-1]:target.head)[c]=input.value;}));
           cell.append(input);tr.append(cell);
         });
       });
-    }
+    };
+    if(task.table)editTable(task.table,t=>t.table,"Tabelle");
+    (task.subtasks??[]).forEach((part,k)=>{
+      edit("Unteraufgabe "+(k+1),part.title,(t,v)=>t.subtasks[k].title=v,"text");
+      editTable(part.table,t=>t.subtasks[k].table,"Unteraufgabe "+(k+1)+", Tabelle");
+    });
   });
 }
 async function worksheetFile(path){

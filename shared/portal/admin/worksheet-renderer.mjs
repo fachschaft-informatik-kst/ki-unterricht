@@ -1,20 +1,29 @@
 function esc(value){return String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function tableWidthsValid(table){
+  return table.widths===undefined||(Array.isArray(table.widths)&&table.widths.length===table.head.length&&
+    table.widths.every(w=>Number.isInteger(w)&&w>0&&w<=100)&&table.widths.reduce((sum,w)=>sum+w,0)===100);
+}
 function renderTable(table){
   if(!table)return "";
-  if(!Array.isArray(table.head)||!table.head.length||!table.rows?.length||table.rows.some(row=>row.length!==table.head.length))
+  if(!Array.isArray(table.head)||!table.head.length||!table.rows?.length||table.rows.some(row=>row.length!==table.head.length)||!tableWidthsValid(table))
     throw Error("Ungültige Arbeitstabelle");
-  return '<table><thead><tr>'+table.head.map(x=>'<th scope="col">'+esc(x)+'</th>').join("")+
+  const cols=table.widths?'<colgroup>'+table.widths.map(w=>'<col style="width:'+w+'%">').join("")+'</colgroup>':"";
+  return '<table>'+cols+'<thead><tr>'+table.head.map(x=>'<th scope="col">'+esc(x)+'</th>').join("")+
     '</tr></thead><tbody>'+table.rows.map(row=>'<tr>'+row.map(x=>'<td'+(x===""?' class="blank"':'')+'>'+esc(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
 }
 // Only translate wording in the worksheet copy; course artwork and layout remain unchanged.
 function germanGraphic(svg){
-  const words=text=>text.replace(/\bBias-Werte\b/g,"Werte für b").replace(/\bBias\b/g,"b")
-    .replace(/\bLabels\b/g,"Klassen").replace(/\bLabel\b/g,"Klasse")
+  const words=text=>text.replace(/\bLabels\b/g,"Klassen").replace(/\bLabel\b/g,"Klasse")
     .replace(/\bMobileNet\b/g,"Merkmalsnetz")
     .replace(/\bOpacity\b/g,"Undurchsichtig").replace(/\bScale\b/g,"Reichweite")
     .replace(/\bDamage\b/g,"Schaden").replace(/\bWMD\b/g,"Alle drei")
     .replace(/\bJob\b/g,"Arbeit");
   return svg.replace(/(<(?:text|title|desc)\b[^>]*>)([\s\S]*?)(<\/(?:text|title|desc)>)/g,(_,start,text,end)=>start+words(text)+end);
+}
+function renderMathFormulas(formulas){
+  if(!formulas?.length)return "";
+  const math=value=>esc(value).replace(/_\{([^{}]+)\}/g,"<sub>$1</sub>");
+  return '<div class="formulas" style="font-family:Cambria Math,Georgia,serif;font-size:12pt;font-weight:normal;line-height:1.7">'+formulas.map(x=>'<div>'+math(x)+'</div>').join("")+'</div>';
 }
 function renderContext(context,readGraphic){
   if(!context||!context.title||!context.text)throw Error("Fachlicher Kontext fehlt");
@@ -29,14 +38,17 @@ function renderContext(context,readGraphic){
     figure='<figure><img src="data:image/svg+xml;charset=utf-8,'+esc(encodeURIComponent(svg))+'" alt="'+esc(caption)+'"><figcaption>'+esc(caption)+'</figcaption></figure>';
   }
   return '<aside class="context"><h3>'+esc(context.title)+'</h3><p>'+esc(context.text)+'</p>'+
-    (context.explanation?'<p class="explanation">'+esc(context.explanation)+'</p>':"")+formulas+flow+figure+'</aside>';
+    (context.explanation?'<p class="explanation">'+esc(context.explanation)+'</p>':"")+formulas+renderMathFormulas(context.mathFormulas)+flow+figure+'</aside>';
+}
+function renderSubtasks(subtasks){
+  return (subtasks??[]).map(part=>'<div style="break-inside:avoid;page-break-inside:avoid;margin-top:3mm"><h3 style="font-size:11pt;margin:0">'+esc(part.title)+'</h3>'+renderTable(part.table)+'</div>').join("");
 }
 function renderTask(task,i,readGraphic){
   if(!task.title||!task.prompt||!Number.isInteger(task.lines??0)||(task.lines??0)<0||(task.lines??0)>8)
     throw Error("Ungültiger Auftrag: "+task.title);
   const checks=task.checks?.length?'<ul class="checks">'+task.checks.map(x=>'<li><span class="checkbox" aria-hidden="true"></span>'+esc(x)+'</li>').join("")+'</ul>':"";
   const lines=task.lines?'<div class="answer" aria-label="Platz für handschriftliche Antworten">'+Array.from({length:task.lines},()=>'<div class="line"></div>').join("")+'</div>':"";
-  return '<section class="exercise"><h2><span class="number">'+(i+1)+'.</span> '+esc(task.title)+'</h2>'+renderContext(task.context,readGraphic)+'<p class="task"><strong>Auftrag:</strong> '+esc(task.prompt)+'</p>'+renderTable(task.table)+checks+lines+'</section>';
+  return '<section class="exercise"><h2><span class="number">'+(i+1)+'.</span> '+esc(task.title)+'</h2>'+renderContext(task.context,readGraphic)+'<p class="task"><strong>Auftrag:</strong> '+esc(task.prompt)+'</p>'+renderTable(task.table)+renderSubtasks(task.subtasks)+checks+lines+'</section>';
 }
 const CSS="*{box-sizing:border-box}\n:root{--accent:#076959;--ink:#182b31;--muted:#55656a;--line:#cbd5d4;--soft:#edf5f1}\nhtml{background:#f5f4ee;color:var(--ink)}\nbody{margin:0;font:11pt/1.4 Calibri,Arial,Helvetica,sans-serif}\nmain{width:210mm;max-width:100%;margin:12px auto 24px;padding:14mm 16mm;background:#fff;box-shadow:0 2px 14px #0001}\nheader{margin-bottom:5mm;border-bottom:1pt solid var(--accent);padding-bottom:3mm}\n.meta{display:flex;justify-content:space-between;gap:3mm;border-bottom:.6pt solid var(--line);padding-bottom:2mm;font-size:9pt;color:var(--muted);font-weight:600}\nh1{color:var(--accent);font-size:21pt;line-height:1.16;letter-spacing:-.2pt;margin:4mm 0}\n.identity{display:grid;grid-template-columns:2fr 1fr;gap:9mm;font-size:10pt;margin-bottom:3mm}\n.identity>div{display:flex;align-items:baseline;gap:2mm}\n.identity span{border-bottom:.65pt solid #777;flex:1;height:4mm}\n.hint{font-size:9.5pt;line-height:1.35;color:var(--muted);margin:0}\n.exercise{margin:0 0 5mm;padding:3mm 4mm;border:.6pt solid var(--line);border-radius:2mm;break-inside:avoid;page-break-inside:avoid}\nh2{color:var(--accent);font-size:13pt;line-height:1.25;margin:0 0 2mm;break-after:avoid;page-break-after:avoid}\n.number{font-weight:700}\n.exercise p{margin:0 0 2mm;orphans:3;widows:3;overflow-wrap:break-word}\n.context{border-left:2pt solid var(--accent);background:var(--soft);padding:2mm 3mm;margin:0 0 3mm;break-inside:avoid;font-size:10pt}\n.context h3{font-size:10pt;color:var(--accent);margin:0 0 1mm;font-weight:700}\n.context p:last-child{margin-bottom:0}\n.formulas{margin:1.5mm 0 0;padding:1.5mm 2mm;background:#fff;border:.5pt solid var(--line);font-size:10.5pt;font-weight:700;line-height:1.5;overflow-wrap:anywhere}\n.flow{display:flex;align-items:center;gap:1.5mm;margin:2mm 0 0;font-size:9.5pt}\n.step{flex:1;text-align:center;border:.65pt solid var(--line);background:#fff;border-radius:1mm;padding:1.5mm;overflow-wrap:anywhere}\n.arrow{color:var(--accent);font-weight:bold}\nfigure{margin:2mm 0 0;text-align:center;break-inside:avoid}\nfigure img{display:block;width:100%;height:auto;max-height:68mm;object-fit:contain;margin:0 auto}\nfigcaption{font-size:8.5pt;color:var(--muted);line-height:1.25;margin-top:1mm;text-align:left}\ntable{width:100%;border-collapse:collapse;table-layout:fixed;margin:2mm 0 2mm;font-size:10pt}\nth,td{border:.65pt solid #849492;text-align:left;vertical-align:top;padding:1.7mm 2mm;overflow-wrap:break-word}\nth{font-weight:700;background:var(--soft);color:var(--ink)}td{height:8mm}td.blank{height:11mm}\nthead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}\n.answer{margin:1mm 0 0;break-inside:avoid}\n.line{height:7mm;border-bottom:.5pt solid #9ca8a7}\n.checks{list-style:none;margin:2mm 0 1mm;padding:0;font-size:10pt}\n.checks li{display:flex;gap:2mm;margin:1.5mm 0;break-inside:avoid}\n.checkbox{flex:0 0 3mm;width:3mm;height:3mm;border:.65pt solid #444;margin-top:.6mm}\n@page{size:A4;margin:14mm 15mm}\n@media print{html,body{background:#fff;color:#111}main{width:auto;max-width:none;padding:0;margin:0;box-shadow:none}.exercise{break-inside:avoid;page-break-inside:avoid;border-radius:0}.context{background:#fff}.formulas,.step{background:#fff}h1,h2,h3{break-after:avoid}table{break-inside:avoid}figure img{max-height:68mm}th{background:#fff}}\n@media screen and (max-width:650px){main{padding:8mm 5mm;margin:0 auto}.meta{flex-wrap:wrap}.identity{gap:4mm}h1{font-size:17pt}table{font-size:9pt}th,td{padding:1mm}.exercise{padding:2mm}.flow{flex-wrap:wrap}}";
 
@@ -86,7 +98,7 @@ function solutionHtml(lesson,number,grade,tasks,solutions){
   const accent=grade===1?":root{--accent:#3653a3;--soft:#edf1fb}":"";
   return '<!doctype html>\n<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+esc(title)+'</title><style>'+CSS+accent+'</style></head><body><main>'+
     '<header><div class="meta"><span>Informatik · Künstliche Intelligenz · '+grade+'. Klasse</span><span>Musterlösung '+String(number).padStart(2,"0")+'</span></div><h1>'+esc(lesson.title)+'</h1><p class="hint">Musterlösungen zum Arbeitsblatt. Bei offenen Aufgaben sind andere begründete Antworten möglich. Zahlenbeispiele sind keine gemessenen Ergebnisse; eigene Versuchswerte verwenden.</p></header>'+
-    tasks.map((task,i)=>'<section class="exercise"><h2><span class="number">'+(i+1)+'.</span> '+esc(task.title)+'</h2><p>'+esc(task.prompt)+'</p><aside class="context"><h3>Mögliche Lösung</h3><p>'+esc(solutions[i])+'</p></aside></section>').join("\n")+'</main></body></html>\n';
+    tasks.map((task,i)=>'<section class="exercise"><h2><span class="number">'+(i+1)+'.</span> '+esc(task.title)+'</h2><p>'+esc(task.prompt)+'</p><aside class="context"><h3>Mögliche Lösung</h3>'+renderMathFormulas(task.context.mathFormulas)+'<p>'+esc(solutions[i])+'</p></aside></section>').join("\n")+'</main></body></html>\n';
 }
 
 export {documentHtml,solutionHtml};
@@ -101,10 +113,12 @@ export function validateWorksheetSource(data,solutions=false){
     for(const t of tasks){
       const c=t?.context;
       if(!str(t?.title)||!str(t?.prompt)||!c||!str(c.title)||!str(c.text)||!str(c.explanation)||!Number.isInteger(t.lines??0)||(t.lines??0)<0||(t.lines??0)>8)throw Error("Ungültiger Auftrag: "+id);
-      for(const key of ["formulas","flow"])if(c[key]!==undefined&&!strings(c[key]))throw Error("Ungültige Erklärung: "+id);
+      for(const key of ["formulas","mathFormulas","flow"])if(c[key]!==undefined&&!strings(c[key]))throw Error("Ungültige Erklärung: "+id);
       if(t.checks!==undefined&&!strings(t.checks))throw Error("Ungültige Kontrollliste: "+id);
       if(c.figure&&(!/^[a-z0-9_]+\.svg$/.test(c.figure.file)||!str(c.figure.caption)))throw Error("Ungültige Kursgrafik: "+id);
-      if(t.table&&(!strings(t.table.head)||!t.table.head.length||!Array.isArray(t.table.rows)||!t.table.rows.length||t.table.rows.some(row=>!strings(row,true)||row.length!==t.table.head.length)))throw Error("Ungültige Tabelle: "+id);
+      const validTable=table=>table&&strings(table.head)&&table.head.length&&Array.isArray(table.rows)&&table.rows.length&&table.rows.every(row=>strings(row,true)&&row.length===table.head.length)&&tableWidthsValid(table);
+      if(t.table&&!validTable(t.table))throw Error("Ungültige Tabelle: "+id);
+      if(t.subtasks!==undefined&&(id==="04"||t.table||!Array.isArray(t.subtasks)||!t.subtasks.length||t.subtasks.length>12||t.subtasks.some(part=>!str(part?.title)||!validTable(part.table))))throw Error("Ungültige Unteraufgaben: "+id);
     }
   }
   return data;

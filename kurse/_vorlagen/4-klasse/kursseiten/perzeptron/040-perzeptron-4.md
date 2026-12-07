@@ -19,7 +19,8 @@
 3. Es wiederholt dies für die Trainingsbeispiele über mehrere **Runden**.
 
 <!-- MD:END -->
-    <p class="process"><span>neues Gewicht</span><b>=</b><span>altes Gewicht</span><b>+</b><span>Lernrate × (Ziel − Ausgabe) × Eingang</span></p>
+    <div style="border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:12px 0;font-family:Cambria Math,Georgia,serif;font-size:1.15em;line-height:1.8;background:#fff"><div>e = y<sub>Ziel</sub> − y<sub>Ausgabe</sub></div><div>w<sub>i,neu</sub> = w<sub>i,alt</sub> + η · e · x<sub>i</sub></div><div>w<sub>1,neu</sub> = w<sub>1,alt</sub> + η · e · x<sub>1</sub></div><div>w<sub>2,neu</sub> = w<sub>2,alt</sub> + η · e · x<sub>2</sub></div><div>b<sub>neu</sub> = b<sub>alt</sub> + η · e</div></div>
+    <p class="small">e = Fehler; y (Ziel) = erwartete Ausgabe; y (Ausgabe) = berechnete Ausgabe; η (Eta) = Lernrate; xᵢ = Eingabe i; wᵢ = zugehöriges Gewicht; b = Bias. Die Indizes alt und neu bezeichnen die Werte vor und nach der Korrektur.</p>
     <p>Für den Bias gilt Eingang 1. Die <strong>Lernrate</strong> bestimmt die Schrittgrösse. Gelernt werden passende Gewichte und Bias, keine fertigen Wenn-dann-Regeln.</p>
     <label class="field answer"><span>Aufgabe: Erklären Sie am Schwimmbad-Neuron den Lernschritt und die Rolle des bekannten Ziels (überwachtes Lernen). Welche Werte ändern sich, was bleibt gleich und wo steckt das Gelernte?</span><textarea data-answer="neuron_gelernt" maxlength="10000" placeholder="Lernart: … Verändert haben sich … Unverändert blieb … Das Gelernte steckt in …" rows="4"></textarea></label>
   </div>

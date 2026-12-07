@@ -92,12 +92,12 @@ def check(course: str) -> int:
             assert all(t.get("context", {}).get("explanation") for t in tasks), d["file"]
             assert source.count('class="explanation"') == len(tasks), d["file"]
             assert "KI entdecken" not in source, d["file"]
-            # Logical operators AND, OR, NAND and XOR are valid technical terms in every worksheet.
+            # Bias and logical operators AND, OR, NAND and XOR are valid technical terms.
             # The XOR worksheet also preserves the rest of its course terminology.
             neuron_xor = lesson["id"] == "04"
             terms = r"Labels?|NOR|Opacity|Scale|Damage|WMD|MobileNet|Tokens?|Memory|Deep Learning"
             if not neuron_xor:
-                terms += r"|Bias|Notebook"
+                terms += r"|Notebook"
             assert not re.search(r"\b(?:" + terms + r")\b", json.dumps(tasks, ensure_ascii=False)), d["file"]
             if neuron_xor:
                 assert source == (base / "assets/arbeitsblatt-neuron-xor.html").read_text(encoding="utf-8")
@@ -115,12 +115,13 @@ def check(course: str) -> int:
                 if neuron_xor:
                     assert unquote(encoded) == original, figure["file"]
                 else:
-                    assert not re.search(r"\b(?:Bias|Labels?|Opacity|Scale|Damage|WMD|MobileNet)\b", labels), figure["file"]
-            if lesson["id"] == "03":
-                assert "Neues Gewicht = altes Gewicht + Lernrate × Fehler × Eingabe" in source
-                assert "b neu = b alt + Lernrate × Fehler" in source
+                    assert not re.search(r"\b(?:Labels?|Opacity|Scale|Damage|WMD|MobileNet)\b", labels), figure["file"]
+            for task in tasks:
+                for formula in task.get("context", {}).get("mathFormulas", []):
+                    rendered = re.sub(r"_\{([^{}]+)\}", r"<sub>\1</sub>", escape(formula, quote=False))
+                    assert rendered in source and rendered in solution, d["file"]
             assert sum(t.get("lines", 0) for t in tasks) == source.count('class="line"'), d["file"]
-            assert sum("table" in t for t in tasks) == source.count("<table>"), d["file"]
+            assert sum(int("table" in t) + len(t.get("subtasks", [])) for t in tasks) == source.count("<table>"), d["file"]
         return len(docs)
     docs = index["documents"]
     plan = lessons(base)
