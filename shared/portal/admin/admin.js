@@ -1,3 +1,4 @@
+import {documentHtml,solutionHtml,validateWorksheetSource} from "./worksheet-renderer.mjs";
 import {createPlanner} from "./plan-editor.js";
 import {lessonTemplate} from "./course-model.js";
 import {validateGlossary} from "./glossary-model.js";
@@ -19,6 +20,9 @@ const courseGlossaryPath=()=>coursePath("kursseiten/glossar.json");
 const courseGrade=()=>courseProfile().grade;
 const coursePreviewBase=()=>"https://fachschaft-informatik-kst.github.io/ki-unterricht/"+courseProfile().slug+"/";
 const isIrnCourse=()=>courseProfile().teacher==="IRN";
+const worksheetPath=(solutions=false)=>coursePath("lehrperson/"+(solutions?"arbeitsblatt-loesungen.json":"arbeitsblaetter.json"));
+const isWorksheet=path=>path===worksheetPath()||path===worksheetPath(true);
+const worksheetEnabled=()=>!isIrnCourse()&&/^kurse\/(?:bok|_vorlagen)\/[14]-klasse$/.test(courseProfile().root);
 const teacherSource=(kind)=>{
   const files=courseProfile().teacherFiles;
   if(!files)throw Error("Kursquellen werden noch geladen.");
@@ -26,6 +30,7 @@ const teacherSource=(kind)=>{
 };
 function updateTeacherAccessLinks(){
   $("coursePageLink").href=coursePreviewBase();
+  $("editWorksheets").hidden=$("editWorksheetSolutions").hidden=!worksheetEnabled();
   const origin="https://kst-ki-admin.kevin-bohn.workers.dev/teacher/"+courseProfile().slug+"/";
   for(const [id,kind] of [["teacherPlanLink","planung"],["teacherMaterialsLink","materialien"],["teacherSolutionsLink","musterloesungen"]])
     $(id).href=origin+kind;
@@ -673,7 +678,7 @@ function renderLessonOrder(){
 let navigationRevision=0;
 function useFile(path,sha,content,original=content){
   const targetSection=path.split("/")[4];
-  if(path.includes("/lehrperson/")&&!Object.values(courseProfile().teacherFiles||{}).includes(path))
+  if(path.includes("/lehrperson/")&&!isWorksheet(path)&&!Object.values(courseProfile().teacherFiles||{}).includes(path))
     throw Error("Lehrpersonenmaterial gehört zu einem anderen Kurs.");
   if(path.startsWith(coursePath("kursseiten/"))){
     const own=JSON.parse(state.staged.get(manifestPath())?.content||state.manifest?.content||'{"sections":[]}');
@@ -685,20 +690,22 @@ function useFile(path,sha,content,original=content){
   $("courseContext").textContent=courseProfile().teacher+" · "+courseGrade()+". Klasse · "+courseProfile().name;
   $("heading").textContent=path===courseGlossaryPath()?"KI-Glossar bearbeiten":
     path.endsWith("/planung.json")?"AVIVA-Unterrichtsplan":
-    path.endsWith("/materialien.md")?"Unterrichtsmaterialien":filename(path);
+    path.endsWith("/materialien.md")?"Unterrichtsmaterialien":isWorksheet(path)?(path===worksheetPath(true)?"Arbeitsblatt-Musterlösungen":"Arbeitsblätter bearbeiten"):filename(path);
   const isGlossary=path===courseGlossaryPath();
   const isPlan=path.endsWith("/planung.json");
   const isNotebook=notebookPath(path);
+  const worksheet=isWorksheet(path);
   $("source").value=content;
   highlightSource();
   const isChapter=/\/[0-9]{3}-[^/]+\.md$/.test(path);
   $("move").disabled=!sha||!isChapter;$("archive").disabled=!sha||!isChapter;
   for(const id of ["toolbar","editorHelper"])
-    $(id).hidden=isPlan||isNotebook||isGlossary;
+    $(id).hidden=isPlan||isNotebook||isGlossary||worksheet;
   $("sourceLabel").hidden=isNotebook;
-  $("sourceLabel").textContent=isPlan?"AVIVA-Formular":isGlossary?"Glossarbegriffe bearbeiten":"HTML / Markdown";
+  $("sourceLabel").textContent=isPlan?"AVIVA-Formular":isGlossary?"Glossarbegriffe bearbeiten":worksheet?"Arbeitsblatt-Formular":"HTML / Markdown";
   $("planCourseTag").textContent=courseGrade()+". Klasse";
-  $("formEditor").hidden=!(isPlan||isGlossary);
+  $("formEditor").hidden=!(isPlan||isGlossary||worksheet);
+  $("worksheetEditor").hidden=!worksheet;
   $("glossaryEditor").hidden=!isGlossary;
   $("notebookEditor").hidden=!isNotebook;
   $("notebookBack").hidden=!(isNotebook&&returnChapterPath);
@@ -709,7 +716,7 @@ function useFile(path,sha,content,original=content){
   $("previewButton").hidden=isNotebook;
   $("previewHeading").hidden=isNotebook;
   $("preview").hidden=isNotebook;
-  $("codeEditor").hidden=isPlan||isNotebook||isGlossary;
+  $("codeEditor").hidden=isPlan||isNotebook||isGlossary||worksheet;
   // Every course editor has the same resizable two-column workspace.
   $("splitEditor").hidden=isNotebook;
   $("splitEditor").classList.remove("preview-only");
@@ -717,6 +724,7 @@ function useFile(path,sha,content,original=content){
   if(isGlossary)openGlossaryControls(content);
   if(isPlan)planner.open(content,$("section").value);
   else planner.close();
+  if(worksheet)openWorksheetControls(content);
   // Force a new document for every navigation, including plans and materials.
   $("preview").removeAttribute("srcdoc");
   if(!isNotebook)preview();
@@ -724,6 +732,7 @@ function useFile(path,sha,content,original=content){
   chapterList();
   for(const [id,active] of [
     ["editPlan",isPlan],["editMaterials",path.endsWith("/materialien.md")],
+    ["editWorksheets",path===worksheetPath()],["editWorksheetSolutions",path===worksheetPath(true)],
     ["editGlossary",isGlossary||path.endsWith("/glossar.md")],
     ["editSolutions",path.endsWith("/musterloesungen.md")],
     ["editSolutionFields",path.includes("musterloesungen-felder")]
@@ -743,6 +752,7 @@ async function load(path){
   }catch(e){error(e);}
 }
 async function refresh(){
+  worksheetSourceCache.clear();
   const course=state.course;
   const manifest=await api("/api/file?path="+encodeURIComponent(manifestPath()));
   if(course!==state.course)return;
@@ -999,6 +1009,7 @@ function prepareNotebookPreview(content){
 }
 function preview(){
   saveDraft();
+  if(isWorksheet(state.current?.path)) { previewWorksheet().catch(error); return; }
   const isGlossary=state.current?.path===courseGlossaryPath();
   const isBasis=courseGrade()===1;
   document.body.classList.toggle("course-basis",courseGrade()===1);
@@ -1114,6 +1125,7 @@ function stage(){
     planner.validate(content);
   }
   if(notebookPath(c.path))validateNotebook(JSON.parse(content));
+  if(isWorksheet(c.path))validateWorksheetSource(JSON.parse(content),c.path===worksheetPath(true));
   if(c.path===courseGlossaryPath()){
     const doc=validateGlossary(JSON.parse(content));
     if(c.sha){
@@ -1272,6 +1284,111 @@ async function editMaterials(){
     const file=await api("/api/file?path="+encodeURIComponent(path));
     useFile(path,file.sha,file.content);status("Lehrpersonenmaterial bearbeiten. Ergänzungen werden beim nächsten Build generiert.");
   }catch(e){error(e);}
+}
+
+
+const worksheetGraphicCache=new Map(),worksheetSourceCache=new Map();
+let worksheetPreviewRevision=0;
+function worksheetLessons(){
+  const manifest=JSON.parse(state.staged.get(manifestPath())?.content||state.manifest.content);
+  const reserved=new Set(manifest.sections.filter(s=>s.lessonWithoutPlan).map(s=>s.lessonWithoutPlan.number));
+  let number=0;
+  return orderedSections().flatMap(group=>group.lessons).sort((a,b)=>a.order-b.order).map(lesson=>{
+    do{number++;}while(reserved.has(number));return {...lesson,number};
+  });
+}
+function openWorksheetControls(content){
+  const data=validateWorksheetSource(JSON.parse(content),state.current.path===worksheetPath(true));
+  const picker=$("worksheetLesson"),previous=picker.value;
+  const lessons=worksheetLessons().filter(l=>Object.hasOwn(data,l.id));
+  picker.replaceChildren(...lessons.map(l=>new Option("DL "+l.number+" · "+l.title,l.id)));
+  const preferred=lessons.find(l=>l.id===previous)||lessons.find(l=>l.view===$("section").value)||lessons[0];
+  picker.value=preferred?.id||"";
+  $("worksheetHeading").textContent=state.current.path===worksheetPath(true)?"Arbeitsblatt-Musterlösungen":"Arbeitsblatt bearbeiten";
+  renderWorksheetFields();
+}
+function renderWorksheetFields(){
+  const id=$("worksheetLesson").value, data=JSON.parse($("source").value),tasks=data[id]||[];
+  const solutions=state.current.path===worksheetPath(true),root=$("worksheetFields");
+  root.replaceChildren();
+  if(!tasks.length){root.textContent="Für diese Doppellektion ist noch kein Arbeitsblatt vorhanden.";return;}
+  const update=(i,change)=>{
+    const next=JSON.parse($("source").value);
+    if(solutions)next[id][i]=change;
+    else change(next[id][i]);
+    $("source").value=JSON.stringify(next,null,2)+"\n";
+    saveDraft();preview();
+  };
+  function field(host,label,value,onInput,kind="textarea"){
+    const wrap=document.createElement("label");wrap.className="field";
+    const caption=document.createElement("span");caption.textContent=label;
+    const input=document.createElement(kind==="textarea"?"textarea":"input");
+    if(kind==="number"){input.type="number";input.min="0";input.max="8";}
+    else if(kind==="text")input.type="text";
+    if(kind==="textarea")input.rows=3;
+    input.value=value??"";
+    input.addEventListener("input",()=>onInput(input.value));
+    wrap.append(caption,input);host.append(wrap);return input;
+  }
+  tasks.forEach((task,i)=>{
+    const box=document.createElement("details");box.className="worksheet-task";box.open=i===0;
+    const summary=document.createElement("summary");
+    summary.textContent="Aufgabe "+(i+1)+(solutions?"":" · "+task.title);box.append(summary);
+    const body=document.createElement("div");body.className="detail-body";box.append(body);root.append(box);
+    if(solutions){field(body,"Musterlösung",task,v=>update(i,v));return;}
+    const edit=(label,value,setter,kind)=>field(body,label,value,v=>update(i,t=>setter(t,v)),kind);
+    edit("Aufgabentitel",task.title,(t,v)=>{t.title=v;summary.textContent="Aufgabe "+(i+1)+" · "+v;},"text");
+    edit("Überschrift der Erklärung",task.context.title,(t,v)=>t.context.title=v,"text");
+    edit("Kurztheorie",task.context.text,(t,v)=>t.context.text=v);
+    edit("Vertiefende Erklärung / Beispiel",task.context.explanation,(t,v)=>t.context.explanation=v);
+    edit("Auftrag",task.prompt,(t,v)=>t.prompt=v);
+    edit("Anzahl Schreiblinien (0–8)",task.lines||0,(t,v)=>t.lines=Math.max(0,Math.min(8,Math.trunc(Number(v)||0))),"number");
+    for(const [key,label] of [["formulas","Formeln"],["flow","Ablaufschritte"]])
+      if(task.context[key])edit(label+" (eine Zeile pro Eintrag)",task.context[key].join("\n"),(t,v)=>t.context[key]=v.split("\n").filter(x=>x.trim()));
+    if(task.checks)edit("Kontrollliste (eine Zeile pro Eintrag)",task.checks.join("\n"),(t,v)=>t.checks=v.split("\n").filter(x=>x.trim()));
+    if(task.context.figure)edit("Bildlegende",task.context.figure.caption,(t,v)=>t.context.figure.caption=v);
+    if(task.table){
+      const table=document.createElement("table");table.className="worksheet-edit-table";body.append(table);
+      [task.table.head,...task.table.rows].forEach((row,r)=>{
+        const tr=document.createElement("tr");table.append(tr);
+        row.forEach((value,c)=>{
+          const cell=document.createElement(r?"td":"th"),input=document.createElement("textarea");
+          input.rows=2;input.value=value;input.setAttribute("aria-label","Tabelle, Zeile "+(r+1)+", Spalte "+(c+1));
+          input.addEventListener("input",()=>update(i,t=>(r?t.table.rows[r-1]:t.table.head)[c]=input.value));
+          cell.append(input);tr.append(cell);
+        });
+      });
+    }
+  });
+}
+async function worksheetFile(path){
+  const staged=state.staged.get(path);
+  if(staged)return JSON.parse(staged.content);
+  if(!worksheetSourceCache.has(path))worksheetSourceCache.set(path,api("/api/file?path="+encodeURIComponent(path)).then(file=>JSON.parse(file.content)).catch(e=>{worksheetSourceCache.delete(path);throw e;}));
+  return worksheetSourceCache.get(path);
+}
+async function previewWorksheet(){
+  const revision=++worksheetPreviewRevision,path=state.current?.path,id=$("worksheetLesson").value,course=state.course;
+  const solutionMode=path===worksheetPath(true),data=JSON.parse($("source").value),lesson=worksheetLessons().find(l=>l.id===id);
+  if(!lesson)return;
+  try{
+    const tasks=(solutionMode?await worksheetFile(worksheetPath()):data)[id];
+    let rendered;
+    if(solutionMode)rendered=solutionHtml(lesson,lesson.number,courseGrade(),tasks,data[id]);
+    else{
+      const names=[...new Set(tasks.map(t=>t.context.figure?.file).filter(Boolean))],graphics={};
+      await Promise.all(names.map(async file=>{
+        const asset=coursePath("assets/grafiken/"+file);
+        if(!worksheetGraphicCache.has(asset))worksheetGraphicCache.set(asset,api("/api/file?path="+encodeURIComponent(asset)).then(r=>r.content).catch(e=>{worksheetGraphicCache.delete(asset);throw e;}));
+        graphics[file]=await worksheetGraphicCache.get(asset);
+      }));
+      rendered=documentHtml(lesson,lesson.number,courseGrade(),tasks,file=>graphics[file]);
+    }
+    if(revision===worksheetPreviewRevision&&state.current?.path===path&&state.course===course)$("preview").srcdoc=rendered;
+  }catch(e){
+    if(revision===worksheetPreviewRevision&&state.current?.path===path&&state.course===course)
+      $("preview").srcdoc="<p>Vorschau noch nicht vollständig: "+escapeHtml(e.message)+"</p>";
+  }
 }
 
 function confirmUnsaved(){
@@ -1573,6 +1690,9 @@ $("createLesson").addEventListener("click",addLesson);
 $("createLessonHere").addEventListener("click",addLessonToCurrentSection);
 $("editPlan").addEventListener("click",editPlan);
 $("editMaterials").addEventListener("click",editMaterials);
+$("editWorksheets").addEventListener("click",()=>load(worksheetPath()));
+$("editWorksheetSolutions").addEventListener("click",()=>load(worksheetPath(true)));
+$("worksheetLesson").addEventListener("change",()=>{renderWorksheetFields();preview();});
 $("editGlossary").addEventListener("click",()=>load(teacherSource("glossar")));
 $("editSolutions").addEventListener("click",()=>load(teacherSource("musterloesungen")));
 $("editSolutionFields").addEventListener("click",()=>load(teacherSource("musterloesungen-felder")));
@@ -1602,7 +1722,7 @@ $("courseSelect").addEventListener("change",async()=>{
   $("path").textContent="Kurs gewechselt";
   $("heading").textContent="Kapitel auswählen";
   $("notebookEditor").hidden=true;
-  $("planEditor").hidden=true;$("glossaryEditor").hidden=true;
+  $("planEditor").hidden=true;$("glossaryEditor").hidden=true;$("worksheetEditor").hidden=true;
   $("formEditor").hidden=true;$("splitEditor").hidden=true;
   $("notebooks").replaceChildren();
   await refresh().catch(error);

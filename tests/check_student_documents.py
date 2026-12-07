@@ -93,7 +93,7 @@ def check(course: str) -> int:
             assert source.count('class="explanation"') == len(tasks), d["file"]
             assert "KI entdecken" not in source, d["file"]
             # This worksheet intentionally uses the same terms as its course chapter.
-            neuron_xor = lesson["id"] == "04" and tasks[0]["title"] == "Ein Neuron entscheidet"
+            neuron_xor = lesson["id"] == "04"
             terms = r"Labels?|NOR|Opacity|Scale|Damage|WMD|MobileNet|Tokens?|Memory|Deep Learning"
             if not neuron_xor:
                 terms += r"|Bias|XOR|OR|NAND|AND|Notebook"

@@ -32,7 +32,7 @@ const server=http.createServer((req,res)=>{
   fs.readFile(file,(err,data)=>{
     if(err){res.writeHead(404).end();return;}
     const ext=path.extname(file);
-    res.writeHead(200,{"Content-Type":ext===".json"?"application/json":ext===".js"?"text/javascript":ext===".css"?"text/css":"text/html",
+    res.writeHead(200,{"Content-Type":ext===".json"?"application/json":(ext===".js"||ext===".mjs")?"text/javascript":ext===".css"?"text/css":"text/html",
       // Reproduce the Worker constraint that causes <base href> to be ignored.
       "Content-Security-Policy":"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://fachschaft-informatik-kst.github.io; frame-src 'self' blob: https://fachschaft-informatik-kst.github.io; connect-src 'self'; base-uri 'none'"});
     res.end(data);
@@ -231,7 +231,8 @@ const server=http.createServer((req,res)=>{
     await page.locator('#sectionNav [data-section="einstieg"]').click();
     assert.equal(await page.locator("#section").inputValue(),"einstieg");
     assert.equal(await page.locator("#chapters .chapter-number").first().textContent(),"01");
-    assert.equal(await page.locator(".sidebar-resources:not(.teacher-access) .sidebar-action").count(),5);
+    for(const id of ["editPlan","editMaterials","editGlossary","editSolutions","editSolutionFields","editWorksheets","editWorksheetSolutions"])
+      assert(await page.locator("#"+id).isVisible(),"Missing editor resource: "+id);
     assert.equal(await page.locator(".teacher-access .sidebar-action").count(),3);
     assert.match(await page.locator("#teacherSolutionsLink").getAttribute("href"),/bok\/4-klasse\/musterloesungen/);
     // The publishing form is no longer rendered beneath the split panes.

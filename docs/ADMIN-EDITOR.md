@@ -27,6 +27,8 @@ Alles wird zusammen als Pull Request eingereicht, innerhalb des Limits von
 `scripts/new_lesson.py "Titel" --course bok/4-klasse --section <thema>` angelegt und danach im Formular bearbeitet
 werden. Siehe [Redaktionskonzept](ARCHITEKTUR.md).
 
+Unter **«Arbeitsblätter bearbeiten»** wählen BOK-Lehrpersonen die Doppellektion und bearbeiten Aufgabenüberschriften, Kurztheorie, Beispiele, Aufträge, Schreiblinien, Formeln, Tabellen, Kontrolllisten und Bildlegenden in einem Formular. Die rechte Vorschau zeigt das echte A4-HTML. Unter **«Arbeitsblatt-Musterlösungen»** werden die zugehörigen Lösungsantworten bearbeitet. Änderungen werden als kurslokale JSON-Quellen vorgemerkt; der Worker erzeugt die betroffenen HTML-Arbeitsblätter und Lösungen gemeinsam im selben Commit. Die generierten HTML-Dateien werden nicht direkt geändert, damit die nächste lokale Generierung keine Bearbeitungen überschreibt. IRN behält Word-Dokumente. Bestehende Aufgabennummern und Kursgrafiken bleiben erhalten.
+
 Der Materialkoffer bleibt in den kurslokalen `materialien.md` bearbeitbar.
 «Drucken / PDF» gibt die ausgewählte Doppellektion aus.
 
