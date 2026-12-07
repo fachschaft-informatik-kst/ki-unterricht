@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>DL 09 · Musterlösung · Wie entstehen Sprachmodelle?</title><style>*{box-sizing:border-box}
+:root{--accent:#076959;--ink:#182b31;--muted:#55656a;--line:#cbd5d4;--soft:#edf5f1}
+html{background:#f5f4ee;color:var(--ink)}
+body{margin:0;font:11pt/1.4 Calibri,Arial,Helvetica,sans-serif}
+main{width:210mm;max-width:100%;margin:12px auto 24px;padding:14mm 16mm;background:#fff;box-shadow:0 2px 14px #0001}
+header{margin-bottom:5mm;border-bottom:1pt solid var(--accent);padding-bottom:3mm}
+.meta{display:flex;justify-content:space-between;gap:3mm;border-bottom:.6pt solid var(--line);padding-bottom:2mm;font-size:9pt;color:var(--muted);font-weight:600}
+h1{color:var(--accent);font-size:21pt;line-height:1.16;letter-spacing:-.2pt;margin:4mm 0}
+.identity{display:grid;grid-template-columns:2fr 1fr;gap:9mm;font-size:10pt;margin-bottom:3mm}
+.identity>div{display:flex;align-items:baseline;gap:2mm}
+.identity span{border-bottom:.65pt solid #777;flex:1;height:4mm}
+.hint{font-size:9.5pt;line-height:1.35;color:var(--muted);margin:0}
+.exercise{margin:0 0 5mm;padding:3mm 4mm;border:.6pt solid var(--line);border-radius:2mm;break-inside:avoid;page-break-inside:avoid}
+h2{color:var(--accent);font-size:13pt;line-height:1.25;margin:0 0 2mm;break-after:avoid;page-break-after:avoid}
+.number{font-weight:700}
+.exercise p{margin:0 0 2mm;orphans:3;widows:3;overflow-wrap:break-word}
+.context{border-left:2pt solid var(--accent);background:var(--soft);padding:2mm 3mm;margin:0 0 3mm;break-inside:avoid;font-size:10pt}
+.context h3{font-size:10pt;color:var(--accent);margin:0 0 1mm;font-weight:700}
+.context p:last-child{margin-bottom:0}
+.formulas{margin:1.5mm 0 0;padding:1.5mm 2mm;background:#fff;border:.5pt solid var(--line);font-size:10.5pt;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.flow{display:flex;align-items:center;gap:1.5mm;margin:2mm 0 0;font-size:9.5pt}
+.step{flex:1;text-align:center;border:.65pt solid var(--line);background:#fff;border-radius:1mm;padding:1.5mm;overflow-wrap:anywhere}
+.arrow{color:var(--accent);font-weight:bold}
+figure{margin:2mm 0 0;text-align:center;break-inside:avoid}
+figure img{display:block;width:100%;height:auto;max-height:68mm;object-fit:contain;margin:0 auto}
+figcaption{font-size:8.5pt;color:var(--muted);line-height:1.25;margin-top:1mm;text-align:left}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:2mm 0 2mm;font-size:10pt}
+th,td{border:.65pt solid #849492;text-align:left;vertical-align:top;padding:1.7mm 2mm;overflow-wrap:break-word}
+th{font-weight:700;background:var(--soft);color:var(--ink)}td{height:8mm}td.blank{height:11mm}
+thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}
+.answer{margin:1mm 0 0;break-inside:avoid}
+.line{height:7mm;border-bottom:.5pt solid #9ca8a7}
+.checks{list-style:none;margin:2mm 0 1mm;padding:0;font-size:10pt}
+.checks li{display:flex;gap:2mm;margin:1.5mm 0;break-inside:avoid}
+.checkbox{flex:0 0 3mm;width:3mm;height:3mm;border:.65pt solid #444;margin-top:.6mm}
+@page{size:A4;margin:14mm 15mm}
+@media print{html,body{background:#fff;color:#111}main{width:auto;max-width:none;padding:0;margin:0;box-shadow:none}.exercise{break-inside:avoid;page-break-inside:avoid;border-radius:0}.context{background:#fff}.formulas,.step{background:#fff}h1,h2,h3{break-after:avoid}table{break-inside:avoid}figure img{max-height:68mm}th{background:#fff}}
+@media screen and (max-width:650px){main{padding:8mm 5mm;margin:0 auto}.meta{flex-wrap:wrap}.identity{gap:4mm}h1{font-size:17pt}table{font-size:9pt}th,td{padding:1mm}.exercise{padding:2mm}.flow{flex-wrap:wrap}}</style></head><body><main><header><div class="meta"><span>Informatik · Künstliche Intelligenz · 4. Klasse</span><span>Musterlösung 09</span></div><h1>Wie entstehen Sprachmodelle?</h1><p class="hint">Musterlösungen zum Arbeitsblatt. Bei offenen Aufgaben sind andere begründete Antworten möglich. Zahlenbeispiele sind keine gemessenen Ergebnisse; eigene Versuchswerte verwenden.</p></header><section class="exercise"><h2><span class="number">1.</span> Plausibel oder wahr?</h2><p>Ergänzen Sie «Heute gehen wir …» auf zwei Arten. Welche Fortsetzung ist plausibel? Können Sie allein daraus wissen, dass sie wahr ist?</p><aside class="context"><h3>Mögliche Lösung</h3><p>«Heute gehen wir schwimmen» oder «Heute gehen wir einkaufen» sind plausible Fortsetzungen. Ob jemand tatsächlich schwimmen geht, lässt sich daraus nicht ableiten.</p></aside></section>
+<section class="exercise"><h2><span class="number">2.</span> Papierexperiment</h2><p>Schreiben Sie abwechselnd Wörter zum selben Satzanfang, einmal mit zwei, einmal mit vier sichtbaren Wörtern. Vergleichen Sie die beiden Texte. Welcher Text klingt sinnvoller, wann bricht der Sinn ab?</p><aside class="context"><h3>Mögliche Lösung</h3><p>Beispieltexte (erfunden): zwei Wörter sichtbar: «Am Samstag gehe ich Brot und der Hund …»; vier Wörter: «Am Samstag gehe ich mit Freunden ins Schwimmbad …». Der längere Zusammenhang kann eine passendere Fortsetzung ermöglichen. Eigene Texte beurteilen.</p></aside></section>
+<section class="exercise"><h2><span class="number">3.</span> Soekia: zuerst vermuten, dann testen</h2><p>Wie verändern Länge der Wortfolge, Temperatur oder Trainingstext die Ausgabe? Variieren Sie pro Vergleich nur eine Einstellung und führen Sie mehrere Läufe aus. Halten Sie ein plausibles und ein problematisches Beispiel fest. Notieren Sie zuerst Ihre Erwartung und dann je einen gelungenen und einen problematischen Text mit Begründung.</p><aside class="context"><h3>Mögliche Lösung</h3><p>Nur eine Einstellung je Vergleich verändern. Längere Wortfolge kann zusammenhängender sein, grössere Temperatur kann die Auswahl abwechslungsreicher machen. Fiktiv gelungen: «Die Katze schläft auf dem Sofa.» Problematisch: «Das Kind ist zwölf. Gestern wurde es achtzig.» Eigene Ausgaben und Begründungen verwenden.</p></aside></section>
+<section class="exercise"><h2><span class="number">4.</span> Vom Papagei zum neuronalen Netz</h2><p>Bearbeiten Sie das Kätzchen-Beispiel. Nennen Sie zwei Unterschiede zwischen einer Wortfolgetabelle und einem neuronalen Sprachmodell.</p><aside class="context"><h3>Mögliche Lösung</h3><p>Die Papagei-Tabelle kennt nur bereits beobachtete Wortfolgen. Das Netz kann aus ähnlichen Zahlen für ähnliche Wörter und gelernten Gewichten auch bei neuen Wortfolgen eine Vorhersage machen. Es überprüft keine Fakten.</p></aside></section>
+<section class="exercise"><h2><span class="number">5.</span> KI-Aussagen überprüfen</h2><p>Prüfen Sie die vier Behauptungen im Text des Sprachmodells auf der Kursseite. Notieren Sie Urteil und unabhängige Quelle.</p><aside class="context"><h3>Mögliche Lösung</h3><p>1: falsch, vierte Landessprache Rätoromanisch (Bundesverfassung Art. 4). 2: richtig, sieben Bundesratsmitglieder (admin.ch). 3: falsch, Bevölkerungszahl anhand BFS prüfen (Bezugsjahr nennen). 4: nicht belegbar, angegebene Behörde/Quelle nicht nachgewiesen. Eigene Quellen dokumentieren.</p></aside></section>
+<section class="exercise"><h2><span class="number">6.</span> Mein Merksatz</h2><p>Warum ist eine plausible Antwort nicht automatisch wahr? Vervollständigen Sie: «Ich prüfe KI-Aussagen, indem …».</p><aside class="context"><h3>Mögliche Lösung</h3><p>Plausibilität betrifft sprachliche Passung, nicht Wahrheit. Ich prüfe mit einer unabhängigen Quelle und vergleiche die Behauptung mit überprüfbaren Daten.</p></aside></section></main></body></html>
