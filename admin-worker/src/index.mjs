@@ -1,3 +1,4 @@
+import {documentHtml,solutionHtml,validateWorksheetSource} from "../../shared/portal/admin/worksheet-renderer.mjs";
 import {validatePlan,validateManifest} from "../../shared/course-model.js";
 import {validateGlossary} from "../../shared/glossary-model.js";
 import {parseTeacher,teacherData,teacherShell,readTeacherFile,DOWNLOADS,loadTeacherCourses,teacherThemeStylesheet,normalizeTeacherCourses,parseDocumentDownload,loadDocuments,documentPath} from "./teacher.mjs";
@@ -129,9 +130,11 @@ function validateCourseThemeRegistry(doc){
   }
   return doc;
 }
+const worksheetSource=path=>typeof path==="string"&&/^kurse\/(?:bok|_vorlagen)\/[14]-klasse\/lehrperson\/(?:arbeitsblaetter|arbeitsblatt-loesungen)\.json$/.test(path);
+const worksheetGraphic=path=>typeof path==="string"&&/^kurse\/(?:bok|_vorlagen)\/[14]-klasse\/assets\/grafiken\/[a-z0-9_]+\.svg$/.test(path);
 const allowed=path => typeof path==="string"&&!path.includes("..")&&!path.includes("//")&&(
   /^kurse\/[a-z][a-z0-9-]*\/(?:1|4)-klasse\/(?:kursseiten\/(?:manifest\.json|glossar\.json|[a-z][a-z0-9-]*\/(?:[0-9]{3}-[a-z0-9-]+\.md|planung\.json|materialien\.md))|lehrperson\/(?:musterloesungen(?:-felder)?|materialien)\.md|content\/(?:ki_projekt\/)?[a-z0-9_]+\.ipynb)$/.test(path)||
-  path==="shared/course-sites.json"||
+  worksheetSource(path)||path==="shared/course-sites.json"||
   /^kurse\/[a-z][a-z0-9-]*\/(?:1|4)-klasse\/assets\/grafiken\/uploads\/[a-z0-9-]+\.(png|jpe?g|webp)$/.test(path));
 function validate(changes){
   if(!Array.isArray(changes)||changes.length<1||changes.length>12)throw Error("1–12 Dateien pro Pull Request.");
@@ -148,6 +151,7 @@ function validate(changes){
       if(c.path==="shared/course-sites.json")validateCourseThemeRegistry(plan);
       else if(c.path.endsWith("/kursseiten/glossar.json"))validateGlossary(plan);
       else if(c.path.endsWith("/planung.json"))validatePlan(plan);
+      else if(worksheetSource(c.path)){if(!c.expectedSha)throw Error("Nur bestehende Arbeitsblattquellen bearbeiten.");validateWorksheetSource(plan,c.path.endsWith("/arbeitsblatt-loesungen.json"));}
       else validateManifest(plan);
     }else if(c.path.endsWith(".ipynb")){
       if(typeof c.content!=="string"||encoder.encode(c.content).length>700000)throw Error("Notebook zu gross.");
@@ -195,14 +199,16 @@ async function publish(req,token){
     if((known.get(c.path)||null)!==c.expectedSha)return fail(409,"Konflikt bei "+c.path+". Bitte neu laden.");
   }
   const changes=new Map(body.changes.map(c=>[c.path,c]));
-  const jsonReads=new Map();
-  const readJson=path=>{
-    if(!jsonReads.has(path))jsonReads.set(path,(async()=>{
+  const generatedDocuments=new Map();
+  const textReads=new Map();
+  const readText=path=>{
+    if(!textReads.has(path))textReads.set(path,(async()=>{
       const file=await github(token,prefix+"/contents/"+path+"?ref="+baseSha);
-      return JSON.parse(decoder.decode(Uint8Array.from(atob(file.content.replace(/\s/g,"")),c=>c.charCodeAt(0))));
+      return decoder.decode(Uint8Array.from(atob(file.content.replace(/\s/g,"")),c=>c.charCodeAt(0)));
     })());
-    return jsonReads.get(path);
+    return textReads.get(path);
   };
+  const readJson=async path=>JSON.parse(await readText(path));
   const proposed=async path=>changes.has(path)?JSON.parse(changes.get(path).content):readJson(path);
   try{
     for(const item of body.changes.filter(c=>c.path.endsWith("/kursseiten/glossar.json"))){
@@ -270,6 +276,42 @@ async function publish(req,token){
     validatePlan({lessons:all});
     if(all.some(l=>!Number.isFinite(l.order))||new Set(all.map(l=>l.order)).size!==all.length)
       throw Error("Lektionsreihenfolge ungültig oder doppelt.");
+
+    // Worksheet source files are authoritative. Regenerate affected HTML and
+    // solutions atomically from the proposed sources, using only course-local SVGs.
+    const worksheetEdits=body.changes.filter(c=>worksheetSource(c.path)&&c.path.startsWith(profile.courseRoot+"/"));
+    if(worksheetEdits.length){
+      const root=profile.courseRoot, wp=root+"/lehrperson/arbeitsblaetter.json", sp=root+"/lehrperson/arbeitsblatt-loesungen.json";
+      if(!known.has(wp)||!known.has(sp))throw Error("Arbeitsblattquellen fehlen.");
+      const [oldW,oldS,nextW,nextS,index]=await Promise.all([readJson(wp),readJson(sp),proposed(wp),proposed(sp),readJson(root+"/lehrperson/dokumente/dokumente.json")]);
+      validateWorksheetSource(nextW);validateWorksheetSource(nextS,true);
+      const sameKeys=(a,b)=>Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>Object.hasOwn(b,k));
+      if(!sameKeys(oldW,nextW)||!sameKeys(oldS,nextS)||!sameKeys(nextW,nextS))throw Error("Bestehende Arbeitsblatt-Lektions-IDs müssen erhalten bleiben.");
+      if(index.version!==2||!Array.isArray(index.documents))throw Error("HTML-Arbeitsblattverzeichnis fehlt.");
+      const reserved=new Set(manifest.sections.filter(s=>s.lessonWithoutPlan).map(s=>s.lessonWithoutPlan.number));
+      let number=0;
+      const ordered=all.slice().sort((a,b)=>a.order-b.order).map(lesson=>{do{number++;}while(reserved.has(number));return {...lesson,number};});
+      if(ordered.length!==index.documents.length||ordered.some((l,i)=>index.documents[i].dl!==l.number||index.documents[i].title!==l.title||index.documents[i].lesson!==l.title))throw Error("Planung und Arbeitsblattverzeichnis sind nicht synchron. Lektionsänderungen zuerst separat veröffentlichen.");
+      for(const lesson of ordered){
+        const id=lesson.id,tasks=nextW[id],solutions=nextS[id];
+        if(!tasks||!solutions||tasks.length!==solutions.length)throw Error("Aufgaben und Musterlösungen stimmen nicht überein: "+id);
+        const changedW=JSON.stringify(oldW[id])!==JSON.stringify(tasks),changedS=JSON.stringify(oldS[id])!==JSON.stringify(solutions);
+        if(!changedW&&!changedS)continue;
+        const name="DL"+String(lesson.number).padStart(2,"0"),prefix=root+"/lehrperson/dokumente/"+name;
+        if(changedW){
+          const names=[...new Set(tasks.map(t=>t.context.figure?.file).filter(Boolean))];
+          const graphics=new Map(await Promise.all(names.map(async file=>{
+            const path=root+"/assets/grafiken/"+file;
+            if(!worksheetGraphic(path)||!known.has(path))throw Error("Kursgrafik fehlt: "+file);
+            return [file,await readText(path)];
+          })));
+          const rendered=documentHtml(lesson,lesson.number,profile.grade,tasks,file=>graphics.get(file));
+          generatedDocuments.set(prefix+"_Arbeitsmaterial.html",rendered);
+          if(id==="04")generatedDocuments.set(root+"/assets/arbeitsblatt-neuron-xor.html",rendered);
+        }
+        generatedDocuments.set(prefix+"_Musterloesung.html",solutionHtml(lesson,lesson.number,profile.grade,tasks,solutions));
+      }
+    }
     }
     // New notebooks belong to the course that owns their lesson prefix.
     // A chapter in another teacher's course cannot reference the notebook.
@@ -294,6 +336,7 @@ async function publish(req,token){
       entries.push({path:c.path,mode:"100644",type:"blob",sha:blob.sha});
     }
   }
+  for(const [path,content] of generatedDocuments)entries.push({path,mode:"100644",type:"blob",content});
   const resultTree=await github(token,prefix+"/git/trees",{method:"POST",body:JSON.stringify({base_tree:commit.tree.sha,tree:entries})});
   const resultCommit=await github(token,prefix+"/git/commits",{method:"POST",body:JSON.stringify({
     message:"content(editor): "+title,tree:resultTree.sha,parents:[baseSha]
@@ -340,14 +383,14 @@ async function auth(req,env,url){
   return new Response(null,{status:303,headers});
 }
 async function staticPage(url){
-  const files={"/":"index.html","/index.html":"index.html","/admin.css":"admin.css","/admin.js":"admin.js","/markdown-it.min.js":"markdown-it.min.js","/teacher.js":"teacher.js","/teacher.css":"teacher.css","/plan-editor.js":"plan-editor.js","/glossary-model.js":"glossary-model.js","/course-model.js":"course-model.js","/course-rules.json":"course-rules.json","/favicon.svg":"../favicon.svg"};
+  const files={"/":"index.html","/index.html":"index.html","/admin.css":"admin.css","/admin.js":"admin.js","/markdown-it.min.js":"markdown-it.min.js","/teacher.js":"teacher.js","/teacher.css":"teacher.css","/plan-editor.js":"plan-editor.js","/worksheet-renderer.mjs":"worksheet-renderer.mjs","/glossary-model.js":"glossary-model.js","/course-model.js":"course-model.js","/course-rules.json":"course-rules.json","/favicon.svg":"../favicon.svg"};
   const file=files[url.pathname];
   if(!file)return fail(404,"Nicht gefunden.");
   const source=await fetch(STATIC+file,{redirect:"manual"});
   if(source.status>=300&&source.status<400)return fail(502,"Unerwartete Weiterleitung beim Laden der Editor-Dateien.");
   if(!source.ok)return fail(503,"Admin-Dateien sind noch nicht veröffentlicht.");
   const ext=file.split(".").pop();
-  const mime={html:"text/html",css:"text/css",js:"text/javascript",json:"application/json",svg:"image/svg+xml"}[ext];
+  const mime={html:"text/html",css:"text/css",js:"text/javascript",mjs:"text/javascript",json:"application/json",svg:"image/svg+xml"}[ext];
   const csp=["default-src 'none'","script-src 'self'","style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://fachschaft-informatik-kst.github.io",
     "connect-src 'self'","frame-src 'self' blob: https://fachschaft-informatik-kst.github.io","base-uri 'none'","form-action 'none'",
@@ -461,7 +504,7 @@ export default {
         }
         if(req.method==="GET"&&url.pathname==="/api/file"){
           const path=url.searchParams.get("path");
-          if(!allowed(path)||!/\.(md|json|ipynb)$/.test(path))return fail(400,"Ungültige Datei.");
+          if(!worksheetGraphic(path)&&(!allowed(path)||!/\.(md|json|ipynb)$/.test(path)))return fail(400,"Ungültige Datei.");
           const f=await github(active.token,"/repos/"+REPO+"/contents/"+path+"?ref=main");
           if(f.encoding!=="base64")return fail(409,"Datei nicht lesbar.");
           const content=decoder.decode(Uint8Array.from(atob(f.content.replace(/\s/g,"")),c=>c.charCodeAt(0)));
