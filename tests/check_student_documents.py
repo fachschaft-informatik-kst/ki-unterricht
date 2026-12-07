@@ -66,9 +66,11 @@ def check(course: str) -> int:
         assert len(docs) == len(plan), f"{course}: je DL genau ein HTML"
         assert [d["dl"] for d in docs] == [lesson["number"] for lesson in plan]
         assert all(d["file"] == f"DL{d['dl']:02d}_Arbeitsmaterial.html" and d["phase"] == 0 for d in docs)
-        assert {d["file"] for d in docs} == {p.name for p in folder.glob("*.html")}
+        assert {d["file"] for d in docs} == {p.name for p in folder.glob("*_Arbeitsmaterial.html")}
         assert not list(folder.glob("*.docx")) and not list(folder.glob("*.zip")), course
         worksheets = json.loads((base / "lehrperson/arbeitsblaetter.json").read_text(encoding="utf-8"))
+        solutions = json.loads((base / "lehrperson/arbeitsblatt-loesungen.json").read_text(encoding="utf-8"))
+        assert {d["solutionFile"] for d in docs} == {p.name for p in folder.glob("*_Musterloesung.html")}, course
         from html import escape
         for d, lesson in zip(docs, plan):
             source = (folder / d["file"]).read_text(encoding="utf-8")
@@ -79,6 +81,11 @@ def check(course: str) -> int:
             assert not re.search(r"<h[23][^>]*>\s*(?:Ankommen|Vorwissen aktivieren|Informieren|Verarbeiten|Auswerten)\b", source), d["file"]
             assert not TEACHER_ONLY.search(source), d["file"]
             tasks = worksheets[lesson["id"]]
+            solution = (folder / d["solutionFile"]).read_text(encoding="utf-8")
+            assert len(solutions[lesson["id"]]) == len(tasks), d["file"]
+            assert solution.count("Mögliche Lösung</h3>") == len(tasks), d["file"]
+            assert "<!doctype html>" in solution and "@page{size:A4" in solution
+            assert all(escape(answer, quote=False).replace('"', "&quot;") in solution for answer in solutions[lesson["id"]]), d["file"]
             assert len(tasks) == source.count('class="exercise"'), d["file"]
             assert len(tasks) == source.count('class="context"'), d["file"]
             assert all(t.get("context", {}).get("text") for t in tasks), d["file"]

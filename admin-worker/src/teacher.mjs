@@ -50,7 +50,8 @@ export async function loadDocuments(token,profile,github,repo){
     (html?d.phase===0:d.phase>=1&&d.phase<=5)).map(d=>({
     dl:d.dl,phase:d.phase,phaseName:String(d.phaseName||""),minutes:Number(d.minutes)||null,
     title:String(d.title||""),lesson:String(d.lesson||""),file:d.file,bytes:Number(d.bytes)||null,
-    url:documentUrl(profile.slug,d.file)}));
+    url:documentUrl(profile.slug,d.file),
+    ...(html&&d.solutionFile===d.file.replace(/_Arbeitsmaterial\.html$/,"_Musterloesung.html")&&d.solutionFile!==d.file&&DOCUMENT_FILE.test(d.solutionFile)?{solutionFile:d.solutionFile,solutionUrl:documentUrl(profile.slug,d.solutionFile)}:{})}));
   const zip=DOCUMENT_FILE.test(data.zip?.file||"")&&data.zip.file.endsWith(".zip")?
     {file:data.zip.file,bytes:Number(data.zip.bytes)||null,url:documentUrl(profile.slug,data.zip.file)}:null;
   return {documents,zip};
@@ -323,7 +324,7 @@ export async function teacherData({course,kind},token,github,repo,selected=1,cou
     entry.courseLink="https://fachschaft-informatik-kst.github.io/ki-unterricht/"+
       course+"/#"+(pageFields.has(entry.field)?"feld-"+encodeURIComponent(entry.field):current.view);
   }
-  return {...base,notes,entries,
+  return {...base,notes,entries,...await lessonDocuments(),
     sections:[{title:"Allgemeine Musterlösungen",markdown:general},
       {title:"Feldgenaue Lösungen",markdown:fields}]};
 }

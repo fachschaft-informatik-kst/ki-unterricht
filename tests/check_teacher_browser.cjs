@@ -312,7 +312,8 @@ const ROOT=path.resolve(__dirname,"..");
     await page.waitForURL("**/teacher/bok/4-klasse/dokumente?dl=1");
     await page.locator(".lesson-heading h2").filter({hasText:"Arbeitsmaterial pro Doppellektion"}).waitFor();
     assert.equal(await page.locator(".document-group").count(),10,"One BOK4 HTML document for each DL");
-    assert.equal(await page.locator(".document-group a[href$='course=bok%2F4-klasse']").count(),10);
+    assert.equal(await page.locator(".document-group a.document-group-link[href$='course=bok%2F4-klasse']").count(),10);
+    // The fixture may still use the legacy index without solutions; when listed, links must be separate.
     await page.goto(origin+"/teacher/irn/4-klasse/materialien?dl="+irnStart);
     await page.locator(".material-phase-download").first().waitFor();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,

@@ -156,11 +156,14 @@
     }
     bar.append(list);section.prepend(bar);section.classList.add("has-document-bar");
   }
+  function worksheetSolutionLink(d){
+    return d?.solutionUrl?'<p><a class="worksheet-solution-link" href="'+escape(d.solutionUrl)+'" target="_blank" rel="noopener noreferrer"><strong>Musterlösung zum Arbeitsblatt ansehen / drucken</strong></a> · zur Abgabe nach der Besprechung</p>':"";
+  }
   function solutionJsonLink(data){
     return data.solutionJson?'<p class="intro-note"><a href="'+escape(data.solutionJson)+'" download="musterloesungen.json"><strong>Musterlösungen für alle Textfelder herunterladen (JSON)</strong></a> · Lehrpersonen-Datei für den Antwortimport der Kursseite. Nur in einem separaten Browserprofil laden; der Import ersetzt die bisherigen Antworten.</p>':"";
   }
   function materialsView(data){
-    return heading(data,"Materialkoffer")+solutionJsonLink(data)+
+    return heading(data,"Materialkoffer")+worksheetSolutionLink(data.documents?.find(d=>d.dl===data.selectedNumber))+solutionJsonLink(data)+
       (data.intro?'<div class="intro-note">'+markdown.render(data.intro)+'</div>':"")+
       data.sections.map(section=>'<section class="resource materials-content">'+
         '<p class="section-label">Materialien für DL '+escape(data.selectedNumber)+'</p>'+
@@ -271,7 +274,7 @@
         solutionJsonLink(data)+'<p class="intro-note">Je Doppellektion ein druckfertiges A4-Arbeitsblatt für Lernende mit fachlichen Aufträgen, Schreibflächen und Versuchstabellen. Die Kursseite bleibt parallel geöffnet; verbindliche Journal-Einträge und digitale Aufgaben bleiben dort.</p>'+
         groups.map(dl=>{const d=docs.find(doc=>doc.dl===dl);const title=(data.lessons||[]).find(l=>Number(l.number)===dl)?.title||d?.lesson||'';
           return '<section class="resource document-group'+(dl===data.selectedNumber?' is-selected':'')+'" id="dokumente-dl-'+escape(dl)+'"><h3>DL '+String(dl).padStart(2,'0')+' · '+escape(title)+'</h3>'+
-            (d?'<p><a class="document-group-link" href="'+escape(d.url)+'" target="_blank" rel="noopener noreferrer">Arbeitsmaterial ansehen / drucken (HTML)</a></p>':'<p>Kein Arbeitsmaterial hinterlegt.</p>')+'</section>';}).join('');
+            (d?'<p><a class="document-group-link" href="'+escape(d.url)+'" target="_blank" rel="noopener noreferrer">Arbeitsmaterial ansehen / drucken (HTML)</a></p>':'<p>Kein Arbeitsmaterial hinterlegt.</p>') +worksheetSolutionLink(d)+'</section>';}).join('');
     }
     const head='<div class="lesson-heading"><p class="lesson-kicker">Word-Dokumente für Schülerinnen und Schüler</p>'+
       '<h2>Alle Dokumente</h2></div>';
@@ -310,7 +313,7 @@
       'aktivieren» oder «Speichern unter» wählen.</p></div>'+groups;
   }
   function solutionsView(data){
-    const header=heading(data,"Musterlösungen")+solutionJsonLink(data)+
+    const header=heading(data,"Musterlösungen")+worksheetSolutionLink(data.documents?.find(d=>d.dl===data.selectedNumber))+solutionJsonLink(data)+
       '<p class="intro-note">Die Musterantworten sind Beispiele, keine einzig gültigen Lösungen. '+
       'Beobachtungen und Zahlen aus den Experimenten müssen anhand der eigenen Daten überprüft werden.</p>';
     const answerCards=data.entries.map(entry=>
