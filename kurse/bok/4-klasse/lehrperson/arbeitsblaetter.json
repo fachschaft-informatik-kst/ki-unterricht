@@ -421,7 +421,7 @@
           "Summe = x₁ · w₁ + x₂ · w₂ + b",
           "Summe ≥ 0 → Ausgabe 1 · Summe < 0 → Ausgabe 0"
         ],
-        "explanation": "NAND liefert genau die umgekehrten Ausgaben von AND: Wo AND eine 1 ausgibt, gibt NAND eine 0 aus, und umgekehrt. Rechenbeispiel für AND bei x₁ = 1 und x₂ = 0: 1 × 1 + 0 × 1 − 1,5 = −0,5 → Ausgabe 0. Verwenden Sie bei jeder Zeile die vorgegebenen Werte der jeweiligen Regel."
+        "explanation": "Rechenbeispiel für AND bei x₁ = 1 und x₂ = 0: 1 × 1 + 0 × 1 − 1,5 = −0,5 → Ausgabe 0. Verwenden Sie bei jeder Zeile die vorgegebenen Werte der jeweiligen Regel."
       },
       "subtasks": [
         {
@@ -521,61 +521,12 @@
               ]
             ]
           }
-        },
-        {
-          "title": "c) NAND – w₁ = −1, w₂ = −1, b = 1,5",
-          "table": {
-            "head": [
-              "x₁",
-              "x₂",
-              "Berechnung der Summe",
-              "Ausgabe",
-              "Erwartete Ausgabe"
-            ],
-            "widths": [
-              8,
-              8,
-              50,
-              15,
-              19
-            ],
-            "rows": [
-              [
-                "0",
-                "0",
-                "",
-                "",
-                ""
-              ],
-              [
-                "0",
-                "1",
-                "",
-                "",
-                ""
-              ],
-              [
-                "1",
-                "0",
-                "",
-                "",
-                ""
-              ],
-              [
-                "1",
-                "1",
-                "",
-                "",
-                ""
-              ]
-            ]
-          }
         }
       ]
     },
     {
       "title": "Drei Schwimmbad-Regeln einstellen",
-      "prompt": "Experiment 2 im Neuron-Labor: Wählen Sie nacheinander AND, OR und NAND. Finden Sie für jede Regel eine andere Einstellung als in Aufgabe 3, sodass alle vier Eingabekombinationen richtig entschieden werden. Notieren Sie die Gewichte, den Bias und die Anzahl richtiger Entscheidungen (von vier). Beobachten Sie: Wie verändert sich die Entscheidungsgrenze, wenn Sie ein Gewicht oder den Bias verändern?",
+      "prompt": "Experiment 2 im Neuron-Labor: Wählen Sie nacheinander AND, OR und NAND. Finden Sie für AND und OR andere Einstellungen als in Aufgabe 3. Finden Sie auch für NAND passende Gewichte und einen passenden Bias, sodass bei jeder Regel alle vier Eingabekombinationen richtig entschieden werden. Notieren Sie die Gewichte, den Bias und die Anzahl richtiger Entscheidungen (von vier). Beobachten Sie: Wie verändert sich die Entscheidungsgrenze, wenn Sie ein Gewicht oder den Bias verändern?",
       "lines": 3,
       "table": {
         "head": [
@@ -611,7 +562,7 @@
       },
       "context": {
         "title": "Entscheidungsgrenze",
-        "text": "Die Entscheidungsgrenze ist eine Gerade mit w₁ · x₁ + w₂ · x₂ + b = 0. Gewichte drehen die Gerade, der Bias verschiebt sie. Beobachten Sie die Grenze im Versuch.",
+        "text": "Die Entscheidungsgrenze ist eine Gerade mit w₁ · x₁ + w₂ · x₂ + b = 0. Gewichte drehen die Gerade, der Bias verschiebt sie. Beobachten Sie die Grenze im Versuch. NAND liefert genau die umgekehrten Ausgaben von AND: Wo AND eine 1 ausgibt, gibt NAND eine 0 aus, und umgekehrt.",
         "explanation": "Die Entscheidungsgrenze besteht aus den Eingaben, für die die gewichtete Summe null ist. Bei festen Gewichten verschiebt eine Änderung des Bias b die Gerade parallel. Ändert sich das Verhältnis der Gewichte, kann sich ihre Steigung verändern. Prüfen Sie jeweils nur einen veränderten Wert."
       }
     },
@@ -665,13 +616,13 @@
       }
     },
     {
-      "title": "Zwei Merksätze",
-      "prompt": "Erklären Sie den Unterschied zwischen Entscheiden und Lernen. Was bleibt beim Prüfen gleich, was wird beim Lernen angepasst? Was bewirkt eine kleinere Lernrate?",
-      "lines": 3,
+      "title": "Die Lernrate",
+      "prompt": "Wählen Sie im Lernratenversuch die Regel «keine der beiden». Tragen Sie für jede Lernrate die Anzahl benötigter Runden in die Tabelle ein. Erklären Sie kurz anhand Ihrer Beobachtungen, was eine kleinere Lernrate bewirkt.",
+      "lines": 2,
       "context": {
         "title": "Prüfen oder lernen?",
-        "text": "Beim Prüfen bleiben Gewichte und Bias b gleich. Beim Lernen werden sie bei Fehlern angepasst. Die Lernrate bestimmt die Schrittgrösse. Wählen Sie im Lernratenversuch die Regel «keine der beiden» und beobachten Sie die Anzahl Runden.",
-        "explanation": "Eine kleine Lernrate macht bei demselben Fehler kleinere Korrekturschritte. Das kann mehr Durchläufe erfordern. Eine grosse Lernrate verändert die Werte stärker, ist aber nicht automatisch besser. Erst wird gerechnet, dann bei Bedarf korrigiert."
+        "text": "Beim Prüfen bleiben Gewichte und Bias b gleich. Beim Lernen werden sie bei Fehlern angepasst. Die Lernrate bestimmt die Schrittgrösse.",
+        "explanation": "Die Lernrate η steht in der Lernformel als Faktor vor der Korrektur von Gewichten und Bias. Vergleichen Sie die Anzahl Runden bei gleichen Startwerten."
       },
       "table": {
         "head": [
