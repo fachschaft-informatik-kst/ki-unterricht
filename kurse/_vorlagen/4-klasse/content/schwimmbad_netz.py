@@ -167,12 +167,13 @@ def schwimmbad_labor():
                 ziel = int(bool(s) != bool(f) and p == 0)
                 ist = schritt(s,f,p)[0]['out']
                 xx, yy = xpx(s), ypx(f)
-                teile.extend([
-                    f'<circle cx="{xx:.1f}" cy="{yy:.1f}" r="13" fill="{"#176c63" if ziel else "#be572b"}" '
-                    f'stroke="{"#263b43" if ist == ziel else "#f5c542"}" stroke-width="{"2" if ist == ziel else "5"}"/>',
-                    f'<text x="{xx:.1f}" y="{yy+5:.1f}" font-size="15" font-weight="700" '
-                    f'text-anchor="middle" fill="white">{ziel}</text>',
-                ])
+                if ziel:
+                    teile.append(f'<circle cx="{xx:.1f}" cy="{yy:.1f}" r="10" fill="#2865a0"/>')
+                else:
+                    teile.append(f'<circle cx="{xx:.1f}" cy="{yy:.1f}" r="10" fill="white" stroke="#ad4934" stroke-width="2"/>')
+                    teile.append(f'<path d="M{xx-5:.1f} {yy-5:.1f}l10 10m0 -10l-10 10" stroke="#ad4934" stroke-width="1.8"/>')
+                if ist != ziel:
+                    teile.append(f'<circle cx="{xx:.1f}" cy="{yy:.1f}" r="15" fill="none" stroke="#d18a24" stroke-width="2" stroke-dasharray="3 2"/>')
         teile.extend([
             '<text x="245" y="420" font-size="15" text-anchor="middle" fill="#263b43">Sonne (S) →</text>',
             '<text x="20" y="219" font-size="14" text-anchor="middle" fill="#263b43" transform="rotate(-90 20 219)">Freund:innen (F) →</text>',
@@ -205,8 +206,8 @@ def schwimmbad_labor():
                 + '</p>')
         notiz = ('<p style="margin:6px 0;font-size:13px;color:#52656a">'
                  'Grün = Ja-Gebiet, Hellorange = Nein-Gebiet. Gestrichelt: OR-Grenze (grün) '
-                 'und NAND-Grenze (orange). Die Punkte zeigen die Zielwerte (1/0); '
-                 'ein gelber Rand kennzeichnet eine falsche Vorhersage.</p>')
+                 'und NAND-Grenze (orange). Blauer Punkt = Ziel Ja, rotes Kreuz = Ziel Nein; '
+                 'ein orangefarbener Rand kennzeichnet eine falsche Vorhersage.</p>')
         tabelle = (
             f'<strong>Vier Fälle bei P={p}: {richtig}/4 richtig</strong>'
             '<div style="overflow-x:auto"><table style="border-collapse:collapse;'

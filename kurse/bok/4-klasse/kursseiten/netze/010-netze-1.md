@@ -3,7 +3,7 @@
     <h2 class="kapitel-titel">Das XOR-Problem: Warum reicht ein Neuron nicht?</h2>
   </summary>
   <div class="kapitel-body">
-    <p><strong>Arbeitsblatt:</strong> <a href="arbeitsblatt-neuron-xor.html" target="_blank" rel="noopener">Vom Neuron zur Trennlinie – OR und XOR (Druckansicht)</a>. Bearbeiten Sie zuerst Aufgaben 1–3, danach Aufgaben 4–6 gemeinsam mit dem Notebook. Für die vier S/F-Fälle gilt zunächst: keine Prüfung morgen (P = 0).</p>
+    <p><strong>Arbeitsblatt:</strong> <a href="arbeitsblatt-neuron-xor.html" target="_blank" rel="noopener">Vom Neuron zur Trennlinie – OR und XOR (Druckansicht)</a>. Bearbeiten Sie Aufgaben 1–3 zur Wiederholung, dann 4–6 mit dem ersten Notebook. Aufgabe 7 folgt im Netzwerk-Kapitel. Für die vier S/F-Fälle gilt zunächst: keine Prüfung morgen (P = 0).</p>
     <!-- MD:START -->
 ### 1 · Wiederholung: Ein Neuron und OR
 <!-- MD:END -->
@@ -12,7 +12,7 @@
       <img alt="Zwei Eingaben mit Gewichten +1, Bias −0,5, Summation und Aktivierung ab 0." loading="lazy" src="grafiken/or_neuron.svg"/>
       <figcaption>Dasselbe Neuron wie auf dem Arbeitsblatt.</figcaption>
     </figure>
-    <figure class="concept-figure neuron-detail-figure neuron-detail-separation">
+    <figure class="concept-figure neuron-detail-figure">
       <img alt="OR: drei blaue Ja-Punkte, ein roter Nein-Punkt mit Kreuz; grüne Gerade durch die Achsenschnittpunkte 0,5." loading="lazy" src="grafiken/or_trennlinie.svg" style="max-width:320px;width:100%;height:auto"/>
       <figcaption>OR: Die vier Fälle sind mit einer Geraden trennbar. Blau = Ja, rotes Kreuz = Nein.</figcaption>
     </figure>
@@ -52,7 +52,7 @@ Nur Sonne oder nur Freund:innen führt zu Ja; anders als bei OR gilt für (1, 1)
 <!-- MD:END -->
       <button type="button" class="ki-notebook-launch" data-lab="xor_einzelne_neuronen.ipynb">Notebook hier öffnen</button>
     </div>
-    <label class="field answer"><span>Protokoll: Wie viele der vier XOR-Fälle schafft Ihr einzelnes Neuron mit der besten Einstellung?</span><select data-answer="hand_xor_max" aria-label="XOR: höchste Zahl richtiger Zeilen"><option value="">–</option><option value="0">höchstens 0 von 4</option><option value="1">höchstens 1 von 4</option><option value="2">höchstens 2 von 4</option><option value="3">höchstens 3 von 4</option><option value="4">höchstens 4 von 4</option></select></label>
+    <label class="field answer"><span>Kurzcheck zum Arbeitsblatt: Wie viele XOR-Fälle sind höchstens richtig?</span><select data-answer="hand_xor_max" aria-label="XOR: höchste Zahl richtiger Zeilen"><option value="">–</option><option value="0">höchstens 0 von 4</option><option value="1">höchstens 1 von 4</option><option value="2">höchstens 2 von 4</option><option value="3">höchstens 3 von 4</option><option value="4">höchstens 4 von 4</option></select></label>
     <p><strong>Versuch:</strong> S und F erhalten je +1, P erhält −2, der Bias −0,5. Damit stimmt OR, aber nicht XOR: Bei (1, 1) sagt das Neuron Ja statt Nein. Die Grafik zeigt diesen Fehler, noch keinen allgemeinen Beweis.</p>
     <figure class="concept-figure neuron-detail-figure neuron-detail-xor">
       <img class="neuron-graphic-desktop" alt="Drei Eingaben wie in der Repetition: Sonne 1, Freund:innen 1 und Prüfung morgen 0. Die Gewichte sind +1, +1 und −2; für P = 0 fällt der Prüfungsterm weg, bei P = 1 wirkt die negative Verbindung. Der Bias ist −0,5. Die Ausgabe für Sonne 1 und Freund:innen 1 ist Ja, die künstliche XOR-Zielregel verlangt aber Nein. Diese Einstellung liefert drei korrekte und einen falschen Fall." loading="lazy" src="grafiken/schwimmbad_xor_einzelne_neuron.svg"/>
@@ -63,9 +63,11 @@ Nur Sonne oder nur Freund:innen führt zu Ja; anders als bei OR gilt für (1, 1)
 ### 4 · Das Bild: warum die Gerade nicht reicht
 <!-- MD:END -->
     <figure class="concept-figure neuron-detail-figure neuron-detail-separation">
-      <img class="neuron-graphic-desktop" alt="XOR mit demselben Koordinatengitter wie im Arbeitsblatt: blaue Ja-Punkte (0,1) und (1,0), rote Nein-Punkte (0,0) und (1,1). Die grüne OR-Gerade lässt den Nein-Punkt (1,1) auf der Ja-Seite." loading="lazy" src="grafiken/xor_gerade.svg" style="max-width:320px;width:100%;height:auto"/>
-      <img class="neuron-graphic-mobile" alt="Die OR-Gerade trennt die über Kreuz angeordneten XOR-Punkte nicht." loading="lazy" src="grafiken/xor_gerade_mobil.svg" style="max-width:320px;width:100%;height:auto"/>
-      <figcaption>Dieselbe Gerade wie bei OR: (1,1) liegt jetzt auf der falschen Seite. Andere einzelne Geraden können ebenfalls nicht alle vier Fälle richtig trennen.</figcaption>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
+        <div style="flex:1 1 210px;max-width:300px;text-align:center"><strong>OR</strong><img alt="OR: vier richtige Fälle mit derselben grünen Gerade." loading="lazy" src="grafiken/or_trennlinie.svg" style="width:100%;height:auto"/></div>
+        <div style="flex:1 1 210px;max-width:300px;text-align:center"><strong>XOR</strong><img class="neuron-graphic-desktop" alt="XOR: der Nein-Punkt (1,1) liegt auf der falschen Seite der OR-Gerade." loading="lazy" src="grafiken/xor_gerade.svg" style="width:100%;height:auto"/><img class="neuron-graphic-mobile" alt="XOR: dieselbe Gerade scheitert bei (1,1)." loading="lazy" src="grafiken/xor_gerade_mobil.svg" style="width:100%;height:auto"/></div>
+      </div>
+      <figcaption>Gleiche Gewichte, gleicher Bias, gleiche Gerade. Bei XOR ändert sich nur das Ziel für (1,1). Keine einzelne Gerade kann alle XOR-Punkte richtig trennen.</figcaption>
     </figure>
     <p>Bei XOR liegen die beiden Ja-Punkte diagonal gegenüber, ebenso die beiden Nein-Punkte. Keine einzelne Gerade kann sie vollständig trennen: Beide Diagonalen haben denselben Mittelpunkt.</p>
     <!-- MD:START -->
@@ -121,6 +123,6 @@ Bearbeiten Sie zuerst Aufgabe 6 auf dem Arbeitsblatt. Vergleichen Sie danach: Au
     <!-- MD:START -->
 Kapitel 2 zeigt die Lösung mit mehreren Neuronen.
 <!-- MD:END -->
-    <label class="field answer"><span>Warum kann keine Einstellung alle vier Schwimmbadfälle der XOR-Regel schaffen? Begründen Sie mit den Punkten (Gerade) und mit den vier Bedingungen. Weshalb löst eine andere Lernrate das Problem nicht?</span><textarea data-answer="xor_warum" maxlength="10000" placeholder="Die beiden 1-Punkte liegen diagonal gegenüber, deshalb …" rows="4"></textarea></label>
+    <label class="field answer"><span>Journal · Was ist die grundsätzliche Grenze eines einzelnen Neurons bei XOR? Formulieren Sie Ihre wichtigste Erkenntnis in einem Satz.</span><textarea data-answer="xor_warum" maxlength="10000" placeholder="Ein einzelnes Neuron …" rows="2"></textarea></label>
   </div>
 </details>
