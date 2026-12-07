@@ -89,6 +89,9 @@ def check(course: str) -> int:
             assert len(tasks) == source.count('class="exercise"'), d["file"]
             assert len(tasks) == source.count('class="context"'), d["file"]
             assert all(t.get("context", {}).get("text") for t in tasks), d["file"]
+            assert all(t.get("context", {}).get("explanation") for t in tasks), d["file"]
+            assert source.count('class="explanation"') == len(tasks), d["file"]
+            assert "KI entdecken" not in source, d["file"]
             # This worksheet intentionally uses the same terms as its course chapter.
             neuron_xor = lesson["id"] == "04" and tasks[0]["title"] == "Ein Neuron entscheidet"
             terms = r"Labels?|NOR|Opacity|Scale|Damage|WMD|MobileNet|Tokens?|Memory|Deep Learning"
@@ -97,7 +100,7 @@ def check(course: str) -> int:
             assert not re.search(r"\b(?:" + terms + r")\b", json.dumps(tasks, ensure_ascii=False)), d["file"]
             if neuron_xor:
                 assert source == (base / "assets/arbeitsblatt-neuron-xor.html").read_text(encoding="utf-8")
-                assert source.count('class="xor-page"') == 2
+                assert source.count('class="xor-page"') == 3
             from urllib.parse import unquote
             embedded = re.findall(r'src="data:image/svg\+xml;charset=utf-8,([^"]+)"', source)
             figures = [t["context"]["figure"] for t in tasks if "figure" in t["context"]]
