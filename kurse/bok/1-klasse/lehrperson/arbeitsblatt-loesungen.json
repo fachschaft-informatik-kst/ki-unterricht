@@ -1,0 +1,60 @@
+{
+  "b01": [
+    "Beispiel: Ein Roboter mit festem Ablauf befolgt vorgegebene Regeln; ein aus Beispielen trainiertes System lernt Muster. Entscheidend ist, wie die Entscheidung zustande kommt, nicht die Gestalt.",
+    "Beispiel: Wenn etwas rund und rot ist, dann Apfel. Eine rote Kugel ist ein Gegenbeispiel. Wenn es lange Ohren hat, dann Hase; ein Stofftier kann die Regel ebenfalls erfüllen.",
+    "Ampel mit Zeitplan: keine KI; Schachprogramm: regelbasierte KI; aus E-Mails gelernter Entscheidungsbaum: maschinelles Lernen; Tierbilderkennung mit vielen Netzschichten: Lernen mit tiefen Netzen; textgenerierendes Modell: generative KI. Automatisierung allein ist keine KI.",
+    "Gesichterspiel: richtige Klassen vorgegeben, überwacht. Gruppierungsversuch: ähnliche Punkte gruppieren, unüberwacht. Nim-Spiel: Rückmeldung auf Spielzüge, verstärkend. Konkrete Beobachtungen stammen aus den eigenen Versuchen.",
+    "Beispiel Gesichtserkennung: beschriftete Beispiele ermöglichen überwachtes Lernen. Andere begründete Beispiele sind möglich."
+  ],
+  "03": [
+    "Nur beide: 0, 0, 0, 1. Mindestens einer: 0, 1, 1, 1 (Reihenfolge 00, 01, 10, 11).",
+    "Das Neuron entscheidet anhand der gewichteten Summe. Ein negatives Prüfungsgewicht senkt bei Prüfung = 1 die Summe; bei Gewicht 0 beeinflusst die Prüfung die Entscheidung nicht. b legt die Grundeinstellung fest. Beispiel für 8/8 richtige Fälle: Sonne +2, Freund:innen +2, Prüfung −4, b −1 (bei der Regel der Kursseite).",
+    "00: 0 + 0 − 1,5 = −1,5 → 0; 01: 0 + 1 − 1,5 = −0,5 → 0; 10: 1 + 0 − 1,5 = −0,5 → 0; 11: 1 + 1 − 1,5 = 0,5 → 1.",
+    "Mögliche Einstellungen (w₁, w₂, b): nur beide (1, 1, −1,5); mindestens eine (1, 1, −0,5); nicht beide (−1, −1, 1,5). Alle liefern 4/4 richtige Ausgaben. Ja-Punkte: nur beide 11; mindestens eine 01, 10, 11; nicht beide 00, 01, 10. Andere passende Gewichte sind möglich.",
+    "Rechenbeispiel mit Start (0,2; 0,2; −0,5), Lernrate 0,2 und Eingabe (0,1): Summe −0,3 → Ausgabe 0, Ziel 1, Fehler 1. w₁: 0,2 + 0 = 0,2; w₂: 0,2 + 0,2 = 0,4; b: −0,5 + 0,2 = −0,3. Eingabe 0 verändert ihr Gewicht nicht. Bei anderen Startwerten gilt dieselbe Formel; die eigenen Versuchswerte zählen.",
+    "Prüfen: Gewichte und b bleiben gleich. Lernen: Ausgabe mit Ziel vergleichen und bei Fehlern korrigieren. Kleinere Lernrate bedeutet kleinere Korrekturschritte. Beispiel für die Regel «keine der beiden», bei Start (0,2; 0,2; −0,5): 0,05 → 18, 0,2 → 7, 0,5 → 4, 1,0 → 4 Runden (mit letzter Runde ohne Korrektur). Tatsächliche Werte aus dem Versuch übernehmen; grössere Lernrate ist nicht immer besser."
+  ],
+  "04": [
+    "Gewünschte Ausgaben für 00, 01, 10, 11: 0, 1, 1, 0. Ein einzelnes Neuron schafft höchstens drei Fälle. Beispiel: w₁ = w₂ = 1, b = −0,5 ergibt 0, 1, 1, 1.",
+    "Die beiden Ja-Punkte (0,1) und (1,0) liegen diagonal gegenüber den beiden Nein-Punkten. Keine einzelne Gerade trennt sie. Mehr Lernrunden helfen deshalb nicht.",
+    "Für P = 0 (S,F | mindestens eine | nicht beide | Ausgabe): 00 | 0 | 1 | 0; 01 | 1 | 1 | 1; 10 | 1 | 1 | 1; 11 | 1 | 0 | 0. Bei (1,0,0) sind alle drei Zwischenwerte 1 → 1 + 1 + 1 − 2,5 = 0,5 → Ja. Bei (1,0,1) ist «Keine Prüfung» 0 → −0,5 → Nein.",
+    "Ein verändertes Gewicht ändert den Einfluss der Eingabe; die Grenze kann sich drehen oder verschieben. Bei Änderung von b verschiebt sie sich parallel. Beispiel: b der Entscheidung «mindestens eine» von −0,5 auf −1,5 ändern, dann wird (1,0) fälschlich Nein. Startwerte wiederherstellen.",
+    "Ein verstecktes Neuron genügt nicht für alle vier Fälle. Zwei oder vier können alle vier lösen; das Lernen gelingt nicht bei jedem Startwert. Beispiel (keine Messung): 1 → 3/4, 2 → 4/4, 4 → 4/4. Eigene Trefferzahlen und Startwerte einsetzen.",
+    "Die Zwischenschicht berechnet Teilentscheidungen, die zusammen komplexere Regeln ermöglichen. Beim Bildprojekt liefert das feste Netz 1280 Merkmale pro Foto; nur das kleine Netz dahinter lernt Gewichte und b aus Bildern mit bekannten Klassen."
+  ],
+  "b05": [
+    "Das Ziffernnetz kennt nur die Klassen 0 bis 9. Es erhält 64 Bildpunkte; A oder B werden trotzdem einer Ziffer zugeordnet. Das ist keine Buchstabenerkennung. Eigene Vorhersagen einsetzen.",
+    "T1/T2: Gewichte lernen. V1: Varianten vergleichen und auswählen. P1/P2: einmaliger unabhängiger Abschlusstest. Kopien desselben Trainingsbilds sind keine unabhängigen Testdaten.",
+    "Beispiel Apfel/Birne: Form und Farbe könnten beim Erkennen helfen. Die beiden Klassen und Vermutung vorab gemäss Kursseite festlegen.",
+    "Beispiel: Apfel/Birne. T1: A1/B1; T2: A2/B2; V1: A3/B3; P1: A4/B4; P2: A5/B5. Pro Exemplar acht Fotos, 80 insgesamt. Je Gruppe andere Exemplare, beide Klassen unter vergleichbaren Bedingungen; P2 mit verändertem Hintergrund für beide Klassen.",
+    "Prüfen: Exemplare unabhängig, Bedingungen vergleichbar, P2 für beide Klassen verändert, Fotos eindeutig zugeordnet und Sammlung gesichert. Noch fehlende Schritte individuell notieren."
+  ],
+  "b08": [
+    "A: acht Fotos aus T1 je Klasse. B: vier aus T1 und vier aus T2 je Klasse. Gleich bleiben Bildzahl, Netz, Epochen, Startwert und V1. Nur die Vielfalt der Exemplare wird gezielt verändert.",
+    "Fiktiv: A 11/16, B 14/16. B erkennt drei Bilder mehr richtig; eigene Beobachtung mit einem konkreten Bild belegen.",
+    "Fiktives Beispiel: A 11/16, B 14/16 auf V1. B vor dem Test wählen, weil drei Bilder mehr richtig erkannt werden. Das ist kein allgemeiner Beweis; Licht oder Hintergrund können mitwirken. Bei Gleichstand mit konkreten Beispielen begründen.",
+    "Fiktives Beispiel: 26/32 richtige Vorhersagen = 81,25 %. Apfel → Apfel (richtig), Birne → Apfel (falsch), Birne → Birne (richtig). Nur die tatsächlich beobachteten Bilder und Zahlen verwenden. Keine weitere Optimierung nach Testeinsicht.",
+    "Eine hohe Trefferquote gilt für die geprüften Bilder. Wenige Exemplare, Licht und Hintergrund können das Ergebnis beeinflussen. Nächster Versuch: neue Exemplare unter vergleichbaren Bedingungen untersuchen. Journal und Abgabe nach Kursseite vervollständigen."
+  ],
+  "b09": [
+    "Beispiel: Fremdes Modell Gabel/Löffel, eigene Klassen Apfel/Birne. Das Modell kann nur Gabel oder Löffel ausgeben. Eine Trennung der eigenen Klassen ist keine korrekte Erkennung von Apfel und Birne.",
+    "Beispiel: A 11/16, B 13/16, gewählt B; P1/P2 25/32. Ursprüngliche Variante mit Startwert 11 wiederherstellen. Keine neue Wahl. Eigene Originalwerte verwenden.",
+    "Mögliche Vermutung: Das Modell gibt nur die alten Klassen aus, eventuell unterschiedlich häufig für unsere beiden Klassen. Vor dem Versuch notieren.",
+    "Beispiel: Fremdes Modell Gabel/Löffel, eigene Klassen Apfel/Birne. Das Modell kann nur Gabel oder Löffel ausgeben. Eine Trennung der eigenen Klassen ist keine korrekte Erkennung von Apfel und Birne. Zwei tatsächlich untersuchte Beispiele nennen.",
+    "Beispiel: Fremdes Modell Gabel/Löffel, eigene Klassen Apfel/Birne. Das Modell kann nur Gabel oder Löffel ausgeben. Eine Trennung der eigenen Klassen ist keine korrekte Erkennung von Apfel und Birne. Ein hoher Wert bei neuen Bildern derselben Klassen beweist keine Erkennung neuer Klassen."
+  ],
+  "b06": [
+    "Beispieltexte (erfunden): zwei Wörter sichtbar: «Am Samstag gehe ich Brot und der Hund …»; vier Wörter: «Am Samstag gehe ich mit Freunden ins Schwimmbad …». Der längere Zusammenhang kann eine passendere Fortsetzung ermöglichen. Eigene Texte beurteilen.",
+    "Fiktiv: «Der Mond besteht aus …» → Käse; sprachlich möglich, sachlich falsch. Längerer Kontext kann passendere Fortsetzungen ergeben. Eigene Stationen protokollieren.",
+    "Die Papagei-Tabelle kennt nur bereits beobachtete Wortfolgen. Das Netz kann aus ähnlichen Zahlen für ähnliche Wörter und gelernten Gewichten auch bei neuen Wortfolgen eine Vorhersage machen. Es überprüft keine Fakten.",
+    "Die Behauptung ist falsch: Die Schweiz hat 26 Kantone. Quelle: ch.ch, Übersicht der Kantone bzw. Bundesverfassung Art. 1.",
+    "Mit mehr Kontext kann eine Fortsetzung besser passen. Das Modell weiss nicht automatisch, ob sie wahr ist. Eine unabhängige Quelle zeigt, ob die konkrete Aussage belegt ist."
+  ],
+  "b10": [
+    "Beispiel: Soll KI bei Bewerbungen mitentscheiden? Betroffen sind Bewerbende und Arbeitgebende. Anfangsposition mit Begründung individuell.",
+    "Nur tatsächlich gezeigte oder genannte Beispiele samt ungefährer Zeitmarke notieren. Bewertung getrennt festhalten. Keine Filmbelege erfinden.",
+    "Mögliche Chance: schnellere Auswertung; Risiko: Benachteiligung durch fehlerhafte Entscheidungen. Nur als Filmbeleg verwenden, wenn tatsächlich gezeigt.",
+    "Beispiel Bewerbungen: Pro: schnellere Bearbeitung, einheitliche Regeln. Contra: verzerrte Daten, fehlende Erklärung. Urteil: nur mit menschlicher Prüfung und Einspruch. Wirkung anhand begründeter Beschwerden prüfen.",
+    "Individuelles Fazit: Meine Position hat sich verändert oder bestätigt, weil … Beispielerkenntnis: KI kann plausibel und dennoch falsch entscheiden. Offene Frage: Wie überprüft man faire Entscheidungen?"
+  ]
+}

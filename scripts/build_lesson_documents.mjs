@@ -58,12 +58,21 @@ function documentHtml(lesson,number,grade,tasks,readGraphic){
     '<p class="hint">Arbeiten Sie mit der geöffneten Kursseite. Die Kurztheorie hilft beim Nachschlagen. Halten Sie hier Rechnungen, Beobachtungen und Stichworte fest; verbindliche Journal-Einträge und digitale Aufgaben bleiben auf der Kursseite.</p></header>'+
     tasks.map((task,i)=>renderTask(task,i,readGraphic)).join("\n")+'</main></body></html>\n';
 }
+function solutionHtml(lesson,number,grade,tasks,solutions){
+  if(!Array.isArray(solutions)||solutions.length!==tasks.length||solutions.some(x=>typeof x!=="string"||!x.trim()))throw Error("Musterlösung fehlt: "+lesson.id);
+  const title="DL "+String(number).padStart(2,"0")+" · Musterlösung · "+lesson.title;
+  const accent=grade===1?":root{--accent:#3653a3;--soft:#edf1fb}":"";
+  return '<!doctype html>\n<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+esc(title)+'</title><style>'+CSS+accent+'</style></head><body><main>'+
+    '<header><div class="meta"><span>Informatik · Künstliche Intelligenz · '+grade+'. Klasse</span><span>Musterlösung '+String(number).padStart(2,"0")+'</span></div><h1>'+esc(lesson.title)+'</h1><p class="hint">Musterlösungen zum Arbeitsblatt. Bei offenen Aufgaben sind andere begründete Antworten möglich. Zahlenbeispiele sind keine gemessenen Ergebnisse; eigene Versuchswerte verwenden.</p></header>'+
+    tasks.map((task,i)=>'<section class="exercise"><h2><span class="number">'+(i+1)+'.</span> '+esc(task.title)+'</h2><p>'+esc(task.prompt)+'</p><aside class="context"><h3>Mögliche Lösung</h3><p>'+esc(solutions[i])+'</p></aside></section>').join("\n")+'</main></body></html>\n';
+}
 function build(course){
   if(!/^(bok|_vorlagen)\/(1|4)-klasse$/.test(course))throw Error("IRN bleibt unverändert: "+course);
   const base=path.join(ROOT,"kurse",course);
   const manifest=JSON.parse(fs.readFileSync(path.join(base,"kursseiten/manifest.json"),"utf8"));
   const lessons=manifest.sections.filter(s=>s.teaching).flatMap(s=>JSON.parse(fs.readFileSync(path.join(base,"kursseiten",s.id,"planung.json"),"utf8")).lessons).sort((a,b)=>a.order-b.order);
   const worksheets=JSON.parse(fs.readFileSync(path.join(base,"lehrperson/arbeitsblaetter.json"),"utf8"));
+  const solutions=JSON.parse(fs.readFileSync(path.join(base,"lehrperson/arbeitsblatt-loesungen.json"),"utf8"));
   const reserved=new Set(manifest.sections.filter(s=>s.lessonWithoutPlan).map(s=>s.lessonWithoutPlan.number));
   const grade=Number(course.match(/(1|4)-klasse$/)[1]);
   let num=0;const documents=[], generated=[];
@@ -72,13 +81,15 @@ function build(course){
     const file="DL"+String(num).padStart(2,"0")+"_Arbeitsmaterial.html";
     const html=documentHtml(lesson,num,grade,worksheets[lesson.id],file=>fs.readFileSync(path.join(base,"assets/grafiken",file),"utf8"));
     generated.push({file,html});
-    documents.push({dl:num,lesson:lesson.title,title:lesson.title,phase:0,phaseName:"Arbeitsblatt",minutes:90,file,bytes:null});
+    const solutionFile="DL"+String(num).padStart(2,"0")+"_Musterloesung.html";
+    generated.push({file:solutionFile,html:solutionHtml(lesson,num,grade,worksheets[lesson.id],solutions[lesson.id])});
+    documents.push({dl:num,lesson:lesson.title,title:lesson.title,phase:0,phaseName:"Arbeitsblatt",minutes:90,file,solutionFile,bytes:null});
   }
   const target=path.join(base,"lehrperson/dokumente");fs.mkdirSync(target,{recursive:true});
   for(const file of fs.readdirSync(target))if(/^(DL\d+_.*\.(docx|html)|.*\.zip)$/.test(file))fs.unlinkSync(path.join(target,file));
   for(const {file,html} of generated)fs.writeFileSync(path.join(target,file),html,"utf8");
   fs.writeFileSync(path.join(target,"dokumente.json"),JSON.stringify({version:2,course,generator:"scripts/build_lesson_documents.mjs",format:"html",zip:null,documents},null,2)+"\n");
-  fs.writeFileSync(path.join(target,"README.md"),"# Arbeitsblätter für Lernende\n\nEin druckfertiges A4-Arbeitsblatt je Doppellektion, als Begleitung zur geöffneten Kursseite. Fachliche Aufgaben, Kurztheorie, Formeln, Kursgrafiken, Arbeitstabellen und Schreibflächen stehen in lehrperson/arbeitsblaetter.json (nach stabiler Lektions-ID). Titel und Reihenfolge stammen aus der aktuellen Planung. Die SVG-Grafiken aus assets/grafiken werden mit deutschen Beschriftungen als eigenständige Bilder eingebettet; die Arbeitsblätter lassen sich ohne Netzwerk drucken. Bei fachlichen Änderungen bitte auch die Aufgabenquelle abgleichen.\n\n**Generierte HTML-Dateien nicht von Hand bearbeiten.** Neu erzeugen mit `node scripts/build_lesson_documents.mjs --course "+course+"` oder `make dokumente DOKUMENTE_KURS="+course+"`.\nIRN behält seine Word-Dateien.\n");
+  fs.writeFileSync(path.join(target,"README.md"),"# Arbeitsblätter für Lernende\n\nEin druckfertiges A4-Arbeitsblatt und eine separate Musterlösung je Doppellektion, als Begleitung zur geöffneten Kursseite. Fachliche Aufgaben, Kurztheorie, Formeln, Kursgrafiken, Arbeitstabellen und Schreibflächen stehen in lehrperson/arbeitsblaetter.json (nach stabiler Lektions-ID). Titel und Reihenfolge stammen aus der aktuellen Planung. Die SVG-Grafiken aus assets/grafiken werden mit deutschen Beschriftungen als eigenständige Bilder eingebettet; die Arbeitsblätter lassen sich ohne Netzwerk drucken. Die zugehörigen Musterlösungen stehen in lehrperson/arbeitsblatt-loesungen.json in derselben Aufgabennummerierung. Bei Änderungen bitte Aufgaben und Musterlösungen gemeinsam abgleichen.\n\n**Generierte HTML-Dateien nicht von Hand bearbeiten.** Neu erzeugen mit `node scripts/build_lesson_documents.mjs --course "+course+"` oder `make dokumente DOKUMENTE_KURS="+course+"`.\nIRN behält seine Word-Dateien.\n");
   console.log(course+": "+documents.length+" A4-Arbeitsblätter");
 }
 const arg=process.argv.includes("--course")?process.argv[process.argv.indexOf("--course")+1]:"alle";
