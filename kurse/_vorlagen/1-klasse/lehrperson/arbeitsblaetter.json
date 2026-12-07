@@ -149,7 +149,7 @@
     },
     {
       "title": "Das Schwimmbad-Neuron",
-      "prompt": "Experiment 1 im Neuron-Labor: Verändern Sie die Gewichte für Sonne, Freund:innen und Prüfung morgen. Was bewirkt ein negatives Gewicht? Was bewirkt die Grundeinstellung b?",
+      "prompt": "Experiment 1 im Neuron-Labor: Verändern Sie die Gewichte für Sonne, Freund:innen und Prüfung morgen. Was bewirkt ein negatives Gewicht? Was bewirkt die Grundeinstellung b? Notieren Sie Start- und verbesserte Werte.",
       "lines": 3,
       "context": {
         "title": "So entscheidet ein Neuron",
@@ -158,6 +158,34 @@
           "file": "neuron_entscheider.svg",
           "caption": "Schwimmbad-Neuron: Eingaben, Gewichte, Grundeinstellung und Ausgabe wie auf der Kursseite."
         }
+      },
+      "table": {
+        "head": [
+          "Einstellung",
+          "Sonne",
+          "Freund:innen",
+          "Prüfung",
+          "b",
+          "Richtig / 8"
+        ],
+        "rows": [
+          [
+            "Start",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Verbessert",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
       }
     },
     {
@@ -199,7 +227,7 @@
       },
       "context": {
         "title": "Rechenregel",
-        "text": "Multiplizieren Sie jede Eingabe mit ihrem Gewicht, addieren Sie die Produkte und den Grundeinstellung.",
+        "text": "Multiplizieren Sie jede Eingabe mit ihrem Gewicht, addieren Sie die Produkte und die Grundeinstellung.",
         "formulas": [
           "Summe = x₁ · w₁ + x₂ · w₂ + b",
           "Summe ≥ 0 → Ausgabe 1 · Summe < 0 → Ausgabe 0"
@@ -207,7 +235,7 @@
       }
     },
     {
-      "title": "Zwei Schwimmbad-Regeln einstellen",
+      "title": "Drei Schwimmbad-Regeln einstellen",
       "prompt": "Experiment 2: Stellen Sie die drei Regeln der Kursseite ein. Prüfen Sie jeweils alle vier Fälle. Beobachten Sie die Linie: Welche Punkte gehören zur Ja-Seite?",
       "lines": 2,
       "table": {
@@ -215,11 +243,13 @@
           "Regel",
           "Gewicht w₁",
           "Gewicht w₂",
-          "b"
+          "b",
+          "Richtig / 4"
         ],
         "rows": [
           [
             "Nur beide",
+            "",
             "",
             "",
             ""
@@ -228,10 +258,12 @@
             "Mindestens eine",
             "",
             "",
+            "",
             ""
           ],
           [
             "Nicht beide",
+            "",
             "",
             "",
             ""
@@ -285,7 +317,7 @@
         ],
         "figure": {
           "file": "schwimmbad_lernschritt.svg",
-          "caption": "Kursbeispiel: Gleiche Eingaben, neue Gewichte und neuer Grundeinstellung."
+          "caption": "Kursbeispiel: Gleiche Eingaben, neue Gewichte und neue Grundeinstellung."
         }
       }
     },
@@ -326,8 +358,8 @@
   "04": [
     {
       "title": "Schwimmbad-Rätsel",
-      "prompt": "Ergänzen Sie die gewünschte Ausgabe und testen Sie ein einzelnes Neuron.",
-      "lines": 1,
+      "prompt": "Ergänzen Sie die gewünschte Ausgabe und testen Sie ein einzelnes Neuron. Notieren Sie die höchste erreichte Trefferzahl.",
+      "lines": 2,
       "table": {
         "head": [
           "Sonne",
@@ -446,7 +478,7 @@
     },
     {
       "title": "Ein Netz lernt die neue Schwimmbad-Regel",
-      "prompt": "Experiment 3: Vergleichen Sie die Trefferzahlen für 1, 2 und 4 versteckte Neuronen bei gleichem Startwert. Welche Beobachtung stützt Ihre Erklärung?",
+      "prompt": "Experiment 3: Vergleichen Sie die Trefferzahlen für 1, 2 und 4 versteckte Neuronen bei gleichem Startwert. Welche Beobachtung stützt Ihre Erklärung? Prüfen Sie auch, ob das Ergebnis bei einem anderen Startwert gleich bleibt.",
       "lines": 2,
       "table": {
         "head": [
@@ -550,7 +582,7 @@
     },
     {
       "title": "Unser Datenplan",
-      "prompt": "Tragen Sie je ein unabhängiges Exemplar pro Klasse und Gruppe ein. Planen Sie acht Fotos pro Exemplar. Übertragen Sie den verbindlichen Plan ins Journal.",
+      "prompt": "Tragen Sie je ein unabhängiges Exemplar pro Klasse und Gruppe ein. Planen Sie acht Fotos pro Exemplar. Halten Sie den verbindlichen Plan nur im digitalen Journal fest. Diese Tabelle dient der Vorbereitung.",
       "table": {
         "head": [
           "Gruppe",
@@ -651,7 +683,7 @@
     },
     {
       "title": "Modell auswählen",
-      "prompt": "Welche Variante wählen Sie vor dem Test? Begründen Sie die Wahl mit den beobachteten Validierungswerten. Halten Sie die verbindliche Begründung im Journal fest.",
+      "prompt": "Welche Variante wählen Sie vor dem Test? Begründen Sie die Wahl mit den beobachteten Validierungswerten. Die verbindliche Begründung verfassen Sie nur im digitalen Journal.",
       "lines": 3,
       "context": {
         "title": "Vor dem Test entscheiden",
@@ -804,7 +836,7 @@
     },
     {
       "title": "Persönliches Fazit",
-      "prompt": "Welche Beobachtung aus Originaltest und Fremdtest hilft Ihnen, die Grenzen des Modells zu erklären? Nutzen Sie die Notizen für die Reflexion auf der Kursseite.",
+      "prompt": "Welche Beobachtung aus Originaltest und Fremdtest hilft Ihnen, die Grenzen des Modells zu erklären? Besprechen Sie dies; die verbindliche Reflexion verfassen Sie nur auf der Kursseite.",
       "lines": 3,
       "checks": [
         "Separate Fremdauswertung gesichert und eingereicht",
@@ -819,7 +851,7 @@
   "b06": [
     {
       "title": "Wort für Wort",
-      "prompt": "Führen Sie das Papierexperiment zweimal durch: einmal mit zwei, einmal mit vier sichtbaren Wörtern. Notieren Sie die entstandenen Fortsetzungen.",
+      "prompt": "Führen Sie das Papierexperiment zweimal durch: einmal mit zwei, einmal mit vier sichtbaren Wörtern. Notieren Sie die entstandenen Fortsetzungen. Welcher Text klingt sinnvoller, wann bricht der Sinn ab?",
       "lines": 1,
       "table": {
         "head": [
@@ -844,19 +876,31 @@
     },
     {
       "title": "Papagei-Lernstrecke",
-      "prompt": "Testen Sie zwei Vorhersagen mit unterschiedlichem Kontext. Welche Veränderung beobachten Sie? Vergleichen Sie mit dem Papierexperiment.",
+      "prompt": "Bearbeiten Sie mindestens zwei ausgewählte Stationen. Notieren Sie Kontext, Vorhersage und ob die Fortsetzung plausibel und wahr ist. Vergleichen Sie mit dem Papierexperiment.",
       "lines": 2,
       "table": {
         "head": [
-          "Kontext / Eingabe",
-          "Vorhersage"
+          "Station / Satzanfang",
+          "Sichtbare Wörter",
+          "Vorhersage",
+          "Plausibel? / Wahr?"
         ],
         "rows": [
           [
+            "1",
+            "",
             "",
             ""
           ],
           [
+            "2",
+            "",
+            "",
+            ""
+          ],
+          [
+            "3",
+            "",
             "",
             ""
           ]
