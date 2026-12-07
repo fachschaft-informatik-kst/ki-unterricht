@@ -217,16 +217,16 @@
     },
     {
       "title": "Das Schwimmbad-Neuron",
-      "prompt": "Experiment 1 im Neuron-Labor: Verändern Sie die Gewichte für Sonne, Freund:innen und Prüfung morgen. Was bewirkt ein negatives Gewicht? Was bewirkt die Grundeinstellung b? Notieren Sie Start- und verbesserte Werte.",
-      "lines": 3,
+      "prompt": "Experiment 1 im Neuron-Labor: Notieren Sie zuerst die Startgewichte, den Bias und die Anzahl richtiger Entscheidungen. Verändern Sie nur das Gewicht für «Prüfung morgen», bis alle acht Entscheidungen der Regel entsprechen. Tragen Sie die Werte ein. Verändern Sie danach auch die anderen Gewichte und den Bias. Was bewirkt ein negatives Gewicht bei Eingabe 1? Wie beeinflusst der Bias die Entscheidung?",
+      "lines": 4,
       "context": {
         "title": "So entscheidet ein Neuron",
-        "text": "Die Eingaben werden mit ihren Gewichten multipliziert. Ein negatives Gewicht wirkt bei Eingabe 1 gegen die Entscheidung. Die Grundeinstellung b wird immer addiert.",
+        "text": "Wir möchten folgende Entscheidungsregel modellieren: Ich gehe schwimmen, wenn die Sonne scheint oder Freund:innen mitkommen (auch wenn beides zutrifft), aber nur, wenn morgen keine Prüfung stattfindet. Das Neuron multipliziert die Eingaben mit ihren Gewichten und addiert den Bias (Grundeinstellung b).",
         "figure": {
           "file": "neuron_entscheider.svg",
-          "caption": "Schwimmbad-Neuron: Eingaben, Gewichte, Grundeinstellung und Ausgabe wie auf der Kursseite."
+          "caption": "Schwimmbad-Neuron: Eingaben, Gewichte, Bias und Ausgabe wie auf der Kursseite."
         },
-        "explanation": "Bei Eingabe 0 ist der zugehörige Beitrag immer 0. Bei Eingabe 1 geht das ganze Gewicht in die Summe ein. Positive Gewichte unterstützen Ja, negative wirken dagegen. b legt den Ausgangspunkt der Summe fest, auch wenn alle Eingaben 0 sind."
+        "explanation": "Bei Eingabe 0 ist der zugehörige Beitrag immer 0. Bei Eingabe 1 geht das ganze Gewicht in die Summe ein. Positive Gewichte unterstützen Ja, negative wirken dagegen. Der Bias b legt den Ausgangspunkt der Summe fest, auch wenn alle Eingaben 0 sind."
       },
       "table": {
         "head": [
@@ -234,12 +234,12 @@
           "Sonne",
           "Freund:innen",
           "Prüfung",
-          "b",
+          "Bias (b)",
           "Richtig / 8"
         ],
         "rows": [
           [
-            "Start",
+            "Startwerte",
             "",
             "",
             "",
@@ -247,7 +247,7 @@
             ""
           ],
           [
-            "Verbessert",
+            "Alle Fälle richtig",
             "",
             "",
             "",
@@ -259,61 +259,146 @@
     },
     {
       "title": "Rechnen von Hand",
-      "prompt": "Für die Regel «AND» gelten w₁ = 1, w₂ = 1 und b = −1,5. Berechnen Sie die Summe und Ausgabe für die vier Eingaben. Ab Summe 0 ist die Ausgabe 1.",
+      "prompt": "Berechnen Sie für alle drei Regeln und jede Eingabekombination die gewichtete Summe und die Ausgabe des Neurons. Vergleichen Sie Ihre berechnete Ausgabe mit der vorgegebenen erwarteten Ausgabe (Ziel).",
       "table": {
         "head": [
+          "Regel",
           "x₁",
           "x₂",
-          "Rechnung der Summe",
-          "Ausgabe"
+          "Berechnung der Summe",
+          "Ausgabe",
+          "Erwartete Ausgabe"
+        ],
+        "widths": [
+          10,
+          7,
+          7,
+          44,
+          14,
+          18
         ],
         "rows": [
           [
+            "AND",
             "0",
             "0",
             "",
-            ""
+            "",
+            "0"
           ],
           [
+            "AND",
             "0",
             "1",
             "",
-            ""
+            "",
+            "0"
           ],
           [
+            "AND",
             "1",
             "0",
             "",
-            ""
+            "",
+            "0"
           ],
           [
+            "AND",
             "1",
             "1",
             "",
-            ""
+            "",
+            "1"
+          ],
+          [
+            "OR",
+            "0",
+            "0",
+            "",
+            "",
+            "0"
+          ],
+          [
+            "OR",
+            "0",
+            "1",
+            "",
+            "",
+            "1"
+          ],
+          [
+            "OR",
+            "1",
+            "0",
+            "",
+            "",
+            "1"
+          ],
+          [
+            "OR",
+            "1",
+            "1",
+            "",
+            "",
+            "1"
+          ],
+          [
+            "NAND",
+            "0",
+            "0",
+            "",
+            "",
+            "1"
+          ],
+          [
+            "NAND",
+            "0",
+            "1",
+            "",
+            "",
+            "1"
+          ],
+          [
+            "NAND",
+            "1",
+            "0",
+            "",
+            "",
+            "1"
+          ],
+          [
+            "NAND",
+            "1",
+            "1",
+            "",
+            "",
+            "0"
           ]
         ]
       },
       "context": {
         "title": "Rechenregel",
-        "text": "Multiplizieren Sie jede Eingabe mit ihrem Gewicht, addieren Sie die Produkte und die Grundeinstellung.",
+        "text": "Multiplizieren Sie jede Eingabe mit ihrem Gewicht, addieren Sie die Produkte und den Bias b. Die Gewichte und der Bias sind für jede Regel vorgegeben.",
         "formulas": [
           "Summe = x₁ · w₁ + x₂ · w₂ + b",
-          "Summe ≥ 0 → Ausgabe 1 · Summe < 0 → Ausgabe 0"
+          "Summe ≥ 0 → Ausgabe 1 · Summe < 0 → Ausgabe 0",
+          "AND: w₁ = 1, w₂ = 1, b = −1,5",
+          "OR: w₁ = 1, w₂ = 1, b = −0,5",
+          "NAND: w₁ = −1, w₂ = −1, b = 1,5"
         ],
-        "explanation": "Rechenbeispiel für S = 1 und F = 0: 1 × 1 + 0 × 1 − 1,5 = −0,5. Die Summe ist negativ, also gibt das Neuron 0 aus. Setzen Sie bei jeder Zeile die Eingaben neu ein; die Gewichte bleiben gleich."
+        "explanation": "Rechenbeispiel für AND bei x₁ = 1 und x₂ = 0: 1 × 1 + 0 × 1 − 1,5 = −0,5 → Ausgabe 0. Verwenden Sie bei jeder Zeile die vorgegebenen Werte der jeweiligen Regel."
       }
     },
     {
       "title": "Drei Schwimmbad-Regeln einstellen",
-      "prompt": "Experiment 2: Setzen Sie die Prüfung auf 0. Stellen Sie nacheinander «AND», «OR» und «NAND» ein. Notieren Sie Gewichte und b. Kontrollieren Sie alle vier Fälle und beschreiben Sie, welche Punkte auf der Ja-Seite liegen.",
+      "prompt": "Experiment 2: Setzen Sie die Prüfung auf 0. Stellen Sie nacheinander AND, OR und NAND ein. Finden Sie jeweils eine andere Einstellung als in Aufgabe 3, die alle vier Fälle richtig entscheidet. Notieren Sie Gewichte und Bias b und beschreiben Sie, welche Punkte auf der Ja-Seite liegen.",
       "lines": 3,
       "table": {
         "head": [
           "Regel",
           "Gewicht w₁",
           "Gewicht w₂",
-          "b",
+          "Bias (b)",
           "Richtig / 4"
         ],
         "rows": [
@@ -342,7 +427,7 @@
       },
       "context": {
         "title": "Entscheidungsgrenze",
-        "text": "Die Linie trennt die Ja- und Nein-Punkte. Mit anderen Gewichten und einer anderen Grundeinstellung verändert sich die Linie. Beobachten Sie das im Versuch.",
+        "text": "Die Linie trennt die Ja- und Nein-Punkte. Mit anderen Gewichten und einem anderen Bias verändert sich die Linie. Beobachten Sie das im Versuch.",
         "explanation": "Jeder Punkt steht für genau eine Kombination aus Sonne und Freund:innen. Ändern Sie zunächst nur ein Gewicht oder nur b und beobachten Sie, wann ein Punkt auf die andere Seite der Linie gelangt. Dann ändert sich die Entscheidung für diesen Fall."
       }
     },
@@ -371,7 +456,7 @@
             ""
           ],
           [
-            "b",
+            "Bias (b)",
             "",
             "",
             ""
@@ -379,8 +464,8 @@
         ]
       },
       "context": {
-        "title": "Lernregel: Gewichte und Grundeinstellung korrigieren",
-        "text": "Beim Lernen kennt das Neuron das Ziel. Bei einem Fehler werden die Gewichte aktiver Eingaben und die Grundeinstellung b korrigiert. Bei einer richtigen Ausgabe bleibt alles gleich. Für b gilt Eingang 1. Beispiel aus der Kursgrafik: Ziel 1, Ausgabe 0, Lernrate 1. Das Sonnengewicht steigt von 0 auf 1 und b von −1,5 auf −0,5. Die anderen Gewichte bleiben gleich.",
+        "title": "Lernregel: Gewichte und Bias korrigieren",
+        "text": "Beim Lernen kennt das Neuron das Ziel. Bei einem Fehler werden die Gewichte aktiver Eingaben und der Bias b korrigiert. Bei einer richtigen Ausgabe bleibt alles gleich. Für b gilt Eingang 1. Beispiel aus der Kursgrafik: Ziel 1, Ausgabe 0, Lernrate 1. Das Sonnengewicht steigt von 0 auf 1 und b von −1,5 auf −0,5. Die anderen Gewichte bleiben gleich.",
         "formulas": [
           "Fehler = Ziel − Ausgabe",
           "Neues Gewicht = altes Gewicht + Lernrate × Fehler × Eingabe",
@@ -388,7 +473,7 @@
         ],
         "figure": {
           "file": "schwimmbad_lernschritt.svg",
-          "caption": "Kursbeispiel: Gleiche Eingaben, neue Gewichte und neue Grundeinstellung."
+          "caption": "Kursbeispiel: Gleiche Eingaben, neue Gewichte und neuer Bias."
         },
         "explanation": "Rechnen Sie in dieser Reihenfolge: Ziel minus Ausgabe ergibt den Fehler; multiplizieren Sie ihn mit Lernrate und Eingabe; addieren Sie den Korrekturwert zum alten Gewicht. Für b ist die Eingabe immer 1. Eine Eingabe 0 bewirkt keine Änderung ihres Gewichts."
       }
@@ -399,7 +484,7 @@
       "lines": 3,
       "context": {
         "title": "Prüfen oder lernen?",
-        "text": "Beim Prüfen bleiben Gewichte und b gleich. Beim Lernen werden sie bei Fehlern angepasst. Die Lernrate bestimmt die Schrittgrösse. Wählen Sie im Lernratenversuch die Regel «keine der beiden» und beobachten Sie die Anzahl Runden.",
+        "text": "Beim Prüfen bleiben Gewichte und Bias b gleich. Beim Lernen werden sie bei Fehlern angepasst. Die Lernrate bestimmt die Schrittgrösse. Wählen Sie im Lernratenversuch die Regel «keine der beiden» und beobachten Sie die Anzahl Runden.",
         "explanation": "Eine kleine Lernrate macht bei demselben Fehler kleinere Korrekturschritte. Das kann mehr Durchläufe erfordern. Eine grosse Lernrate verändert die Werte stärker, ist aber nicht automatisch besser. Erst wird gerechnet, dann bei Bedarf korrigiert."
       },
       "table": {

@@ -1,15 +1,19 @@
 function esc(value){return String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function tableWidthsValid(table){
+  return table.widths===undefined||(Array.isArray(table.widths)&&table.widths.length===table.head.length&&
+    table.widths.every(w=>Number.isInteger(w)&&w>0&&w<=100)&&table.widths.reduce((sum,w)=>sum+w,0)===100);
+}
 function renderTable(table){
   if(!table)return "";
-  if(!Array.isArray(table.head)||!table.head.length||!table.rows?.length||table.rows.some(row=>row.length!==table.head.length))
+  if(!Array.isArray(table.head)||!table.head.length||!table.rows?.length||table.rows.some(row=>row.length!==table.head.length)||!tableWidthsValid(table))
     throw Error("Ungültige Arbeitstabelle");
-  return '<table><thead><tr>'+table.head.map(x=>'<th scope="col">'+esc(x)+'</th>').join("")+
+  const cols=table.widths?'<colgroup>'+table.widths.map(w=>'<col style="width:'+w+'%">').join("")+'</colgroup>':"";
+  return '<table>'+cols+'<thead><tr>'+table.head.map(x=>'<th scope="col">'+esc(x)+'</th>').join("")+
     '</tr></thead><tbody>'+table.rows.map(row=>'<tr>'+row.map(x=>'<td'+(x===""?' class="blank"':'')+'>'+esc(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
 }
 // Only translate wording in the worksheet copy; course artwork and layout remain unchanged.
 function germanGraphic(svg){
-  const words=text=>text.replace(/\bBias-Werte\b/g,"Werte für b").replace(/\bBias\b/g,"b")
-    .replace(/\bLabels\b/g,"Klassen").replace(/\bLabel\b/g,"Klasse")
+  const words=text=>text.replace(/\bLabels\b/g,"Klassen").replace(/\bLabel\b/g,"Klasse")
     .replace(/\bMobileNet\b/g,"Merkmalsnetz")
     .replace(/\bOpacity\b/g,"Undurchsichtig").replace(/\bScale\b/g,"Reichweite")
     .replace(/\bDamage\b/g,"Schaden").replace(/\bWMD\b/g,"Alle drei")
@@ -104,7 +108,7 @@ export function validateWorksheetSource(data,solutions=false){
       for(const key of ["formulas","flow"])if(c[key]!==undefined&&!strings(c[key]))throw Error("Ungültige Erklärung: "+id);
       if(t.checks!==undefined&&!strings(t.checks))throw Error("Ungültige Kontrollliste: "+id);
       if(c.figure&&(!/^[a-z0-9_]+\.svg$/.test(c.figure.file)||!str(c.figure.caption)))throw Error("Ungültige Kursgrafik: "+id);
-      if(t.table&&(!strings(t.table.head)||!t.table.head.length||!Array.isArray(t.table.rows)||!t.table.rows.length||t.table.rows.some(row=>!strings(row,true)||row.length!==t.table.head.length)))throw Error("Ungültige Tabelle: "+id);
+      if(t.table&&(!strings(t.table.head)||!t.table.head.length||!Array.isArray(t.table.rows)||!t.table.rows.length||t.table.rows.some(row=>!strings(row,true)||row.length!==t.table.head.length)||!tableWidthsValid(t.table)))throw Error("Ungültige Tabelle: "+id);
     }
   }
   return data;

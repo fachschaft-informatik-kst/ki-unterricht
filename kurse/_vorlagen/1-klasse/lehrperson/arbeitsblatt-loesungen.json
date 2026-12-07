@@ -9,11 +9,11 @@
   ],
   "03": [
     "AND: 0, 0, 0, 1. OR: 0, 1, 1, 1 (Reihenfolge 00, 01, 10, 11).",
-    "Das Neuron entscheidet anhand der gewichteten Summe. Ein negatives Prüfungsgewicht senkt bei Prüfung = 1 die Summe; bei Gewicht 0 beeinflusst die Prüfung die Entscheidung nicht. b legt die Grundeinstellung fest. Beispiel für 8/8 richtige Fälle: Sonne +2, Freund:innen +2, Prüfung −4, b −1 (bei der Regel der Kursseite).",
-    "00: 0 + 0 − 1,5 = −1,5 → 0; 01: 0 + 1 − 1,5 = −0,5 → 0; 10: 1 + 0 − 1,5 = −0,5 → 0; 11: 1 + 1 − 1,5 = 0,5 → 1.",
-    "Mögliche Einstellungen (w₁, w₂, b): AND (1, 1, −1,5); OR (1, 1, −0,5); NAND (−1, −1, 1,5). Alle liefern 4/4 richtige Ausgaben. Ja-Punkte: AND 11; OR 01, 10, 11; NAND 00, 01, 10. Andere passende Gewichte sind möglich.",
+    "Start: Sonne +2, Freund:innen +2, Prüfung −1, Bias −1 → 5/8 richtig. Beispiel für alle acht Fälle richtig: Sonne +2, Freund:innen +2, Prüfung −4, Bias −1 → 8/8. Bei unveränderten übrigen Werten funktioniert jedes Prüfungsgewicht kleiner als −3; am Regler ab −3,5. Ein negatives Gewicht senkt bei Eingabe 1 die Summe; bei Eingabe 0 ist sein Beitrag 0. Ein höherer Bias erhöht die Summe und begünstigt Ausgabe 1, ein niedrigerer Bias Ausgabe 0.",
+    "AND: 00: 0·(1) + 0·(1) − 1,5 = −1,5 → 0; 01: 0·(1) + 1·(1) − 1,5 = −0,5 → 0; 10: 1·(1) + 0·(1) − 1,5 = −0,5 → 0; 11: 1·(1) + 1·(1) − 1,5 = 0,5 → 1. OR: 00: 0·(1) + 0·(1) − 0,5 = −0,5 → 0; 01: 0·(1) + 1·(1) − 0,5 = 0,5 → 1; 10: 1·(1) + 0·(1) − 0,5 = 0,5 → 1; 11: 1·(1) + 1·(1) − 0,5 = 1,5 → 1. NAND: 00: 0·(−1) + 0·(−1) + 1,5 = 1,5 → 1; 01: 0·(−1) + 1·(−1) + 1,5 = 0,5 → 1; 10: 1·(−1) + 0·(−1) + 1,5 = 0,5 → 1; 11: 1·(−1) + 1·(−1) + 1,5 = −0,5 → 0.",
+    "Andere mögliche Einstellungen (w₁, w₂, Bias b): AND (2, 2, −3); OR (2, 2, −1); NAND (−2, −2, 3). Alle liefern 4/4 richtige Ausgaben. Ja-Punkte: AND 11; OR 01, 10, 11; NAND 00, 01, 10. Andere passende Werte sind möglich.",
     "Rechenbeispiel mit Start (0,2; 0,2; −0,5), Lernrate 0,2 und Eingabe (0,1): Summe −0,3 → Ausgabe 0, Ziel 1, Fehler 1. w₁: 0,2 + 0 = 0,2; w₂: 0,2 + 0,2 = 0,4; b: −0,5 + 0,2 = −0,3. Eingabe 0 verändert ihr Gewicht nicht. Bei anderen Startwerten gilt dieselbe Formel; die eigenen Versuchswerte zählen.",
-    "Prüfen: Gewichte und b bleiben gleich. Lernen: Ausgabe mit Ziel vergleichen und bei Fehlern korrigieren. Kleinere Lernrate bedeutet kleinere Korrekturschritte. Beispiel für die Regel «keine der beiden», bei Start (0,2; 0,2; −0,5): 0,05 → 18, 0,2 → 7, 0,5 → 4, 1,0 → 4 Runden (mit letzter Runde ohne Korrektur). Tatsächliche Werte aus dem Versuch übernehmen; grössere Lernrate ist nicht immer besser."
+    "Prüfen: Gewichte und Bias b bleiben gleich. Lernen: Ausgabe mit Ziel vergleichen und bei Fehlern korrigieren. Kleinere Lernrate bedeutet kleinere Korrekturschritte. Beispiel für die Regel «keine der beiden», bei Start (0,2; 0,2; −0,5): 0,05 → 18, 0,2 → 7, 0,5 → 4, 1,0 → 4 Runden (mit letzter Runde ohne Korrektur). Tatsächliche Werte aus dem Versuch übernehmen; grössere Lernrate ist nicht immer besser."
   ],
   "04": [
     "z = 1 · 0 + 1 · 1 − 0,5 = 0,5. Die Summe ist positiv, daher Ausgabe 1.",
