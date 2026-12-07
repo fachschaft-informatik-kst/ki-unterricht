@@ -120,7 +120,7 @@ def check(course: str) -> int:
                 assert "Neues Gewicht = altes Gewicht + Lernrate × Fehler × Eingabe" in source
                 assert "b neu = b alt + Lernrate × Fehler" in source
             assert sum(t.get("lines", 0) for t in tasks) == source.count('class="line"'), d["file"]
-            assert sum("table" in t for t in tasks) == source.count("<table>"), d["file"]
+            assert sum(int("table" in t) + len(t.get("subtasks", [])) for t in tasks) == source.count("<table>"), d["file"]
         return len(docs)
     docs = index["documents"]
     plan = lessons(base)

@@ -414,134 +414,164 @@
     {
       "title": "Rechnen von Hand",
       "prompt": "Tragen Sie zuerst für jede Regel und Eingabekombination die erwartete Ausgabe (Ziel) ein. Berechnen Sie danach die gewichtete Summe und die Ausgabe des Neurons. Vergleichen Sie die berechnete mit der erwarteten Ausgabe.",
-      "table": {
-        "head": [
-          "Regel",
-          "x₁",
-          "x₂",
-          "Berechnung der Summe",
-          "Ausgabe",
-          "Erwartete Ausgabe"
-        ],
-        "widths": [
-          10,
-          7,
-          7,
-          44,
-          14,
-          18
-        ],
-        "rows": [
-          [
-            "AND",
-            "0",
-            "0",
-            "",
-            "",
-            ""
-          ],
-          [
-            "AND",
-            "0",
-            "1",
-            "",
-            "",
-            ""
-          ],
-          [
-            "AND",
-            "1",
-            "0",
-            "",
-            "",
-            ""
-          ],
-          [
-            "AND",
-            "1",
-            "1",
-            "",
-            "",
-            ""
-          ],
-          [
-            "OR",
-            "0",
-            "0",
-            "",
-            "",
-            ""
-          ],
-          [
-            "OR",
-            "0",
-            "1",
-            "",
-            "",
-            ""
-          ],
-          [
-            "OR",
-            "1",
-            "0",
-            "",
-            "",
-            ""
-          ],
-          [
-            "OR",
-            "1",
-            "1",
-            "",
-            "",
-            ""
-          ],
-          [
-            "NAND",
-            "0",
-            "0",
-            "",
-            "",
-            ""
-          ],
-          [
-            "NAND",
-            "0",
-            "1",
-            "",
-            "",
-            ""
-          ],
-          [
-            "NAND",
-            "1",
-            "0",
-            "",
-            "",
-            ""
-          ],
-          [
-            "NAND",
-            "1",
-            "1",
-            "",
-            "",
-            ""
-          ]
-        ]
-      },
       "context": {
         "title": "Rechenregel",
-        "text": "Multiplizieren Sie jede Eingabe mit ihrem Gewicht, addieren Sie die Produkte und den Bias b. Die Gewichte und der Bias sind für jede Regel vorgegeben.",
+        "text": "Multiplizieren Sie jede Eingabe mit ihrem Gewicht, addieren Sie die Produkte und den Bias b. Die Gewichte und der Bias stehen bei jeder Unteraufgabe.",
         "formulas": [
           "Summe = x₁ · w₁ + x₂ · w₂ + b",
-          "Summe ≥ 0 → Ausgabe 1 · Summe < 0 → Ausgabe 0",
-          "AND: w₁ = 1, w₂ = 1, b = −1,5",
-          "OR: w₁ = 1, w₂ = 1, b = −0,5",
-          "NAND: w₁ = −1, w₂ = −1, b = 1,5"
+          "Summe ≥ 0 → Ausgabe 1 · Summe < 0 → Ausgabe 0"
         ],
         "explanation": "NAND liefert genau die umgekehrten Ausgaben von AND: Wo AND eine 1 ausgibt, gibt NAND eine 0 aus, und umgekehrt. Rechenbeispiel für AND bei x₁ = 1 und x₂ = 0: 1 × 1 + 0 × 1 − 1,5 = −0,5 → Ausgabe 0. Verwenden Sie bei jeder Zeile die vorgegebenen Werte der jeweiligen Regel."
-      }
+      },
+      "subtasks": [
+        {
+          "title": "a) AND – w₁ = 1, w₂ = 1, b = −1,5",
+          "table": {
+            "head": [
+              "x₁",
+              "x₂",
+              "Berechnung der Summe",
+              "Ausgabe",
+              "Erwartete Ausgabe"
+            ],
+            "widths": [
+              8,
+              8,
+              50,
+              15,
+              19
+            ],
+            "rows": [
+              [
+                "0",
+                "0",
+                "",
+                "",
+                ""
+              ],
+              [
+                "0",
+                "1",
+                "",
+                "",
+                ""
+              ],
+              [
+                "1",
+                "0",
+                "",
+                "",
+                ""
+              ],
+              [
+                "1",
+                "1",
+                "",
+                "",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "title": "b) OR – w₁ = 1, w₂ = 1, b = −0,5",
+          "table": {
+            "head": [
+              "x₁",
+              "x₂",
+              "Berechnung der Summe",
+              "Ausgabe",
+              "Erwartete Ausgabe"
+            ],
+            "widths": [
+              8,
+              8,
+              50,
+              15,
+              19
+            ],
+            "rows": [
+              [
+                "0",
+                "0",
+                "",
+                "",
+                ""
+              ],
+              [
+                "0",
+                "1",
+                "",
+                "",
+                ""
+              ],
+              [
+                "1",
+                "0",
+                "",
+                "",
+                ""
+              ],
+              [
+                "1",
+                "1",
+                "",
+                "",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "title": "c) NAND – w₁ = −1, w₂ = −1, b = 1,5",
+          "table": {
+            "head": [
+              "x₁",
+              "x₂",
+              "Berechnung der Summe",
+              "Ausgabe",
+              "Erwartete Ausgabe"
+            ],
+            "widths": [
+              8,
+              8,
+              50,
+              15,
+              19
+            ],
+            "rows": [
+              [
+                "0",
+                "0",
+                "",
+                "",
+                ""
+              ],
+              [
+                "0",
+                "1",
+                "",
+                "",
+                ""
+              ],
+              [
+                "1",
+                "0",
+                "",
+                "",
+                ""
+              ],
+              [
+                "1",
+                "1",
+                "",
+                "",
+                ""
+              ]
+            ]
+          }
+        }
+      ]
     },
     {
       "title": "Drei Schwimmbad-Regeln einstellen",
