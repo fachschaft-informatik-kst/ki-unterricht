@@ -89,7 +89,7 @@ function documentHtml(lesson,number,grade,tasks,readGraphic){
   return '<!doctype html>\n<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+esc(title)+'</title><style>'+CSS+accent+'</style></head><body><main>'+
     '<header><div class="meta"><span>Informatik · Künstliche Intelligenz · '+grade+'. Klasse</span><span>Arbeitsblatt '+String(number).padStart(2,"0")+'</span></div>'+
     '<h1>'+esc(lesson.title)+'</h1><div class="identity"><div>Name: <span></span></div><div>Datum: <span></span></div></div>'+
-    '<p class="hint">Lesen Sie die fachlichen Erklärungen und bearbeiten Sie die nummerierten Aufträge. Nutzen Sie die Kursseite für Grafiken und Versuche. Notieren Sie eigene Rechnungen und Beobachtungen; verbindliche Projektergebnisse gehören ins digitale Journal.</p></header>'+
+    '</header>'+
     tasks.map((task,i)=>renderTask(task,i,readGraphic)).join("\n")+'</main></body></html>\n';
 }
 function solutionHtml(lesson,number,grade,tasks,solutions){
