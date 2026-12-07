@@ -175,8 +175,8 @@
         "head": [
           "Sensor 1",
           "Sensor 2",
-          "Nur beide",
-          "Mindestens einer"
+          "AND",
+          "OR"
         ],
         "rows": [
           [
@@ -207,8 +207,8 @@
       },
       "context": {
         "title": "Signale und Entscheidungen",
-        "text": "Die Sensoren melden 0 oder 1. Je nach Regel öffnet die Tür, wenn beide Sensoren aktiv sind oder wenn mindestens einer aktiv ist.",
-        "explanation": "0 bedeutet: Der Sensor meldet nichts. 1 bedeutet: Der Sensor ist aktiv. Die Türentscheidung ist ebenfalls 0 (geschlossen) oder 1 (offen). Bei «beide» genügt ein einzelner aktiver Sensor nicht.",
+        "text": "Die Sensoren melden 0 oder 1. Bei AND öffnet die Tür, wenn beide Sensoren aktiv sind; bei OR genügt ein aktiver Sensor.",
+        "explanation": "0 bedeutet: Der Sensor meldet nichts. 1 bedeutet: Der Sensor ist aktiv. Die Türentscheidung ist ebenfalls 0 (geschlossen) oder 1 (offen). Bei AND genügt ein einzelner aktiver Sensor nicht.",
         "figure": {
           "file": "automatische_tuer_sensoren.svg",
           "caption": "Automatische Tür mit zwei Sensoren."
@@ -259,7 +259,7 @@
     },
     {
       "title": "Rechnen von Hand",
-      "prompt": "Für die Regel «nur beide» gelten w₁ = 1, w₂ = 1 und b = −1,5. Berechnen Sie die Summe und Ausgabe für die vier Eingaben. Ab Summe 0 ist die Ausgabe 1.",
+      "prompt": "Für die Regel «AND» gelten w₁ = 1, w₂ = 1 und b = −1,5. Berechnen Sie die Summe und Ausgabe für die vier Eingaben. Ab Summe 0 ist die Ausgabe 1.",
       "table": {
         "head": [
           "x₁",
@@ -306,7 +306,7 @@
     },
     {
       "title": "Drei Schwimmbad-Regeln einstellen",
-      "prompt": "Experiment 2: Setzen Sie die Prüfung auf 0. Stellen Sie nacheinander «nur beide», «mindestens eine» und «nicht beide» ein. Notieren Sie Gewichte und b. Kontrollieren Sie alle vier Fälle und beschreiben Sie, welche Punkte auf der Ja-Seite liegen.",
+      "prompt": "Experiment 2: Setzen Sie die Prüfung auf 0. Stellen Sie nacheinander «AND», «OR» und «NAND» ein. Notieren Sie Gewichte und b. Kontrollieren Sie alle vier Fälle und beschreiben Sie, welche Punkte auf der Ja-Seite liegen.",
       "lines": 3,
       "table": {
         "head": [
@@ -318,21 +318,21 @@
         ],
         "rows": [
           [
-            "Nur beide",
+            "AND",
             "",
             "",
             "",
             ""
           ],
           [
-            "Mindestens eine",
+            "OR",
             "",
             "",
             "",
             ""
           ],
           [
-            "Nicht beide",
+            "NAND",
             "",
             "",
             "",
@@ -348,7 +348,7 @@
     },
     {
       "title": "Ein Neuron lernt",
-      "prompt": "Experiment 3: Wählen Sie «mindestens eine». Notieren Sie beim ersten Fehler Eingaben, Ziel, Ausgabe, Lernrate und alte Werte. Berechnen Sie den Fehler und danach jedes neue Gewicht sowie b. Vergleichen Sie mit dem Versuch. Welche Werte bleiben gleich, und warum?",
+      "prompt": "Experiment 3: Wählen Sie «OR». Notieren Sie beim ersten Fehler Eingaben, Ziel, Ausgabe, Lernrate und alte Werte. Berechnen Sie den Fehler und danach jedes neue Gewicht sowie b. Vergleichen Sie mit dem Versuch. Welche Werte bleiben gleich, und warum?",
       "lines": 4,
       "table": {
         "head": [
@@ -492,7 +492,7 @@
           "file": "or_trennlinie.svg",
           "caption": "Ja (1): blau; Nein (0): rot mit Kreuz."
         },
-        "explanation": "Ein Punkt steht für eine Kombination der Eingaben. Waagrecht lesen Sie S, senkrecht F. Blau steht für Ja (1), ein rotes Kreuz für Nein (0). Die Linie trennt die beiden Ausgaben; bei ODER gehören drei Punkte zur Ja-Seite."
+        "explanation": "Ein Punkt steht für eine Kombination der Eingaben. Waagrecht lesen Sie S, senkrecht F. Blau steht für Ja (1), ein rotes Kreuz für Nein (0). Die Linie trennt die beiden Ausgaben; bei OR gehören drei Punkte zur Ja-Seite."
       }
     },
     {
@@ -550,7 +550,7 @@
           "file": "xor_gitter.svg",
           "caption": "Zeichnen Sie Ihre Trennversuche in dieses Gitter."
         },
-        "explanation": "Vergleichen Sie jede Zeile der neuen Tabelle mit der alten ODER-Regel. Verwenden Sie das Gitter für die Trennversuche in der nächsten Aufgabe."
+        "explanation": "Vergleichen Sie jede Zeile der neuen Tabelle mit der alten OR-Regel. Verwenden Sie das Gitter für die Trennversuche in der nächsten Aufgabe."
       }
     },
     {
@@ -580,7 +580,7 @@
       "title": "Mehrere Neuronen lösen XOR",
       "context": {
         "title": "Zwei Teilentscheidungen",
-        "text": "Bei P = 0: OR prüft «mindestens eine», NAND prüft «nicht beide». AND liefert nur 1, wenn beide Zwischenwerte 1 sind. Verfolgen Sie die Zwischenentscheidungen.",
+        "text": "Bei P = 0: OR liefert 1, wenn mindestens eine Bedingung erfüllt ist; NAND liefert 1, wenn nicht beide erfüllt sind. AND liefert nur 1, wenn beide Zwischenwerte 1 sind. Verfolgen Sie die Zwischenentscheidungen.",
         "explanation": "Die erste Zwischenentscheidung schliesst den Fall ohne Sonne und Freund:innen aus. Die zweite schliesst den Fall aus, in dem beide Bedingungen zutreffen. Das Ausgabeneuron verbindet beide Ergebnisse: Nur zwei Einsen ergeben Ja.",
         "figure": {
           "file": "or_nand_kombination.svg",

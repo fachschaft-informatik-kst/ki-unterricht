@@ -8,10 +8,10 @@
     "Beispiel Gesichtserkennung: beschriftete Beispiele ermöglichen überwachtes Lernen. Andere begründete Beispiele sind möglich."
   ],
   "03": [
-    "Nur beide: 0, 0, 0, 1. Mindestens einer: 0, 1, 1, 1 (Reihenfolge 00, 01, 10, 11).",
+    "AND: 0, 0, 0, 1. OR: 0, 1, 1, 1 (Reihenfolge 00, 01, 10, 11).",
     "Das Neuron entscheidet anhand der gewichteten Summe. Ein negatives Prüfungsgewicht senkt bei Prüfung = 1 die Summe; bei Gewicht 0 beeinflusst die Prüfung die Entscheidung nicht. b legt die Grundeinstellung fest. Beispiel für 8/8 richtige Fälle: Sonne +2, Freund:innen +2, Prüfung −4, b −1 (bei der Regel der Kursseite).",
     "00: 0 + 0 − 1,5 = −1,5 → 0; 01: 0 + 1 − 1,5 = −0,5 → 0; 10: 1 + 0 − 1,5 = −0,5 → 0; 11: 1 + 1 − 1,5 = 0,5 → 1.",
-    "Mögliche Einstellungen (w₁, w₂, b): nur beide (1, 1, −1,5); mindestens eine (1, 1, −0,5); nicht beide (−1, −1, 1,5). Alle liefern 4/4 richtige Ausgaben. Ja-Punkte: nur beide 11; mindestens eine 01, 10, 11; nicht beide 00, 01, 10. Andere passende Gewichte sind möglich.",
+    "Mögliche Einstellungen (w₁, w₂, b): AND (1, 1, −1,5); OR (1, 1, −0,5); NAND (−1, −1, 1,5). Alle liefern 4/4 richtige Ausgaben. Ja-Punkte: AND 11; OR 01, 10, 11; NAND 00, 01, 10. Andere passende Gewichte sind möglich.",
     "Rechenbeispiel mit Start (0,2; 0,2; −0,5), Lernrate 0,2 und Eingabe (0,1): Summe −0,3 → Ausgabe 0, Ziel 1, Fehler 1. w₁: 0,2 + 0 = 0,2; w₂: 0,2 + 0,2 = 0,4; b: −0,5 + 0,2 = −0,3. Eingabe 0 verändert ihr Gewicht nicht. Bei anderen Startwerten gilt dieselbe Formel; die eigenen Versuchswerte zählen.",
     "Prüfen: Gewichte und b bleiben gleich. Lernen: Ausgabe mit Ziel vergleichen und bei Fehlern korrigieren. Kleinere Lernrate bedeutet kleinere Korrekturschritte. Beispiel für die Regel «keine der beiden», bei Start (0,2; 0,2; −0,5): 0,05 → 18, 0,2 → 7, 0,5 → 4, 1,0 → 4 Runden (mit letzter Runde ohne Korrektur). Tatsächliche Werte aus dem Versuch übernehmen; grössere Lernrate ist nicht immer besser."
   ],
