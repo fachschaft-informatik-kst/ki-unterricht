@@ -267,7 +267,7 @@
           "Summe = x₁ · w₁ + x₂ · w₂ + b",
           "Summe ≥ 0 → Ausgabe 1 · Summe < 0 → Ausgabe 0"
         ],
-        "explanation": "NAND liefert genau die umgekehrten Ausgaben von AND: Wo AND eine 1 ausgibt, gibt NAND eine 0 aus, und umgekehrt. Rechenbeispiel für AND bei x₁ = 1 und x₂ = 0: 1 × 1 + 0 × 1 − 1,5 = −0,5 → Ausgabe 0. Verwenden Sie bei jeder Zeile die vorgegebenen Werte der jeweiligen Regel."
+        "explanation": "Rechenbeispiel für AND bei x₁ = 1 und x₂ = 0: 1 × 1 + 0 × 1 − 1,5 = −0,5 → Ausgabe 0. Verwenden Sie bei jeder Zeile die vorgegebenen Werte der jeweiligen Regel."
       },
       "subtasks": [
         {
@@ -367,61 +367,12 @@
               ]
             ]
           }
-        },
-        {
-          "title": "c) NAND – w₁ = −1, w₂ = −1, b = 1,5",
-          "table": {
-            "head": [
-              "x₁",
-              "x₂",
-              "Berechnung der Summe",
-              "Ausgabe",
-              "Erwartete Ausgabe"
-            ],
-            "widths": [
-              8,
-              8,
-              50,
-              15,
-              19
-            ],
-            "rows": [
-              [
-                "0",
-                "0",
-                "",
-                "",
-                ""
-              ],
-              [
-                "0",
-                "1",
-                "",
-                "",
-                ""
-              ],
-              [
-                "1",
-                "0",
-                "",
-                "",
-                ""
-              ],
-              [
-                "1",
-                "1",
-                "",
-                "",
-                ""
-              ]
-            ]
-          }
         }
       ]
     },
     {
       "title": "Drei Schwimmbad-Regeln einstellen",
-      "prompt": "Experiment 2 im Neuron-Labor: Wählen Sie nacheinander AND, OR und NAND. Finden Sie für jede Regel eine andere Einstellung als in Aufgabe 3, sodass alle vier Eingabekombinationen richtig entschieden werden. Notieren Sie die Gewichte, den Bias und die Anzahl richtiger Entscheidungen (von vier). Beobachten Sie: Wie verändert sich die Entscheidungsgrenze, wenn Sie ein Gewicht oder den Bias verändern?",
+      "prompt": "Experiment 2 im Neuron-Labor: Wählen Sie nacheinander AND, OR und NAND. Finden Sie für AND und OR andere Einstellungen als in Aufgabe 3. Finden Sie auch für NAND passende Gewichte und einen passenden Bias, sodass bei jeder Regel alle vier Eingabekombinationen richtig entschieden werden. Notieren Sie die Gewichte, den Bias und die Anzahl richtiger Entscheidungen (von vier). Beobachten Sie: Wie verändert sich die Entscheidungsgrenze, wenn Sie ein Gewicht oder den Bias verändern?",
       "lines": 3,
       "table": {
         "head": [
@@ -457,7 +408,7 @@
       },
       "context": {
         "title": "Entscheidungsgrenze",
-        "text": "Die Linie trennt die Ja- und Nein-Punkte. Mit anderen Gewichten und einem anderen Bias verändert sich die Linie. Beobachten Sie das im Versuch.",
+        "text": "Die Linie trennt die Ja- und Nein-Punkte. Mit anderen Gewichten und einem anderen Bias verändert sich die Linie. Beobachten Sie das im Versuch. NAND liefert genau die umgekehrten Ausgaben von AND: Wo AND eine 1 ausgibt, gibt NAND eine 0 aus, und umgekehrt.",
         "explanation": "Jeder Punkt steht für genau eine Kombination aus Sonne und Freund:innen. Ändern Sie zunächst nur ein Gewicht oder nur b und beobachten Sie, wann ein Punkt auf die andere Seite der Linie gelangt. Dann ändert sich die Entscheidung für diesen Fall."
       }
     },
