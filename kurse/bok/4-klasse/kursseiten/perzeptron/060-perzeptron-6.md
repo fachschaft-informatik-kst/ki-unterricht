@@ -1,17 +1,17 @@
-<details class="kapitel" id="perzeptron-6" data-kurz="Ergebnisse aus dem Schwimmbad-, Gatter- und Lernversuch noch einmal prüfen." open>
+<details class="kapitel" id="perzeptron-6" data-kurz="Gewichte, Bias und Lernen zusammenfassen." open>
   <summary><span class="kapitel-nr">6</span>
     <h2 class="kapitel-titel">Das Neuron auf den Punkt gebracht</h2>
   </summary>
   <div class="kapitel-body">
     <p>Ein Neuron gewichtet Eingaben, addiert den Bias und gibt je nach Summe 0 oder 1 aus.</p>
     <!-- MD:START -->
-### Drei kurze Kontrollfragen
+### Das Wichtigste
 
-1. Beim Schwimmbad-Neuron wird das Prüfungsgewicht stärker negativ. Was ändert sich an der Ausgabe, wenn morgen eine Prüfung stattfindet?
-2. Zwei Neuronen mit identischen Eingaben haben verschiedene Bias-Werte. Warum können sie unterschiedlich antworten?
-3. Beim Lernen wird ein Fehler festgestellt. Welche Zahlen werden korrigiert und welche bleiben unverändert?
+- **Gewichte:** Ein stärker negatives Prüfungsgewicht verkleinert die Summe, wenn morgen eine Prüfung stattfindet. Dadurch kann die Ausgabe von Ja (1) zu Nein (0) wechseln.
+- **Bias:** Der Bias beeinflusst die Entscheidung auch bei gleichen Eingaben und Gewichten.
+- **Lernen:** Bei einem Fehler werden Gewichte und Bias nach der Lernregel korrigiert. Eingaben und Ziel bleiben gleich.
 
-**Transfer:** Zeigen Sie anhand der Eingaben `(1, 0)`, dass ein Neuron mit `w₁ = 1`, `w₂ = 1` und `b = −1.5` die Ausgabe 0 liefert. Welche Änderung des Bias ergibt Ausgabe 1?
+**Rechenbeispiel:** Für die Eingaben (1, 0) mit w₁ = 1, w₂ = 1 und b = −1,5 ergibt sich die Summe 1 · 1 + 0 · 1 − 1,5 = −0,5. Die Ausgabe ist 0. Mit b = −1 ergibt sich die Summe 0 und damit die Ausgabe 1.
 <!-- MD:END -->
     <!-- MD:START -->
 In DL 4 untersuchen Sie, wann mehrere Neuronen nötig sind.
