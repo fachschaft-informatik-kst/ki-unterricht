@@ -8,7 +8,7 @@
 
 Für diese vereinfachten Regeln gilt **P = 0** (keine Prüfung). Nur **Sonne (S = x₁)** und **Freund:innen (F = x₂)** entscheiden, jeweils mit 0 oder 1. Wir testen andere Regeln als beim ursprünglichen Schwimmbad-Neuron.
 
-| S | F | Nur beide (AND) | Mindestens eine (OR) | Nicht beide (NAND) |
+| S | F | AND | OR | NAND |
 |:--:|:--:|:--:|:--:|:--:|
 | 0 | 0 | 0 | 0 | 1 |
 | 0 | 1 | 0 | 1 | 1 |

@@ -84,21 +84,21 @@ Die Python-Zellen hier öffnen, bearbeiten und mit Shift + Enter ausführen.
           </thead>
           <tbody>
             <tr>
-              <th>Nur beide (AND)</th>
+              <th>AND</th>
               <td><input type="text" inputmode="decimal" maxlength="40" data-answer="hand_and_w1" aria-label="AND Gewicht 1" placeholder=""></td>
               <td><input type="text" inputmode="decimal" maxlength="40" data-answer="hand_and_w2" aria-label="AND Gewicht 2" placeholder=""></td>
               <td><input type="text" inputmode="decimal" maxlength="40" data-answer="hand_and_b" aria-label="AND Bias" placeholder=""></td>
               <td><select data-answer="hand_and_ok" aria-label="AND gelöst?"><option value="">–</option><option value="ja">Ja</option><option value="nein">Nein</option></select></td>
             </tr>
             <tr>
-              <th>Mindestens eine (OR)</th>
+              <th>OR</th>
               <td><input type="text" inputmode="decimal" maxlength="40" data-answer="hand_or_w1" aria-label="OR Gewicht 1" placeholder=""></td>
               <td><input type="text" inputmode="decimal" maxlength="40" data-answer="hand_or_w2" aria-label="OR Gewicht 2" placeholder=""></td>
               <td><input type="text" inputmode="decimal" maxlength="40" data-answer="hand_or_b" aria-label="OR Bias" placeholder=""></td>
               <td><select data-answer="hand_or_ok" aria-label="OR gelöst?"><option value="">–</option><option value="ja">Ja</option><option value="nein">Nein</option></select></td>
             </tr>
             <tr>
-              <th>Nicht beide (NAND)</th>
+              <th>NAND</th>
               <td><input type="text" inputmode="decimal" maxlength="40" data-answer="hand_nand_w1" aria-label="NAND Gewicht 1" placeholder=""></td>
               <td><input type="text" inputmode="decimal" maxlength="40" data-answer="hand_nand_w2" aria-label="NAND Gewicht 2" placeholder=""></td>
               <td><input type="text" inputmode="decimal" maxlength="40" data-answer="hand_nand_b" aria-label="NAND Bias" placeholder=""></td>

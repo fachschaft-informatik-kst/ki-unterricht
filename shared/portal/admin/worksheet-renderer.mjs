@@ -11,8 +11,6 @@ function germanGraphic(svg){
   const words=text=>text.replace(/\bBias-Werte\b/g,"Werte für b").replace(/\bBias\b/g,"b")
     .replace(/\bLabels\b/g,"Klassen").replace(/\bLabel\b/g,"Klasse")
     .replace(/\bMobileNet\b/g,"Merkmalsnetz")
-    .replace(/\bXOR\b/g,"genau eines").replace(/\bNAND\b/g,"NICHT-UND")
-    .replace(/\bAND\b/g,"UND").replace(/\bOR\b/g,"ODER")
     .replace(/\bOpacity\b/g,"Undurchsichtig").replace(/\bScale\b/g,"Reichweite")
     .replace(/\bDamage\b/g,"Schaden").replace(/\bWMD\b/g,"Alle drei")
     .replace(/\bJob\b/g,"Arbeit");
