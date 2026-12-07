@@ -181,7 +181,7 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     assert.equal(await page.locator('#basis-ki #einstieg-5').count(),0,'Trolley ethics detour must not reappear in first-year DL1');
     assert.equal(await page.locator('#basis-ki img[src*="trolley_problem"]').count(),0,'DL1 must not display the Trolley illustration');
     assert.equal(await page.locator('#basis-ki #basis-lernen [data-answer="dl1_lernarten_kompakt"]').count(),0,'Learning observations belong on the worksheet');
-    assert(await page.locator('#basis-ki #basis-lernen .worksheet-reference').count());
+    assert.equal(await page.locator('.worksheet-reference, .worksheet-alternative').count(),0,'No worksheet instructions in the student course');
 
     // Glossary access mirrors the advanced course on every first-year DL start.
     for(const topic of ['basis-ki','basis-neuron','basis-netze','basis-daten','basis-abschluss','basis-sprache','basis-gesellschaft'])

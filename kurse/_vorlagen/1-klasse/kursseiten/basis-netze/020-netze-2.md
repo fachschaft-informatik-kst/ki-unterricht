@@ -11,7 +11,7 @@
       <img src="grafiken/or_nand_kombination.svg" alt="OR- und NAND-Ja-Gebiete überlappen in einem Streifen; darin liegen nur die beiden XOR-Ja-Punkte." loading="lazy" style="max-width:690px;width:100%;height:auto"/>
       <figcaption>OR und NAND erzeugen gemeinsam die XOR-Entscheidungsregion.</figcaption>
     </figure>
-    <p><strong>Arbeitsblatt Aufgabe 7:</strong> Ergänzen Sie zuerst OR, NAND und die AND-Ausgabe für alle vier Fälle bei P = 0. Prüfen Sie die Werte im Netzwerk-Notebook.</p>
+
     <!-- MD:START -->
 ### Die vollständige Schwimmbadregel
 <!-- MD:END -->
@@ -21,7 +21,7 @@
       <img class="neuron-graphic-mobile" alt="Mobile Schwimmbad-Netzgrafik: Sonne 1, Freund:innen 0, Prüfung 0. OR, NAND und Keine Prüfung liefern je 1. Das AND-Ausgabeneuron ergibt Ja; bei Prüfung 1 wäre es Nein." loading="lazy" src="grafiken/schwimmbad_xor_netz_mobil.svg"/>
       <figcaption>Beispiel S = 1, F = 0, P = 0: OR = 1, NAND = 1 und «Keine Prüfung» = 1 → Ja. Bei P = 1 ergibt sich Nein. Die Tabelle zeigt alle acht Fälle.</figcaption>
     </figure>
-    <details><summary>Alle acht Fälle zum Vergleichen (nach Aufgabe 7)</summary>
+    <details><summary>Wahrheitstabelle: alle acht Schwimmbadfälle</summary>
     <div class="table-scroll">
       <table class="typen">
         <thead><tr><th>Sonne S</th><th>Freund:innen F</th><th>Prüfung P</th><th>OR</th><th>NAND</th><th>Keine Prüfung</th><th>Schwimmen?</th></tr></thead>

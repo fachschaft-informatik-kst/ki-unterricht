@@ -362,43 +362,43 @@ ORAL = {
 WORDING = [
   [
     "Schreiben Sie Ihre Beobachtung direkt nach jeder Runde in das Antwortfeld des zugehörigen Kapitels.",
-    "Halten Sie die Beobachtungen zu den drei Runden auf dem Arbeitsblatt (Aufgabe 3) fest."
+    "Vergleichen Sie nach jeder Runde, welche Information oder Rückmeldung beim Lernen geholfen hat."
   ],
   [
     "Notieren Sie drei Fragen und wie die Antwort jeweils die nächste Frage bestimmt.",
-    "Verfolgen Sie drei Fragen und besprechen Sie, wie die Antwort jeweils die nächste Frage bestimmt."
+    "Verfolgen Sie drei Fragen und beobachten Sie, wie die Antwort jeweils die nächste Frage bestimmt."
   ],
   [
     "Notieren Sie Einstellungen und Ergebnisse. Sie werden im Browser und im ZIP gespeichert.",
-    "Halten Sie Einstellungen, Rechnungen und Ergebnisse auf dem Arbeitsblatt (Aufgaben 2, 4–6) fest. Schreiben Sie am Ende nur die wichtigste Erkenntnis ins digitale Journal."
+    ""
   ],
   [
     "Notieren Sie die Einstellungen und Ergebnisse. Sie werden im Browser und im ZIP gespeichert.",
-    "Halten Sie Einstellungen, Rechnungen und Ergebnisse auf dem Arbeitsblatt fest."
+    ""
   ],
   [
     "Erklären Sie die Begriffe KI, maschinelles Lernen, Deep Learning und generative KI in je einem eigenen Satz.",
-    "Erklären Sie einander mündlich die Begriffe KI, maschinelles Lernen, Deep Learning und generative KI in je einem eigenen Satz."
+    ""
   ],
   [
     "Notieren Sie jeweils zuerst eine Vermutung und führen Sie dann die Zelle aus.",
-    "Notieren Sie jeweils zuerst eine Vermutung auf dem Arbeitsblatt und führen Sie dann die Zelle aus."
+    "Überlegen Sie sich zuerst, welches Ergebnis Sie erwarten, und führen Sie dann die Zelle aus."
   ],
   [
     "Notieren Sie zu jeder Aussage «stimmt», «stimmt nicht» oder «nicht belegbar» und die Quelle, die Sie verwendet haben.",
-    "Notieren Sie zu jeder Aussage auf dem Arbeitsblatt «stimmt», «stimmt nicht» oder «nicht belegbar» sowie die verwendete Quelle."
+    "Vergleichen Sie jede Aussage mit einer unabhängigen Quelle."
   ],
   [
     "Notiert kurze Stichwörter. Haltet mindestens",
-    "Notiert kurze Stichwörter auf dem Arbeitsblatt (Aufgabe 2). Haltet mindestens"
+    "Achtet auf"
   ],
   [
     "Schreibe eine Chance und ein Risiko auf, die du erklären kannst.",
-    "Schreibe auf dem Arbeitsblatt (Aufgabe 3) eine Chance und ein Risiko auf, die du erklären kannst."
+    "Überlege dir eine Chance und ein Risiko, die du erklären kannst."
   ],
   [
     "Halten Sie zwei Argumente fest.",
-    "Halten Sie die zwei Argumente auf dem Arbeitsblatt (Aufgabe 5) fest."
+    ""
   ]
 ]
 
@@ -445,45 +445,40 @@ def align_course_section(content: str, course_root: Path, section: str) -> str:
         keys = FIELD.findall(block)
         return {destination(key) for key in keys}
 
-    # Avoid showing multiple identical paper pointers for adjacent fields.
-    # The task number is the one in the generated worksheet for this DL.
-    seen = set()
-    def pointer(target):
-        if target in seen:
-            return ""
-        seen.add(target)
-        if target == "oral":
-            return '<p class="small worksheet-reference">Besprechen Sie die Beobachtungen mündlich; kein zusätzliches Protokoll.</p>'
-        dl, task = target
-        return (f'<p class="small worksheet-reference" data-worksheet-dl="{dl}" data-worksheet-task="{task}">'
-                f'<strong>Arbeitsblatt · Aufgabe {task}:</strong> Halten Sie die Antwort auf dem Blatt fest.</p>')
-
-    def pointers(targets):
-        return "".join(pointer(target) for target in sorted(targets, key=str))
-
+    # Duplicate writing controls disappear completely: no paper pointers,
+    # placeholder tasks or instructions about where to write an answer.
     def convert(match):
         block = match.group()
         targets = destinations(block)
         if not targets or targets == {None}:
             return block
         if None not in targets:
-            return pointers(targets)
+            return ""
         if block.lower().startswith("<table"):
-            removed = set()
             def row_replace(row_match):
                 row = row_match.group()
                 row_targets = destinations(row)
                 if row_targets and None not in row_targets:
-                    removed.update(row_targets)
                     return ""
                 return row
             retained = ROW.sub(row_replace, block)
-            return retained + pointers(removed)
+            return retained
         return block
 
     content = BLOCK.sub(convert, content)
     for old, new in WORDING:
         content = content.replace(old, new)
+
+    # Remove empty wrappers and headings left by omitted protocol tables.
+    # Keep every remaining interactive control and all explanatory figures.
+    content = re.sub(r'<(?:p|div) class="(?:small|table-scroll)">\s*</(?:p|div)>', "", content)
+    if section in {"basis-neuron", "perzeptron"}:
+        content = re.sub(r'<h4>1 · Schwimmbad-Neuron</h4>\s*', "", content)
+        content = re.sub(r'<h4>2 · Schwimmbad-Regeln \(Prüfung = 0\)</h4>\s*', "", content)
+        content = re.sub(r'<h4>3 · Ein Lernschritt selbst</h4>\s*', "", content)
+        content = re.sub(r'<h4>4 · Lernrate ändern \(im Notebook die Aufgabe NOR wählen\)</h4>\s*', "", content)
+        content = re.sub(r'<h3[^>]*>Mein Protokoll</h3>\s*', "", content)
+    content = re.sub(r'<div class="protokoll-block">\s*(?:<h[234][^>]*>[^<]*</h[234]>\s*)*</div>', "", content)
 
     # Only the actual experiment/transfer responses belong in the journal.
     # Keep old identifiers on retained fields for import compatibility.

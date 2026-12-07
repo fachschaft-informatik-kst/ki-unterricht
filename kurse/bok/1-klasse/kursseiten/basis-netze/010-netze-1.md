@@ -3,24 +3,24 @@
     <h2 class="kapitel-titel">Das XOR-Problem: Warum reicht ein Neuron nicht?</h2>
   </summary>
   <div class="kapitel-body">
-    <p><strong>Arbeitsblatt:</strong> <a href="arbeitsblatt-neuron-xor.html" target="_blank" rel="noopener">Vom Neuron zur Trennlinie – OR und XOR (Druckansicht)</a>. Bearbeiten Sie Aufgaben 1–3 zur Wiederholung, dann 4–6 mit dem ersten Notebook. Aufgabe 7 folgt im Netzwerk-Kapitel. Für die vier S/F-Fälle gilt zunächst: keine Prüfung morgen (P = 0).</p>
+    <p>Wir betrachten zunächst nur Sonne und Freund:innen: Morgen ist keine Prüfung (P = 0).</p>
     <!-- MD:START -->
 ### 1 · Wiederholung: Ein Neuron und OR
 <!-- MD:END -->
     <p>Sonne (S) und Freund:innen (F) sind die beiden Eingaben. Bei OR genügt mindestens eine Bedingung. Ein Neuron mit w₁ = w₂ = +1 und Bias −0,5 löst diese Regel. Ab gewichteter Summe 0 gibt es 1 aus, sonst 0.</p>
     <figure class="concept-figure">
       <img alt="Zwei Eingaben mit Gewichten +1, Bias −0,5, Summation und Aktivierung ab 0." loading="lazy" src="grafiken/or_neuron.svg"/>
-      <figcaption>Dasselbe Neuron wie auf dem Arbeitsblatt.</figcaption>
+      <figcaption>Das OR-Neuron mit zwei Eingaben und einer gewichteten Summe.</figcaption>
     </figure>
     <figure class="concept-figure neuron-detail-figure">
       <img alt="OR: drei blaue Ja-Punkte, ein roter Nein-Punkt mit Kreuz; grüne Gerade durch die Achsenschnittpunkte 0,5." loading="lazy" src="grafiken/or_trennlinie.svg" style="max-width:320px;width:100%;height:auto"/>
       <figcaption>OR: Die vier Fälle sind mit einer Geraden trennbar. Blau = Ja, rotes Kreuz = Nein.</figcaption>
     </figure>
-    <p>Die grüne Gerade trennt die Ja- von den Nein-Punkten. Andere Gewichte können ihre Richtung ändern; der Bias verschiebt sie bei festen Gewichten. Zeichnen Sie auf dem Arbeitsblatt eine zweite passende Gerade ein.</p>
+    <p>Die grüne Gerade trennt die Ja- von den Nein-Punkten. Andere Gewichte können ihre Richtung ändern; der Bias verschiebt sie bei festen Gewichten.</p>
     <!-- MD:START -->
 ### 2 · XOR kennenlernen: eine neue Regel
 <!-- MD:END -->
-    <p><strong>Neue Schwimmbadregel:</strong> Schwimmen, wenn <strong>genau eine</strong> Bedingung erfüllt ist – Sonne (S) oder Freund:innen (F) – und keine Prüfung (P) ansteht. Ergänzen Sie auf dem Arbeitsblatt zuerst die XOR-Ziele und zeichnen Sie zwei Trennversuche ein. Vergleichen Sie anschliessend die Tabelle.</p>
+    <p><strong>Neue Schwimmbadregel:</strong> Schwimmen, wenn <strong>genau eine</strong> Bedingung erfüllt ist – Sonne (S) oder Freund:innen (F) – und keine Prüfung (P) ansteht.</p>
     <details><summary>Wahrheitstabelle zum Vergleichen</summary>
     <div class="table-scroll">
       <table class="typen">
@@ -41,7 +41,7 @@ Nur Sonne oder nur Freund:innen führt zu Ja; anders als bei OR gilt für (1, 1)
 ### 3 · Das Rätsel: Schafft ein Neuron alle vier Fälle?
 <!-- MD:END -->
     <!-- MD:START -->
-**Notebook-Rätsel (Arbeitsblatt Aufgabe 5):** Schätzen Sie, wie viele XOR-Fälle ein Neuron löst. Testen Sie gemeinsam Gewichte und Bias, notieren Sie den besten Parametersatz und die Trefferzahl. Ein Parametersatz gilt für alle vier Fälle.
+**Notebook-Experiment:** Starten Sie mit OR und wechseln Sie bei unveränderten Gewichten zu XOR. Verändern Sie dann Gewichte und Bias. Wie viele Fälle lassen sich gleichzeitig richtig entscheiden? Beobachten Sie die Entscheidungsgrenze. Ein Parametersatz gilt für alle vier Fälle.
 <!-- MD:END -->
     <div class="ki-notebook-block" data-notebook="content/xor_einzelne_neuronen.ipynb" data-title="XOR mit einem Neuron">
       <!-- MD:START -->
@@ -52,7 +52,7 @@ Nur Sonne oder nur Freund:innen führt zu Ja; anders als bei OR gilt für (1, 1)
 <!-- MD:END -->
       <button type="button" class="ki-notebook-launch" data-lab="xor_einzelne_neuronen.ipynb">Notebook hier öffnen</button>
     </div>
-    <label class="field answer"><span>Kurzcheck zum Arbeitsblatt: Wie viele XOR-Fälle sind höchstens richtig?</span><select data-answer="hand_xor_max" aria-label="XOR: höchste Zahl richtiger Zeilen"><option value="">–</option><option value="0">höchstens 0 von 4</option><option value="1">höchstens 1 von 4</option><option value="2">höchstens 2 von 4</option><option value="3">höchstens 3 von 4</option><option value="4">höchstens 4 von 4</option></select></label>
+    <label class="field answer"><span>Wie viele XOR-Fälle sind höchstens richtig?</span><select data-answer="hand_xor_max" aria-label="XOR: höchste Zahl richtiger Zeilen"><option value="">–</option><option value="0">höchstens 0 von 4</option><option value="1">höchstens 1 von 4</option><option value="2">höchstens 2 von 4</option><option value="3">höchstens 3 von 4</option><option value="4">höchstens 4 von 4</option></select></label>
     <p><strong>Versuch:</strong> S und F erhalten je +1, P erhält −2, der Bias −0,5. Damit stimmt OR, aber nicht XOR: Bei (1, 1) sagt das Neuron Ja statt Nein. Die Grafik zeigt diesen Fehler, noch keinen allgemeinen Beweis.</p>
     <figure class="concept-figure neuron-detail-figure neuron-detail-xor">
       <img class="neuron-graphic-desktop" alt="Drei Eingaben wie in der Repetition: Sonne 1, Freund:innen 1 und Prüfung morgen 0. Die Gewichte sind +1, +1 und −2; für P = 0 fällt der Prüfungsterm weg, bei P = 1 wirkt die negative Verbindung. Der Bias ist −0,5. Die Ausgabe für Sonne 1 und Freund:innen 1 ist Ja, die künstliche XOR-Zielregel verlangt aber Nein. Diese Einstellung liefert drei korrekte und einen falschen Fall." loading="lazy" src="grafiken/schwimmbad_xor_einzelne_neuron.svg"/>
