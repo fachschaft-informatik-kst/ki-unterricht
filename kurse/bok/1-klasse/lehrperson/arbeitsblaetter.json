@@ -1,43 +1,68 @@
 {
   "b01": [
     {
-      "title": "Zwei Systeme vergleichen",
-      "prompt": "Betrachten Sie die beiden Alltagsroboter auf der Kursseite. Woran erkennen Sie, ob ein System nach festen Regeln arbeitet oder aus Beispielen gelernt hat?",
+      "title": "Was ist Intelligenz?",
+      "prompt": "Definieren Sie Intelligenz in eigenen Worten. Welcher der beiden Roboter ist nach Ihrer Definition intelligenter? Begründen Sie Ihre Entscheidung.",
       "lines": 3,
-      "context": {
-        "title": "Regeln oder Lernen aus Daten?",
-        "text": "Bei festen Regeln legt ein Mensch das Verhalten fest. Beim maschinellen Lernen werden Modellparameter aus Beispielen bestimmt. Nicht jedes automatische System ist KI; auch regelbasierte KI gibt es.",
-        "explanation": "Ein Getränkeautomat prüft das eingeworfene Geld anhand einer festen Regel. Ein Gesichtserkennungssystem wurde dagegen mit vielen Beispielbildern trainiert. Entscheidend ist, woher die Entscheidungsregel stammt – nicht, wie modern das Gerät aussieht."
-      }
-    },
-    {
-      "title": "Wenn-dann-Regeln",
-      "prompt": "Erfinden Sie zwei Regeln, mit denen ein Gegenstand erkannt werden könnte. Finden Sie ein Gegenbeispiel, bei dem eine Regel scheitert.",
-      "lines": 2,
       "table": {
         "head": [
-          "Wenn …",
-          "Dann …",
-          "Gegenbeispiel"
+          "Roboter A",
+          "Roboter B"
         ],
         "rows": [
           [
-            "",
+            "Fährt nach einem festgelegten Fahrmuster.",
+            "Erstellt eine Karte und plant seine Route."
+          ]
+        ]
+      },
+      "context": {
+        "title": "Zwei Roboter im Vergleich",
+        "text": "Beide Roboter lösen eine Aufgabe. Sie unterscheiden sich darin, wie sie sich in ihrer Umgebung zurechtfinden.",
+        "explanation": "Beurteilen Sie nicht das Aussehen der Roboter, sondern ihre Fähigkeiten. Eine Karte und eine geplante Route sind noch kein Beweis dafür, dass ein System aus Beispielen gelernt hat."
+      }
+    },
+    {
+      "title": "Katze oder Hund? Fünf Wenn-dann-Regeln",
+      "prompt": "Formulieren Sie zu zweit fünf Wenn-dann-Regeln, mit denen eine Maschine Katzen und Hunde auf Bildern unterscheiden könnte. Nutzen Sie die beiden Fotos als Ausgangspunkt. Geben Sie das Blatt im Uhrzeigersinn weiter. Die nächste Gruppe sucht Gegenbeispiele zu den Regeln und gibt das Blatt zurück. Notieren Sie zwei Gegenbeispiele und erklären Sie, weshalb die Regeln scheitern.",
+      "table": {
+        "head": [
+          "Wenn …",
+          "Dann …"
+        ],
+        "rows": [
+          [
             "",
             ""
           ],
           [
             "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
             "",
             ""
           ]
         ]
       },
       "context": {
-        "title": "Regeln prüfen",
-        "text": "Eine Wenn-dann-Regel verbindet Bedingung und Folge. Bei Bildern können Perspektive, Farbe, Licht oder Hintergrund dieselbe Regel unzuverlässig machen.",
-        "explanation": "Die Regel «Wenn ein Gegenstand rot ist, dann ist er ein Apfel» trifft auch auf eine rote Kugel zu. Ein Gegenbeispiel zeigt, dass Farbe allein nicht genügt. Suchen Sie sichtbare Merkmale, die sich auch bei anderen Bildern überprüfen lassen."
-      }
+        "title": "Regeln formulieren und prüfen",
+        "text": "Eine Wenn-dann-Regel verbindet ein beobachtbares Merkmal mit einer Entscheidung.",
+        "explanation": "Wählen Sie Merkmale, die auf Bildern überprüfbar sind. Überlegen Sie beim Prüfen auch, wie sich andere Rassen, Blickwinkel oder Bildausschnitte auf die Regel auswirken.",
+        "figure": {
+          "file": "dl01_katze_hund.svg",
+          "caption": "Die beiden Originalfotos: Welche Merkmale könnten eine Katze von einem Hund unterscheiden?"
+        }
+      },
+      "lines": 2
     },
     {
       "title": "Was ist KI?",
@@ -63,6 +88,39 @@
         "title": "KI-Begriffe",
         "text": "KI ist der Oberbegriff. Beim maschinellen Lernen lernt ein System aus Beispielen. Ein Teil davon arbeitet mit neuronalen Netzen aus vielen Schichten. Generative KI erzeugt neue Inhalte.",
         "explanation": "Ein Schachprogramm kann mit festgelegten Suchregeln arbeiten; ein trainierter Filter für unerwünschte E-Mails lernt aus Beispielen. Ein Bildmodell mit vielen Schichten ist eine Form des maschinellen Lernens. Ein Textmodell kann neue Texte erzeugen."
+      }
+    },
+    {
+      "title": "Was hilft beim Lernen?",
+      "prompt": "Welche Information liefert das Bild, welche der Klassenname? Ergänzen Sie den Satz «Die Beschriftung hilft, weil …». Füllen Sie anschliessend die Vergleichstabelle aus.",
+      "lines": 2,
+      "table": {
+        "head": [
+          "System",
+          "Wer oder was erzeugt die Entscheidungsregel?",
+          "Welche Erfahrung wird gebraucht?"
+        ],
+        "rows": [
+          [
+            "Schachprogramm mit festgelegten Suchregeln für einen gültigen Spielzug",
+            "",
+            ""
+          ],
+          [
+            "Mit beschrifteten E-Mails trainierter Spamfilter",
+            "",
+            ""
+          ]
+        ]
+      },
+      "context": {
+        "title": "Gleiche Bilder, verschiedene Informationen",
+        "text": "Links im jeweiligen Bildpaar fehlt die Bezeichnung, rechts steht ein Klassenname. Das Motiv bleibt jeweils gleich.",
+        "explanation": "Vergleichen Sie, was Sie aus dem Bild selbst erkennen können und was die zusätzliche Beschriftung vorgibt. Übertragen Sie Ihre Beobachtung auf die beiden Systeme.",
+        "figure": {
+          "file": "lernarten_beschriftung.svg",
+          "caption": "Originalmotive aus dem Arbeitsblatt: Katze und Enten, jeweils ohne und mit Beschriftung."
+        }
       }
     },
     {

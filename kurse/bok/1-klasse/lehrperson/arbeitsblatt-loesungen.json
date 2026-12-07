@@ -1,8 +1,9 @@
 {
   "b01": [
-    "Beispiel: Ein Roboter mit festem Ablauf befolgt vorgegebene Regeln; ein aus Beispielen trainiertes System lernt Muster. Entscheidend ist, wie die Entscheidung zustande kommt, nicht die Gestalt.",
-    "Beispiel: Wenn etwas rund und rot ist, dann Apfel. Eine rote Kugel ist ein Gegenbeispiel. Wenn es lange Ohren hat, dann Hase; ein Stofftier kann die Regel ebenfalls erfüllen.",
+    "Mögliche Definition: Intelligenz zeigt sich darin, eine Aufgabe zu lösen, sich in einer Umgebung zurechtzufinden und das Vorgehen an die Situation anzupassen. Roboter B kann eine Karte erstellen und seine Route planen; nach dieser Definition wirkt er intelligenter als A mit festem Fahrmuster. Andere begründete Kriterien sind möglich. Daraus allein folgt nicht, dass B maschinell gelernt hat.",
+    "Beispielregeln (nicht allgemeingültig): spitze Ohren → Katze; kurze Schnauze → Katze; eingerollter Schwanz → Hund; breite Schnauze → Hund; weisses Brustfell → Katze. Gegenbeispiele: Manche Hunde haben spitze Ohren; manche Katzen haben kein weisses Brustfell. Die Gruppe prüft ihre eigenen Regeln anhand konkreter Bilder.",
     "Ampel mit Zeitplan: keine KI; Schachprogramm: regelbasierte KI; aus E-Mails gelernter Entscheidungsbaum: maschinelles Lernen; Tierbilderkennung mit vielen Netzschichten: Lernen mit tiefen Netzen; textgenerierendes Modell: generative KI. Automatisierung allein ist keine KI.",
+    "Das Bild liefert sichtbare Merkmale (Form, Farbe und Muster); der Klassenname nennt die gewünschte Zuordnung. «Tier» ist eine allgemeinere Klasse als «Katze», «Enten» bezeichnet das zweite Motiv. Die Beschriftung hilft, weil beim Lernen bekannt ist, welche Ausgabe zum Beispiel erwartet wird. Schachprogramm: Menschen legen die Suchregeln fest; benötigt für diesen Ansatz keine beschrifteten Trainingsbeispiele, sondern vorgegebenes Wissen über das Spiel. Spamfilter: Das Lernverfahren bestimmt eine Entscheidungsregel aus beschrifteten Trainings-E-Mails (Spam / kein Spam).",
     "Gesichterspiel: richtige Klassen vorgegeben, überwacht. Gruppierungsversuch: ähnliche Punkte gruppieren, unüberwacht. Nim-Spiel: Rückmeldung auf Spielzüge, verstärkend. Konkrete Beobachtungen stammen aus den eigenen Versuchen.",
     "Beispiel Gesichtserkennung: beschriftete Beispiele ermöglichen überwachtes Lernen. Andere begründete Beispiele sind möglich."
   ],

@@ -8,15 +8,15 @@
     "Drei Beispiele: feste Regeln decken nicht alle Situationen ab; Bildnetz kann Hintergrund statt Objekt lernen; Sprachmodell kann falsche Fakten ausgeben. Erkenntnis: gute Vorhersagen allein reichen nicht. Offene Frage individuell."
   ],
   "01": [
-    "Beispielkriterium: Ein System löst eine Aufgabe, für die ein Mensch Intelligenz braucht. Ein regelbasierter Roboter und ein lernender Roboter können sich im Verhalten ähneln; die Entstehung der Regeln unterscheidet sich.",
-    "Beispielregeln: lange Ohren → Hund; Schnurrhaare → Katze; spitze Ohren → Katze; lange Schnauze → Hund; langer Schwanz → Katze. Die Regeln sind absichtlich unzuverlässig und müssen geprüft werden.",
+    "Mögliche Definition: Intelligenz zeigt sich darin, eine Aufgabe zu lösen, sich in einer Umgebung zurechtzufinden und das Vorgehen an die Situation anzupassen. Roboter B kann eine Karte erstellen und seine Route planen; nach dieser Definition wirkt er intelligenter als A mit festem Fahrmuster. Andere begründete Kriterien sind möglich. Daraus allein folgt nicht, dass B maschinell gelernt hat.",
+    "Beispielregeln (nicht allgemeingültig): spitze Ohren → Katze; kurze Schnauze → Katze; eingerollter Schwanz → Hund; breite Schnauze → Hund; weisses Brustfell → Katze. Gegenbeispiele: Manche Hunde haben spitze Ohren; manche Katzen haben kein weisses Brustfell. Die Gruppe prüft ihre eigenen Regeln anhand konkreter Bilder.",
     "Gegenbeispiele: Ein Chihuahua kann spitze Ohren haben; ein Hund hat ebenfalls einen langen Schwanz. Perspektive und Rasse verändern sichtbare Merkmale. Feste Regeln reichen nicht für alle Bilder.",
     "Ampel: keine KI. Schachsuche: regelbasierte KI. Gelernter Entscheidungsbaum: maschinelles Lernen. Tiefes Netz: viele Schichten. Generative KI: neue Inhalte. Ein von Menschen gezeichneter Baum wäre regelbasiert.",
     "Keine eindeutige Musterentscheidung. Asimovs erstes Gesetz verlangt, Menschen nicht zu schädigen; jede Option kann hier Schaden verursachen. Argumente zu Fahrgast, Kindern und Velofahrenden abwägen; Verantwortung liegt nicht allein beim Modell.",
     "Beispiel: Zeitschaltuhr folgt Regeln; trainierter Filter lernt aus markierten E-Mails. Ein eigenes Kriterium für Intelligenz begründet bestätigen oder ändern."
   ],
   "02": [
-    "Klassenname gibt die richtige Antwort an. Schachprogramm kann vorgegebene Suchregeln nutzen; ein trainierter Filter lernt aus markierten E-Mails.",
+    "Das Bild liefert sichtbare Merkmale (Form, Farbe und Muster); der Klassenname nennt die gewünschte Zuordnung. «Tier» ist eine allgemeinere Klasse als «Katze», «Enten» bezeichnet das zweite Motiv. Die Beschriftung hilft, weil beim Lernen bekannt ist, welche Ausgabe zum Beispiel erwartet wird. Schachprogramm: Menschen legen die Suchregeln fest; benötigt für diesen Ansatz keine beschrifteten Trainingsbeispiele, sondern vorgegebenes Wissen über das Spiel. Spamfilter: Das Lernverfahren bestimmt eine Entscheidungsregel aus beschrifteten Trainings-E-Mails (Spam / kein Spam).",
     "Eingabe: neue E-Mail; Erfahrungsschatz: aus Trainingsmails gelernte Parameter; Ausgabe: unerwünschte E-Mail oder nicht.",
     "Überwacht: richtige Klassen vorgegeben; unüberwacht: nach Ähnlichkeit gruppieren, mehrere plausible Gruppen; verstärkend: Rückmeldung auf Handlungen. Beobachtungen aus den tatsächlich gespielten Runden ergänzen.",
     "Beim Nim-Spiel können erfolgreiche Züge verstärkt werden, erfolglose verlieren an Gewicht. Die Rückmeldung erfolgt nach Handlungen statt als vorgegebene richtige Klasse. Eigene Beobachtung nennen.",

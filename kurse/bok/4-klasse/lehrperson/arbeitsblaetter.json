@@ -102,18 +102,30 @@
   ],
   "01": [
     {
-      "title": "Wann ist ein System intelligent?",
-      "prompt": "Betrachten Sie die beiden Roboter. Notieren Sie ein eigenes Kriterium für Intelligenz und vergleichen Sie beide Systeme.",
+      "title": "Was ist Intelligenz?",
+      "prompt": "Definieren Sie Intelligenz in eigenen Worten. Welcher der beiden Roboter ist nach Ihrer Definition intelligenter? Begründen Sie Ihre Entscheidung.",
       "lines": 3,
+      "table": {
+        "head": [
+          "Roboter A",
+          "Roboter B"
+        ],
+        "rows": [
+          [
+            "Fährt nach einem festgelegten Fahrmuster.",
+            "Erstellt eine Karte und plant seine Route."
+          ]
+        ]
+      },
       "context": {
-        "title": "Regeln oder Lernen aus Daten?",
-        "text": "Bei festen Regeln legt ein Mensch das Verhalten fest. Beim maschinellen Lernen werden Modellparameter aus Beispielen bestimmt. Nicht jedes automatische System ist KI; auch regelbasierte KI gibt es.",
-        "explanation": "Ein Automat kann komplizierte Abläufe ausführen, ohne aus Daten zu lernen. Bei einem trainierten System werden die für Entscheidungen verwendeten Werte anhand von Beispielen angepasst. Prüfen Sie, woher das Verhalten beider Roboter stammt."
+        "title": "Zwei Roboter im Vergleich",
+        "text": "Beide Roboter lösen eine Aufgabe. Sie unterscheiden sich darin, wie sie sich in ihrer Umgebung zurechtfinden.",
+        "explanation": "Beurteilen Sie nicht das Aussehen der Roboter, sondern ihre Fähigkeiten. Eine Karte und eine geplante Route sind noch kein Beweis dafür, dass ein System aus Beispielen gelernt hat."
       }
     },
     {
-      "title": "Katze oder Hund?",
-      "prompt": "Schreiben Sie fünf Wenn-dann-Regeln für die Bilderkennung. Tauschen Sie das Blatt wie besprochen und prüfen Sie zwei Regeln mit Gegenbeispielen.",
+      "title": "Katze oder Hund? Fünf Wenn-dann-Regeln",
+      "prompt": "Formulieren Sie zu zweit fünf Wenn-dann-Regeln, mit denen eine Maschine Katzen und Hunde auf Bildern unterscheiden könnte. Nutzen Sie die beiden Fotos als Ausgangspunkt. Geben Sie das Blatt im Uhrzeigersinn weiter. Die nächste Gruppe sucht Gegenbeispiele zu den Regeln und gibt das Blatt zurück.",
       "table": {
         "head": [
           "Wenn …",
@@ -143,9 +155,13 @@
         ]
       },
       "context": {
-        "title": "Regeln formulieren",
-        "text": "Wenn-dann-Regeln verbinden beobachtbare Merkmale mit Entscheidungen. Eine brauchbare Regel soll unterschiedliche Bilder derselben Klasse erfassen.",
-        "explanation": "Eine Regel muss sich an einem Bild tatsächlich prüfen lassen. Formulieren Sie «Wenn Merkmal X sichtbar ist, dann …». Bildausschnitt, Licht und Körperhaltung können Merkmale verändern. Ein Gegenbeispiel ist ein Bild, bei dem die Regel ein falsches Ergebnis liefert."
+        "title": "Regeln formulieren und prüfen",
+        "text": "Eine Wenn-dann-Regel verbindet ein beobachtbares Merkmal mit einer Entscheidung.",
+        "explanation": "Wählen Sie Merkmale, die auf Bildern überprüfbar sind. Überlegen Sie beim Prüfen auch, wie sich andere Rassen, Blickwinkel oder Bildausschnitte auf die Regel auswirken.",
+        "figure": {
+          "file": "dl01_katze_hund.svg",
+          "caption": "Die beiden Originalfotos: Welche Merkmale könnten eine Katze von einem Hund unterscheiden?"
+        }
       }
     },
     {
@@ -192,12 +208,35 @@
   "02": [
     {
       "title": "Was hilft beim Lernen?",
-      "prompt": "Vergleichen Sie ein Motiv mit und ohne Klassenname. Worin unterscheiden sich die Entscheidungsregeln von Schachprogramm und Filter für unerwünschte E-Mails?",
-      "lines": 3,
+      "prompt": "Welche Information liefert das Bild, welche der Klassenname? Ergänzen Sie den Satz «Die Beschriftung hilft, weil …». Füllen Sie anschliessend die Vergleichstabelle aus.",
+      "lines": 2,
+      "table": {
+        "head": [
+          "System",
+          "Wer oder was erzeugt die Entscheidungsregel?",
+          "Welche Erfahrung wird gebraucht?"
+        ],
+        "rows": [
+          [
+            "Schachprogramm mit festgelegten Suchregeln für einen gültigen Spielzug",
+            "",
+            ""
+          ],
+          [
+            "Mit beschrifteten E-Mails trainierter Spamfilter",
+            "",
+            ""
+          ]
+        ]
+      },
       "context": {
-        "title": "Drei Lernarten",
-        "text": "Überwachtes Lernen nutzt Beispiele mit richtigen Klassen. Unüberwachtes Lernen sucht Muster oder Gruppen ohne vorgegebene Zielklassen. Verstärkendes Lernen nutzt Rückmeldungen auf Handlungen.",
-        "explanation": "Beim überwachten Lernen ist zu jedem Trainingsbeispiel das richtige Ergebnis bekannt. Beim Gruppieren ist keine Zielklasse vorgegeben; beim verstärkenden Lernen erfährt das System durch Rückmeldungen, welche Handlungen Erfolg hatten. Das Schachprogramm kann feste Suchregeln benutzen."
+        "title": "Gleiche Bilder, verschiedene Informationen",
+        "text": "Links im jeweiligen Bildpaar fehlt die Bezeichnung, rechts steht ein Klassenname. Das Motiv bleibt jeweils gleich.",
+        "explanation": "Vergleichen Sie, was Sie aus dem Bild selbst erkennen können und was die zusätzliche Beschriftung vorgibt. Übertragen Sie Ihre Beobachtung auf die beiden Systeme.",
+        "figure": {
+          "file": "lernarten_beschriftung.svg",
+          "caption": "Originalmotive aus dem Arbeitsblatt: Katze und Enten, jeweils ohne und mit Beschriftung."
+        }
       }
     },
     {
