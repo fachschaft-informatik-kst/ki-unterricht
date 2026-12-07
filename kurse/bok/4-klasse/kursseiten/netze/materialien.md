@@ -34,7 +34,7 @@
 
 Erklären Sie einander mündlich die XOR-Grenze und den Signalweg. Schreiben Sie danach allein auf der Kursseite (Kapitel 4, unbenotet):
 
-1. **Netz:** Warum scheitert ein einzelnes Neuron bei XOR, und wie löst die Zwischenschicht das Problem? Erklären Sie die Ausgaben von OR, NAND und AND für (1,1).
+1. **Netz:** Warum kann ein Netz mit mehreren Neuronen Entscheidungen treffen, die ein einzelnes Neuron nicht treffen kann? Erklären Sie die Kombination der beiden Entscheidungsgrenzen.
 2. **Brücke:** Im Projekt liefert ein fertiges Netz 1280 Zahlen je Foto. Welcher Teil lernt, welcher bleibt fest, und woher kennt der lernende Teil die richtige Antwort (Label, überwachtes Lernen)?
 3. **Vorschau (Raten erlaubt):** Welche Bilder sollten erst ganz am Schluss für eine unabhängige Prüfung geöffnet werden, und warum?
 

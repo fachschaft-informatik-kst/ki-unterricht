@@ -28,7 +28,14 @@ for lesson in lessons:
         (phase["phase"], phase["minutes"]) for phase in lesson["phases"]
     ], f"Material phases must match AVIVA order and duration: {lesson['id']}"
     assert len(source.split()) >= 170, f"Missing usable teaching material: {lesson['id']}"
-    assert "|" in source, f"Missing worksheet or protocol: {lesson['id']}"
+    # A standalone, linked worksheet is just as valid as an inline table.
+    worksheet_links = re.findall(r"\]\(([^ )]+\.html)\)", source)
+    has_worksheet = any(
+        "arbeitsblatt" in Path(link).name.lower()
+        and (course / "assets" / link).is_file()
+        for link in worksheet_links
+    )
+    assert "|" in source or has_worksheet, f"Missing worksheet or protocol: {lesson['id']}"
     build_materials.material_fragment(source, lesson)
     for link in re.findall(r"\]\(([^ )]+)", source):
         if link.startswith(("http", "index.html")):

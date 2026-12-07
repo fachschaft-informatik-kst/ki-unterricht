@@ -133,7 +133,7 @@
               "art": "Auftrag",
               "wer": "Einzeln",
               "min": 5,
-              "text": "Sicherung (unbenotet, erst schreiben): Beantworten Sie auf der Kursseite zwei Fragen. Erstens: Warum scheitert ein einzelnes Neuron bei XOR, und wie löst die Zwischenschicht das Problem (Ausgaben für (1,1))? Zweitens: Im Projekt liefert ein fertiges Netz 1280 Zahlen je Foto; welcher Teil lernt, welcher bleibt fest, und woher kennt der lernende Teil die richtige Antwort? Die Vorschaufrage zu den Testbildern darf geraten werden. Für P = 1 liefert «Keine Prüfung» den Wert 0; das Ausgabeneuron antwortet Nein."
+              "text": "Sicherung (unbenotet, erst schreiben): Beantworten Sie auf der Kursseite zwei Fragen. Erstens: Warum kann ein Netz mit mehreren Neuronen Entscheidungen treffen, die ein einzelnes Neuron nicht treffen kann? Erklären Sie die Kombination der beiden Entscheidungsgrenzen. Zweitens: Im Projekt liefert ein fertiges Netz 1280 Zahlen je Foto; welcher Teil lernt, welcher bleibt fest, und woher kennt der lernende Teil die richtige Antwort? Die Vorschaufrage zu den Testbildern darf geraten werden. Für P = 1 liefert «Keine Prüfung» den Wert 0; das Ausgabeneuron antwortet Nein."
             },
             {
               "art": "Auftrag",
