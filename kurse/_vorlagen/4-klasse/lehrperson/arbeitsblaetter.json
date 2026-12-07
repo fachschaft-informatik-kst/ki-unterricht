@@ -413,7 +413,7 @@
     },
     {
       "title": "Rechnen von Hand",
-      "prompt": "Berechnen Sie für alle drei Regeln und jede Eingabekombination die gewichtete Summe und die Ausgabe des Neurons. Vergleichen Sie Ihre berechnete Ausgabe mit der vorgegebenen erwarteten Ausgabe (Ziel).",
+      "prompt": "Tragen Sie zuerst für jede Regel und Eingabekombination die erwartete Ausgabe (Ziel) ein. Berechnen Sie danach die gewichtete Summe und die Ausgabe des Neurons. Vergleichen Sie die berechnete mit der erwarteten Ausgabe.",
       "table": {
         "head": [
           "Regel",
@@ -438,7 +438,7 @@
             "0",
             "",
             "",
-            "0"
+            ""
           ],
           [
             "AND",
@@ -446,7 +446,7 @@
             "1",
             "",
             "",
-            "0"
+            ""
           ],
           [
             "AND",
@@ -454,7 +454,7 @@
             "0",
             "",
             "",
-            "0"
+            ""
           ],
           [
             "AND",
@@ -462,7 +462,7 @@
             "1",
             "",
             "",
-            "1"
+            ""
           ],
           [
             "OR",
@@ -470,7 +470,7 @@
             "0",
             "",
             "",
-            "0"
+            ""
           ],
           [
             "OR",
@@ -478,7 +478,7 @@
             "1",
             "",
             "",
-            "1"
+            ""
           ],
           [
             "OR",
@@ -486,7 +486,7 @@
             "0",
             "",
             "",
-            "1"
+            ""
           ],
           [
             "OR",
@@ -494,7 +494,7 @@
             "1",
             "",
             "",
-            "1"
+            ""
           ],
           [
             "NAND",
@@ -502,7 +502,7 @@
             "0",
             "",
             "",
-            "1"
+            ""
           ],
           [
             "NAND",
@@ -510,7 +510,7 @@
             "1",
             "",
             "",
-            "1"
+            ""
           ],
           [
             "NAND",
@@ -518,7 +518,7 @@
             "0",
             "",
             "",
-            "1"
+            ""
           ],
           [
             "NAND",
@@ -526,7 +526,7 @@
             "1",
             "",
             "",
-            "0"
+            ""
           ]
         ]
       },
@@ -540,7 +540,7 @@
           "OR: w₁ = 1, w₂ = 1, b = −0,5",
           "NAND: w₁ = −1, w₂ = −1, b = 1,5"
         ],
-        "explanation": "Rechenbeispiel für AND bei x₁ = 1 und x₂ = 0: 1 × 1 + 0 × 1 − 1,5 = −0,5 → Ausgabe 0. Verwenden Sie bei jeder Zeile die vorgegebenen Werte der jeweiligen Regel."
+        "explanation": "NAND liefert genau die umgekehrten Ausgaben von AND: Wo AND eine 1 ausgibt, gibt NAND eine 0 aus, und umgekehrt. Rechenbeispiel für AND bei x₁ = 1 und x₂ = 0: 1 × 1 + 0 × 1 − 1,5 = −0,5 → Ausgabe 0. Verwenden Sie bei jeder Zeile die vorgegebenen Werte der jeweiligen Regel."
       }
     },
     {
