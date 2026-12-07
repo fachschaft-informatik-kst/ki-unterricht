@@ -208,7 +208,11 @@
       "context": {
         "title": "Signale und Entscheidungen",
         "text": "Die Sensoren melden 0 oder 1. Je nach Regel öffnet die Tür, wenn beide Sensoren aktiv sind oder wenn mindestens einer aktiv ist.",
-        "explanation": "0 bedeutet: Der Sensor meldet nichts. 1 bedeutet: Der Sensor ist aktiv. Die Türentscheidung ist ebenfalls 0 (geschlossen) oder 1 (offen). Bei «beide» genügt ein einzelner aktiver Sensor nicht."
+        "explanation": "0 bedeutet: Der Sensor meldet nichts. 1 bedeutet: Der Sensor ist aktiv. Die Türentscheidung ist ebenfalls 0 (geschlossen) oder 1 (offen). Bei «beide» genügt ein einzelner aktiver Sensor nicht.",
+        "figure": {
+          "file": "automatische_tuer_sensoren.svg",
+          "caption": "Automatische Tür mit zwei Sensoren."
+        }
       }
     },
     {
