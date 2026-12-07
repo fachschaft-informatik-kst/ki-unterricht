@@ -14,7 +14,7 @@
       "question": "Leitfrage: Warum braucht die neue Schwimmbadregel XOR mehrere Neuronen?",
       "motivation": "AND und OR kann ein einzelnes Neuron umsetzen. XOR – genau eine Bedingung trifft zu – braucht eine Zwischenschicht.",
       "product": "Ausgefülltes Arbeitsblatt «Vom Neuron zur Trennlinie», eine begründete XOR-Grenze und eine nachvollziehbare Netzwerk-Rechnung.",
-      "zeit": "Arbeitsblatt als roter Faden für Ankommen, Vorwissen und XOR-Analyse. Das Notebook «Neuronale Netze» beim Ankommen starten; XOR-Rätsel am Beamer. Anschliessend wie vorgesehen Netzwerk-Notebook, Papieraufgabe zum Signalweg und Trainingsdemo. Insgesamt 90 Minuten.",
+      "zeit": "Arbeitsblatt Aufgaben 1–6 und OR-/XOR-Versuch; zwei Grenzen bei P = 0 kombinieren, dann Prüfung ergänzen. Aufgabe 7 vor Experiment 1 lösen, danach mit Experiment 2 Gewichte verändern, mit Experiment 3 Training vergleichen. Resultate auf der Kursseite sichern. Insgesamt 90 Minuten.",
       "phases": [
         {
           "phase": "Ankommen",
@@ -55,7 +55,7 @@
         {
           "phase": "Informieren",
           "titel": "XOR-Grenze und Zwischenschicht",
-          "minutes": 20,
+          "minutes": 25,
           "schritte": [
             {
               "art": "Auftrag",
@@ -67,19 +67,19 @@
               "art": "Auftrag",
               "wer": "Klasse",
               "min": 5,
-              "text": "Notebook «XOR mit einem Neuron» am Beamer: Vorschläge für Gewichte und Bias prüfen; besten festen Parametersatz und Trefferzahl in Aufgabe 5 notieren."
+              "text": "Erstes Notebook am Beamer: OR mit Startwerten prüfen, nur das Gatter auf XOR wechseln, anschliessend Gewichte und Bias verändern; beste Einstellung auf dem Arbeitsblatt notieren."
             },
             {
               "art": "Auftrag",
               "wer": "Tandem",
-              "min": 3,
+              "min": 5,
               "text": "Arbeitsblatt Aufgabe 6: diagonal angeordnete Ja- und Nein-Punkte erklären und vermuten, wie zwei Geraden helfen."
             },
             {
               "art": "Input",
               "wer": "Lehrperson",
-              "min": 7,
-              "text": "Zeigen Sie die Zwischenschicht mit OR, NAND und «Keine Prüfung» sowie das Ausgabeneuron. Zwei Grenzen lösen das XOR-Teilproblem bei P = 0."
+              "min": 10,
+              "text": "OR- und NAND-Gebiete nebeneinander und gemeinsam zeigen (zunächst P = 0). Erklären, weshalb AND genau den gemeinsamen Bereich auswählt. Erst danach «Keine Prüfung» ergänzen."
             },
             {
               "art": "Ergebnis",
@@ -91,25 +91,25 @@
         {
           "phase": "Verarbeiten",
           "titel": "Netzlösung nachvollziehen und erklären",
-          "minutes": 47,
+          "minutes": 45,
           "schritte": [
             {
               "art": "Auftrag",
               "wer": "Tandem",
-              "min": 27,
-              "text": "Arbeiten Sie im Notebook «Neuronale Netze»: Verfolgen Sie den vollständigen Signalweg über OR, NAND und AND und lösen Sie die vier XOR-Fälle mit dem Netz. Der Abschnitt «Selbstcheck · Ein anderer Fall» entfällt, dafür folgt die Papieraufgabe. Die Ziffernerkennung ist ein eigenständiges drittes Notebook und gehört nicht zu diesem Durchlauf."
+              "min": 8,
+              "text": "Arbeitsblatt Aufgabe 7: OR, NAND und AND für alle vier S/F-Fälle bei P = 0 selbst eintragen. Anschliessend im Notebook «Neuronale Netze» Experiment 1 prüfen."
             },
             {
               "art": "Auftrag",
               "wer": "Tandem",
-              "min": 15,
-              "text": "Wählen Sie einen zusätzlichen XOR-Eingabefall und zeichnen Sie die Ausgaben der beiden Zwischenneuronen und des Ausgangsneurons Schritt für Schritt nach. Vergleichen Sie mit der Vorhersage des einzelnen Neurons. Rechnen Sie zusätzlich (S,F)=(1,0) bei Prüfung P=0 und P=1: Der Prüfungswert verändert die Ausgabe."
+              "min": 17,
+              "text": "Experiment 1: Prüfung bei S = 1, F = 0 ein- und ausschalten. Experiment 2: ein Gewicht oder b bei OR oder NAND verändern, die Linie und Fehlklassifikationen beobachten, Startwerte wiederherstellen. Kurze Beobachtung auf der Kursseite sichern."
             },
             {
               "art": "Auftrag",
               "wer": "Klasse",
-              "min": 5,
-              "text": "Demo am Beamer: Die Lehrperson lässt das Netz mit 1, 2 und 4 versteckten Neuronen lernen (überwachtes Lernen mit den vier XOR-Zielwerten), die Klasse vergleicht die Ergebnisse."
+              "min": 20,
+              "text": "Experiment 3 gemeinsam: 1, 2 und 4 versteckte Neuronen mit Startwert 1 trainieren; bei 2 Neuronen zusätzlich Startwert 2 prüfen. Trefferzahlen und Beobachtung auf der Kursseite notieren."
             },
             {
               "art": "Ergebnis",
@@ -121,12 +121,12 @@
         {
           "phase": "Auswerten",
           "titel": "Mehrschichtige Netze sichern",
-          "minutes": 13,
+          "minutes": 10,
           "schritte": [
             {
               "art": "Auftrag",
               "wer": "Tandem",
-              "min": 2,
+              "min": 1,
               "text": "Erklären Sie Ihrem Tandem mündlich, warum das einzelne Neuron bei XOR scheitert und wie die Zwischenschicht das Problem löst."
             },
             {
@@ -138,7 +138,7 @@
             {
               "art": "Auftrag",
               "wer": "Klasse",
-              "min": 4,
+              "min": 2,
               "text": "Vergleichen Sie Ihre Antworten mit der Selbstkontrolle auf der Kursseite. Die Lehrperson liest zwei bis drei Antworten an, klärt Missverständnisse und sammelt offene Fragen für den Start in Doppellektion 4."
             },
             {

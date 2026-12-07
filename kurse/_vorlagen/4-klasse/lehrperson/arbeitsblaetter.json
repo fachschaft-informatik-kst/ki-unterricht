@@ -642,11 +642,11 @@
     },
     {
       "title": "Kann ein einzelnes Neuron XOR lernen?",
-      "prompt": "Warum gelingt (oder misslingt) die vollständige Trennung?",
+      "prompt": "Notieren Sie die beste Einstellung. Warum scheitert die vollständige Trennung?",
       "lines": 2,
       "context": {
         "title": "Trennversuch",
-        "text": "Versuchen Sie im Koordinatensystem oben, alle Ja-Punkte mit einer einzigen Gerade von den Nein-Punkten zu trennen. Zeichnen Sie zwei verschiedene Versuche ein. Testen Sie danach gemeinsam im Notebook «XOR mit einem Neuron» verschiedene Gewichte und Bias. Ein Parametersatz muss für alle vier Fälle gelten. Notieren Sie die beste Einstellung.",
+        "text": "Zeichnen Sie zwei Trennversuche ins Gitter. Wechseln Sie im ersten Notebook von OR zu XOR, ohne die Gewichte zu verändern. Testen Sie dann andere Einstellungen. Ein Parametersatz gilt für alle vier Fälle.",
         "formulas": [
           "w₁ = ________     w₂ = ________     b = ________     Richtig: ____ von 4"
         ]
@@ -689,6 +689,54 @@
         "title": "Vier Bedingungen",
         "text": "Welche vier Bedingungen müssten gleichzeitig gelten? Ergänzen Sie die Tabelle."
       }
+    },
+    {
+      "title": "Mehrere Neuronen lösen XOR",
+      "context": {
+        "title": "Zwei Teilentscheidungen",
+        "text": "Bei P = 0: OR prüft «mindestens eine», NAND prüft «nicht beide». AND liefert nur 1, wenn beide Zwischenwerte 1 sind. OR: w₁ = w₂ = 1, b = −0,5; NAND: w₁ = w₂ = −1, b = 1,5; AND: Gewichte 1, 1 und b = −1,5."
+      },
+      "prompt": "Ergänzen Sie die Tabelle vor dem Netzwerk-Notebook und prüfen Sie sie in Experiment 1. Berechnen Sie für (1,1) auch die drei gewichteten Summen.",
+      "table": {
+        "head": [
+          "S",
+          "F",
+          "OR",
+          "NAND",
+          "AND"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "",
+            "",
+            ""
+          ],
+          [
+            "0",
+            "1",
+            "",
+            "",
+            ""
+          ],
+          [
+            "1",
+            "0",
+            "",
+            "",
+            ""
+          ],
+          [
+            "1",
+            "1",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      "lines": 1
     }
   ],
   "05": [

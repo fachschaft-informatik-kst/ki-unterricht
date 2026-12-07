@@ -478,11 +478,11 @@
     },
     {
       "title": "Kann ein einzelnes Neuron XOR lernen?",
-      "prompt": "Warum gelingt (oder misslingt) die vollständige Trennung?",
+      "prompt": "Notieren Sie die beste Einstellung. Warum scheitert die vollständige Trennung?",
       "lines": 2,
       "context": {
         "title": "Trennversuch",
-        "text": "Versuchen Sie im Koordinatensystem oben, alle Ja-Punkte mit einer einzigen Gerade von den Nein-Punkten zu trennen. Zeichnen Sie zwei verschiedene Versuche ein. Testen Sie danach gemeinsam im Notebook «XOR mit einem Neuron» verschiedene Gewichte und Bias. Ein Parametersatz muss für alle vier Fälle gelten. Notieren Sie die beste Einstellung.",
+        "text": "Zeichnen Sie zwei Trennversuche ins Gitter. Wechseln Sie im ersten Notebook von OR zu XOR, ohne die Gewichte zu verändern. Testen Sie dann andere Einstellungen. Ein Parametersatz gilt für alle vier Fälle.",
         "formulas": [
           "w₁ = ________     w₂ = ________     b = ________     Richtig: ____ von 4"
         ]
@@ -491,11 +491,59 @@
     {
       "title": "Warum mehrere Neuronen?",
       "prompt": "Vermutung: Wie könnten zwei Trennlinien helfen?",
-      "lines": 3,
+      "lines": 2,
       "context": {
         "title": "Vergleich",
-        "text": "Vergleichen Sie OR und XOR. Was ist bei der Anordnung der Ja- und Nein-Punkte anders? Warum helfen auch mehr Lernrunden mit einem einzelnen Neuron nicht?"
+        "text": "Vergleichen Sie OR und XOR anhand der Punkte. Warum helfen weitere Lernrunden nicht?"
       }
+    },
+    {
+      "title": "Mehrere Neuronen lösen XOR",
+      "context": {
+        "title": "Zwei Teilentscheidungen",
+        "text": "Bei P = 0: OR prüft «mindestens eine», NAND prüft «nicht beide». AND liefert nur 1, wenn beide Zwischenwerte 1 sind. Verfolgen Sie die Zwischenentscheidungen."
+      },
+      "prompt": "Ergänzen Sie die Tabelle vor dem Netzwerk-Notebook und prüfen Sie sie in Experiment 1.",
+      "table": {
+        "head": [
+          "S",
+          "F",
+          "OR",
+          "NAND",
+          "AND"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "",
+            "",
+            ""
+          ],
+          [
+            "0",
+            "1",
+            "",
+            "",
+            ""
+          ],
+          [
+            "1",
+            "0",
+            "",
+            "",
+            ""
+          ],
+          [
+            "1",
+            "1",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      "lines": 0
     }
   ],
   "b05": [

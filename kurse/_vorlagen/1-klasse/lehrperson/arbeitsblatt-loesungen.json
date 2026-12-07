@@ -20,7 +20,8 @@
     "Beispiel: eine parallele Gerade etwas näher am Ursprung. Überquert sie einen Datenpunkt, kann dessen vorhergesagte Klasse wechseln; auf der Grenze entscheidet die Aktivierung ab 0 für Ja.",
     "XOR-Ziele für 00, 01, 10, 11: 0, 1, 1, 0. Nur bei (1,1) unterscheidet sich die neue Regel von OR.",
     "Beispiel: w₁ = w₂ = 1, b = −0,5 → 3 von 4 richtig; bei (1,1) fälschlich Ja. Die eigenen Werte können abweichen. Beide Klassen liegen jeweils diagonal gegenüber. Keine einzelne Gerade trennt sie vollständig.",
-    "Bei OR liegt ein Nein-Punkt abseits der drei Ja-Punkte. Bei XOR liegen die Klassen über Kreuz. Mehr Lernrunden ändern die mögliche Form der Grenze nicht. Zwei parallele Grenzen könnten die Ja-Punkte im Streifen dazwischen einschliessen."
+    "Bei OR liegt ein Nein-Punkt abseits der drei Ja-Punkte. Bei XOR liegen die Klassen über Kreuz. Mehr Lernrunden ändern die mögliche Form der Grenze nicht. Zwei parallele Grenzen könnten die Ja-Punkte im Streifen dazwischen einschliessen.",
+    "Für 00: OR 0, NAND 1, AND 0; für 01: 1, 1, 1; für 10: 1, 1, 1; für 11: 1, 0, 0. Nur wenn beide Zwischenentscheidungen Ja ergeben, ist die Ausgabe Ja."
   ],
   "b05": [
     "Das Ziffernnetz kennt nur die Klassen 0 bis 9. Es erhält 64 Bildpunkte; A oder B werden trotzdem einer Ziffer zugeordnet. Das ist keine Buchstabenerkennung. Eigene Vorhersagen einsetzen.",

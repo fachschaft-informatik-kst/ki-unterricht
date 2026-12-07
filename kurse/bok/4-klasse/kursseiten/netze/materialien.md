@@ -10,48 +10,27 @@
 
 **Tandem · 7 Min.** Arbeitsblatt Aufgaben 2–3: OR-Tabelle ausfüllen und mit der grünen Gerade vergleichen. Die Grenzgleichung aus z = 0 herleiten und beide Achsenschnittpunkte berechnen.
 
-### Informieren · 19 Min. · XOR-Grenze und Zwischenschicht
+### Informieren · 24 Min. · Vom XOR-Problem zur Netzlösung
 
-**Tandem · 4 Min.** Aufgaben 4–5: XOR-Ziele ergänzen und zwei eigene Trennversuche einzeichnen.
+**Tandem · 5 Min.** Aufgaben 4–5: XOR-Ziele ergänzen, Trennversuche zeichnen.
 
-**Klasse · 4 Min.** XOR-Rätsel am Beamer. Gewichte und Bias vorschlagen, für alle vier Fälle testen und besten Parametersatz sowie Trefferzahl auf dem Blatt notieren.
+**Klasse · 5 Min.** Erstes Notebook: OR prüfen, nur zu XOR wechseln und dieselbe Gerade beobachten. Danach Gewichte und Bias verändern, bestes Ergebnis auf dem Blatt notieren.
 
-**Tandem · 4 Min.** Aufgabe 6: Vier Bedingungen für XOR selbst aufschreiben, mittlere Zeilen addieren und den Widerspruch begründen. Danach mit der Rechnung auf der Kursseite vergleichen. Maximal drei von vier Fällen sind richtig. Ein Parametersatz muss für alle vier Fälle gelten.
+**Tandem · 4 Min.** Aufgabe 6: Vier Bedingungen ergänzen und rechnerischen Widerspruch erklären.
 
-#### Tafelkarte · OR und NAND als neue Merkmale (Lehrperson · 7 Min.)
+**Lehrperson · 10 Min.** Kursseite: OR und NAND als zwei Grenzen bei P = 0 kombinieren, dann die Prüfung als dritte Teilentscheidung ergänzen.
 
-| Neuron | Gewichte | Bias | Bedeutung |
-|---|---|---:|---|
-| h₁ | 1 / 1 | −0,5 | OR der Eingaben |
-| h₂ | −1 / −1 | 1,5 | NAND der Eingaben |
-| Ausgang | 1 / 1 | −1,5 | AND von h₁ und h₂ (bei P = 0) |
+### Verarbeiten · 45 Min. · Netz untersuchen und lernen lassen
 
-![OR- und NAND-Entscheidungsgrenzen bei XOR](materialien/downloads/koordinatengitter_or_nand_xor.svg "Informieren | Lehrperson")
+**Tandem · 8 Min.** Arbeitsblatt Aufgabe 7: Zwischenentscheidungen und Ausgabe eintragen, für (1,1) auch die Summen berechnen. Experiment 1 im [Netzwerk-Kapitel](index.html#netze-3) zur Kontrolle verwenden.
 
-### Verarbeiten · 47 Min. · Vom Versuch zum Signalweg
+**Tandem · 17 Min.** Experimente 1–2: Prüfung ein- und ausschalten, genau einen Parameter ändern, Fehlklassifikation beobachten, Startwerte wiederherstellen. Beobachtung auf der Kursseite festhalten.
 
-**Tandem → Tandem → Klasse · 27 / 15 / 5 Min.**
+**Tandem · 20 Min.** Experiment 3: Training mit 1, 2 und 4 versteckten Neuronen bei Startwert 1 vergleichen. Bei zwei Neuronen zusätzlich Startwerte 0–5 testen. Trefferzahlen und Beobachtung nur auf der Kursseite notieren.
 
-1. Öffnen Sie das [Netzwerk-Kapitel](index.html#netze-2) und arbeiten Sie im Notebook «Neuronale Netze». Verfolgen Sie OR → NAND → AND und lösen Sie die vier XOR-Fälle mit dem Netz. Der Abschnitt «Selbstcheck · Ein anderer Fall» entfällt, dafür folgt die Papieraufgabe.
-2. Rechnen Sie im Tandem einen zusätzlichen Eingabefall vollständig durch (Tabelle unten).
-3. **Klasse · Demo am Beamer:** Die Lehrperson lässt das Netz mit 1, 2 und 4 versteckten Neuronen lernen (überwachtes Lernen: Zu den vier Eingaben sind die XOR-Zielwerte als Labels bekannt). Mehr Neuronen garantieren in einem einzelnen Trainingslauf keinen Erfolg.
+### Auswerten · 10 Min. · Sicherung vor dem Projekt
 
-| Eingabe | OR: Summe / h₁ | NAND: Summe / h₂ | Ausgang: Summe / y | XOR-Ziel |
-|---|---|---|---|---|
-| (0,0) | ____________________ | ____________________ | ____________________ | 0 |
-| (0,1) | ____________________ | ____________________ | ____________________ | 1 |
-| (1,0) | ____________________ | ____________________ | ____________________ | 1 |
-| (1,1) | ____________________ | ____________________ | ____________________ | 0 |
-
-![Leeres Gitter für die Skizze der Zwischenschicht](materialien/downloads/koordinatengitter_or_nand_xor_leer.svg "Verarbeiten | Tandem")
-
-> **Kontrolle für (0,1):** OR-Summe 0.5 → 1; NAND-Summe 0.5 → 1; Ausgangssumme 0.5 → 1. Die Zwischenschicht berechnet neue Merkmale; sie ist nicht nur «mehr Rechenleistung».
-
-Kein drittes Notebook in dieser Lektion: [Ziffernerkennung](index.html#netze-5) · [eigenständiges Ziffern-Notebook](materialien/downloads/ziffernerkennung.ipynb). Auch das Ziffernnetz lernt überwacht (zu jedem Bild ist die richtige Ziffer bekannt); nur die Ausgabe wird mit dem Label verglichen, die versteckten Neuronen bekommen keine eigenen Labels.
-
-### Auswerten · 13 Min. · Sicherung vor dem Projekt
-
-**Tandem → Einzeln → Klasse → Lehrperson · 2 / 5 / 4 / 2 Min.**
+**Tandem → Einzeln → Klasse → Lehrperson · 1 / 5 / 2 / 2 Min.**
 
 Erklären Sie einander mündlich die XOR-Grenze und den Signalweg. Schreiben Sie danach allein auf der Kursseite (Kapitel 4, unbenotet):
 
