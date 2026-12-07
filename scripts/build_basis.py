@@ -10,6 +10,7 @@ from build_portal import render_fragment, MARKDOWN
 from build_course import render as render_lesson, tabelle
 from course_model import load_course
 from glossary import render_glossary
+from worksheet_alignment import align_course_section
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "kurse/bok/1-klasse/kursseiten/manifest.json"
@@ -93,6 +94,7 @@ def assemble(manifest_path: str = "kurse/bok/1-klasse/kursseiten/manifest.json",
             return tag[:-1] + f' data-basis-answer="{field.group(1)}">' if field else tag
 
         content = re.sub(r"<(?:input|select|textarea)\b[^>]*>", mirror_answer, content)
+        content = align_course_section(content, pages_root.parent, ident)
         klass = html.escape(section["class"])
         pages = section.get("pages") or ("Fahrplan" if journal and ident in {"basis-daten", "basis-training", "basis-abschluss"} else None)
         page_mode = f' data-pages="{html.escape(pages)}"' if pages else ""
