@@ -217,6 +217,31 @@ try{
   const invalid=structuredClone(glossary);invalid.begriffe[0].basis=invalid.begriffe[0].vertieft;
   assert.equal((await submit(glossaryChanges(invalid))).status,400);
   assert.equal(writes.length,0,"Invalid glossary edits must not write to GitHub");
+  // Source edits produce matching print documents in the same atomic Git tree.
+  const worksheetPath=fourth+"lehrperson/arbeitsblaetter.json",solutionPath=fourth+"lehrperson/arbeitsblatt-loesungen.json";
+  const documentIndex=fourth+"lehrperson/dokumente/dokumente.json";
+  for(const path of [worksheetPath,solutionPath,documentIndex])sources.set(path,readFileSync(new URL("../"+path,import.meta.url),"utf8"));
+  const worksheets=JSON.parse(sources.get(worksheetPath)),worksheetSolutions=JSON.parse(sources.get(solutionPath));
+  for(const file of new Set(Object.values(worksheets).flatMap(tasks=>tasks.map(t=>t.context.figure?.file).filter(Boolean)))){
+    const path=fourth+"assets/grafiken/"+file;
+    sources.set(path,readFileSync(new URL("../"+path,import.meta.url),"utf8"));
+  }
+  worksheets["04"][0].context.explanation="Neue Erklärung im Arbeitsblatt.";
+  worksheetSolutions["04"][0]="Neue Musterlösung.";
+  const worksheetChanges=[{path:worksheetPath,expectedSha:"a".repeat(40),content:JSON.stringify(worksheets)},{path:solutionPath,expectedSha:"a".repeat(40),content:JSON.stringify(worksheetSolutions)}];
+  const worksheetPublished=await submit(worksheetChanges);
+  assert.equal(worksheetPublished.status,201,await worksheetPublished.clone().text());
+  const worksheetTree=writes.find(w=>w.path.endsWith("/git/trees")).body.tree;
+  const generated=path=>worksheetTree.find(e=>e.path===fourth+path)?.content;
+  assert.match(generated("lehrperson/dokumente/DL04_Arbeitsmaterial.html"),/Neue Erklärung im Arbeitsblatt/);
+  assert.equal(generated("assets/arbeitsblatt-neuron-xor.html"),generated("lehrperson/dokumente/DL04_Arbeitsmaterial.html"));
+  assert.match(generated("lehrperson/dokumente/DL04_Musterloesung.html"),/Neue Musterlösung/);
+  assert.equal(worksheetTree.length,5,"Only changed lesson outputs regenerated");
+  writes.length=0;
+  assert.equal((await submit([{path:fourth+"lehrperson/dokumente/DL04_Arbeitsmaterial.html",expectedSha:"a".repeat(40),content:"<script>bad</script>"}])).status,400,"Generated HTML cannot be overwritten directly");
+  const broken=structuredClone(worksheetSolutions);broken["04"].pop();
+  assert.equal((await submit([{...worksheetChanges[1],content:JSON.stringify(broken)}])).status,400,"Mismatched solutions rejected before writing");
+  assert.equal(writes.length,0);
   // A new lesson notebook may be created from the editor, but is not allowed
   // to appear without its corresponding chapter in the same atomic PR.
   const lessonNotebook={nbformat:4,nbformat_minor:5,

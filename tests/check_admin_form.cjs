@@ -32,7 +32,7 @@ const server=http.createServer((req,res)=>{
   fs.readFile(file,(err,data)=>{
     if(err){res.writeHead(404).end();return;}
     const ext=path.extname(file);
-    res.writeHead(200,{"Content-Type":ext===".json"?"application/json":ext===".js"?"text/javascript":ext===".css"?"text/css":"text/html",
+    res.writeHead(200,{"Content-Type":ext===".json"?"application/json":(ext===".js"||ext===".mjs")?"text/javascript":ext===".css"?"text/css":"text/html",
       // Reproduce the Worker constraint that causes <base href> to be ignored.
       "Content-Security-Policy":"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://fachschaft-informatik-kst.github.io; frame-src 'self' blob: https://fachschaft-informatik-kst.github.io; connect-src 'self'; base-uri 'none'"});
     res.end(data);

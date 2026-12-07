@@ -23,7 +23,7 @@ const server=http.createServer((req,res)=>{
   fs.readFile(absolute,(error,data)=>{
     if(error)return res.writeHead(404).end();
     const suffix=path.extname(absolute);
-    res.writeHead(200,{"Content-Type":suffix===".js"?"text/javascript":suffix===".css"?"text/css":suffix===".json"?"application/json":"text/html",
+    res.writeHead(200,{"Content-Type":(suffix===".js"||suffix===".mjs")?"text/javascript":suffix===".css"?"text/css":suffix===".json"?"application/json":"text/html",
       "Content-Security-Policy":"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://fachschaft-informatik-kst.github.io; frame-src 'self' blob: https://fachschaft-informatik-kst.github.io; connect-src 'self'; base-uri 'none'"});
     res.end(data);
   });
@@ -113,6 +113,33 @@ const server=http.createServer((req,res)=>{
       assert(await page.locator("#glossaryEditor").isVisible(),slug+" glossary editing unavailable");
       assert((await page.locator("#glossaryTerms button").count())>=5,slug+" glossary terms absent");
       assert.equal(await page.locator("#pendingCount").textContent(),"0",slug+" must clear staged changes on successful PR");
+      if(slug.startsWith("bok/")){
+        await page.locator("#editWorksheets").click();
+        const worksheet=root+"/lehrperson/arbeitsblaetter.json";
+        await page.waitForFunction(path=>document.querySelector("#path")?.textContent===path,worksheet);
+        assert(await page.locator("#worksheetEditor").isVisible());
+        const lesson=await page.locator("#worksheetLesson").inputValue();
+        await page.frameLocator("#preview").locator("main .exercise").first().waitFor();
+        const explanation=page.locator("#worksheetFields .worksheet-task").first().getByLabel("Vertiefende Erklärung / Beispiel");
+        await explanation.fill("Bearbeitete Erklärung für "+slug);
+        await page.frameLocator("#preview").locator(".explanation").filter({hasText:"Bearbeitete Erklärung für "+slug}).waitFor();
+        await page.locator("#stage").click();
+        await page.locator("#editWorksheetSolutions").click();
+        const solution=root+"/lehrperson/arbeitsblatt-loesungen.json";
+        await page.waitForFunction(path=>document.querySelector("#path")?.textContent===path,solution);
+        await page.locator("#worksheetLesson").selectOption(lesson);
+        await page.locator("#worksheetFields .worksheet-task").first().getByLabel("Musterlösung").fill("Bearbeitete Musterlösung für "+slug);
+        await page.frameLocator("#preview").locator(".context").filter({hasText:"Bearbeitete Musterlösung für "+slug}).waitFor();
+        await page.locator("#stage").click();
+        assert.equal(await page.locator("#pendingCount").textContent(),"2");
+        if(!await page.locator("#publishPanel").isVisible())await page.locator("#toggleChanges").click();
+        const worksheetSent=page.waitForResponse(response=>response.url().includes("/api/publish")&&response.request().method()==="POST");
+        await page.locator("#publish").click();await worksheetSent;
+        await page.waitForFunction(()=>document.querySelector("#pendingCount")?.textContent==="0");
+        assert.deepEqual(submitted.changes.map(c=>c.path),[worksheet,solution]);
+        assert.equal(JSON.parse(submitted.changes[0].content)[lesson][0].context.explanation,"Bearbeitete Erklärung für "+slug);
+        assert.equal(JSON.parse(submitted.changes[1].content)[lesson][0],"Bearbeitete Musterlösung für "+slug);
+      }else assert(!await page.locator("#editWorksheets").isVisible(),"IRN uses Word, not HTML worksheets");
       console.log("PASS "+slug+": chapters, AVIVA, materials, private solutions, glossary, staged PR");
     }
     assert.deepEqual(errors,[],"Uncaught browser errors");

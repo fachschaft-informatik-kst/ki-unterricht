@@ -752,6 +752,7 @@ async function load(path){
   }catch(e){error(e);}
 }
 async function refresh(){
+  worksheetSourceCache.clear();
   const course=state.course;
   const manifest=await api("/api/file?path="+encodeURIComponent(manifestPath()));
   if(course!==state.course)return;
@@ -1286,7 +1287,7 @@ async function editMaterials(){
 }
 
 
-const worksheetGraphicCache=new Map();
+const worksheetGraphicCache=new Map(),worksheetSourceCache=new Map();
 let worksheetPreviewRevision=0;
 function worksheetLessons(){
   const manifest=JSON.parse(state.staged.get(manifestPath())?.content||state.manifest.content);
@@ -1362,7 +1363,9 @@ function renderWorksheetFields(){
 }
 async function worksheetFile(path){
   const staged=state.staged.get(path);
-  return staged?JSON.parse(staged.content):JSON.parse((await api("/api/file?path="+encodeURIComponent(path))).content);
+  if(staged)return JSON.parse(staged.content);
+  if(!worksheetSourceCache.has(path))worksheetSourceCache.set(path,api("/api/file?path="+encodeURIComponent(path)).then(file=>JSON.parse(file.content)).catch(e=>{worksheetSourceCache.delete(path);throw e;}));
+  return worksheetSourceCache.get(path);
 }
 async function previewWorksheet(){
   const revision=++worksheetPreviewRevision,path=state.current?.path,id=$("worksheetLesson").value,course=state.course;
