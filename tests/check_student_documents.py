@@ -72,6 +72,9 @@ def check(course: str) -> int:
         solutions = json.loads((base / "lehrperson/arbeitsblatt-loesungen.json").read_text(encoding="utf-8"))
         assert {d["solutionFile"] for d in docs} == {p.name for p in folder.glob("*_Musterloesung.html")}, course
         from html import escape
+        # All active HTML worksheets and solutions share the same stylesheet
+        # within a grade, including the former XOR special layout.
+        common_style = None
         for d, lesson in zip(docs, plan):
             source = (folder / d["file"]).read_text(encoding="utf-8")
             assert "<!doctype html>" in source and "@page{size:A4" in source, d["file"]
@@ -85,6 +88,11 @@ def check(course: str) -> int:
             assert len(solutions[lesson["id"]]) == len(tasks), d["file"]
             assert solution.count("Mögliche Lösung</h3>") == len(tasks), d["file"]
             assert "<!doctype html>" in solution and "@page{size:A4" in solution
+            styles = [re.search(r"<style>(.*?)</style>", html, re.S).group(1) for html in (source, solution)]
+            if common_style is None:
+                common_style = styles[0]
+            assert all(style == common_style for style in styles), (d["file"], "uneinheitliches Layout")
+            assert "--accent:#3653a3" in common_style if grade == "1-klasse" else "--accent:#076959" in common_style and "--accent:#3653a3" not in common_style
             assert all(escape(answer, quote=False).replace('"', "&quot;") in solution for answer in solutions[lesson["id"]]), d["file"]
             assert len(tasks) == source.count('class="exercise"'), d["file"]
             assert len(tasks) == source.count('class="context"'), d["file"]
@@ -101,7 +109,6 @@ def check(course: str) -> int:
             assert not re.search(r"\b(?:" + terms + r")\b", json.dumps(tasks, ensure_ascii=False)), d["file"]
             if neuron_xor:
                 assert source == (base / "assets/arbeitsblatt-neuron-xor.html").read_text(encoding="utf-8")
-                assert source.count('class="xor-page"') == 3
             from urllib.parse import unquote
             embedded = re.findall(r'src="data:image/svg\+xml;charset=utf-8,([^"]+)"', source)
             figures = [t["context"]["figure"] for t in tasks if "figure" in t["context"]]
