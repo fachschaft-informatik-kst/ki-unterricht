@@ -46,7 +46,7 @@
 
 | Antwortfeld | Beispielantwort / Erwartungshorizont |
 |---|---|
-| `xor_warum` | Ein einzelnes Neuron hat nur eine gerade Entscheidungsgrenze; die diagonal angeordneten XOR-Ja- und Nein-Punkte lassen sich damit nicht vollständig trennen. |
+| `xor_warum` | Beispiel: Beim Wechsel von OR zu XOR mit w₁ = w₂ = 1 und b = −0,5 bleibt die Gerade gleich; (1,1) wird falsch. Beste mögliche Trefferzahl: 3 von 4, z. B. mit denselben Parametern. Eigene Einstellungen können abweichen. Gewichte und Bias verändern Lage oder Richtung der Grenze, aber keine einzelne Gerade trennt alle XOR-Zielpunkte. |
 | `netz_schwimmbad_grenzen` | Bei Änderung eines Gewichts verändert sich der Einfluss der entsprechenden Eingabe; die Entscheidungsgrenze kann sich drehen oder verschieben. Eine Änderung des Bias verschiebt die Grenze parallel, solange die Gewichte gleich bleiben. Dadurch können einzelne der vier Eingabefälle auf der anderen Seite liegen und eine andere Ausgabe erhalten. Beispiel: Bei OR mit w₁ = w₂ = 1 verschiebt ein Bias von −0,5 auf −1,5 die Grenze so, dass nur noch (1,1) eine 1 ergibt. Bei P = 1 liefert «Keine Prüfung» eine 0; die Schwimmbad-Ausgabe bleibt Nein. Beobachtungen aus dem eigenen Versuch können abweichen. |
 | `xornetz_1` | Beispiel: 3 von 4; der konkrete Notebooklauf zählt. |
 | `xornetz_2` | Beispiel: 4 von 4; der konkrete Notebooklauf zählt. |

@@ -798,15 +798,12 @@
     },
     {
       "title": "Kann ein einzelnes Neuron XOR lernen?",
-      "prompt": "Zeichnen Sie zwei verschiedene Trennversuche in das Gitter (jede Gerade ist ein eigener Versuch). Testen Sie danach die Einstellungen im ersten Notebook-Versuch. Notieren Sie die beste Einstellung und erklären Sie, weshalb die vollständige Trennung scheitert.",
+      "prompt": "Zeichnen Sie zwei verschiedene Geraden ein. Markieren Sie für jede Gerade, welche Seite die Ausgabe 1 erhalten soll. Wie viele der vier Punkte werden jeweils richtig zugeordnet? Begründen Sie anhand der Lage der Punkte, weshalb eine vollständige Trennung mit einer einzigen Geraden nicht gelingt.",
       "lines": 3,
       "context": {
         "title": "Trennversuch",
-        "text": "Die Punkte zeigen die vier XOR-Zielwerte. Wechseln Sie im ersten Notebook von OR zu XOR, ohne die Gewichte zu verändern. Testen Sie dann andere Einstellungen. Ein Parametersatz gilt für alle vier Fälle.",
-        "formulas": [
-          "w₁ = ________     w₂ = ________     b = ________     Richtig: ____ von 4"
-        ],
-        "explanation": "Die gleiche Parameterkombination muss alle Fälle lösen. Beginnen Sie mit den OR-Werten und ändern Sie nur die Zielregel. Prüfen Sie danach verschiedene Gewichte und b, verfolgen Sie die Gerade und vergleichen Sie die Ausgaben mit den Zielen.",
+        "text": "Die vier Punkte zeigen die XOR-Zielwerte. Eine einzelne Gerade teilt die Ebene in zwei Bereiche: einen für Ausgabe 1, einen für Ausgabe 0.",
+        "explanation": "Jede Gerade ist ein eigener Trennversuch. Entscheiden Sie selbst, welche Seite Ja bedeutet, und vergleichen Sie die Zuordnung mit den vier Zielpunkten.",
         "figure": {
           "file": "xor_gitter.svg",
           "caption": "XOR: Die vier Zielpunkte sind vorgegeben. Zeichnen Sie zwei verschiedene Geraden als getrennte Trennversuche ein."
@@ -863,7 +860,7 @@
           "caption": "Zwei Entscheidungsgrenzen: OR und NAND, dann die gemeinsame Ja-Region."
         }
       },
-      "prompt": "Berechnen Sie für alle vier Fälle die OR- und NAND-Zwischenwerte sowie die AND-Ausgabe. Rechnen Sie für (1,1) die drei gewichteten Summen aus. Prüfen Sie danach die Tabelle im Netzwerk-Versuch.",
+      "prompt": "Berechnen Sie für alle vier Fälle die OR- und NAND-Zwischenwerte sowie die AND-Ausgabe. Rechnen Sie für (1,1) die drei gewichteten Summen aus. Erklären Sie, welche beiden Zwischenwerte für die Ausgabe 1 notwendig sind.",
       "table": {
         "head": [
           "S",

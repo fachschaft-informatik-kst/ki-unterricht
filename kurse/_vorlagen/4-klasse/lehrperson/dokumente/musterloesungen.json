@@ -69,7 +69,7 @@
     "video_zeit": "Zeitmarke aus dem Film (mm:ss)",
     "wissen_akinator": "Beobachtungen können abweichen. Mögliche Belege: Er rät auch seltene Figuren, die niemand in eine feste Fragenliste geschrieben hätte; bei mehrfach falschem Raten fragt er nach dem Namen der Figur und erweitert seine Datenbank; er nutzt Erfahrungen früherer Spielender. Wie er genau arbeitet, ist nicht öffentlich; die Aussage «lernt aus früheren Spielen» stützt sich auf die Beschreibung des Anbieters und auf Beobachtungen.",
     "wmd_begruendung": "Unser Bildprojekt betrifft nur einen kleinen, kontrollierten Versuch, ohne massenhafte schädliche Entscheidungen. Für das Video fehlen ohne konkrete Beobachtung gegebenenfalls Angaben zu Reichweite und Schäden.",
-    "xor_warum": "Ein einzelnes Neuron hat nur eine gerade Entscheidungsgrenze; die diagonal angeordneten XOR-Ja- und Nein-Punkte lassen sich damit nicht vollständig trennen.",
+    "xor_warum": "Beispiel: Beim Wechsel von OR zu XOR mit w₁ = w₂ = 1 und b = −0,5 bleibt die Gerade gleich; (1,1) wird falsch. Beste mögliche Trefferzahl: 3 von 4, z. B. mit denselben Parametern. Eigene Einstellungen können abweichen. Gewichte und Bias verändern Lage oder Richtung der Grenze, aber keine einzelne Gerade trennt alle XOR-Zielpunkte.",
     "xornetz_beob": "Beispielsweise genügten 2 versteckte Neuronen bei einem Startwert; bei einem anderen scheiterte das Training. Ergebnisse nur als Beobachtung eines konkreten Laufs deuten.",
     "zif_16": "88 % (Beispiel)",
     "zif_2": "55 % (Beispiel)",

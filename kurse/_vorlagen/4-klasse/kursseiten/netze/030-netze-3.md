@@ -4,11 +4,7 @@
   </summary>
   <div class="kapitel-body">
     <!-- MD:START -->
-**Experiment 1 · Schwimmbadnetz:** Testen Sie bei P = 0 alle vier Kombinationen von Sonne und Freund:innen. Schalten Sie danach P zwischen 0 und 1 um und verfolgen Sie **OR, NAND, «Keine Prüfung» und AND** in derselben Netzgrafik wie in Kapitel 2. Die Tabelle und die farbigen Entscheidungsgebiete ändern sich direkt.
-
-**Experiment 2 · Gewichte verstehen:** Wählen Sie OR oder NAND und verändern Sie **nur ein Gewicht oder den Bias**. Beobachten Sie: Welche Grenze dreht oder verschiebt sich, und welche Fälle werden falsch? Stellen Sie danach die Startgewichte wieder her.
-
-**Experiment 3 · Lernen:** Vergleichen Sie das **trainierte XOR-Netz** bei P = 0 mit 1, 2 und 4 versteckten Neuronen bei Startwert 1. Prüfen Sie bei zwei Neuronen zusätzlich die Startwerte 0 bis 5. Tragen Sie die beobachteten Resultate unten ein.
+Die drei Experimente untersuchen das vollständige Schwimmbadnetz, die Wirkung von Gewichten und Bias sowie das überwachte Lernen mit mehreren Neuronen. Die einzelnen Versuchsschritte stehen im Notebook. Halten Sie Ihre Beobachtungen im Journal fest.
 <!-- MD:END -->
     <div class="ki-notebook-block" data-notebook="content/mehrschichtige_netze.ipynb" data-title="Neuronale Netze">
       <!-- MD:START -->
@@ -20,7 +16,7 @@
       <button type="button" class="ki-notebook-launch" data-lab="mehrschichtige_netze.ipynb">Notebook hier öffnen</button>
     </div>
     <label class="field answer"><span>Versuch: Was ändert sich an der Entscheidungsgrenze und den vier Ergebnissen, wenn Sie bei OR oder NAND ein Gewicht bzw. den Bias verändern? Wie wirkt P = 1?</span><textarea data-answer="netz_schwimmbad_grenzen" maxlength="4000" placeholder="Bei einer Gewichtsänderung … / Beim Bias … / Bei P = 1 …" rows="3"></textarea></label>
-    <p><strong>Danach:</strong> In Experiment 3 lernt ein kleines Netz XOR aus Beispielen; die Gewichte sind dort nicht vorgegeben. Halten Sie die Trefferzahlen und Startwerte im folgenden Protokoll fest.</p>
+    <p>In Experiment 3 lernt ein kleines Netz XOR aus Beispielen. Die Gewichte sind dabei nicht vorgegeben. Halten Sie Ihre Versuchsergebnisse fest.</p>
     <div class="protokoll-block">
       <!-- MD:START -->
 ### Mein Protokoll: Lernen mit mehreren Neuronen
