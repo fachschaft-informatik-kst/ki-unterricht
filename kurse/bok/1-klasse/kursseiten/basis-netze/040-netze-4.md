@@ -4,7 +4,7 @@
   </summary>
   <div class="kapitel-body">
     <!-- MD:START -->
-**Sicherung (unbenotet, ca. 5 Minuten):** Beantworten Sie zuerst die Netzfrage, vergleichen Sie dann mit der Selbstkontrolle. Die Vorschau auf DL 4 dürfen Sie raten.
+**Sicherung:** Beantworten Sie zuerst die Netzfrage, vergleichen Sie dann mit der Selbstkontrolle. Die Vorschau auf DL 4 dürfen Sie raten.
 <!-- MD:END -->
     <label class="field answer"><span>1 · Netz: Warum kann ein Netz mit mehreren Neuronen Entscheidungen treffen, die ein einzelnes Neuron nicht treffen kann? Erklären Sie dies anhand der beiden Entscheidungsgrenzen und ihrer Kombination im Schwimmbadbeispiel.</span><textarea data-answer="netze" maxlength="10000" placeholder="OR und NAND bilden zwei Grenzen … / gemeinsam …" rows="4"></textarea></label>
     <div class="callout" id="netze-bruecke">
@@ -30,7 +30,7 @@
     </div>
     <div class="callout" id="projekt-bereit-check" data-p1-diagnostic>
       <!-- MD:START -->
-### Lernstandscheck vor DL 4: Brücke und Vorschau (unbenotet, 2 Minuten)
+### Lernstandscheck vor DL 4: Brücke und Vorschau
 <!-- MD:END -->
       <ol>
         <li><strong>Brücke:</strong> Welcher Teil lernt, wenn MobileNet 1280 Zahlen pro Foto liefert? Was wird angepasst, und woher kommt das richtige Ziel?</li>
