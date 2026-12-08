@@ -16,7 +16,7 @@ for root in roots:
         content = json.dumps(notebook, ensure_ascii=False)
         assert "merhschichtiges_netzwerk.png" not in content
         assert "merhschichtiges_netzwerk_xor.png" not in content
-        assert "schwimmbad_labor()" in content
+        assert "schwimmbad_labor(modus=" in content
         assert "xor_lernen_regler" in content
         assert "ki-autostart" in content
     expected = (root / "assets/grafiken/schwimmbad_xor_netz.svg").read_bytes()
@@ -43,7 +43,7 @@ assert set(inputs) == {"Sonne (S)", "Freund:innen (F)", "Prüfung morgen (P)"}
 selector = next(w for w in ui.children if isinstance(w, widgets.Dropdown))
 weights = [w for w in ui.children if isinstance(w, widgets.FloatSlider)]
 assert len(weights) == 4
-net = next(w for w in ui.children if isinstance(w, widgets.HTML) and "<svg" in w.value)
+net = next(w for w in ui.children if isinstance(w, widgets.HTML) and "data:image/svg+xml;base64," in w.value)
 for p in (0, 1):
     inputs["Prüfung morgen (P)"].value = p
     for s in (0, 1):
@@ -64,4 +64,13 @@ assert "(y=0)" in net.value
 reset = next(w for w in ui.children if isinstance(w, widgets.Button))
 reset.click()
 assert "(y=1)" in net.value
+# Both independent experiment modes render two image-based diagrams.
+for modus in ('eingaben', 'gewichte'):
+    rendered = []
+    with patch.object(ip_display, "display", side_effect=rendered.append):
+        schwimmbad_labor(modus=modus)
+    children = rendered[0].children
+    assert sum(isinstance(w, widgets.HTML) and "data:image/svg+xml;base64," in w.value
+               for w in children) == 2
+    assert any(isinstance(w, widgets.FloatSlider) for w in children) == (modus == 'gewichte')
 print("PASS DL4: 8/8 network cases, weight slider, reset and matching course SVGs")

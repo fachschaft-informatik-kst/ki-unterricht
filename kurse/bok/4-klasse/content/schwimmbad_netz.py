@@ -1,10 +1,14 @@
 """Interaktives Schwimmbadnetz der DL4-Kursseite: OR, NAND, Keine Prüfung und AND."""
 from pathlib import Path
 
-def schwimmbad_labor():
-    """Drei Eingabeslider, Gewichte/Bias und Live-Grafik mit Entscheidungsgrenzen."""
+def schwimmbad_labor(modus='alles'):
+    """Interaktives Netz; Eingaben oder Gewichte können getrennt untersucht werden."""
+    if modus not in ('alles', 'eingaben', 'gewichte'):
+        raise ValueError('Unbekannter Labormodus.')
     NETZ_VORLAGE = (Path(__file__).resolve().parent / "img" / "schwimmbad_xor_netz.svg").read_text(encoding="utf-8")
 
+    from base64 import b64encode
+    from html import escape
     from xml.etree import ElementTree as ET
     import ipywidgets as widgets
     from IPython.display import display
@@ -181,6 +185,13 @@ def schwimmbad_labor():
         ])
         return ''.join(teile)
 
+    def svg_bild(svg, alternativ, min_breite=0):
+        # HTML-Widgets in JupyterLite rendern Bilder zuverlässiger als Inline-SVG.
+        daten = b64encode(svg.encode('utf-8')).decode('ascii')
+        return (f'<img src="data:image/svg+xml;base64,{daten}" '
+                f'alt="{escape(alternativ, quote=True)}" '
+                f'style="display:block;width:100%;min-width:{min_breite}px;height:auto"/>')
+
     def aktualisieren():
         s, f, p = sonne.value, freunde.value, pruefung.value
         zwischen, summen = schritt(s,f,p)
@@ -219,9 +230,12 @@ def schwimmbad_labor():
             '<p style="font-size:13px;color:#52656a">Ausgabe 1, wenn die gewichtete Summe '
             'der drei Zwischenwerte mit Bias mindestens 0 ist.</p>'
         )
-        netz.value = oben + '<div style="overflow-x:auto;width:100%">' + netzbild(s,f,p) + '</div>'
+        netz.value = (oben + '<div style="overflow-x:auto;width:100%">'
+                      + svg_bild(netzbild(s,f,p), f'Netz: S={s}, F={f}, P={p}; Ausgabe {ergebnis}', 830)
+                      + '</div>')
         details.value = ('<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">'
-                         '<div style="flex:1 1 340px;max-width:465px">' + punktebild(p) + notiz + '</div>'
+                         '<div style="flex:1 1 340px;max-width:465px">'
+                         + svg_bild(punktebild(p), f'Entscheidungsgrenzen bei P={p}') + notiz + '</div>'
                          '<div style="flex:1 1 330px">' + tabelle + '</div></div>')
 
     def eingabe(name, value):
@@ -280,7 +294,9 @@ def schwimmbad_labor():
     sonne.observe(lambda change: aktualisieren(), names='value')
     freunde.observe(lambda change: aktualisieren(), names='value')
     pruefung.observe(lambda change: aktualisieren(), names='value')
-    reset = widgets.Button(description='Startgewichte wiederherstellen ↺')
+    reset = widgets.Button(description='Gewichte zurücksetzen', icon='undo',
+                           tooltip='Alle Gewichte und Bias-Werte auf die Startwerte zurücksetzen',
+                           layout=widgets.Layout(width='min(100%, 260px)'))
     def reset_klick(button):
         for name in gew:
             gew[name][:] = START[name]
@@ -289,11 +305,22 @@ def schwimmbad_labor():
     netz = widgets.HTML(layout=widgets.Layout(width='100%'))
     details = widgets.HTML(layout=widgets.Layout(width='100%'))
     setze_regler()
-    display(widgets.VBox([
-        widgets.HTML('<strong>1 · Eingaben ändern (0 = Nein, 1 = Ja)</strong>'),
+    eingabe_controls = [
+        widgets.HTML('<strong>Eingaben ändern (0 = Nein, 1 = Ja)</strong>'),
         sonne, freunde, pruefung,
-        widgets.HTML('<strong>2 · Gewichte und Bias eines Neurons verändern</strong>'),
+    ]
+    gewicht_controls = [
+        widgets.HTML('<strong>Gewichte und Bias eines Neurons verändern</strong>'),
         auswahl, w1, w2, w3, bias, reset,
-        widgets.HTML('<strong>3 · Netz, Entscheidungsgrenzen und vier Fälle vergleichen</strong>'),
+    ]
+    grafiken = [
+        widgets.HTML('<strong>Netz, Entscheidungsgrenzen und vier Fälle vergleichen</strong>'),
         netz, details,
-    ], layout=widgets.Layout(width='100%')))
+    ]
+    if modus == 'eingaben':
+        controls = eingabe_controls
+    elif modus == 'gewichte':
+        controls = gewicht_controls + eingabe_controls
+    else:
+        controls = eingabe_controls + gewicht_controls
+    display(widgets.VBox(controls + grafiken, layout=widgets.Layout(width='100%')))
