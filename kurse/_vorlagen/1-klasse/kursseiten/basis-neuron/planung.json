@@ -91,13 +91,13 @@
               "art": "Input",
               "wer": "Lehrperson",
               "min": 10,
-              "text": "Kapitel 4: einen Lernschritt gemeinsam rechnen; Vorhersage, Ziel, Fehler und Korrektur."
+              "text": "Kapitel 4: falsche Vorhersage (0,1) mit Ziel 1 zeigen, Vermutungen sammeln, Auflösung öffnen und einen Lernschritt gemeinsam rechnen."
             },
             {
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 15,
-              "text": "Experiment 3: mit OR den Lernschritt beobachten und in Worten erklären."
+              "text": "Experiment 3: OR, Lernrate 0,2, zurücksetzen; erster Klick (0,0) ohne Korrektur, zweiter Klick (0,1) mit Korrektur. Werte beobachten und erklären."
             },
             {
               "art": "Auftrag",
@@ -114,19 +114,19 @@
         },
         {
           "phase": "Auswerten",
-          "titel": "Zwei Merksätze",
+          "titel": "Mündliche Sicherung",
           "minutes": 10,
           "schritte": [
             {
               "art": "Auftrag",
-              "wer": "Einzeln",
+              "wer": "Tandem",
               "min": 10,
-              "text": "Erklären, wie das Neuron entscheidet und was sich beim Lernen ändert."
+              "text": "Mündlich erklären, wie das Neuron entscheidet und was sich beim Lernen ändert. Die gemeinsame schriftliche Sicherung folgt in DL 3."
             },
             {
               "art": "Ergebnis",
               "wer": "Ergebnis",
-              "text": "Zwei Merksätze."
+              "text": "Entscheiden und Lernen unterschieden."
             }
           ]
         }
