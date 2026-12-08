@@ -63,24 +63,9 @@ Es bildet die **gewichtete Summe plus Bias** und gibt ab Summe 0 die Ausgabe 1 a
 
 **XOR als neue Schwimmbadregel** (genau eine der Bedingungen Sonne oder Freund:innen trifft zu, Prüfung = 0): Nur (0,1) und (1,0) ergeben 1, die beiden anderen Fälle 0. Eine einzige Gerade kann die Punkte nicht korrekt trennen. Deshalb scheitert ein einzelnes Perzeptron an XOR, egal welche Gewichte es lernt.
 
-### Ein mehrschichtiges Netz berücksichtigt auch die Prüfung
+### Zwei Grenzen und eine Zwischenschicht
 
-Die Zwischenschicht berechnet **OR** und **NAND** aus Sonne und Freund:innen sowie **«Keine Prüfung»** aus P (Gewicht −1, Bias +0,5). Alle drei Werte gehen mit Gewicht +1 zum Ausgabeneuron (Bias −2,5). Nur drei Einsen ergeben **Ja**:
-
-| Sonne | Freund:innen | Prüfung | OR | NAND | Keine Prüfung | Schwimmen? |
-|---:|---:|---:|---:|---:|---:|---:|
-| 0 | 0 | 0 | 0 | 1 | 1 | 0 |
-| 0 | 1 | 0 | 1 | 1 | 1 | 1 |
-| 1 | 0 | 0 | 1 | 1 | 1 | 1 |
-| 1 | 1 | 0 | 1 | 0 | 1 | 0 |
-| 0 | 0 | 1 | 0 | 1 | 0 | 0 |
-| 0 | 1 | 1 | 1 | 1 | 0 | 0 |
-| 1 | 0 | 1 | 1 | 1 | 0 | 0 |
-| 1 | 1 | 1 | 1 | 0 | 0 | 0 |
-
-**Vergleich:** Bei Sonne = 1 und Freund:innen = 0 liefern OR und NAND beide 1. Ohne Prüfung (P = 0) gilt «Keine Prüfung» = 1, somit 1 + 1 + 1 − 2,5 = +0,5 → **Ja**. Mit Prüfung (P = 1) ist der dritte Zwischenwert 0: 1 + 1 + 0 − 2,5 = −0,5 → **Nein**. Das Notebook trainiert nur die vier XOR-Fälle bei P = 0; das zusätzliche «Keine Prüfung»-Neuron ist eine von uns festgelegte Erweiterung.
-
-Mit einer Zwischenschicht sind auch nichtlinear trennbare Muster möglich. Beim selbst trainierten Netz variiert das Ergebnis unter Umständen mit dem Startwert.
+Zwei Zwischenneuronen erzeugen zwei gerade Grenzen. Ein Ausgabeneuron kombiniert die beiden Ergebnisse. Die Ja-Punkte liegen im gemeinsamen Gebiet. Es genügt, dieses Prinzip grafisch zu erklären; keine Gatterrechnung oder Prüfungsbedingung.
 
 ### Ziffernerkennung
 

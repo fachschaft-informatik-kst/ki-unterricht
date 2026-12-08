@@ -75,14 +75,14 @@ Die alten Antwortschlüssel bleiben zur Wiederherstellung früherer Lernjournale
 | Antwortfeld | Beispielantwort / Erwartungshorizont |
 |---|---|
 | `xor_warum` | Ein einzelnes Neuron hat nur eine gerade Entscheidungsgrenze; die diagonal angeordneten XOR-Ja- und Nein-Punkte lassen sich damit nicht vollständig trennen. |
-| `netz_schwimmbad_grenzen` | Bei Änderung eines Gewichts verändert sich der Einfluss der entsprechenden Eingabe; die Entscheidungsgrenze kann sich drehen oder verschieben. Eine Änderung des Bias verschiebt die Grenze parallel, solange die Gewichte gleich bleiben. Dadurch können einzelne der vier Eingabefälle auf der anderen Seite liegen und eine andere Ausgabe erhalten. Beispiel: Bei OR mit w₁ = w₂ = 1 verschiebt ein Bias von −0,5 auf −1,5 die Grenze so, dass nur noch (1,1) eine 1 ergibt. Bei P = 1 liefert «Keine Prüfung» eine 0; die Schwimmbad-Ausgabe bleibt Nein. Beobachtungen aus dem eigenen Versuch können abweichen. |
+| `netz_schwimmbad_grenzen` | Ein anderes Gewicht oder ein anderer Bias verändert die Grenze des Zwischenneurons. Ein Punkt kann dadurch ausserhalb oder innerhalb des Ja-Gebiets liegen und eine andere Ausgabe erhalten. Die eigenen Versuchswerte zählen. |
 | `xornetz_1` | Beispiel: 3 von 4; der konkrete Notebooklauf zählt. |
 | `xornetz_2` | Beispiel: 4 von 4; der konkrete Notebooklauf zählt. |
 | `xornetz_4` | Beispiel: 4 von 4; der konkrete Notebooklauf zählt. |
 | `xornetz_start` | Nein; das Ergebnis kann mit anderen Startwerten variieren. |
 | `xornetz_beob` | Beispielsweise genügten 2 versteckte Neuronen bei einem Startwert; bei einem anderen scheiterte das Training. Ergebnisse nur als Beobachtung eines konkreten Laufs deuten. |
-| `netze` | OR schliesst (0,0) aus, NAND schliesst (1,1) aus. AND verbindet die beiden Teilentscheidungen: Nur im gemeinsamen Ja-Gebiet liegt die Ausgabe 1. So entsteht ein Streifen mit zwei Grenzen statt einer einzelnen Geraden. Bei P = 1 verhindert das Zwischenneuron «Keine Prüfung» die Ja-Ausgabe. |
-| `projekt_bereit_check` | Brücke: MobileNet bleibt fest und liefert 1280 Zahlen je Foto; nur das kleine Netz lernt (Gewichte und Bias), Eingaben und Ausgabeklassen bleiben. Die richtige Antwort kennt es aus dem Label, der Klasse jedes Fotos (überwachtes Lernen). Vorschau (Raten erlaubt): Die Testbilder müssen bis zum Schluss ungeöffnet bleiben, sonst sind sie keine neuen Daten. Das wird in DL 5 genau geklärt. Offene Frage zum Beispiel: Wie erkennt man ein Datenleck bei fast gleichen Bildern? |
+| `netze` | Ein einzelnes Neuron erzeugt eine gerade Grenze. Zwei Zwischenneuronen bilden zwei Grenzen, das Ausgabeneuron verbindet ihre Ergebnisse. Die beiden XOR-Ja-Punkte liegen im Streifen zwischen den Grenzen. |
+| `projekt_bereit_check` | MobileNet bleibt fest und berechnet Bildmerkmale. Nur das kleine Netz lernt Gewichte und Bias; die richtige Klasse ist das bekannte Ziel (Label). |
 | `zif_2` | Beispiel: 55 %; Notebookwert einsetzen. |
 | `zif_4` | Beispiel: 69 %; Notebookwert einsetzen. |
 | `zif_8` | Beispiel: 77 %; Notebookwert einsetzen. |

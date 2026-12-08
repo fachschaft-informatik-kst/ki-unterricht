@@ -10,153 +10,123 @@
         "alt": "EVA-Prinzip mit Eingabe, Verarbeitung und Erfahrungsschatz sowie Ausgabe.",
         "caption": "Der Erfahrungsschatz eines neuronalen Netzes steckt in seinen gelernten Gewichten. Grafik: inf-schule.de (CC BY-SA 4.0)."
       },
-      "goal": "Gewicht und Bias erklären, die Ausgabe eines einzelnen Neurons berechnen und einen Lernschritt des überwachten Lernens (Ausgabe gegen Ziel) anhand von Vorher-Nachher-Werten nachvollziehen.",
+      "goal": "Gewichte und Bias erklären, die Ausgabe eines Neurons berechnen und einen Lernschritt nachvollziehen.",
       "question": "Leitfrage: Wie trifft ein künstliches Neuron Entscheidungen und wie lernt es aus Fehlern?",
       "motivation": "Ein künstliches Neuron rechnet, vergleicht und korrigiert. Sie untersuchen, was dabei gelernt wird und was unverändert bleibt.",
-      "product": "Eine nachvollziehbare Schwimmbad- und AND-Rechnung, passende Parameter für AND/OR und ein erklärter Lernschritt.",
-      "zeit": "Schwimmbad-Neuron (Experiment 1) und einen ersten Lernschritt mit AND (Experiment 3) zeigt die Lehrperson im Plenum am Beamer; die Tandems stellen im Notebook «Neuron-Labor» AND und OR ein (Experiment 2) und lassen danach selbst einen Lernschritt mit OR ablaufen (Experiment 3). Das Notebook wird beim Ankommen gestartet, 10 Minuten Puffer decken Startzeit und Technik. XOR und die strukturelle Grenze eines einzelnen Neurons werden erst in Doppellektion 3 eingeführt.",
+      "product": "Eine Schwimmbadrechnung, ein OR-Beispiel und eine Erklärung des Lernprozesses.",
+      "zeit": "90 Minuten: weniger Gatter und Protokolle; Lernprozess hat Vorrang. Falls er noch offen ist, in DL 3 zuerst 30 Minuten für Kapitel 4 und Experiment 3 verwenden.",
       "phases": [
         {
           "phase": "Ankommen",
-          "titel": "Warnsignal vermuten",
-          "minutes": 6,
+          "titel": "Schwimmbadentscheidung",
+          "minutes": 5,
           "schritte": [
             {
               "art": "Auftrag",
               "wer": "Tandem",
-              "min": 6,
-              "text": "Ein Signal soll nur bei zwei aktiven Sensoren angehen. Notieren Sie die Ausgabe zu 00, 01, 10 und 11. Ergänzen Sie danach die Ausgaben für OR (mindestens ein Sensor aktiv). Öffnen Sie zudem das Notebook «Neuron-Labor», damit Python im Hintergrund startet."
+              "min": 5,
+              "text": "Sonne, Freund:innen, Prüfung als 0 oder 1 benennen. Neuron-Labor öffnen."
             },
             {
               "art": "Ergebnis",
               "wer": "Ergebnis",
-              "text": "Vier Eingabefälle mit AND- und OR-Zielwerten als erste Vermutung."
+              "text": "Eingaben und gewünschte Ausgabe benannt."
             }
           ]
         },
         {
           "phase": "Vorwissen aktivieren",
-          "titel": "Eingabe und Label",
-          "minutes": 2,
+          "titel": "Überwachtes Lernen",
+          "minutes": 5,
           "schritte": [
             {
               "art": "Auftrag",
               "wer": "Klasse",
-              "min": 2,
-              "text": "Benennen Sie gemeinsam zur AND-Entscheidung die zwei Eingaben und die gewünschte Ausgabe (Label), ordnen Sie das einer Lernart aus Doppellektion 1 zu und sagen Sie in einem Satz, worin sich AND und OR unterscheiden."
+              "min": 5,
+              "text": "Bekannte Eingaben und Zielwerte unterscheiden."
             },
             {
               "art": "Ergebnis",
               "wer": "Ergebnis",
-              "text": "Eingaben und Zielwerte (Labels) sind benannt; die Lernart ist überwachtes Lernen."
+              "text": "Bezug zu beschrifteten Beispielen."
             }
           ]
         },
         {
           "phase": "Informieren",
-          "titel": "Gewicht, Bias und Lernschritt",
-          "minutes": 22,
+          "titel": "Ein Neuron entscheidet",
+          "minutes": 20,
           "schritte": [
             {
               "art": "Input",
               "wer": "Lehrperson",
-              "min": 7,
-              "text": "Erklärt am Schwimmbad-Beispiel das Neuron als Entscheider und erwähnt die Nervenzelle nur in einem Satz (Kapitel 2 der Kursseite ist Selbststudium). Rechnet Summe = x₁·w₁ + x₂·w₂ + b mit Gewichten 1 und 1, Bias −1.5 für (1,1) und (1,0) vor; ab Summe 0 feuert das Neuron."
-            },
-            {
-              "art": "Auftrag",
-              "wer": "Klasse",
-              "min": 6,
-              "text": "Experiment 1 live am Beamer: Das Schwimmbad-Neuron im Notebook «Neuron-Labor». Die Klasse nennt Gewichte, die Lehrperson verändert sie, gemeinsam wird Grafik und Ein-/Ausgabetabelle gelesen."
-            },
-            {
-              "art": "Auftrag",
-              "wer": "Tandem",
-              "min": 3,
-              "text": "Rechnen Sie (0,1) selbst und erklären Sie den Unterschied zwischen Gewicht und Bias."
-            },
-            {
-              "art": "Input",
-              "wer": "Lehrperson",
-              "min": 6,
-              "text": "Zeigt Experiment 3 als Demo: Korrektur des Beispiels (1,1) mit Startwerten 0.2/0.2, Bias −0.5 und Lernrate 0.2. Die Klasse sagt vorher, was sich ändert; festgehalten wird: Das Neuron lernt überwacht, denn zu jedem Beispiel ist das Ziel (Label) bekannt und der Unterschied zwischen Ausgabe und Ziel steuert die Korrektur. Gewichte und Bias werden korrigiert, nicht die Eingaben oder Labels."
-            },
-            {
-              "art": "Ergebnis",
-              "wer": "Ergebnis",
-              "text": "Eine geprüfte Rechnung und ein beobachteter Lernschritt als Orientierung für das Experiment."
-            }
-          ]
-        },
-        {
-          "phase": "Verarbeiten",
-          "titel": "Gatter einstellen und selbst rechnen",
-          "minutes": 50,
-          "schritte": [
-            {
-              "art": "Auftrag",
-              "wer": "Tandem",
-              "min": 27,
-              "text": "Arbeiten Sie im Notebook «Neuron-Labor» im Experiment 2: Stellen Sie AND und OR mit Gewichten und Bias ein und halten Sie je eine passende Einstellung fest."
-            },
-            {
-              "art": "Auftrag",
-              "wer": "Tandem",
-              "min": 5,
-              "text": "Experiment 3 selbst: Wählen Sie die Aufgabe OR und sagen Sie vor jedem Klick auf «Nächstes Beispiel» voraus, ob das Neuron korrigiert wird. Rechnen Sie die erste Korrektur von Hand nach und halten Sie fest, welcher Wert gleich bleibt und warum."
-            },
-            {
-              "art": "Auftrag",
-              "wer": "Einzeln",
-              "min": 8,
-              "text": "Rechnen Sie allein für ein ausgewähltes AND- oder OR-Beispiel die gewichtete Summe samt Bias aus. Erklären Sie, welche Änderung der Parameter die Ausgabe umkehren würde."
+              "min": 10,
+              "text": "Gewicht, Bias und Schwelle am Schwimmbad-Neuron zeigen; Nervenzelle nur kurz erwähnen."
             },
             {
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 10,
-              "text": "Frei verfügbarer Puffer für Notebook-Start, Technik und Fragen."
+              "text": "Eine eigene Rechnung, Experiment 1: ein Gewicht ändern und Wirkung beobachten."
             },
             {
               "art": "Ergebnis",
               "wer": "Ergebnis",
-              "text": "Eine eigene Handrechnung, nachvollziehbare Regler-Einstellungen für AND und OR und ein selbst vorhergesagter und nachgerechneter Lernschritt."
+              "text": "Ein Neuron berechnet eine gewichtete Summe."
+            }
+          ]
+        },
+        {
+          "phase": "Verarbeiten",
+          "titel": "OR und Lernprozess",
+          "minutes": 50,
+          "schritte": [
+            {
+              "art": "Auftrag",
+              "wer": "Tandem",
+              "min": 10,
+              "text": "Experiment 2: nur OR prüfen, keine weiteren Gatter."
+            },
+            {
+              "art": "Input",
+              "wer": "Lehrperson",
+              "min": 10,
+              "text": "Kapitel 4: einen Lernschritt gemeinsam rechnen; Vorhersage, Ziel, Fehler und Korrektur."
+            },
+            {
+              "art": "Auftrag",
+              "wer": "Tandem",
+              "min": 15,
+              "text": "Experiment 3: mit OR den Lernschritt beobachten und in Worten erklären."
+            },
+            {
+              "art": "Auftrag",
+              "wer": "Tandem",
+              "min": 15,
+              "text": "Puffer für Technik und Fragen; bei Zeitmangel Lernprozess am Anfang von DL 3 abschliessen."
+            },
+            {
+              "art": "Ergebnis",
+              "wer": "Ergebnis",
+              "text": "Beobachtung des Lernschritts."
             }
           ]
         },
         {
           "phase": "Auswerten",
-          "titel": "Gewichte, Bias und Lernen sichern",
+          "titel": "Zwei Merksätze",
           "minutes": 10,
           "schritte": [
             {
               "art": "Auftrag",
               "wer": "Einzeln",
-              "min": 2,
-              "text": "Erklären Sie anhand einer selbst gewählten Neuronenrechnung die Bedeutung von Gewicht und Bias. Zeigen Sie eine Korrektur bei falscher Ausgabe."
-            },
-            {
-              "art": "Auftrag",
-              "wer": "Klasse",
-              "min": 4,
-              "text": "Vergleichen Sie zwei Vorher-Nachher-Erklärungen aus dem eigenen Lernversuch (Experiment 3) und prüfen Sie, ob die korrigierten Werte zur Rechnung passen."
-            },
-            {
-              "art": "Input",
-              "wer": "Lehrperson",
-              "min": 2,
-              "text": "Hält fest: Das Neuron lernt überwacht; gelernt werden die Gewichte und der Bias, nicht die Eingaben, Zielwerte oder die Entscheidungsregel. In Doppellektion 3 prüfen wir eine neue Entscheidungsaufgabe."
-            },
-            {
-              "art": "Auftrag",
-              "wer": "Einzeln",
-              "min": 2,
-              "text": "Sicherung: Formulieren Sie einzeln einen Merksatz dazu, wie ein Neuron entscheidet, und einen weiteren dazu, wie es beim überwachten Lernen seine Parameter verändert."
+              "min": 10,
+              "text": "Erklären, wie das Neuron entscheidet und was sich beim Lernen ändert."
             },
             {
               "art": "Ergebnis",
               "wer": "Ergebnis",
-              "text": "Zwei eigene Merksätze zu Rechnung, Gewicht, Bias und Lernschritt."
+              "text": "Zwei Merksätze."
             }
           ]
         }
