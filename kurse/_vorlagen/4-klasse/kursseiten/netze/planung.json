@@ -14,7 +14,7 @@
       "question": "Leitfrage: Warum braucht die neue Schwimmbadregel XOR mehrere Neuronen?",
       "motivation": "AND und OR kann ein einzelnes Neuron umsetzen. XOR – genau eine Bedingung trifft zu – braucht eine Zwischenschicht.",
       "product": "Ausgefülltes Arbeitsblatt «Vom Neuron zur Trennlinie», eine begründete XOR-Grenze und eine nachvollziehbare Netzwerk-Rechnung.",
-      "zeit": "Arbeitsblatt Aufgaben 1–6 und OR-/XOR-Versuch; zwei Grenzen bei P = 0 kombinieren, dann Prüfung ergänzen. Aufgabe 7 vor Experiment 1 lösen, danach mit Experiment 2 Gewichte verändern, mit Experiment 3 Training vergleichen. Resultate auf der Kursseite sichern. Insgesamt 90 Minuten.",
+      "zeit": "Arbeitsblatt Aufgaben 1–5 ohne Notebook lösen; XOR-Vermutung im ersten Notebook überprüfen und im Journal sichern. Aufgabe 6 rechnerisch begründen. Theorie zu zwei Grenzen und Prüfung; Aufgabe 7 selbst berechnen. Danach Netzwerk-Experimente 1–3 durchführen und Beobachtungen im Journal sichern. Insgesamt 90 Minuten.",
       "phases": [
         {
           "phase": "Ankommen",
@@ -25,7 +25,7 @@
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 4,
-              "text": "Arbeitsblatt Aufgabe 1: das bekannte Schwimmbad-Neuron mit P = 0 wiederholen und eine Ausgabe berechnen. Notebook «Neuronale Netze» öffnen."
+              "text": "Arbeitsblatt Aufgabe 1: das bekannte Schwimmbad-Neuron mit P = 0 wiederholen und eine Ausgabe berechnen."
             },
             {
               "art": "Ergebnis",
@@ -43,12 +43,12 @@
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 7,
-              "text": "Arbeitsblatt Aufgaben 2–3: OR-Tabelle ergänzen, die grüne Gerade als Grenze der Ausgabe erklären und die Achsenschnittpunkte aus F = −S + 0,5 berechnen."
+              "text": "Arbeitsblatt Aufgaben 2–3: OR-Tabelle ergänzen; OR- und NAND-Grenzen berechnen und in die zwei Gitter zeichnen."
             },
             {
               "art": "Ergebnis",
               "wer": "Ergebnis",
-              "text": "Die lineare Trennung bei OR ist verstanden."
+              "text": "Die lineare Trennung bei OR und NAND ist verstanden."
             }
           ]
         },
@@ -61,19 +61,19 @@
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 5,
-              "text": "Arbeitsblatt Aufgabe 4 und Beginn Aufgabe 5: XOR-Ziele ergänzen und zwei Trennversuche ins Gitter einzeichnen."
+              "text": "Arbeitsblatt Aufgaben 4–5: XOR-Ziele ergänzen, zwei Trennversuche zeichnen und begründen. Noch ohne Notebook."
             },
             {
               "art": "Auftrag",
               "wer": "Klasse",
               "min": 5,
-              "text": "Erstes Notebook am Beamer: OR mit Startwerten prüfen, nur das Gatter auf XOR wechseln, anschliessend Gewichte und Bias verändern; beste Einstellung auf dem Arbeitsblatt notieren."
+              "text": "Erstes Notebook: OR mit Startwerten prüfen, nur die Zielregel auf XOR wechseln, dann Gewichte und Bias verändern. Beste Einstellung, Trefferzahl und Beobachtung im Journal sichern."
             },
             {
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 4,
-              "text": "Arbeitsblatt Aufgabe 6: vier Bedingungen ergänzen, mittlere addieren und den Widerspruch erklären; mit dem Kurskapitel vergleichen."
+              "text": "Arbeitsblatt Aufgabe 6: vier Bedingungen ergänzen, mittlere addieren und den Widerspruch erklären. Lösung gemeinsam besprechen."
             },
             {
               "art": "Input",
@@ -97,13 +97,13 @@
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 8,
-              "text": "Arbeitsblatt Aufgabe 7: OR, NAND und AND für alle vier S/F-Fälle bei P = 0 selbst eintragen; für (1,1) die drei Summen berechnen. Anschliessend im Notebook «Neuronale Netze» Experiment 1 prüfen."
+              "text": "Arbeitsblatt Aufgabe 7: OR, NAND und AND für alle vier S/F-Fälle bei P = 0 selbst eintragen; für (1,1) die drei Summen berechnen und die Kombination begründen."
             },
             {
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 17,
-              "text": "Experiment 1: Prüfung bei S = 1, F = 0 ein- und ausschalten. Experiment 2: ein Gewicht oder b bei OR oder NAND verändern, die Linie und Fehlklassifikationen beobachten, Startwerte wiederherstellen. Kurze Beobachtung auf der Kursseite sichern."
+              "text": "Experiment 1: vier S/F-Fälle überprüfen; Prüfung bei S = 1, F = 0 ein- und ausschalten. Experiment 2: ein Gewicht oder b bei OR oder NAND verändern, die Linie und Fehlklassifikationen beobachten, Startwerte wiederherstellen. Kurze Beobachtung auf der Kursseite sichern."
             },
             {
               "art": "Auftrag",
