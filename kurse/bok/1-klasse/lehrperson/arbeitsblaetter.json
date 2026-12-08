@@ -587,7 +587,11 @@
       "context": {
         "title": "Entscheidungsgrenze",
         "text": "Auf einer Seite liegen die Ja-Punkte, auf der anderen der Nein-Punkt. Die Gewichte bestimmen die Richtung der Geraden mit; der Bias kann sie verschieben.",
-        "explanation": "Ein Punkt kann durch eine Änderung der Gewichte oder von b von der Ja- auf die Nein-Seite gelangen. Eine gute Einstellung ordnet alle vier Punkte ihrer gewünschten Ausgabe zu."
+        "explanation": "Ein Punkt kann durch eine Änderung der Gewichte oder von b von der Ja- auf die Nein-Seite gelangen. Eine gute Einstellung ordnet alle vier Punkte ihrer gewünschten Ausgabe zu.",
+        "figure": {
+          "file": "or_trennlinie.svg",
+          "caption": "OR: Die grüne Gerade ist vorgegeben. Zeichnen Sie eine zweite passende Gerade in dieses Gitter ein."
+        }
       }
     },
     {
