@@ -82,7 +82,7 @@ Die alten Antwortschlüssel bleiben zur Wiederherstellung früherer Lernjournale
 | `xornetz_start` | Nein; das Ergebnis kann mit anderen Startwerten variieren. |
 | `xornetz_beob` | Beispielsweise genügten 2 versteckte Neuronen bei einem Startwert; bei einem anderen scheiterte das Training. Ergebnisse nur als Beobachtung eines konkreten Laufs deuten. |
 | `netze` | Ein einzelnes Neuron erzeugt eine gerade Grenze. Zwei Zwischenneuronen bilden zwei Grenzen, das Ausgabeneuron verbindet ihre Ergebnisse. Die beiden XOR-Ja-Punkte liegen im Streifen zwischen den Grenzen. |
-| `projekt_bereit_check` | MobileNet bleibt fest und berechnet Bildmerkmale. Nur das kleine Netz lernt Gewichte und Bias; die richtige Klasse ist das bekannte Ziel (Label). |
+| `projekt_bereit_check` | Beim überwachten Lernen vergleicht ein Neuron seine Vorhersage mit dem bekannten Ziel und korrigiert bei einem Fehler Gewichte und Bias. Bei einer Eingabe 0 bleibt das zugehörige Gewicht gleich. Eingaben, Ziel und Rechenregel bleiben unverändert. Ein einzelnes Neuron kann nur eine gerade Grenze bilden; zwei Zwischenneuronen bilden zwei Grenzen, deren Ergebnisse das Ausgabeneuron kombiniert. So lassen sich die beiden diagonalen XOR-Ja-Punkte einschliessen. Im Bildprojekt bleibt MobileNet fest; das kleine Netz lernt aus den bekannten Klassenlabels. |
 | `zif_2` | Beispiel: 55 %; Notebookwert einsetzen. |
 | `zif_4` | Beispiel: 69 %; Notebookwert einsetzen. |
 | `zif_8` | Beispiel: 77 %; Notebookwert einsetzen. |

@@ -11,9 +11,9 @@
         "caption": "Rückblick: Wie entscheidet das Schwimmbad-Neuron? Was bewirken Gewichte und Bias?"
       },
       "goal": "Einen Lernschritt erklären, die Grenze eines einzelnen Neurons grafisch erkennen und die Rolle einer Zwischenschicht beschreiben.",
-      "question": "Leitfrage: Warum können mehrere Neuronen gemeinsam mehr als eines?",
+      "question": "Leitfragen: Wie lernt ein Neuron? Warum helfen mehrere Neuronen?",
       "motivation": "Ein Netz kombiniert einfache Teilentscheidungen.",
-      "product": "Ein nachvollzogener Lernschritt, ein grafischer XOR-Trennversuch und eine kurze Erklärung des Netzaufbaus.",
+      "product": "Arbeitsblatt «Vom Neuron zum neuronalen Netz» (vier Aufgaben), eine gemeinsame Journal-Sicherung.",
       "zeit": "90 Minuten, davon 30 Minuten verbindlich für DL 2 (Lernprozess), 50 Minuten für DL 3 und 10 Minuten Puffer. Bei Zeitmangel Trainingsdemo auslassen, nicht den Lernprozess.",
       "phases": [
         {
@@ -25,7 +25,7 @@
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 5,
-              "text": "Eine Ausgabe mit bekannten Gewichten und Bias berechnen. Neuron-Labor öffnen."
+              "text": "Neuron kurz wiederholen; Neuron-Labor öffnen. Arbeitsblatt austeilen."
             },
             {
               "art": "Ergebnis",
@@ -43,13 +43,13 @@
               "art": "Input",
               "wer": "Lehrperson",
               "min": 10,
-              "text": "Kursseite DL 2 Kapitel 4: Lernschritt am Schwimmbadbeispiel gemeinsam nachvollziehen. Ziel, Vorhersage, Fehler und Korrektur zeigen; Lernformel einmal anwenden."
+              "text": "DL 2 Kapitel 4: falsche Vorhersage bei (0,1), Ziel 1 zeigen. Klasse vermutet die Korrektur. Erst dann Auflösung öffnen und Lernformel einmal gemeinsam anwenden."
             },
             {
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 15,
-              "text": "Neuron-Labor Experiment 3 mit OR: Vorhersagen, klicken, Vorher/Nachher vergleichen. Erklären, was sich ändert und was gleich bleibt. Erst danach DL 3 öffnen."
+              "text": "Experiment 3: OR, Lernrate 0,2, zurücksetzen. Erster Klick (0,0) korrekt, zweiter Klick (0,1) Korrektur. Aufgabe 1: Vorher/Nachher-Tabelle, danach weitere Beispiele beobachten. Mündlich prüfen, ob der Lernprozess verstanden ist. Erst danach DL 3 beginnen."
             },
             {
               "art": "Ergebnis",
@@ -67,13 +67,13 @@
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 10,
-              "text": "Arbeitsblatt: OR und XOR vergleichen, Ja- und Nein-Punkte mit einer Geraden zu trennen versuchen."
+              "text": "Aufgabe 2: neue Schwimmbadregel als Trennrätsel auf Papier; zuerst selbst probieren, dann Begriff XOR nennen. Kein separates XOR-Notebook."
             },
             {
               "art": "Input",
               "wer": "Lehrperson",
               "min": 10,
-              "text": "Zwei Trennlinien und Eingabe-, Zwischen- und Ausgabeschicht an der Grafik erläutern; keine Gatterherleitung."
+              "text": "Kursseite Kapitel 2: zwei Grenzen als Lösung, drei Schichten erklären. Aufgabe 3 beschriften und kurz erklären."
             },
             {
               "art": "Ergebnis",
@@ -91,7 +91,7 @@
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 15,
-              "text": "Experiment 1: vier Fälle prüfen; Experiment 2: einen Parameter ändern und die Wirkung beobachten. Startwerte wiederherstellen."
+              "text": "Nur Netz-Notebook: Aufgabe 4, vier Fälle prüfen, genau einen Parameter ändern, Wirkung auf Grenze und Vorhersage auf Arbeitsblatt notieren. Startwerte wiederherstellen."
             },
             {
               "art": "Auftrag",
@@ -127,7 +127,7 @@
               "art": "Auftrag",
               "wer": "Einzeln",
               "min": 5,
-              "text": "Journal: XOR-Grenze, Zwischenschicht und was im Bildprojekt gelernt wird; Selbstkontrolle."
+              "text": "Ein Journalfeld am Ende: Wie lernt ein Neuron, warum helfen mehrere Neuronen und was lernt im Bildprojekt? Selbstkontrolle danach."
             },
             {
               "art": "Ergebnis",
