@@ -1,27 +1,31 @@
-<details class="kapitel" id="perzeptron-4" data-kurz="Überwachtes Lernen: Gewichte und Bias werden nach Fehlern korrigiert." open>
-  <summary><span class="kapitel-nr">4</span>
-    <h2 class="kapitel-titel">Was lernt ein Neuron genau?</h2>
-  </summary>
+<details class="kapitel" id="perzeptron-4" data-kurz="Überwachtes Lernen anhand eines Fehlers entdecken." open>
+  <summary><span class="kapitel-nr">4</span><h2 class="kapitel-titel">Wie lernt ein Neuron?</h2></summary>
   <div class="kapitel-body">
-    <p>Beim <strong>überwachten Lernen</strong> kennt das Neuron für jedes Trainingsbeispiel das richtige <strong>Ziel (Label)</strong>. Bei Fehlern korrigiert es <strong>Gewichte und Bias</strong>, nicht die Eingaben oder die Regel (Summe ≥ 0 → Ja).</p>
-    <figure class="concept-figure neuron-detail-figure neuron-detail-learning">
-      <img class="neuron-graphic-desktop" alt="Schwimmbad-Neuron beim Lernen: Bei Sonne 1, Freund:innen 0 und Prüfung 0 sagt es zuerst fälschlich Nein. Sonnengewicht und Bias werden korrigiert, danach sagt es Ja. Die Eingaben bleiben gleich." loading="lazy" src="grafiken/schwimmbad_lernschritt.svg"/>
-      <img class="neuron-graphic-mobile" alt="Mobile Netzwerkansicht mit Sonne, Freund:innen und Prüfung: zuerst falsche Ausgabe, danach dieselbe Eingabe mit korrigiertem Sonnengewicht und Bias." loading="lazy" src="grafiken/schwimmbad_lernschritt_mobil.svg"/>
-      <figcaption>Gleiche Eingaben, neue Ausgabe: Nur Sonnengewicht und Bias ändern sich.</figcaption>
-    </figure>
-    <p><strong>Lernschritt:</strong> S = 1, F = 0, P = 0; Ziel Ja (1), Ausgabe zuerst Nein (0). Bei Lernrate 1 steigen Sonnengewicht (0 → 1) und Bias (−1,5 → −0,5). Andere Gewichte bleiben gleich, da ihre Eingaben 0 sind. Danach stimmt die Ausgabe.</p>
-    <p class="small"><strong>Hinweis:</strong> Das Notebook erlaubt andere Startwerte und Aufgaben; die Lernregel ist dieselbe.</p>
-    <!-- MD:START -->
-### So funktioniert die Lernregel
+<!-- MD:START -->
+Wir betrachten Sonne = 0 und Freund:innen = 1 (keine Prüfung). Bei OR ist das bekannte Ziel 1. Die Startgewichte sind 0,2 und 0,2, der Bias −0,5. Das Neuron sagt jedoch 0.
 
-1. Das Neuron vergleicht seine Ausgabe mit dem bekannten Ziel.
-2. Bei Fehlern korrigiert es Gewichte aktiver Eingaben und Bias; sonst bleibt alles gleich.
-3. Es wiederholt dies für die Trainingsbeispiele über mehrere **Runden**.
-
+**Zuerst vermuten:** Was müsste sich ändern, damit die Ausgabe 1 wird? Welche Zahlen darf das Neuron verändern? Warum hat die Eingabe 0 keinen Einfluss auf die Summe?
 <!-- MD:END -->
-    <div style="border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:12px 0;line-height:1.8;background:#fff"><div>Fehler = Ziel − Ausgabe</div><div>Gewicht neu = Gewicht alt + Lernrate × Fehler × Eingabe</div><div>Bias neu = Bias alt + Lernrate × Fehler</div></div>
-    <p class="small">Die Lernrate bestimmt, wie gross die Korrektur ausfällt. Wir rechnen einen Schritt gemeinsam; danach beobachten Sie den Lernprozess im Notebook.</p>
-    <p>Für den Bias gilt Eingang 1. Die <strong>Lernrate</strong> bestimmt die Schrittgrösse. Gelernt werden passende Gewichte und Bias, keine fertigen Wenn-dann-Regeln.</p>
-    <label class="field answer"><span>Aufgabe: Erklären Sie am Schwimmbad-Neuron den Lernschritt und die Rolle des bekannten Ziels (überwachtes Lernen). Welche Werte ändern sich, was bleibt gleich und wo steckt das Gelernte?</span><textarea data-answer="neuron_gelernt" maxlength="10000" placeholder="Lernart: … Verändert haben sich … Unverändert blieb … Das Gelernte steckt in …" rows="4"></textarea></label>
+<details><summary>Auflösung · Was ändert sich beim Lernen?</summary>
+<figure class="concept-figure neuron-detail-figure neuron-detail-learning">
+<img class="neuron-graphic-desktop" src="grafiken/schwimmbad_lernschritt.svg" alt="Vorher Ausgabe 0, nachher 1; Freund:innen-Gewicht 0,2 auf 0,4, Bias −0,5 auf −0,3." loading="lazy"/>
+<img class="neuron-graphic-mobile" src="grafiken/schwimmbad_lernschritt_mobil.svg" alt="Vorher und nachher bei gleichen Eingaben 0 und 1 und Ziel 1." loading="lazy"/>
+<figcaption>Bei Eingabe 0 bleibt das zugehörige Gewicht gleich. Lernrate: 0,2.</figcaption>
+</figure>
+<!-- MD:START -->
+Beim **überwachten Lernen** kennt das Neuron das richtige Ziel (Label). Es berechnet eine Vorhersage, vergleicht sie mit dem Ziel und korrigiert bei einem Fehler Gewichte und Bias. Danach wiederholt es den Vorgang mit weiteren Beispielen.
+
+### Lernregel (einmal gemeinsam rechnen)
+<!-- MD:END -->
+<div class="callout"><p>Fehler = Ziel − Ausgabe = 1 − 0 = 1</p><p>Gewicht neu = Gewicht alt + Lernrate × Fehler × Eingabe</p><p>Bias neu = Bias alt + Lernrate × Fehler</p></div>
+<!-- MD:START -->
+Für Sonne: 0,2 + 0,2 × 1 × 0 = 0,2. Für Freund:innen: 0,2 + 0,2 × 1 × 1 = 0,4. Neuer Bias: −0,5 + 0,2 × 1 = −0,3. Neue Summe: 0,1 → Ausgabe 1.
+
+Bei einer richtigen Vorhersage wird nichts korrigiert. Eingaben, Ziel und Rechenregel bleiben gleich. Eine richtige Vorhersage bedeutet noch nicht, dass alle anderen Beispiele stimmen.
+<!-- MD:END -->
+</details>
+<!-- MD:START -->
+Halten Sie die Beobachtung auf dem Arbeitsblatt fest. Weiter zu [Experiment 3](#perzeptron-5).
+<!-- MD:END -->
   </div>
 </details>

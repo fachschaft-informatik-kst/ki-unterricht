@@ -10,8 +10,8 @@ Wir betrachten nur Sonne (S) und Freund:innen (F). Bei **OR** reicht mindestens 
       <figcaption>Das OR-Neuron mit zwei Eingaben und einer gewichteten Summe.</figcaption>
     </figure>
 <!-- MD:START -->
-### Eine neue Schwimmbadregel: XOR
-Jetzt gehen wir nur schwimmen, wenn **genau eine** Bedingung zutrifft. Bei beiden oder keiner bleiben wir zu Hause.
+### Eine neue Schwimmbadregel
+Jetzt gehen wir nur schwimmen, wenn **genau eine** Bedingung zutrifft. Bei beiden oder keiner bleiben wir zu Hause. Versuchen Sie zuerst auf dem Arbeitsblatt, die vier Punkte mit einer Geraden zu trennen. Diese Regel heisst XOR.
 
 | Sonne | Freund:innen | OR | XOR |
 |---|---|---|---|
@@ -28,17 +28,9 @@ Jetzt gehen wir nur schwimmen, wenn **genau eine** Bedingung zutrifft. Bei beide
       <figcaption>OR lässt sich mit einer Geraden trennen. Bei XOR liegen die Ja-Punkte diagonal gegenüber.</figcaption>
     </figure>
 <!-- MD:START -->
-**Auftrag:** Versuchen Sie auf dem Arbeitsblatt, die Ja- und Nein-Punkte mit einer Geraden zu trennen. Warum gelingt es nicht?
-
 **Fazit:** Ein einzelnes Neuron mit dieser Aktivierungsregel hat nur eine gerade Grenze. Mehr Lernrunden können keine zweite Gerade erzeugen.
 <!-- MD:END -->
-<label class="field answer"><span>Journal · Warum kann ein einzelnes Neuron XOR nicht vollständig lösen?</span><textarea data-answer="xor_warum" maxlength="10000" placeholder="Die Ja-Punkte …" rows="3"></textarea></label>
-<details><summary>Trennlinie am Bildschirm ausprobieren</summary><div class="ki-notebook-block" data-notebook="content/xor_einzelne_neuronen.ipynb" data-title="XOR mit einem Neuron">
-<!-- MD:START -->
-### Jupyter-Notebook · XOR mit einem Neuron
-Öffnen Sie das Notebook und führen Sie bei Bedarf die Zellen mit Shift + Enter aus.
-<!-- MD:END -->
-<button type="button" class="ki-notebook-launch" data-lab="xor_einzelne_neuronen.ipynb">Notebook hier öffnen</button>
-</div></details>
+
+
   </div>
 </details>

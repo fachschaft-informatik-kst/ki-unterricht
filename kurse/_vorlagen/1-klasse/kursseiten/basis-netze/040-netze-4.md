@@ -1,7 +1,7 @@
 <details class="kapitel" id="netze-4" data-kurz="Erkenntnisse sichern und auf das Bildprojekt übertragen." open>
   <summary><span class="kapitel-nr">4</span><h2 class="kapitel-titel">Das Wichtigste und die Brücke zum Bildprojekt</h2></summary>
   <div class="kapitel-body">
-<label class="field answer"><span>Journal · Warum können mehrere Neuronen gemeinsam mehr als ein einzelnes? Erklären Sie es mit den zwei Trennlinien.</span><textarea data-answer="netze" maxlength="10000" placeholder="Ein Neuron … / Zwei Neuronen …" rows="3"></textarea></label>
+
 <div class="callout" id="netze-bruecke">
 <!-- MD:START -->
 **Bildprojekt:** Ein fertiges Netz (MobileNet) berechnet für jedes Foto 1280 Merkmale. Nur das kleine Netz dahinter lernt unsere beiden Klassen. Dazu vergleicht es die Vorhersage mit dem bekannten Ziel (Klassenlabel) und passt seine Gewichte an.
@@ -12,9 +12,9 @@
       </figure>
 </div>
 <div class="callout" id="projekt-bereit-check" data-p1-diagnostic>
-<label class="field answer"><span>Lernstandscheck · Welcher Teil lernt im Bildprojekt, welcher bleibt fest? Woher kennt das Netz das richtige Ziel?</span><textarea data-answer="projekt_bereit_check" maxlength="10000" placeholder="MobileNet … / Das kleine Netz … / Ziel …" rows="3"></textarea></label>
+<label class="field answer"><span>Journal · Erklären Sie, wie ein Neuron lernt und warum mehrere Neuronen gemeinsam komplexere Aufgaben lösen können. Übertragen Sie die Idee kurz auf unser Bildprojekt: Was bleibt fest, was lernt und woher kommt das Ziel?</span><textarea data-answer="projekt_bereit_check" maxlength="10000" placeholder="Beim Lernen … / Mehrere Neuronen … / Im Bildprojekt …" rows="5"></textarea></label>
 <details class="basis-hint"><summary>Selbstkontrolle und Hilfe</summary><div class="detail-body"><!-- MD:START -->
-Ein einzelnes Neuron bildet eine gerade Grenze. Mehrere Neuronen kombinieren mehrere Grenzen und können so XOR lösen. MobileNet bleibt fest; nur das kleine Netz lernt Gewichte und Bias aus den Klassenlabels.
+Beim überwachten Lernen wird die Vorhersage mit dem bekannten Ziel verglichen. Bei einem Fehler werden Gewichte und Bias angepasst. Eingaben und Ziel bleiben gleich. Ein einzelnes Neuron bildet eine gerade Grenze. Mehrere Neuronen kombinieren mehrere Grenzen und können so XOR lösen. MobileNet bleibt fest; nur das kleine Netz lernt Gewichte und Bias aus den Klassenlabels.
 <!-- MD:END --></div></details>
 </div>
   </div>

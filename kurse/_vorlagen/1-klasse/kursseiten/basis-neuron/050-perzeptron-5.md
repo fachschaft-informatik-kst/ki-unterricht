@@ -6,7 +6,7 @@
 
 **Experiment 2:** Verwenden Sie OR als Beispiel. Prüfen Sie die vier Fälle mit Gewichten +1, +1 und Bias −0,5.
 
-**Experiment 3 – Lernen:** Wählen Sie OR. Vergleichen Sie die Vorhersage mit dem Ziel und beobachten Sie vor und nach «Nächstes Beispiel» die Gewichte und den Bias. Was wird korrigiert, was bleibt gleich? Die Lernformel wurde einmal gemeinsam angewendet.
+**Experiment 3 – Lernen:** Verwenden Sie OR und Lernrate 0,2. Setzen Sie zurück. Klicken Sie einmal für (0,0): richtig, keine Korrektur. Vermuten Sie beim nächsten Fall (0,1), was sich ändert. Klicken Sie erneut, vergleichen Sie Vorher/Nachher und füllen Sie die Tabelle auf dem Arbeitsblatt aus. Beobachten Sie danach weitere Beispiele.
 <!-- MD:END -->
 <div class="ki-notebook-block" data-notebook="content/perzeptron_und_neuronale_netze.ipynb" data-title="Ein Neuron entscheidet">
       <!-- MD:START -->
@@ -17,6 +17,6 @@ Die Python-Zellen hier öffnen, bearbeiten und mit Shift + Enter ausführen.
 <!-- MD:END -->
       <button type="button" class="ki-notebook-launch" data-lab="perzeptron_und_neuronale_netze.ipynb">Notebook hier öffnen</button>
     </div>
-<label class="field answer"><span>Journal · Welches Beispiel war falsch? Was hat sich beim Lernschritt geändert und was ist gleich geblieben?</span><textarea data-answer="lernschritt_selbst" maxlength="10000" placeholder="Beispiel …, geändert …, gleich geblieben …, weil …" rows="3"></textarea></label>
+
   </div>
 </details>
