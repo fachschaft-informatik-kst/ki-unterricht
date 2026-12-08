@@ -736,15 +736,20 @@
     },
     {
       "title": "So entsteht die Gerade",
-      "prompt": "Berechnen Sie beide Achsenschnittpunkte und beschriften Sie diese in der Grafik. S = 0: F = ________    F = 0: S = ________. Was verändert sich an der Geraden, wenn nur der Bias grösser wird?",
+      "prompt": "NAND: Stellen Sie die Gleichung nach F um. Berechnen und beschriften Sie beide Achsenschnittpunkte: S = 0: F = ________    F = 0: S = ________. Zeichnen Sie die Gerade und die vier Punkte (0,0), (0,1), (1,0), (1,1) ein. Markieren Sie jeden Punkt entsprechend der berechneten Ausgabe (● = 1, × = 0). Was verändert sich an der Geraden, wenn nur der Bias grösser wird?",
       "lines": 2,
       "context": {
         "title": "Entscheidungsgrenze",
-        "text": "Die Ausgabe wechselt bei z = 0. Auf der Entscheidungsgrenze gilt deshalb:",
+        "text": "Die Ausgabe wechselt bei z = 0. Auf der Entscheidungsgrenze gilt deshalb w₁ · S + w₂ · F + b = 0. Bei OR wurde die Gerade bereits eingezeichnet. Bei NAND sind beide Gewichte −1 und der Bias ist 1,5.",
         "formulas": [
-          "1 · S + 1 · F − 0,5 = 0    ⇒    S + F = 0,5    ⇒    F = −S + 0,5"
+          "OR: 1 · S + 1 · F − 0,5 = 0    ⇒    S + F = 0,5    ⇒    F = −S + 0,5",
+          "NAND: −1 · S − 1 · F + 1,5 = 0"
         ],
-        "explanation": "Achsenschnittpunkte findet man, indem man jeweils eine Eingabe gleich null setzt. Ändert sich nur b, bleibt bei dieser Geraden die Steigung gleich; sie wird parallel verschoben. Bei anderen Gewichten kann sich auch ihre Richtung ändern."
+        "explanation": "Achsenschnittpunkte findet man, indem man jeweils eine Eingabe gleich null setzt. Ändert sich nur b, bleibt bei dieser Geraden die Steigung gleich; sie wird parallel verschoben. Bei anderen Gewichten kann sich auch ihre Richtung ändern.",
+        "figure": {
+          "file": "nand_zeichengitter.svg",
+          "caption": "NAND: Zeichnen Sie die Achsenschnittpunkte, die Entscheidungsgrenze und die vier Eingabepunkte selbst ein."
+        }
       }
     },
     {
