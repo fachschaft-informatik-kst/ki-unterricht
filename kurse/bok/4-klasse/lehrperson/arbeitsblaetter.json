@@ -853,21 +853,21 @@
       "title": "Mehrere Neuronen lösen XOR",
       "context": {
         "title": "Zwei Teilentscheidungen",
-        "text": "Bei P = 0: OR liefert 1, wenn mindestens eine Bedingung erfüllt ist; NAND liefert 1, wenn nicht beide erfüllt sind. AND liefert nur 1, wenn beide Zwischenwerte 1 sind. OR: w₁ = w₂ = 1, b = −0,5; NAND: w₁ = w₂ = −1, b = 1,5; AND: Gewichte 1, 1 und b = −1,5.",
+        "text": "Bei P = 0: OR liefert 1, wenn mindestens eine Bedingung erfüllt ist; NAND liefert 1, wenn nicht beide erfüllt sind. Das AND-Ausgabeneuron erhält als Eingaben die Ausgaben des OR- und des NAND-Neurons. Es liefert nur 1, wenn beide Zwischenwerte 1 sind. OR: w₁ = w₂ = 1, b = −0,5; NAND: w₁ = w₂ = −1, b = 1,5; AND: Gewichte 1, 1 und b = −1,5.",
         "explanation": "Das erste Neuron schliesst (0,0) aus, das zweite (1,1). Ihre Ja-Gebiete überschneiden sich. Das Ausgabeneuron prüft beide Zwischenwerte – dadurch erhält das Netz zwei Grenzen. Für die vollständige Schwimmbadregel kommt «keine Prüfung» hinzu.",
         "figure": {
           "file": "or_nand_kombination.svg",
           "caption": "Zwei Entscheidungsgrenzen: OR und NAND, dann die gemeinsame Ja-Region."
         }
       },
-      "prompt": "Berechnen Sie für alle vier Fälle die OR- und NAND-Zwischenwerte sowie die AND-Ausgabe. Rechnen Sie für (1,1) die drei gewichteten Summen aus. Erklären Sie, welche beiden Zwischenwerte für die Ausgabe 1 notwendig sind.",
+      "prompt": "Berechnen Sie für alle vier Fälle zuerst die Ausgaben von OR und NAND aus S und F. Verwenden Sie danach diese beiden Ausgaben (nicht S und F) als Eingaben des AND-Neurons. Tragen Sie die endgültige Ausgabe in die letzte Spalte ein. Berechnen Sie für (S, F) = (1,1) die drei gewichteten Summen. Erklären Sie, wann das AND-Neuron 1 ausgibt.",
       "table": {
         "head": [
           "S",
           "F",
           "OR",
           "NAND",
-          "AND"
+          "AND(OR, NAND)"
         ],
         "rows": [
           [

@@ -37,7 +37,7 @@
     "XOR-Ziele für 00, 01, 10, 11: 0, 1, 1, 0. Nur bei (1,1) unterscheidet sich die neue Regel von OR.",
     "Beispiel: Die OR-Gerade F = −S + 0,5 mit Ja oberhalb oder auf der Geraden ordnet (1,1) falsch zu. Die NAND-Gerade F = −S + 1,5 mit Ja unterhalb oder auf der Geraden ordnet (0,0) falsch zu. Beide Versuche ergeben 3 von 4 richtigen Punkten. Die Ja-Punkte liegen diagonal gegenüber, ebenso die Nein-Punkte. Beide Diagonalen haben denselben Mittelpunkt; eine einzelne Gerade kann sie nicht vollständig trennen.",
     "00: b < 0; 01: w₂ + b ≥ 0; 10: w₁ + b ≥ 0; 11: w₁ + w₂ + b < 0. Addition der mittleren Zeilen: w₁ + w₂ + 2b ≥ 0, also w₁ + w₂ + b ≥ −b > 0. Das widerspricht der letzten Zeile. Mehr Lernrunden ändern daran nichts.",
-    "Für 00: OR 0, NAND 1, AND 0; für 01: 1, 1, 1; für 10: 1, 1, 1; für 11: 1, 0, 0. Bei (1,1) sind die gewichteten Summen 1,5 (OR), −0,5 (NAND), −0,5 (AND). Nur wenn beide Zwischenentscheidungen Ja ergeben, ist die Ausgabe Ja."
+    "Für 00: OR 0, NAND 1, AND 0; für 01: 1, 1, 1; für 10: 1, 1, 1; für 11: 1, 0, 0. Bei S = F = 1: z_OR = 1 · 1 + 1 · 1 − 0,5 = 1,5 → OR = 1; z_NAND = −1 · 1 − 1 · 1 + 1,5 = −0,5 → NAND = 0. AND verwendet OR = 1 und NAND = 0 als Eingaben: z_AND = 1 · 1 + 1 · 0 − 1,5 = −0,5 → Ausgabe 0. Nur wenn OR und NAND beide 1 ausgeben, liefert AND die Ausgabe 1."
   ],
   "05": [
     "Das feste Bildnetz liefert 1280 Merkmale. Nur das kleine Netz lernt die eigenen Klassen. Neue unabhängige Exemplare sind für die Beurteilung entscheidend.",
