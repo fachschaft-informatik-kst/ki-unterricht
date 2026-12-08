@@ -4,15 +4,9 @@ author: "Kantonsschule Stadelhofen"
 lang: de-CH
 ---
 
-# Lösungen · Perzeptron
+# Lösungen · Ein Neuron
 
-1. Summen: −1.5, −0.5, −0.5, 0.5. Ausgaben: 0,0,0,1. AND.
-2. Startsumme −0.1, Ausgabe 0, Fehler 1. Jede Änderung +0.2. Neue Gewichte 0.4 / 0.4, Bias −0.3. Neue Summe 0.5, Ausgabe 1. Andere Beispiele müssen erneut geprüft werden; z.B. (0,1) würde jetzt ebenfalls 1 ergeben.
-   Zu Frage 5 von Aufgabe 2: Verändert haben sich Gewichte und Bias (der Erfahrungsschatz). Gleich bleiben Eingaben, Ziele
-   und die Rechenregel «Summe bilden, ab 0 Ausgabe 1». Das Gelernte steckt nur in diesen drei Zahlen.
-3. XOR ist nicht linear trennbar. Mehr Rechenzeit für ein einzelnes Perzeptron behebt diese Grenze nicht.
-   Zusatz: (0,0): b < 0; (0,1): w₂ + b ≥ 0; (1,0): w₁ + b ≥ 0; (1,1): w₁ + w₂ + b < 0. Die mittleren
-   beiden zusammen ergeben w₁ + w₂ + 2b ≥ 0, mit b < 0 also w₁ + w₂ + b > 0. Das widerspricht der
-   vierten Bedingung.
-
-Bias ist ein additiver Wert. Die geometrische Verschieberichtung hängt auch von den Gewichten ab. Die Lernrate ist die Schrittweite; hier keine allgemeine Konvergenzbehauptung aus einer Update-Übung ableiten.
+1. Mit Sonne 1, Freund:innen 0, Prüfung 1 und den Startgewichten +2, +2, −1, Bias −1 ist die Summe 0 und die Ausgabe 1. Bei Prüfungsgewicht −4 wird die Summe −3 und die Ausgabe 0.
+2. Mit Bias −0,5 ist die Summe 0,5, Ausgabe 1. Mit −1,5 ist die Summe −0,5, Ausgabe 0.
+3. OR-Ausgaben 0, 1, 1, 1. Der Bias verschiebt bei festen Gewichten die Grenze; dadurch kann sich eine Ausgabe ändern.
+4. Beispiel (0,1), Ziel 1, Ausgabe 0, Lernrate 0,2: w₁ bleibt 0,2, w₂ steigt von 0,2 auf 0,4, Bias von −0,5 auf −0,3. Eingaben, Ziel und Rechenregel bleiben gleich.
