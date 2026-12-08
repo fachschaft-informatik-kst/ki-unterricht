@@ -4,30 +4,16 @@ author: "Kantonsschule Stadelhofen"
 lang: de-CH
 ---
 
-# Mehrschichtige Netze · Pflichtteil
+# Mehrschichtige Netze
 
-**Ziel:** erklären, was eine Zwischenschicht ermöglicht.
+## 1 · Lernprozess abschliessen
+Was ändert sich beim Lernen, was bleibt gleich?
 
-## 1 · XOR in zwei Zwischenschritten
-Neuron h1 bildet OR (mindestens ein Eingang 1).
-Neuron h2 bildet NAND (nicht beide Eingänge 1).
-Die Ausgabe bildet AND aus h1 und h2.
+## 2 · OR und XOR
+Ergänzen Sie die XOR-Ausgaben für 00, 01, 10, 11. Welcher Fall unterscheidet sich von OR?
 
-| Eingabe | h1: OR | h2: NAND | Ausgabe |
-|---|---|---|---|
-| 0,0 | … | … | … |
-| 0,1 | … | … | … |
-| 1,0 | … | … | … |
-| 1,1 | … | … | … |
+## 3 · Eine Gerade reicht nicht
+Versuchen Sie, die vier XOR-Punkte mit einer Geraden zu trennen. Warum gelingt es nicht?
 
-Erklären Sie eine Zeile in eigenen Worten. Warum reicht ein einzelnes Neuron nicht?
-
-## 2 · Konstruieren und Lernen unterscheiden
-Im Beispiel geben wir die Gewichte selbst vor. Beim Training werden sie verändert.
-Bringen Sie in die richtige Reihenfolge: Gewichte verändern; Vorhersage berechnen; Fehler bewerten; wiederholen.
-
-Backpropagation berechnet den Einfluss der Gewichte auf den Fehler. Ein Optimierungsverfahren verändert die Gewichte. Keine Rechnungen dazu nötig.
-
-## 3 · Unser Bildprojekt
-Foto → vortrainiertes Bildmodell → feste Merkmale → eigenes kleines Netz → Klasse.
-Welcher Teil wird mit unseren Fotos trainiert? Warum brauchen wir zusätzlich neue Bilder zur Prüfung?
+## 4 · Zwei Grenzen und ein Netz
+Erklären Sie, wie zwei Grenzen helfen. Welche Aufgaben haben Eingabe-, Zwischen- und Ausgabeschicht?

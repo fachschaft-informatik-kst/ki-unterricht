@@ -4,17 +4,9 @@ author: "Kantonsschule Stadelhofen"
 lang: de-CH
 ---
 
-# Lösungen · Mehrschichtige Netze
+# Musterlösung · Mehrschichtige Netze
 
-| Eingabe | OR | NAND | Ausgabe |
-|---|---|---|---|
-| 0,0 | 0 | 1 | 0 |
-| 0,1 | 1 | 1 | 1 |
-| 1,0 | 1 | 1 | 1 |
-| 1,1 | 1 | 0 | 0 |
-
-Ein einzelnes Perzeptron kann XOR nicht durch eine Gerade trennen; die Kombination zweier Zwischenergebnisse kann es.
-
-Vorhersage → Fehler bewerten → Gewichte verändern → wiederholen. Ein manuell konstruiertes Step-Netz zeigt Darstellbarkeit, nicht Backpropagation. Dafür verwendet man passende Aktivierungen und ein Optimierungsverfahren.
-
-Im Foto-Projekt wird der kleine nachgeschaltete MLP trainiert. MobileNet bleibt eingefroren. Neue Exemplare prüfen, ob die Zuordnung über die bekannten Gegenstände hinaus funktioniert. Eine hohe Trainingsgenauigkeit genügt nicht.
+1. Bei einem Fehler werden die Gewichte der aktiven Eingaben und der Bias angepasst; Eingaben, Ziel und Entscheidungsregel bleiben gleich. Bei korrekter Vorhersage wird nichts geändert.
+2. XOR: 0, 1, 1, 0. Nur der Fall (1,1) ändert sich.
+3. Die Ja- und Nein-Punkte liegen jeweils diagonal gegenüber. Keine einzelne Gerade trennt sie vollständig.
+4. Die beiden Grenzen schliessen die Ja-Punkte in einem Streifen ein. Die Eingabeschicht nimmt Werte auf, die Zwischenschicht bildet Teilentscheidungen, die Ausgabeschicht kombiniert sie.
