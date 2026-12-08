@@ -740,7 +740,7 @@
       "lines": 2,
       "context": {
         "title": "Entscheidungsgrenze",
-        "text": "Die Ausgabe wechselt bei z = 0. Auf der Entscheidungsgrenze gilt deshalb w₁ · S + w₂ · F + b = 0. Bei OR wurde die Gerade bereits eingezeichnet. Bei NAND sind beide Gewichte −1 und der Bias ist 1,5.",
+        "text": "Die Ausgabe wechselt bei z = 0. Auf der Entscheidungsgrenze gilt deshalb w₁ · S + w₂ · F + b = 0. Am Beispiel von OR sehen Sie unten, wie die Gleichung der Entscheidungsgrenze nach F umgestellt wird. Bei NAND sind beide Gewichte −1 und der Bias ist 1,5.",
         "formulas": [
           "OR: 1 · S + 1 · F − 0,5 = 0    ⇒    S + F = 0,5    ⇒    F = −S + 0,5",
           "NAND: −1 · S − 1 · F + 1,5 = 0"
