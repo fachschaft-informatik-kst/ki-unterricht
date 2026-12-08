@@ -736,19 +736,19 @@
     },
     {
       "title": "So entsteht die Gerade",
-      "prompt": "NAND: Stellen Sie die Gleichung nach F um. Berechnen und beschriften Sie beide Achsenschnittpunkte: S = 0: F = ________    F = 0: S = ________. Zeichnen Sie die Gerade und die vier Punkte (0,0), (0,1), (1,0), (1,1) ein. Markieren Sie jeden Punkt entsprechend der berechneten Ausgabe (● = 1, × = 0). Was verändert sich an der Geraden, wenn nur der Bias grösser wird?",
+      "prompt": "Berechnen Sie für OR und NAND jeweils beide Achsenschnittpunkte und beschriften Sie diese im passenden Gitter. OR: S = 0: F = ________ ; F = 0: S = ________. NAND: S = 0: F = ________ ; F = 0: S = ________. Zeichnen Sie in beide Gitter die jeweilige Entscheidungsgrenze und die vier Punkte (0,0), (0,1), (1,0), (1,1) ein. Markieren Sie jeden Punkt entsprechend der berechneten Ausgabe (● = 1, × = 0). Wie verändert sich die Gerade bei OR und bei NAND, wenn nur der Bias grösser wird?",
       "lines": 2,
       "context": {
         "title": "Entscheidungsgrenze",
-        "text": "Die Ausgabe wechselt bei z = 0. Auf der Entscheidungsgrenze gilt deshalb w₁ · S + w₂ · F + b = 0. Am Beispiel von OR sehen Sie unten, wie die Gleichung der Entscheidungsgrenze nach F umgestellt wird. Bei NAND sind beide Gewichte −1 und der Bias ist 1,5.",
+        "text": "Die Ausgabe wechselt bei z = 0. Auf der Entscheidungsgrenze gilt deshalb w₁ · S + w₂ · F + b = 0. Die OR-Gleichung ist unten bereits nach F umgestellt. Stellen Sie auch die NAND-Gleichung nach F um.",
         "formulas": [
           "OR: 1 · S + 1 · F − 0,5 = 0    ⇒    S + F = 0,5    ⇒    F = −S + 0,5",
           "NAND: −1 · S − 1 · F + 1,5 = 0"
         ],
         "explanation": "Achsenschnittpunkte findet man, indem man jeweils eine Eingabe gleich null setzt. Ändert sich nur b, bleibt bei dieser Geraden die Steigung gleich; sie wird parallel verschoben. Bei anderen Gewichten kann sich auch ihre Richtung ändern.",
         "figure": {
-          "file": "nand_zeichengitter.svg",
-          "caption": "NAND: Zeichnen Sie die Achsenschnittpunkte, die Entscheidungsgrenze und die vier Eingabepunkte selbst ein."
+          "file": "or_nand_zeichengitter.svg",
+          "caption": "Links OR, rechts NAND: Zeichnen Sie die Achsenschnittpunkte, die Gerade und die vier Eingabepunkte in jedes Gitter ein."
         }
       }
     },
@@ -792,25 +792,25 @@
       },
       "context": {
         "title": "XOR",
-        "text": "Neue Regel: Schwimmen nur, wenn genau eine Bedingung zutrifft – Sonne oder Freund:innen. Treffen beide oder keine zu, bleiben wir zu Hause. Ergänzen Sie die Zielwerte und prüfen Sie die Punktgrafik.",
-        "figure": {
-          "file": "xor_gitter.svg",
-          "caption": "Zeichnen Sie Ihre Trennversuche in dieses Gitter."
-        },
-        "explanation": "Die neue Regel verlangt genau eine aktive Eingabe. Tragen Sie die gewünschten Ausgaben ein, bevor Sie die Gerade zeichnen. Vergleichen Sie mit der OR-Regel, nicht mit den gerade eingestellten Ausgaben des Neurons."
+        "text": "Neue Regel: Schwimmen nur, wenn genau eine Bedingung zutrifft – Sonne oder Freund:innen. Treffen beide oder keine zu, bleiben wir zu Hause. Ergänzen Sie die Zielwerte in der Tabelle.",
+        "explanation": "Die neue Regel verlangt genau eine aktive Eingabe. Vergleichen Sie die gewünschten Ausgaben mit der OR-Regel, nicht mit den gerade eingestellten Ausgaben des Neurons."
       }
     },
     {
       "title": "Kann ein einzelnes Neuron XOR lernen?",
-      "prompt": "Zeichnen Sie zwei mögliche Geraden in das Gitter. Testen Sie danach die Einstellungen im ersten Versuch. Notieren Sie die beste Einstellung und erklären Sie, weshalb die vollständige Trennung scheitert.",
+      "prompt": "Zeichnen Sie zwei verschiedene Trennversuche in das Gitter (jede Gerade ist ein eigener Versuch). Testen Sie danach die Einstellungen im ersten Notebook-Versuch. Notieren Sie die beste Einstellung und erklären Sie, weshalb die vollständige Trennung scheitert.",
       "lines": 3,
       "context": {
         "title": "Trennversuch",
-        "text": "Zeichnen Sie zwei Trennversuche ins Gitter. Wechseln Sie im ersten Notebook von OR zu XOR, ohne die Gewichte zu verändern. Testen Sie dann andere Einstellungen. Ein Parametersatz gilt für alle vier Fälle.",
+        "text": "Die Punkte zeigen die vier XOR-Zielwerte. Wechseln Sie im ersten Notebook von OR zu XOR, ohne die Gewichte zu verändern. Testen Sie dann andere Einstellungen. Ein Parametersatz gilt für alle vier Fälle.",
         "formulas": [
           "w₁ = ________     w₂ = ________     b = ________     Richtig: ____ von 4"
         ],
-        "explanation": "Die gleiche Parameterkombination muss alle Fälle lösen. Beginnen Sie mit den ODER-Werten und ändern Sie nur die Zielregel. Prüfen Sie danach verschiedene Gewichte und b, verfolgen Sie die Gerade und vergleichen Sie die Ausgaben mit den Zielen."
+        "explanation": "Die gleiche Parameterkombination muss alle Fälle lösen. Beginnen Sie mit den OR-Werten und ändern Sie nur die Zielregel. Prüfen Sie danach verschiedene Gewichte und b, verfolgen Sie die Gerade und vergleichen Sie die Ausgaben mit den Zielen.",
+        "figure": {
+          "file": "xor_gitter.svg",
+          "caption": "XOR: Die vier Zielpunkte sind vorgegeben. Zeichnen Sie zwei verschiedene Geraden als getrennte Trennversuche ein."
+        }
       }
     },
     {
