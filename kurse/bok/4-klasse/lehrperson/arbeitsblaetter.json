@@ -793,7 +793,7 @@
       "context": {
         "title": "XOR",
         "text": "Neue Regel: Schwimmen nur, wenn genau eine Bedingung zutrifft – Sonne oder Freund:innen. Treffen beide oder keine zu, bleiben wir zu Hause. Ergänzen Sie die Zielwerte in der Tabelle.",
-        "explanation": "Die neue Regel verlangt genau eine aktive Eingabe. Vergleichen Sie die gewünschten Ausgaben mit der OR-Regel, nicht mit den gerade eingestellten Ausgaben des Neurons."
+        "explanation": "Die neue Regel verlangt genau eine aktive Eingabe. Vergleichen Sie die Zielwerte von OR und XOR."
       }
     },
     {
