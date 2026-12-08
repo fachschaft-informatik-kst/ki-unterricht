@@ -669,21 +669,21 @@
       "title": "Mehrere Neuronen lösen XOR",
       "context": {
         "title": "Zwei Teilentscheidungen",
-        "text": "Bei P = 0: OR liefert 1, wenn mindestens eine Bedingung erfüllt ist; NAND liefert 1, wenn nicht beide erfüllt sind. AND liefert nur 1, wenn beide Zwischenwerte 1 sind. Verfolgen Sie die Zwischenentscheidungen.",
+        "text": "Bei P = 0: OR liefert 1, wenn mindestens eine Bedingung erfüllt ist; NAND liefert 1, wenn nicht beide erfüllt sind. Das AND-Ausgabeneuron erhält die Ausgaben von OR und NAND als Eingaben. Es gibt nur dann 1 aus, wenn beide Zwischenwerte 1 sind.",
         "explanation": "Die erste Zwischenentscheidung schliesst den Fall ohne Sonne und Freund:innen aus. Die zweite schliesst den Fall aus, in dem beide Bedingungen zutreffen. Das Ausgabeneuron verbindet beide Ergebnisse: Nur zwei Einsen ergeben Ja.",
         "figure": {
           "file": "or_nand_kombination.svg",
           "caption": "Zwei Entscheidungsgrenzen: OR und NAND, dann die gemeinsame Ja-Region."
         }
       },
-      "prompt": "Ergänzen Sie die Tabelle vor dem Netzwerk-Notebook und prüfen Sie sie in Experiment 1.",
+      "prompt": "Tragen Sie für alle vier Fälle zuerst die Ausgaben von OR und NAND aus S und F ein. Verwenden Sie danach die beiden Zwischenwerte OR und NAND (nicht S und F) als Eingaben des AND-Neurons. Tragen Sie die endgültige Ausgabe in die letzte Spalte ein. Prüfen Sie Ihre Tabelle anschliessend in Experiment 1 des Netzwerk-Notebooks.",
       "table": {
         "head": [
           "S",
           "F",
           "OR",
           "NAND",
-          "AND"
+          "AND(OR, NAND)"
         ],
         "rows": [
           [
