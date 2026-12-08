@@ -33,7 +33,7 @@
   "04": [
     "z = 1 · 0 + 1 · 1 − 0,5 = 0,5. Die Summe ist positiv, daher Ausgabe 1.",
     "Für 00, 01, 10, 11 sind die Summen −0,5; 0,5; 0,5; 1,5 und die Ausgaben 0, 1, 1, 1. Die grüne Gerade ist die Entscheidungsgrenze: Sie trennt die Punkte mit Ausgabe 0 von denen mit Ausgabe 1.",
-    "S = 0 ergibt F = 0,5; F = 0 ergibt S = 0,5. Bei festen Gewichten verschiebt ein grösserer Bias die Gerade parallel nach links/unten. Die Ja-Seite wird grösser.",
+    "NAND: F = −S + 1,5. Achsenschnittpunkte: (0; 1,5) und (1,5; 0). Die fallende Gerade verbindet beide Schnittpunkte. Für (0,0), (0,1), (1,0), (1,1) sind die Summen 1,5; 0,5; 0,5; −0,5. Die ersten drei Punkte erhalten ● (1), der Punkt (1,1) erhält × (0). Auf und unter der Geraden gilt Ausgabe 1, oberhalb Ausgabe 0. Ein grösserer Bias verschiebt die Gerade parallel nach rechts/oben; die Ja-Seite wird grösser.",
     "XOR-Ziele für 00, 01, 10, 11: 0, 1, 1, 0. Nur bei (1,1) unterscheidet sich die neue Regel von OR.",
     "Beispiel: w₁ = w₂ = 1, b = −0,5 → 3 von 4 richtig; bei (1,1) fälschlich Ja. Die eigenen Werte können abweichen. Beide Klassen liegen jeweils diagonal gegenüber. Keine einzelne Gerade trennt sie vollständig.",
     "00: b < 0; 01: w₂ + b ≥ 0; 10: w₁ + b ≥ 0; 11: w₁ + w₂ + b < 0. Addition der mittleren Zeilen: w₁ + w₂ + 2b ≥ 0, also w₁ + w₂ + b ≥ −b > 0. Das widerspricht der letzten Zeile. Mehr Lernrunden ändern daran nichts.",
