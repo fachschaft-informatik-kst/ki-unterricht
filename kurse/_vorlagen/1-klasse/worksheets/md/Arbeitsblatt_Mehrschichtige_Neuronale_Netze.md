@@ -4,16 +4,25 @@ author: "Kantonsschule Stadelhofen"
 lang: de-CH
 ---
 
-# Mehrschichtige Netze
+# Vom Neuron zum neuronalen Netz
 
-## 1 · Lernprozess abschliessen
-Was ändert sich beim Lernen, was bleibt gleich?
+## 1 · Wie lernt ein Neuron?
+OR, Lernrate 0,2, Startgewichte je 0,2, Bias −0,5. Zurücksetzen, zweimal «Nächstes Beispiel» klicken. Halten Sie beim zweiten Fall (0,1), Ziel 1, die Werte fest.
 
-## 2 · OR und XOR
-Ergänzen Sie die XOR-Ausgaben für 00, 01, 10, 11. Welcher Fall unterscheidet sich von OR?
+| Parameter | Vorher | Nachher |
+|---|---|---|
+| Gewicht Sonne | … | … |
+| Gewicht Freund:innen | … | … |
+| Bias | … | … |
+| Ausgabe | … | … |
 
-## 3 · Eine Gerade reicht nicht
-Versuchen Sie, die vier XOR-Punkte mit einer Geraden zu trennen. Warum gelingt es nicht?
+Was ändert sich, was bleibt gleich?
 
-## 4 · Zwei Grenzen und ein Netz
-Erklären Sie, wie zwei Grenzen helfen. Welche Aufgaben haben Eingabe-, Zwischen- und Ausgabeschicht?
+## 2 · Kann ein Neuron jede Aufgabe lösen?
+Neue Regel: genau eine Bedingung trifft zu. Zeichnen Sie die XOR-Zielpunkte und versuchen Sie sie mit einer Geraden zu trennen. Warum gelingt es nicht?
+
+## 3 · Wie helfen mehrere Neuronen?
+Erklären Sie die zwei Grenzen und beschriften Sie die drei Schichten.
+
+## 4 · Experimentieren Sie mit dem Netz
+Prüfen Sie die vier Fälle. Ändern Sie genau einen Parameter und beschreiben Sie die Wirkung. Setzen Sie die Startwerte wieder ein.
