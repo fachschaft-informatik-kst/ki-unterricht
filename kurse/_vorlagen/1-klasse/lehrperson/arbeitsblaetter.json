@@ -581,16 +581,16 @@
       }
     },
     {
-      "title": "Was macht die Trennlinie?",
-      "prompt": "Zeichnen Sie eine zweite Gerade ein, die OR ebenfalls richtig trennt. Was passiert, wenn die Gerade über einen Datenpunkt hinweg verschoben wird?",
+      "title": "NAND – eine neue Trennaufgabe",
+      "prompt": "Zeichnen Sie eine Gerade ein, die die NAND-Punkte richtig trennt. Markieren Sie die Ja-Seite der Geraden. Was passiert, wenn die Gerade so verschoben wird, dass ein Punkt auf die andere Seite gerät?",
       "lines": 3,
       "context": {
         "title": "Entscheidungsgrenze",
-        "text": "Auf einer Seite liegen die Ja-Punkte, auf der anderen der Nein-Punkt. Die Gewichte bestimmen die Richtung der Geraden mit; der Bias kann sie verschieben.",
-        "explanation": "Ein Punkt kann durch eine Änderung der Gewichte oder von b von der Ja- auf die Nein-Seite gelangen. Eine gute Einstellung ordnet alle vier Punkte ihrer gewünschten Ausgabe zu.",
+        "text": "Bei NAND gehen wir schwimmen, wenn nicht beide Bedingungen gleichzeitig erfüllt sind. Nur wenn Sonne scheint und Freund:innen mitkommen (S = 1, F = 1), lautet die Ausgabe Nein.",
+        "explanation": "Wie bei OR können Sie die Ja- und Nein-Punkte mit einer Geraden trennen. Die Gewichte bestimmen ihre Richtung mit; der Bias kann sie verschieben.",
         "figure": {
-          "file": "or_trennlinie.svg",
-          "caption": "OR: Die grüne Gerade ist vorgegeben. Zeichnen Sie eine zweite passende Gerade in dieses Gitter ein."
+          "file": "nand_gitter.svg",
+          "caption": "NAND: Die vier Zielpunkte sind vorgegeben. Zeichnen Sie die Entscheidungsgrenze selbst ein."
         }
       }
     },

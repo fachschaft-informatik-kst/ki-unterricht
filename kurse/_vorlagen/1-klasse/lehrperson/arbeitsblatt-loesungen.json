@@ -18,7 +18,7 @@
   "04": [
     "z = 1 · 0 + 1 · 1 − 0,5 = 0,5. Die Summe ist positiv, daher Ausgabe 1.",
     "Für 00, 01, 10, 11 sind die Summen −0,5; 0,5; 0,5; 1,5 und die Ausgaben 0, 1, 1, 1. Die grüne Gerade ist die Entscheidungsgrenze: Sie trennt die Punkte mit Ausgabe 0 von denen mit Ausgabe 1.",
-    "Beispiel: eine parallele Gerade etwas näher am Ursprung. Überquert sie einen Datenpunkt, kann dessen vorhergesagte Klasse wechseln; auf der Grenze entscheidet die Aktivierung ab 0 für Ja.",
+    "Beispiel: eine fallende Gerade zwischen dem Nein-Punkt (1,1) und den drei Ja-Punkten, etwa durch (0,5; 1) und (1; 0,5). Die Seite zum Ursprung hin ist die Ja-Seite. Wird die Gerade über einen Punkt hinweg verschoben, wechselt dessen vorhergesagte Ausgabe und die Trennung kann falsch werden.",
     "XOR-Ziele für 00, 01, 10, 11: 0, 1, 1, 0. Nur bei (1,1) unterscheidet sich die neue Regel von OR.",
     "Beispiel: w₁ = w₂ = 1, b = −0,5 → 3 von 4 richtig; bei (1,1) fälschlich Ja. Die eigenen Werte können abweichen. Beide Klassen liegen jeweils diagonal gegenüber. Keine einzelne Gerade trennt sie vollständig.",
     "Bei OR liegt ein Nein-Punkt abseits der drei Ja-Punkte. Bei XOR liegen die Klassen über Kreuz. Mehr Lernrunden ändern die mögliche Form der Grenze nicht. Zwei parallele Grenzen könnten die Ja-Punkte im Streifen dazwischen einschliessen.",
