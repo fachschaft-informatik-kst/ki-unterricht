@@ -4,7 +4,7 @@
 <details class="lesson-plan" id="doppellektion-03" data-lesson="03" open>
   <summary><span class="phase-num">03</span><span>Doppellektion 3 · Warum mehrere Neuronen?</span><small>90 Min.</small></summary>
   <div class="detail-body">
-    <p class="lesson-recap"><strong>Rückblick:</strong> Zuerst schliessen wir <a href="#perzeptron-4">DL 2 · Wie lernt ein Neuron?</a> ab. Danach untersuchen wir, warum mehrere Neuronen helfen.</p>
+    <p class="lesson-recap"><strong>Rückblick:</strong> In DL 2 haben Sie am Schwimmbad-Beispiel untersucht, wie ein künstliches Neuron Eingaben gewichtet, den Bias addiert und eine Ja/Nein-Entscheidung trifft. Im Neuron-Labor haben Sie ausprobiert, wie sich Gewichte und Bias auf die Ausgabe auswirken.</p>
     <figure class="concept-figure neuron-detail-figure neuron-detail-recap">
       <img class="neuron-graphic-desktop" alt="Schwimmbad-Neuron: Sonne, Freund:innen und Prüfung werden gewichtet, daraus entsteht eine Ja/Nein-Entscheidung." loading="lazy" src="grafiken/neuron_entscheider.svg"/>
       <img class="neuron-graphic-mobile" alt="Mobile Darstellung des Schwimmbad-Neurons mit Sonne 1, Freund:innen 0, Prüfung morgen 1, Gewichten plus 2, plus 2 und minus 4, Bias minus 1 und Ausgabe Nein." loading="lazy" src="grafiken/neuron_entscheider_mobil.svg"/>
