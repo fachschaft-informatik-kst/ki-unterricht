@@ -15,7 +15,7 @@ Für diese vereinfachten Regeln gilt **P = 0** (keine Prüfung). Nur **Sonne (S 
 | 1 | 0 | 0 | 1 | 1 |
 | 1 | 1 | **1** | 1 | **0** |
 
-**AND:** beide Bedingungen müssen erfüllt sein. **OR:** mindestens eine genügt. **NAND:** nicht beide zugleich – später eine Zwischenentscheidung im Netz.
+**AND:** beide Bedingungen müssen erfüllt sein. **OR:** mindestens eine genügt. **NAND:** nicht beide zugleich.
 
 ### Wie rechnet das Neuron?
 
