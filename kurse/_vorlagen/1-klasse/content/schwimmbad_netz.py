@@ -336,7 +336,7 @@ def schwimmbad_labor_kompakt(modus='eingaben'):
     params = [list(w) for w in start]
     s = widgets.IntSlider(description='Sonne', min=0, max=1, value=1)
     f = widgets.IntSlider(description='Freund:innen', min=0, max=1, value=0)
-    neuron = widgets.Dropdown(description='Neuron', options=[('Zwischenneuron 1', 0), ('Zwischenneuron 2', 1)])
+    neuron = widgets.Dropdown(description='Neuron', options=[('OR (Startwerte)', 0), ('NAND (Startwerte)', 1)])
     sliders = [widgets.FloatSlider(description=n, min=-3, max=3, step=.5, continuous_update=False)
                for n in ('Gewicht Sonne', 'Gewicht Freund:innen', 'Bias')]
     reset = widgets.Button(description='Gewichte zurücksetzen')
@@ -414,6 +414,7 @@ def schwimmbad_labor_kompakt(modus='eingaben'):
                     '<path d="M355 90L480 90M355 90L480 190M355 190L480 90M355 190L480 190M480 90L610 140M480 190L610 140" stroke="#94a3b8" stroke-width="2" fill="none"/>'])
         for cx,cy,val in ((355,90,a),(355,190,b),(480,90,h[0]),(480,190,h[1]),(610,140,y)):
             svg.append(f'<circle cx="{cx}" cy="{cy}" r="25" fill="#edf1fb" stroke="#3653a3" stroke-width="2"/><text x="{cx}" y="{cy+5}" text-anchor="middle" font-weight="bold">{val}</text>')
+        svg.extend(['<g text-anchor="middle" fill="#263b43" font-size="12"><text x="480" y="54" fill="#16805b">OR (Start)</text><text x="480" y="154" fill="#b45309">NAND (Start)</text><text x="610" y="104">AND</text></g>'])
         svg.extend(['<g text-anchor="middle" fill="#263b43"><text x="355" y="245">Eingaben</text><text x="480" y="245">Zwischenschicht</text><text x="610" y="245">Ausgabe</text></g></svg>'])
         encoded=b64encode(''.join(svg).encode('utf-8')).decode('ascii')
         rows=[]
@@ -423,7 +424,7 @@ def schwimmbad_labor_kompakt(modus='eingaben'):
             rows.append(f'<tr><td>{i}</td><td>{j}</td><td>{pred}</td><td>{goal}</td><td>{"✓" if pred==goal else "✗"}</td></tr>')
         out.value=(f'<p><strong>Sonne {a}, Freund:innen {b}: {"Ja" if y else "Nein"}</strong></p>'
                    f'<img src="data:image/svg+xml;base64,{encoded}" alt="Entscheidungsgebiet und Netz" style="width:100%;max-width:680px"/>'
-                   '<p>Blaues Gebiet = Netz sagt Ja. Blauer Punkt = Ziel Ja; rotes Kreuz = Ziel Nein. Ring = Fehler.</p>'
+                   '<p>Grüne Linie = OR (Startwerte); braune Linie = NAND (Startwerte). Blaues Gebiet = Netz sagt Ja. Blauer Punkt = Ziel Ja; rotes Kreuz = Ziel Nein. Ring = Fehler.</p>'
                    '<table><thead><tr><th>Sonne</th><th>Freund:innen</th><th>Ausgabe</th><th>Ziel</th><th>Richtig?</th></tr></thead><tbody>'
                    + ''.join(rows) + '</tbody></table>')
 
