@@ -9,7 +9,7 @@ Eine bekannte Neuronenrechnung wiederholen; Neuron-Labor öffnen; Arbeitsblatt a
 **10 Min. Lehrperson:** Kapitel 4: falsche Vorhersage für (0,1) mit Ziel 1 zeigen, zuerst Vermutungen sammeln. Dann Auflösung öffnen und die Lernformel einmal gemeinsam anwenden. **15 Min. Tandem:** Experiment 3 (OR, Lernrate 0,2): zurücksetzen, erster Klick (0,0) ohne Korrektur, zweiter Klick (0,1) mit Korrektur. Aufgabe 1: Vorher/Nachher-Tabelle ausfüllen und erklären. Weitere Beispiele beobachten. Keine weiteren Gatter oder Lernraten. Erst wenn dieser Schritt verstanden ist, DL 3 beginnen.
 
 ### Informieren · 20 Min. · DL 3
-**10 Min. Tandem:** Aufgabe 2: Trennrätsel auf Papier; Begriff XOR erst nach dem Versuch nennen. Kein separates XOR-Notebook. **10 Min. Lehrperson:** Zwei Grenzen und die drei Schichten zeigen; Aufgabe 3 beschriften. Keine Herleitung mit NAND/AND, keine zusätzliche Prüfungseingabe.
+**10 Min. Tandem:** Aufgabe 2: Trennrätsel auf Papier; Begriff XOR erst nach dem Versuch nennen. Kein separates XOR-Notebook. **10 Min. Lehrperson:** OR- und NAND-Grenzen grafisch zeigen und mit AND kombinieren; die drei Schichten erklären und Aufgabe 3 beschriften. Keine zusätzliche Prüfungseingabe.
 
 ### Verarbeiten · 30 Min.
 **15 Min. Tandem:** vier Eingabefälle prüfen, genau einen Parameter ändern und Beobachtung in Aufgabe 4 auf dem Arbeitsblatt festhalten. **5 Min. Klasse:** ein Trainingslauf mit mehreren Zwischenneuronen als Demo. **10 Min. Puffer:** Technik oder Lernprozess; bei Zeitmangel entfällt die Demo.
