@@ -1,55 +1,21 @@
-<details class="kapitel" id="netze-4" data-kurz="Die Rolle der Zwischenschicht im neuronalen Netz mit eigenen Worten sichern." open>
-  <summary><span class="kapitel-nr">4</span>
-    <h2 class="kapitel-titel">Was wir über neuronale Netze gelernt haben</h2>
-  </summary>
+<details class="kapitel" id="netze-4" data-kurz="Erkenntnisse sichern und auf das Bildprojekt übertragen." open>
+  <summary><span class="kapitel-nr">4</span><h2 class="kapitel-titel">Das Wichtigste und die Brücke zum Bildprojekt</h2></summary>
   <div class="kapitel-body">
-    <!-- MD:START -->
-**Sicherung:** Beantworten Sie zuerst die Netzfrage, vergleichen Sie dann mit der Selbstkontrolle. Die Vorschau auf DL 4 dürfen Sie raten.
+
+<div class="callout" id="netze-bruecke">
+<!-- MD:START -->
+**Bildprojekt:** Ein fertiges Netz (MobileNet) berechnet für jedes Foto 1280 Merkmale. Nur das kleine Netz dahinter lernt unsere beiden Klassen. Dazu vergleicht es die Vorhersage mit dem bekannten Ziel (Klassenlabel) und passt seine Gewichte an.
 <!-- MD:END -->
-    <label class="field answer"><span>1 · Netz: Warum kann ein Netz mit mehreren Neuronen Entscheidungen treffen, die ein einzelnes Neuron nicht treffen kann? Erklären Sie dies anhand der beiden Entscheidungsgrenzen und ihrer Kombination im Schwimmbadbeispiel.</span><textarea data-answer="netze" maxlength="10000" placeholder="OR und NAND bilden zwei Grenzen … / gemeinsam …" rows="4"></textarea></label>
-    <div class="callout" id="netze-bruecke">
-      <!-- MD:START -->
-**Bildprojekt:** Statt S, F und P liefert das feste **MobileNet** für jedes Foto **1280 Merkmale**. Nur das kleine Netz dahinter lernt die zwei Klassen: vorhersagen, mit dem **Label** vergleichen und Gewichte korrigieren – wieder **überwachtes Lernen**. [Wer weiss was? →](#basis-training)
-<!-- MD:END -->
-      <figure class="concept-figure">
+<figure class="concept-figure">
         <img alt="Ablauf im Bildprojekt: Ein Foto geht in MobileNet, das vorab trainiert wurde und fest bleibt. MobileNet liefert 1280 Zahlen je Foto. Ein kleines Netz lernt aus diesen Zahlen Gewichte und Bias und gibt eine Vorhersage für Klasse A oder B aus. Beim Training bekommt es zu jedem Foto das Label, also die Klasse, die Sie dem Foto gegeben haben (überwachtes Lernen)." loading="lazy" src="grafiken/mobilenet_bruecke.svg"/>
         <figcaption>MobileNet bleibt fest; das kleine Netz lernt aus den Klassenlabels.</figcaption>
       </figure>
-      <!-- MD:START -->
-**Brückenkarte: Vom Neuron zum Bildprojekt**
-
-| Hier (DL 2–3) | Im Projekt (DL 4–6) |
-|---|---|
-| 3 Schwimmbad-Eingaben (für XOR erst 2 bei P = 0) | 1280 Zahlen je Foto («Merkmale»), berechnet vom fertigen MobileNet |
-| Überwachtes Lernen: Zu jedem Beispiel gibt es ein Ziel (XOR: 0 oder 1) | Überwachtes Lernen: Zu jedem Foto gibt es ein Label, Ihre Klasse (A oder B) |
-| Gewichte und Bias werden angepasst | Gewichte und Bias des kleinen Netzes werden angepasst; MobileNet bleibt unverändert |
-| Eine Runde = alle 4 Beispiele einmal | Eine «Epoche» = alle Trainingsbilder einmal |
-| Der Startwert bestimmt die Anfangsgewichte (probiert: Startwert 0 bis 5) | Der «Startwert» ist im Projekt festgelegt; ein anderer Startwert kann ein anderes Ergebnis geben |
-| Ziel: alle 4 Fälle stimmen | Ziel: auch bei Fotos stimmen, die das Netz nie gesehen hat; darum gibt es ungesehene Testbilder (DL 4) |
-<!-- MD:END -->
-    </div>
-    <div class="callout" id="projekt-bereit-check" data-p1-diagnostic>
-      <!-- MD:START -->
-### Lernstandscheck vor DL 4: Brücke und Vorschau
-<!-- MD:END -->
-      <ol>
-        <li><strong>Brücke:</strong> Welcher Teil lernt, wenn MobileNet 1280 Zahlen pro Foto liefert? Was wird angepasst, und woher kommt das richtige Ziel?</li>
-        <li><strong>Vorschau (Raten erlaubt):</strong> Welche Bilder sollte man für einen unabhängigen Test bis zum Schluss zurückhalten – und warum?</li>
-      </ol>
-      <label class="field answer"><span>Meine Kurzantworten und eine offene Frage (nicht benotet)</span><textarea data-answer="projekt_bereit_check" maxlength="2000" rows="3" placeholder="1 … / 2 (Vorschau) … / Ich brauche noch Hilfe bei …"></textarea></label>
-      <details class="basis-hint">
-        <summary>Selbstkontrolle und Hilfe</summary>
-        <div class="detail-body">
-          <!-- MD:START -->
-**Netz:** OR schliesst (0,0) aus, NAND schliesst (1,1) aus. AND verbindet die beiden Teilentscheidungen: Nur im gemeinsamen Ja-Gebiet liegt die Ausgabe 1. So entsteht ein Streifen mit zwei Grenzen statt einer einzelnen Geraden. Bei P = 1 verhindert das Zwischenneuron «Keine Prüfung» die Ja-Ausgabe.
-
-1. **Brücke:** MobileNet liefert feste 1280 Merkmale; nur das kleine Netz lernt Gewichte und Bias. Eingaben und Ausgabeklassen bleiben gleich. Das richtige Ziel ist das Klassenlabel des Fotos.
-2. **Vorschau:** Testbilder bleiben bis zum Schluss ungesehen, damit die Prüfung auf neuen Daten unabhängig ist. Das folgt in DL 4.
-
-Falls etwas unklar ist, wiederholen Sie die passende Aufgabe oder nutzen Sie das Lernlabor.
-<!-- MD:END -->
-        </div>
-      </details>
-    </div>
+</div>
+<div class="callout" id="projekt-bereit-check" data-p1-diagnostic>
+<label class="field answer"><span>Journal · Erklären Sie, wie ein Neuron lernt und warum mehrere Neuronen gemeinsam komplexere Aufgaben lösen können. Übertragen Sie die Idee kurz auf unser Bildprojekt: Was bleibt fest, was lernt und woher kommt das Ziel?</span><textarea data-answer="projekt_bereit_check" maxlength="10000" placeholder="Beim Lernen … / Mehrere Neuronen … / Im Bildprojekt …" rows="5"></textarea></label>
+<details class="basis-hint"><summary>Selbstkontrolle und Hilfe</summary><div class="detail-body"><!-- MD:START -->
+Beim überwachten Lernen wird die Vorhersage mit dem bekannten Ziel verglichen. Bei einem Fehler werden Gewichte und Bias angepasst. Eingaben und Ziel bleiben gleich. Ein einzelnes Neuron bildet eine gerade Grenze. Mehrere Neuronen kombinieren mehrere Grenzen und können so XOR lösen. MobileNet bleibt fest; nur das kleine Netz lernt Gewichte und Bias aus den Klassenlabels.
+<!-- MD:END --></div></details>
+</div>
   </div>
 </details>

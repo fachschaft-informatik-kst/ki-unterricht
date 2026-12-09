@@ -4,153 +4,135 @@
       "id": "04",
       "view": "basis-netze",
       "title": "Warum mehrere Neuronen?",
-      "rueckblick": "In Doppellektion 2 haben Sie Gewichte, Bias und das Lernen am Schwimmbad-Neuron untersucht. Jetzt wiederholen wir OR und untersuchen, weshalb die neue Regel XOR nicht mit einer einzelnen Trennlinie lösbar ist (Prüfung zunächst 0).",
+      "rueckblick": "Zuerst den noch offenen Lernprozess aus DL 2 abschliessen; erst danach mit OR/XOR und der Zwischenschicht beginnen.",
       "rueckblick_figur": {
         "src": "grafiken/neuron_entscheider.svg",
         "alt": "Schwimmbad-Neuron: Sonne, Freund:innen und Prüfung werden gewichtet und führen zu einer Ja/Nein-Entscheidung.",
         "caption": "Rückblick: Wie entscheidet das Schwimmbad-Neuron? Was bewirken Gewichte und Bias?"
       },
-      "goal": "Die OR-Entscheidungsgrenze verstehen, die vier XOR-Fälle grafisch und experimentell untersuchen und die Lösung mit einer Zwischenschicht erklären.",
-      "question": "Leitfrage: Warum braucht die neue Schwimmbadregel XOR mehrere Neuronen?",
-      "motivation": "AND und OR kann ein einzelnes Neuron umsetzen. XOR – genau eine Bedingung trifft zu – braucht eine Zwischenschicht.",
-      "product": "Ausgefülltes Arbeitsblatt «Vom Neuron zur Trennlinie», eine begründete XOR-Grenze und eine nachvollziehbare Netzwerk-Rechnung.",
-      "zeit": "Arbeitsblatt Aufgaben 1–6 und OR-/XOR-Versuch; zwei Grenzen bei P = 0 kombinieren, dann Prüfung ergänzen. Aufgabe 7 vor Experiment 1 lösen, danach mit Experiment 2 Gewichte verändern, mit Experiment 3 Training vergleichen. Resultate auf der Kursseite sichern. Insgesamt 90 Minuten.",
+      "goal": "Einen Lernschritt erklären, die Grenze eines einzelnen Neurons grafisch erkennen und die Rolle einer Zwischenschicht beschreiben.",
+      "question": "Leitfragen: Wie lernt ein Neuron? Warum helfen mehrere Neuronen?",
+      "motivation": "Ein Netz kombiniert einfache Teilentscheidungen.",
+      "product": "Arbeitsblatt «Vom Neuron zum neuronalen Netz» (vier Aufgaben), eine gemeinsame Journal-Sicherung.",
+      "zeit": "90 Minuten, davon 30 Minuten verbindlich für DL 2 (Lernprozess), 50 Minuten für DL 3 und 10 Minuten Puffer. Bei Zeitmangel Trainingsdemo auslassen, nicht den Lernprozess.",
       "phases": [
         {
           "phase": "Ankommen",
-          "titel": "Vom Neuron zur Trennlinie",
-          "minutes": 4,
+          "titel": "DL 2 abschliessen: Neuron wiederholen",
+          "minutes": 5,
           "schritte": [
             {
               "art": "Auftrag",
               "wer": "Tandem",
-              "min": 4,
-              "text": "Arbeitsblatt Aufgabe 1: das bekannte Schwimmbad-Neuron mit P = 0 wiederholen und eine Ausgabe berechnen. Notebook «Neuronale Netze» öffnen."
+              "min": 5,
+              "text": "Neuron kurz wiederholen; Neuron-Labor öffnen. Arbeitsblatt austeilen."
             },
             {
               "art": "Ergebnis",
               "wer": "Ergebnis",
-              "text": "Gewichte, Bias und Aktivierung sind wieder präsent."
+              "text": "Rechenregel ist wieder präsent."
             }
           ]
         },
         {
           "phase": "Vorwissen aktivieren",
-          "titel": "OR und Entscheidungsgrenze",
-          "minutes": 6,
+          "titel": "DL 2: Wie lernt ein Neuron?",
+          "minutes": 25,
           "schritte": [
+            {
+              "art": "Input",
+              "wer": "Lehrperson",
+              "min": 10,
+              "text": "DL 2 Kapitel 4: falsche Vorhersage bei (0,1), Ziel 1 zeigen. Klasse vermutet die Korrektur. Erst dann Auflösung öffnen und Lernformel einmal gemeinsam anwenden."
+            },
             {
               "art": "Auftrag",
               "wer": "Tandem",
-              "min": 6,
-              "text": "Arbeitsblatt Aufgaben 2–3: OR-Tabelle ergänzen und die grüne Gerade erklären; anschliessend die NAND-Punkte selbst mit einer Geraden trennen."
+              "min": 15,
+              "text": "Experiment 3: OR, Lernrate 0,2, zurücksetzen. Erster Klick (0,0) korrekt, zweiter Klick (0,1) Korrektur. Aufgabe 1: Vorher/Nachher-Tabelle, danach weitere Beispiele beobachten. Mündlich prüfen, ob der Lernprozess verstanden ist. Erst danach DL 3 beginnen."
             },
             {
               "art": "Ergebnis",
               "wer": "Ergebnis",
-              "text": "Die lineare Trennung bei OR ist verstanden."
+              "text": "Lernprozess abgeschlossen; Gewicht und Bias werden angepasst."
             }
           ]
         },
         {
           "phase": "Informieren",
-          "titel": "XOR-Grenze und Zwischenschicht",
-          "minutes": 25,
+          "titel": "DL 3: XOR und zwei Grenzen",
+          "minutes": 20,
           "schritte": [
             {
               "art": "Auftrag",
               "wer": "Tandem",
-              "min": 5,
-              "text": "Arbeitsblatt Aufgabe 4 und Beginn Aufgabe 5: XOR-Ziele ergänzen und zwei Trennversuche ins Gitter einzeichnen."
-            },
-            {
-              "art": "Auftrag",
-              "wer": "Klasse",
-              "min": 5,
-              "text": "Erstes Notebook am Beamer: OR mit Startwerten prüfen, nur das Gatter auf XOR wechseln, anschliessend Gewichte und Bias verändern; beste Einstellung auf dem Arbeitsblatt notieren."
-            },
-            {
-              "art": "Auftrag",
-              "wer": "Tandem",
-              "min": 5,
-              "text": "Arbeitsblatt Aufgabe 6: diagonal angeordnete Ja- und Nein-Punkte erklären und vermuten, wie zwei Geraden helfen."
+              "min": 10,
+              "text": "Aufgabe 2: neue Schwimmbadregel als Trennrätsel auf Papier; zuerst selbst probieren, dann Begriff XOR nennen. Kein separates XOR-Notebook."
             },
             {
               "art": "Input",
               "wer": "Lehrperson",
               "min": 10,
-              "text": "OR- und NAND-Gebiete nebeneinander und gemeinsam zeigen (zunächst P = 0). Erklären, weshalb AND genau den gemeinsamen Bereich auswählt. Erst danach «Keine Prüfung» ergänzen."
+              "text": "Kursseite Kapitel 2: zwei Grenzen als Lösung, drei Schichten erklären. Aufgabe 3 beschriften und kurz erklären."
             },
             {
               "art": "Ergebnis",
               "wer": "Ergebnis",
-              "text": "Die Grenze eines Neurons ist begründet; mehrere Neuronen sind motiviert."
+              "text": "Eine Gerade reicht nicht; zwei Teilentscheidungen werden kombiniert."
             }
           ]
         },
         {
           "phase": "Verarbeiten",
-          "titel": "Netzlösung nachvollziehen und erklären",
-          "minutes": 45,
+          "titel": "Netz ausprobieren",
+          "minutes": 30,
           "schritte": [
             {
               "art": "Auftrag",
               "wer": "Tandem",
-              "min": 8,
-              "text": "Arbeitsblatt Aufgabe 7: OR, NAND und AND für alle vier S/F-Fälle bei P = 0 selbst eintragen. Anschliessend im Notebook «Neuronale Netze» Experiment 1 prüfen."
-            },
-            {
-              "art": "Auftrag",
-              "wer": "Tandem",
-              "min": 17,
-              "text": "Experiment 1: Prüfung bei S = 1, F = 0 ein- und ausschalten. Experiment 2: ein Gewicht oder b bei OR oder NAND verändern, die Linie und Fehlklassifikationen beobachten, Startwerte wiederherstellen. Kurze Beobachtung auf der Kursseite sichern."
+              "min": 15,
+              "text": "Nur Netz-Notebook: Aufgabe 4, vier Fälle prüfen, genau einen Parameter ändern, Wirkung auf Grenze und Vorhersage auf Arbeitsblatt notieren. Startwerte wiederherstellen."
             },
             {
               "art": "Auftrag",
               "wer": "Klasse",
-              "min": 20,
-              "text": "Experiment 3 gemeinsam: 1, 2 und 4 versteckte Neuronen mit Startwert 1 trainieren; bei 2 Neuronen zusätzlich Startwert 2 prüfen. Trefferzahlen und Beobachtung auf der Kursseite notieren."
+              "min": 5,
+              "text": "Ein Trainingslauf mit mehreren Zwischenneuronen als kurze Demonstration, falls Zeit und Technik reichen."
+            },
+            {
+              "art": "Auftrag",
+              "wer": "Tandem",
+              "min": 10,
+              "text": "Puffer für Notebook-Start, Lernprozess und Fragen."
             },
             {
               "art": "Ergebnis",
               "wer": "Ergebnis",
-              "text": "XOR-Grenze begründet, Netzlösung anhand eines vollständigen Signalwegs erklärt und Gewichtslernen in der Demo beobachtet."
+              "text": "Eine beobachtete Gewichtsänderung; vorgegebene und gelernte Gewichte unterschieden."
             }
           ]
         },
         {
           "phase": "Auswerten",
-          "titel": "Mehrschichtige Netze sichern",
+          "titel": "Sicherung und Bildprojekt",
           "minutes": 10,
           "schritte": [
             {
-              "art": "Auftrag",
-              "wer": "Tandem",
-              "min": 1,
-              "text": "Erklären Sie Ihrem Tandem mündlich, warum das einzelne Neuron bei XOR scheitert und wie die Zwischenschicht das Problem löst."
+              "art": "Input",
+              "wer": "Lehrperson",
+              "min": 5,
+              "text": "Bildprojekt-Brücke: MobileNet bleibt fest, kleines Netz lernt aus Klassenlabels. Themenwahl und Exemplare gemäss DL 4 vorbereiten."
             },
             {
               "art": "Auftrag",
               "wer": "Einzeln",
               "min": 5,
-              "text": "Sicherung (unbenotet, erst schreiben): Beantworten Sie auf der Kursseite zwei Fragen. Erstens: Warum kann ein Netz mit mehreren Neuronen Entscheidungen treffen, die ein einzelnes Neuron nicht treffen kann? Erklären Sie die Kombination der beiden Entscheidungsgrenzen. Zweitens: Im Projekt liefert ein fertiges Netz 1280 Zahlen je Foto; welcher Teil lernt, welcher bleibt fest, und woher kennt der lernende Teil die richtige Antwort? Die Vorschaufrage zu den Testbildern darf geraten werden. Für P = 1 liefert «Keine Prüfung» den Wert 0; das Ausgabeneuron antwortet Nein."
-            },
-            {
-              "art": "Auftrag",
-              "wer": "Klasse",
-              "min": 2,
-              "text": "Vergleichen Sie Ihre Antworten mit der Selbstkontrolle auf der Kursseite. Die Lehrperson liest zwei bis drei Antworten an, klärt Missverständnisse und sammelt offene Fragen für den Start in Doppellektion 4."
-            },
-            {
-              "art": "Input",
-              "wer": "Lehrperson",
-              "min": 2,
-              "text": "Gibt nur den Ausblick: In Doppellektion 4 beginnt die selbstständige Projektarbeit mit dem Lernpfad «Daten fair aufteilen». Ein Satz zur Brücke: Im Projekt liefert das fertige MobileNet 1280 Zahlen je Foto, nur das kleine Netz dahinter lernt, wieder überwacht mit Ihren Klassen als Labels (Skizze und Brückenkarte am Ende der Kursseite). Vorbereitungsauftrag bis Doppellektion 4: Thema und zwei Klassen aus der Themenliste wählen, die kein anderes Tandem verwendet (Eintrag in die Klassenliste, wer zuerst einträgt, behält die Klasse), und Gegenstände besorgen; noch nicht fotografieren. Kein fachlicher Input zur Datenaufteilung in Doppellektion 3."
+              "text": "Ein Journalfeld am Ende: Wie lernt ein Neuron, warum helfen mehrere Neuronen und was lernt im Bildprojekt? Selbstkontrolle danach."
             },
             {
               "art": "Ergebnis",
               "wer": "Ergebnis",
-              "text": "Zwei überprüfbare Antworten zu XOR/Zwischenschicht und zur Brücke ins Projekt, dazu ein gewähltes Projektthema."
+              "text": "Zentrale Erkenntnisse gesichert."
             }
           ]
         }

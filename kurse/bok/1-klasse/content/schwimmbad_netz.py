@@ -324,3 +324,131 @@ def schwimmbad_labor(modus='alles'):
     else:
         controls = eingabe_controls + gewicht_controls
     display(widgets.VBox(controls + grafiken, layout=widgets.Layout(width='100%')))
+
+
+def schwimmbad_labor_kompakt(modus='eingaben'):
+    """Zwei Eingaben, zwei Zwischenneuronen, eine Ausgabe; ohne Prüfungsbedingung."""
+    from base64 import b64encode
+    import ipywidgets as widgets
+    from IPython.display import display
+
+    start = ((1., 1., -.5), (-1., -1., 1.5))
+    params = [list(w) for w in start]
+    s = widgets.IntSlider(description='Sonne', min=0, max=1, value=1)
+    f = widgets.IntSlider(description='Freund:innen', min=0, max=1, value=0)
+    neuron = widgets.Dropdown(description='Neuron', options=[('Zwischenneuron 1', 0), ('Zwischenneuron 2', 1)])
+    sliders = [widgets.FloatSlider(description=n, min=-3, max=3, step=.5, continuous_update=False)
+               for n in ('Gewicht Sonne', 'Gewicht Freund:innen', 'Bias')]
+    reset = widgets.Button(description='Gewichte zurücksetzen')
+    out = widgets.HTML()
+    locked = [False]
+
+    def aktiv(a, b, w):
+        return int(a*w[0] + b*w[1] + w[2] >= 0)
+
+    def werte(a, b):
+        h = [aktiv(a, b, w) for w in params]
+        return h, int(all(h))
+
+    def clip(poly, w):
+        # Schnitt mit der Ja-Halbebene eines Zwischenneurons.
+        res = []
+        for a, b in zip(poly, poly[1:] + poly[:1]):
+            v = a[0]*w[0] + a[1]*w[1] + w[2]
+            z = b[0]*w[0] + b[1]*w[1] + w[2]
+            if (v >= 0) != (z >= 0):
+                t = v/(v-z)
+                res.append((a[0]+t*(b[0]-a[0]), a[1]+t*(b[1]-a[1])))
+            if z >= 0:
+                res.append(b)
+        return res
+
+    def zeichnen(*_):
+        a, b = s.value, f.value
+        h, y = werte(a,b)
+        lo, hi = -.25, 1.25
+        x = lambda a: 55 + (a-lo)*160
+        yy = lambda b: 30 + (hi-b)*160
+        corners = [(lo,lo),(hi,lo),(hi,hi),(lo,hi)]
+        poly = corners
+        for w in params:
+            poly = clip(poly,w)
+        svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" font-family="Arial,sans-serif" font-size="14">',
+               '<rect width="680" height="320" fill="white"/>',
+               '<text x="175" y="19" text-anchor="middle" font-weight="bold">Entscheidungsgebiet</text>',
+               '<rect x="55" y="30" width="240" height="240" fill="#fff0e9" stroke="#94a3b8"/>']
+        if poly:
+            coords = ' '.join(f'{x(a):.1f},{yy(b):.1f}' for a,b in poly)
+            svg.append(f'<polygon points="{coords}" fill="#dbeafe"/>')
+        for w, color in zip(params, ('#16805b','#b45309')):
+            points = []
+            if abs(w[1]) > 1e-9:
+                for a0 in (lo,hi):
+                    b0 = -(w[0]*a0+w[2])/w[1]
+                    if lo <= b0 <= hi:
+                        points.append((a0,b0))
+            if abs(w[0]) > 1e-9:
+                for b0 in (lo,hi):
+                    a0 = -(w[1]*b0+w[2])/w[0]
+                    if lo <= a0 <= hi and not any(abs(a0-u)+abs(b0-v)<1e-7 for u,v in points):
+                        points.append((a0,b0))
+            if len(points)>=2:
+                (a0,b0),(a1,b1)=points[:2]
+                svg.append(f'<path d="M{x(a0)} {yy(b0)}L{x(a1)} {yy(b1)}" stroke="{color}" stroke-width="2.5" fill="none"/>')
+        for i,j in ((0,0),(0,1),(1,0),(1,1)):
+            cx,cy=x(i),yy(j)
+            goal=int(i!=j)
+            if goal:
+                svg.append(f'<circle cx="{cx}" cy="{cy}" r="9" fill="#2563eb"/>')
+            else:
+                svg.append(f'<path d="M{cx-6} {cy-6}l12 12m0 -12l-12 12" stroke="#b91c1c" stroke-width="3"/>')
+            if werte(i,j)[1]!=goal:
+                svg.append(f'<circle cx="{cx}" cy="{cy}" r="15" fill="none" stroke="#b45309" stroke-dasharray="3 3" stroke-width="2"/>')
+        svg.extend([f'<text x="{x(0)}" y="286" text-anchor="middle">0</text>',
+                    f'<text x="{x(1)}" y="286" text-anchor="middle">1</text>',
+                    f'<text x="39" y="{yy(0)+5}">0</text>',
+                    f'<text x="39" y="{yy(1)+5}">1</text>',
+                    '<text x="175" y="306" text-anchor="middle">Sonne</text>',
+                    '<text transform="translate(15 150) rotate(-90)" text-anchor="middle">Freund:innen</text>',
+                    '<text x="495" y="19" text-anchor="middle" font-weight="bold">Netz</text>',
+                    '<path d="M355 90L480 90M355 90L480 190M355 190L480 90M355 190L480 190M480 90L610 140M480 190L610 140" stroke="#94a3b8" stroke-width="2" fill="none"/>'])
+        for cx,cy,val in ((355,90,a),(355,190,b),(480,90,h[0]),(480,190,h[1]),(610,140,y)):
+            svg.append(f'<circle cx="{cx}" cy="{cy}" r="25" fill="#edf1fb" stroke="#3653a3" stroke-width="2"/><text x="{cx}" y="{cy+5}" text-anchor="middle" font-weight="bold">{val}</text>')
+        svg.extend(['<g text-anchor="middle" fill="#263b43"><text x="355" y="245">Eingaben</text><text x="480" y="245">Zwischenschicht</text><text x="610" y="245">Ausgabe</text></g></svg>'])
+        encoded=b64encode(''.join(svg).encode('utf-8')).decode('ascii')
+        rows=[]
+        for i,j in ((0,0),(0,1),(1,0),(1,1)):
+            _, pred=werte(i,j)
+            goal=int(i!=j)
+            rows.append(f'<tr><td>{i}</td><td>{j}</td><td>{pred}</td><td>{goal}</td><td>{"✓" if pred==goal else "✗"}</td></tr>')
+        out.value=(f'<p><strong>Sonne {a}, Freund:innen {b}: {"Ja" if y else "Nein"}</strong></p>'
+                   f'<img src="data:image/svg+xml;base64,{encoded}" alt="Entscheidungsgebiet und Netz" style="width:100%;max-width:680px"/>'
+                   '<p>Blaues Gebiet = Netz sagt Ja. Blauer Punkt = Ziel Ja; rotes Kreuz = Ziel Nein. Ring = Fehler.</p>'
+                   '<table><thead><tr><th>Sonne</th><th>Freund:innen</th><th>Ausgabe</th><th>Ziel</th><th>Richtig?</th></tr></thead><tbody>'
+                   + ''.join(rows) + '</tbody></table>')
+
+    def sync(*_):
+        locked[0]=True
+        for slider,val in zip(sliders,params[neuron.value]):
+            slider.value=val
+        locked[0]=False
+        zeichnen()
+
+    def change(*_):
+        if not locked[0]:
+            params[neuron.value]=[slider.value for slider in sliders]
+            zeichnen()
+
+    def restore(_):
+        params[:]=[list(w) for w in start]
+        sync()
+
+    for slider in sliders:
+        slider.observe(change,names='value')
+    neuron.observe(sync,names='value')
+    s.observe(zeichnen,names='value')
+    f.observe(zeichnen,names='value')
+    reset.on_click(restore)
+    sync()
+    controls=[s,f] if modus=='eingaben' else [s,f,neuron,*sliders,reset]
+    display(widgets.VBox([*controls,out]))

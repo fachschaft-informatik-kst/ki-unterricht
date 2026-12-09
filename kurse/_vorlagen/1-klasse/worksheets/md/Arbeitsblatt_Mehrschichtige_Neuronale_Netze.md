@@ -4,30 +4,25 @@ author: "Kantonsschule Stadelhofen"
 lang: de-CH
 ---
 
-# Mehrschichtige Netze · Pflichtteil
+# Vom Neuron zum neuronalen Netz
 
-**Ziel:** erklären, was eine Zwischenschicht ermöglicht.
+## 1 · Wie lernt ein Neuron?
+OR, Lernrate 0,2, Startgewichte je 0,2, Bias −0,5. Zurücksetzen, zweimal «Nächstes Beispiel» klicken. Halten Sie beim zweiten Fall (0,1), Ziel 1, die Werte fest.
 
-## 1 · XOR in zwei Zwischenschritten
-Neuron h1 bildet OR (mindestens ein Eingang 1).
-Neuron h2 bildet NAND (nicht beide Eingänge 1).
-Die Ausgabe bildet AND aus h1 und h2.
+| Parameter | Vorher | Nachher |
+|---|---|---|
+| Gewicht Sonne | … | … |
+| Gewicht Freund:innen | … | … |
+| Bias | … | … |
+| Ausgabe | … | … |
 
-| Eingabe | h1: OR | h2: NAND | Ausgabe |
-|---|---|---|---|
-| 0,0 | … | … | … |
-| 0,1 | … | … | … |
-| 1,0 | … | … | … |
-| 1,1 | … | … | … |
+Was ändert sich, was bleibt gleich?
 
-Erklären Sie eine Zeile in eigenen Worten. Warum reicht ein einzelnes Neuron nicht?
+## 2 · Kann ein Neuron jede Aufgabe lösen?
+Neue Regel: genau eine Bedingung trifft zu. Zeichnen Sie die XOR-Zielpunkte und versuchen Sie sie mit einer Geraden zu trennen. Warum gelingt es nicht?
 
-## 2 · Konstruieren und Lernen unterscheiden
-Im Beispiel geben wir die Gewichte selbst vor. Beim Training werden sie verändert.
-Bringen Sie in die richtige Reihenfolge: Gewichte verändern; Vorhersage berechnen; Fehler bewerten; wiederholen.
+## 3 · Wie helfen mehrere Neuronen?
+Erklären Sie die zwei Grenzen und beschriften Sie die drei Schichten.
 
-Backpropagation berechnet den Einfluss der Gewichte auf den Fehler. Ein Optimierungsverfahren verändert die Gewichte. Keine Rechnungen dazu nötig.
-
-## 3 · Unser Bildprojekt
-Foto → vortrainiertes Bildmodell → feste Merkmale → eigenes kleines Netz → Klasse.
-Welcher Teil wird mit unseren Fotos trainiert? Warum brauchen wir zusätzlich neue Bilder zur Prüfung?
+## 4 · Experimentieren Sie mit dem Netz
+Prüfen Sie die vier Fälle. Ändern Sie genau einen Parameter und beschreiben Sie die Wirkung. Setzen Sie die Startwerte wieder ein.

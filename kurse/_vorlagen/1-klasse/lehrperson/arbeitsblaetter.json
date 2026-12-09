@@ -169,554 +169,183 @@
   ],
   "03": [
     {
-      "title": "Zwei Sensoren",
-      "prompt": "Wann soll die Tür öffnen? Ergänzen Sie die Tabelle für die beiden Regeln.",
-      "table": {
-        "head": [
-          "Sensor 1",
-          "Sensor 2",
-          "AND",
-          "OR"
-        ],
-        "rows": [
-          [
-            "0",
-            "0",
-            "",
-            ""
-          ],
-          [
-            "0",
-            "1",
-            "",
-            ""
-          ],
-          [
-            "1",
-            "0",
-            "",
-            ""
-          ],
-          [
-            "1",
-            "1",
-            "",
-            ""
-          ]
-        ]
-      },
-      "context": {
-        "title": "Signale und Entscheidungen",
-        "text": "Die Sensoren melden 0 oder 1. Bei AND öffnet die Tür, wenn beide Sensoren aktiv sind; bei OR genügt ein aktiver Sensor.",
-        "explanation": "0 bedeutet: Der Sensor meldet nichts. 1 bedeutet: Der Sensor ist aktiv. Die Türentscheidung ist ebenfalls 0 (geschlossen) oder 1 (offen). Bei AND genügt ein einzelner aktiver Sensor nicht.",
-        "figure": {
-          "file": "automatische_tuer_sensoren.svg",
-          "caption": "Automatische Tür mit zwei Sensoren."
-        }
-      }
-    },
-    {
       "title": "Das Schwimmbad-Neuron",
-      "prompt": "Experiment 1 im Neuron-Labor: Notieren Sie zuerst die Startgewichte, den Bias und die Anzahl richtiger Entscheidungen. Verändern Sie nur das Gewicht für «Prüfung morgen», bis alle acht Entscheidungen der Regel entsprechen. Tragen Sie die Werte ein. Verändern Sie danach auch die anderen Gewichte und den Bias. Was bewirkt ein negatives Gewicht bei Eingabe 1? Wie beeinflusst der Bias die Entscheidung?",
-      "lines": 4,
+      "prompt": "Experiment 1: Wählen Sie Sonne 1, Freund:innen 0, Prüfung 1. Verändern Sie das Prüfungsgewicht. Was ändert sich an der Ausgabe?",
       "context": {
         "title": "So entscheidet ein Neuron",
-        "text": "Wir möchten folgende Entscheidungsregel modellieren: Ich gehe schwimmen, wenn die Sonne scheint oder Freund:innen mitkommen (auch wenn beides zutrifft), aber nur, wenn morgen keine Prüfung stattfindet. Das Neuron multipliziert die Eingaben mit ihren Gewichten und addiert den Bias (Grundeinstellung b).",
+        "text": "Sonne, Freund:innen und Prüfung sind Eingaben (0 oder 1). Gewichte bestimmen ihren Einfluss.",
+        "explanation": "Der Bias wird zur gewichteten Summe addiert. Ab Summe 0 lautet die Ausgabe Ja.",
         "figure": {
           "file": "neuron_entscheider.svg",
-          "caption": "Schwimmbad-Neuron: Eingaben, Gewichte, Bias und Ausgabe wie auf der Kursseite."
-        },
-        "explanation": "Bei Eingabe 0 ist der zugehörige Beitrag immer 0. Bei Eingabe 1 geht das ganze Gewicht in die Summe ein. Positive Gewichte unterstützen Ja, negative wirken dagegen. Der Bias b legt den Ausgangspunkt der Summe fest, auch wenn alle Eingaben 0 sind."
+          "caption": "Eingaben, Gewichte, Bias und Ausgabe."
+        }
       },
-      "table": {
-        "head": [
-          "Einstellung",
-          "Sonne",
-          "Freund:innen",
-          "Prüfung",
-          "Bias (b)",
-          "Richtig / 8"
-        ],
-        "rows": [
-          [
-            "Startwerte",
-            "",
-            "",
-            "",
-            "",
-            ""
-          ],
-          [
-            "Alle Fälle richtig",
-            "",
-            "",
-            "",
-            "",
-            ""
-          ]
-        ]
-      }
+      "lines": 2
     },
     {
-      "title": "Rechnen von Hand",
-      "prompt": "Tragen Sie zuerst für jede Regel und Eingabekombination die erwartete Ausgabe (Ziel) ein. Berechnen Sie danach die gewichtete Summe und die Ausgabe des Neurons. Vergleichen Sie die berechnete mit der erwarteten Ausgabe.",
+      "title": "Eine Entscheidung berechnen",
+      "prompt": "Berechnen Sie für (0,1) die Summe und Ausgabe. Was ändert sich mit Bias −1,5?",
       "context": {
         "title": "Rechenregel",
-        "text": "Multiplizieren Sie jede Eingabe mit ihrem Gewicht, addieren Sie die Produkte und den Bias b. Die Gewichte und der Bias stehen bei jeder Unteraufgabe.",
+        "text": "Gewichte +1, +1; Bias −0,5.",
+        "explanation": "Bei Eingabe 0 ist der Beitrag 0. Ab Summe 0 lautet die Ausgabe 1, sonst 0.",
         "formulas": [
-          "Summe = x₁ · w₁ + x₂ · w₂ + b",
-          "Summe ≥ 0 → Ausgabe 1 · Summe < 0 → Ausgabe 0"
-        ],
-        "explanation": "Rechenbeispiel für AND bei x₁ = 1 und x₂ = 0: 1 × 1 + 0 × 1 − 1,5 = −0,5 → Ausgabe 0. Verwenden Sie bei jeder Zeile die vorgegebenen Werte der jeweiligen Regel."
-      },
-      "subtasks": [
-        {
-          "title": "a) AND – w₁ = 1, w₂ = 1, b = −1,5",
-          "table": {
-            "head": [
-              "x₁",
-              "x₂",
-              "Berechnung der Summe",
-              "Ausgabe",
-              "Erwartete Ausgabe"
-            ],
-            "widths": [
-              8,
-              8,
-              50,
-              15,
-              19
-            ],
-            "rows": [
-              [
-                "0",
-                "0",
-                "",
-                "",
-                ""
-              ],
-              [
-                "0",
-                "1",
-                "",
-                "",
-                ""
-              ],
-              [
-                "1",
-                "0",
-                "",
-                "",
-                ""
-              ],
-              [
-                "1",
-                "1",
-                "",
-                "",
-                ""
-              ]
-            ]
-          }
-        },
-        {
-          "title": "b) OR – w₁ = 1, w₂ = 1, b = −0,5",
-          "table": {
-            "head": [
-              "x₁",
-              "x₂",
-              "Berechnung der Summe",
-              "Ausgabe",
-              "Erwartete Ausgabe"
-            ],
-            "widths": [
-              8,
-              8,
-              50,
-              15,
-              19
-            ],
-            "rows": [
-              [
-                "0",
-                "0",
-                "",
-                "",
-                ""
-              ],
-              [
-                "0",
-                "1",
-                "",
-                "",
-                ""
-              ],
-              [
-                "1",
-                "0",
-                "",
-                "",
-                ""
-              ],
-              [
-                "1",
-                "1",
-                "",
-                "",
-                ""
-              ]
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "title": "Drei Schwimmbad-Regeln einstellen",
-      "prompt": "Experiment 2 im Neuron-Labor: Wählen Sie nacheinander AND, OR und NAND. Finden Sie für AND und OR andere Einstellungen als in Aufgabe 3. Finden Sie auch für NAND passende Gewichte und einen passenden Bias, sodass bei jeder Regel alle vier Eingabekombinationen richtig entschieden werden. Notieren Sie die Gewichte, den Bias und die Anzahl richtiger Entscheidungen (von vier). Beobachten Sie: Wie verändert sich die Entscheidungsgrenze, wenn Sie ein Gewicht oder den Bias verändern?",
-      "lines": 3,
-      "table": {
-        "head": [
-          "Regel",
-          "Gewicht w₁",
-          "Gewicht w₂",
-          "Bias (b)",
-          "Richtige Entscheidungen (von 4)"
-        ],
-        "rows": [
-          [
-            "AND",
-            "",
-            "",
-            "",
-            ""
-          ],
-          [
-            "OR",
-            "",
-            "",
-            "",
-            ""
-          ],
-          [
-            "NAND",
-            "",
-            "",
-            "",
-            ""
-          ]
+          "Summe = x₁ · w₁ + x₂ · w₂ + b"
         ]
       },
-      "context": {
-        "title": "Entscheidungsgrenze",
-        "text": "Die Linie trennt die Ja- und Nein-Punkte. Mit anderen Gewichten und einem anderen Bias verändert sich die Linie. Beobachten Sie das im Versuch. NAND liefert genau die umgekehrten Ausgaben von AND: Wo AND eine 1 ausgibt, gibt NAND eine 0 aus, und umgekehrt.",
-        "explanation": "Jeder Punkt steht für genau eine Kombination aus Sonne und Freund:innen. Ändern Sie zunächst nur ein Gewicht oder nur b und beobachten Sie, wann ein Punkt auf die andere Seite der Linie gelangt. Dann ändert sich die Entscheidung für diesen Fall."
-      }
+      "lines": 2
     },
     {
-      "title": "Ein Neuron lernt",
-      "prompt": "Experiment 3: Wählen Sie «OR». Notieren Sie beim ersten Fehler die Eingaben x₁ und x₂, die erwartete und berechnete Ausgabe, die Lernrate η und die alten Werte. Berechnen Sie mit den Lernformeln den Fehler e, die neuen Gewichte und den neuen Bias. Vergleichen Sie mit dem Versuch. Welche Werte bleiben gleich, und warum?",
-      "lines": 4,
-      "table": {
-        "head": [
-          "Parameter",
-          "Vorher",
-          "Änderung",
-          "Nachher"
-        ],
-        "rows": [
-          [
-            "w₁",
-            "",
-            "",
-            ""
-          ],
-          [
-            "w₂",
-            "",
-            "",
-            ""
-          ],
-          [
-            "Bias (b)",
-            "",
-            "",
-            ""
-          ]
-        ]
+      "title": "OR: Vier Fälle prüfen",
+      "prompt": "Ergänzen Sie die Ausgaben. Verändern Sie im zweiten Experiment einmal den Bias. Was passiert mit der Grenze?",
+      "context": {
+        "title": "Mindestens eine Bedingung",
+        "text": "OR bedeutet: Mindestens eine der beiden Bedingungen trifft zu.",
+        "explanation": "Mit denselben Gewichten und demselben Bias lassen sich alle vier Fälle prüfen."
       },
-      "context": {
-        "title": "Lernregel: Gewichte und Bias korrigieren",
-        "text": "Beim Lernen kennt das Neuron das Ziel. Bei einem Fehler werden die Gewichte aktiver Eingaben und der Bias b korrigiert. Bei einer richtigen Ausgabe bleibt alles gleich. Für b gilt Eingang 1. Beispiel aus der Kursgrafik: Ziel 1, Ausgabe 0, Lernrate 1. Das Sonnengewicht steigt von 0 auf 1 und b von −1,5 auf −0,5. Die anderen Gewichte bleiben gleich.",
-        "figure": {
-          "file": "schwimmbad_lernschritt.svg",
-          "caption": "Kursbeispiel: Gleiche Eingaben, neue Gewichte und neuer Bias."
-        },
-        "explanation": "Ist eine Eingabe 0, bleibt ihr Gewicht unverändert. Ist die Ausgabe richtig (e = 0), ändern sich weder Gewichte noch Bias.",
-        "mathFormulas": [
-          "e = y_{Ziel} − y_{Ausgabe}",
-          "w_{i,neu} = w_{i,alt} + η · e · x_{i}",
-          "w_{1,neu} = w_{1,alt} + η · e · x_{1}",
-          "w_{2,neu} = w_{2,alt} + η · e · x_{2}",
-          "b_{neu} = b_{alt} + η · e"
-        ],
-        "mathLabels": [
-          "1. Fehler berechnen",
-          "2. Gewichte korrigieren",
-          "Gewicht 1",
-          "Gewicht 2",
-          "3. Bias korrigieren"
-        ],
-        "mathLegend": [
-          "e | Fehler",
-          "η | Lernrate (Eta)",
-          "y_{Ziel} | erwartete Ausgabe",
-          "y_{Ausgabe} | berechnete Ausgabe",
-          "x_{i} | Eingabe i",
-          "w_{i} | Gewicht zu Eingabe i",
-          "b | Bias",
-          "alt / neu | vor / nach der Korrektur"
-        ]
-      }
-    },
-    {
-      "title": "Die Lernrate",
-      "prompt": "Wählen Sie im Lernratenversuch die Regel «keine der beiden». Tragen Sie für jede Lernrate die Anzahl benötigter Runden in die Tabelle ein. Erklären Sie kurz anhand Ihrer Beobachtungen, was eine kleinere Lernrate bewirkt.",
-      "lines": 2,
-      "context": {
-        "title": "Prüfen oder lernen?",
-        "text": "Beim Prüfen bleiben Gewichte und Bias b gleich. Beim Lernen werden sie bei Fehlern angepasst. Die Lernrate bestimmt die Schrittgrösse.",
-        "explanation": "Die Lernrate η steht in der Lernformel als Faktor vor der Korrektur von Gewichten und Bias. Vergleichen Sie die Anzahl Runden bei gleichen Startwerten."
-      },
-      "table": {
-        "head": [
-          "Lernrate",
-          "Runden bis alle Fälle stimmen"
-        ],
-        "rows": [
-          [
-            "0,05",
-            ""
-          ],
-          [
-            "0,2",
-            ""
-          ],
-          [
-            "0,5",
-            ""
-          ],
-          [
-            "1,0",
-            ""
-          ]
-        ]
-      }
-    }
-  ],
-  "04": [
-    {
-      "title": "Ein Neuron entscheidet",
-      "prompt": "Berechnen Sie die Summe und Ausgabe für S = 0, F = 1.",
-      "lines": 1,
-      "context": {
-        "title": "Schwimmbad-Neuron",
-        "text": "Gehen wir schwimmen? Sonne (S) und Freund:innen (F) sind die Eingaben. Zunächst gilt: Morgen ist keine Prüfung (P = 0).",
-        "figure": {
-          "file": "or_neuron.svg",
-          "caption": "Eingaben, Gewichte, Bias und Aktivierung."
-        },
-        "formulas": [
-          "Gewichtete Summe: z = w₁ · S + w₂ · F + b",
-          "Ausgabe: 1, wenn z ≥ 0; sonst 0. Beim Lernen ändern sich Gewichte und Bias."
-        ],
-        "explanation": "Beide Eingaben können 0 oder 1 sein. Die Gewichte sind jeweils +1, b ist −0,5. Zuerst werden die Beiträge addiert, danach wird die Summe mit 0 verglichen. Beispiel: S = 0, F = 0 ergibt −0,5 und damit Nein."
-      }
-    },
-    {
-      "title": "OR – mindestens eine Bedingung",
-      "prompt": "Ergänzen Sie die vier Ausgaben in der Tabelle. Vergleichen Sie diese mit der Punktgrafik. Wofür steht die grüne Gerade?",
       "lines": 2,
       "table": {
         "head": [
-          "S",
-          "F",
-          "Summe z",
+          "Sonne",
+          "Freund:innen",
           "Ausgabe"
         ],
         "rows": [
           [
             "0",
             "0",
-            "−0,5",
-            "0"
+            ""
           ],
           [
             "0",
             "1",
-            "",
             ""
           ],
           [
             "1",
             "0",
-            "",
             ""
           ],
           [
             "1",
             "1",
-            "",
             ""
           ]
         ]
+      }
+    },
+    {
+      "title": "Ein Neuron lernt",
+      "prompt": "Experiment 3: OR wählen, Lernrate 0,2, zurücksetzen. Der erste Klick (0,0) ist richtig. Beobachten Sie den zweiten Klick (0,1). Was ändert sich, was bleibt gleich? Falls Sie den Lernprozess in DL 3 abschliessen, verwenden Sie dort nur Aufgabe 1.",
+      "context": {
+        "title": "DL 2 · Ein Fehler als Ausgangspunkt",
+        "text": "OR: Sonne = 0, Freund:innen = 1, Ziel = 1. Startgewichte je 0,2, Bias −0,5, Lernrate 0,2.",
+        "explanation": "Vermuten Sie vor der Korrektur, welche Zahlen sich ändern. Bei einer richtigen Vorhersage wird nichts korrigiert.",
+        "formulas": [
+          "Fehler = Ziel − Ausgabe",
+          "Gewicht neu = Gewicht alt + Lernrate × Fehler × Eingabe",
+          "Bias neu = Bias alt + Lernrate × Fehler"
+        ]
       },
-      "context": {
-        "title": "OR",
-        "text": "Wir gehen schwimmen, wenn die Sonne scheint oder Freund:innen mitkommen (auch wenn beides zutrifft). Ergänzen Sie die Tabelle und vergleichen Sie mit der Grafik.",
-        "figure": {
-          "file": "or_trennlinie.svg",
-          "caption": "Ja (1): blau; Nein (0): rot mit Kreuz."
-        },
-        "explanation": "Ein Punkt steht für eine Kombination der Eingaben. Waagrecht lesen Sie S, senkrecht F. Blau steht für Ja (1), ein rotes Kreuz für Nein (0). Die Linie trennt die beiden Ausgaben; bei OR gehören drei Punkte zur Ja-Seite."
-      }
-    },
+      "lines": 2
+    }
+  ],
+  "04": [
     {
-      "title": "NAND – eine neue Trennaufgabe",
-      "prompt": "Zeichnen Sie eine Gerade ein, die die NAND-Punkte richtig trennt. Markieren Sie die Ja-Seite der Geraden. Was passiert, wenn die Gerade so verschoben wird, dass ein Punkt auf die andere Seite gerät?",
-      "lines": 3,
+      "title": "Wie lernt ein Neuron?",
+      "prompt": "Neuron-Labor, Experiment 3: OR, Lernrate 0,2, zurücksetzen. Erster Klick (0,0): keine Korrektur. Zweiter Klick (0,1): Tabelle ausfüllen. Was ändert sich, was bleibt gleich – warum?",
       "context": {
-        "title": "Entscheidungsgrenze",
-        "text": "Bei NAND gehen wir schwimmen, wenn nicht beide Bedingungen gleichzeitig erfüllt sind. Nur wenn Sonne scheint und Freund:innen mitkommen (S = 1, F = 1), lautet die Ausgabe Nein.",
-        "explanation": "Wie bei OR können Sie die Ja- und Nein-Punkte mit einer Geraden trennen. Die Gewichte bestimmen ihre Richtung mit; der Bias kann sie verschieben.",
-        "figure": {
-          "file": "nand_gitter.svg",
-          "caption": "NAND: Die vier Zielpunkte sind vorgegeben. Zeichnen Sie die Entscheidungsgrenze selbst ein."
-        }
-      }
-    },
-    {
-      "title": "Genau eine Bedingung",
-      "prompt": "Ergänzen Sie die vier gewünschten Ausgaben. Welche Tabellenzeile ändert sich gegenüber OR?",
+        "title": "DL 2 · Ein Fehler als Ausgangspunkt",
+        "text": "OR: Sonne = 0, Freund:innen = 1, Ziel = 1. Startgewichte je 0,2, Bias −0,5, Lernrate 0,2.",
+        "explanation": "Vermuten Sie vor der Korrektur, welche Zahlen sich ändern. Bei einer richtigen Vorhersage wird nichts korrigiert.",
+        "formulas": [
+          "Fehler = Ziel − Ausgabe",
+          "Gewicht neu = Gewicht alt + Lernrate × Fehler × Eingabe",
+          "Bias neu = Bias alt + Lernrate × Fehler"
+        ]
+      },
       "lines": 2,
       "table": {
         "head": [
-          "S",
-          "F",
-          "OR",
-          "XOR"
+          "Parameter",
+          "Vorher",
+          "Nachher"
         ],
         "rows": [
           [
-            "0",
-            "0",
-            "0",
+            "Gewicht Sonne",
+            "",
             ""
           ],
           [
-            "0",
-            "1",
-            "1",
+            "Gewicht Freund:innen",
+            "",
             ""
           ],
           [
-            "1",
-            "0",
-            "1",
+            "Bias",
+            "",
             ""
           ],
           [
-            "1",
-            "1",
-            "1",
+            "Ausgabe",
+            "",
             ""
           ]
         ]
-      },
+      }
+    },
+    {
+      "title": "Kann ein Neuron jede Aufgabe lösen?",
+      "prompt": "Zeichnen Sie rechts eine Gerade ein und markieren Sie die Ja-Seite. Kann eine Gerade alle vier Fälle richtig trennen? Begründen Sie.",
       "context": {
-        "title": "XOR",
-        "text": "Neue Regel: Schwimmen nur, wenn genau eine Bedingung zutrifft – Sonne oder Freund:innen. Treffen beide oder keine zu, bleiben wir zu Hause. Ergänzen Sie die Zielwerte und prüfen Sie die Punktgrafik.",
+        "title": "Neue Schwimmbadregel",
+        "text": "Bisher genügte mindestens eine Bedingung. Jetzt soll genau eine Bedingung zutreffen.",
+        "explanation": "Blau = Ja, rotes Kreuz = Nein. Die neue Regel heisst XOR.",
         "figure": {
-          "file": "xor_gitter.svg",
-          "caption": "Zeichnen Sie Ihre Trennversuche in dieses Gitter."
-        },
-        "explanation": "Vergleichen Sie jede Zeile der neuen Tabelle mit der alten OR-Regel. Verwenden Sie das Gitter für die Trennversuche in der nächsten Aufgabe."
-      }
-    },
-    {
-      "title": "Kann ein einzelnes Neuron XOR lernen?",
-      "prompt": "Zeichnen Sie zwei mögliche Geraden in das Gitter. Testen Sie danach die Einstellungen im ersten Versuch. Notieren Sie die beste Einstellung und erklären Sie, weshalb die vollständige Trennung scheitert.",
-      "lines": 3,
-      "context": {
-        "title": "Trennversuch",
-        "text": "Zeichnen Sie zwei Trennversuche ins Gitter. Wechseln Sie im ersten Notebook von OR zu XOR, ohne die Gewichte zu verändern. Testen Sie dann andere Einstellungen. Ein Parametersatz gilt für alle vier Fälle.",
-        "formulas": [
-          "w₁ = ________     w₂ = ________     b = ________     Richtig: ____ von 4"
-        ],
-        "explanation": "Eine Einstellung muss für alle Fälle gelten: Sie dürfen die Gewichte nicht für jeden Punkt einzeln ändern. Drehen oder verschieben Sie die Gerade im Versuch. Achten Sie darauf, welcher Punkt dabei auf die falsche Seite gerät."
-      }
-    },
-    {
-      "title": "Warum mehrere Neuronen?",
-      "prompt": "Erklären Sie mit den Punkten, warum weitere Lernrunden nicht ausreichen. Wie könnten zwei Trennlinien helfen?",
-      "lines": 3,
-      "context": {
-        "title": "Vergleich",
-        "text": "Bei XOR soll genau eine Bedingung erfüllt sein. Eine weitere Lernrunde verändert Gewichte und b, kann aber keine zweite Gerade erzeugen.",
-        "explanation": "Die Ja-Punkte und die Nein-Punkte liegen jeweils diagonal gegenüber. Überlegen Sie, ob sich zwei einfache Entscheidungen verbinden lassen, statt eine einzige Gerade immer weiter zu verschieben."
-      }
-    },
-    {
-      "title": "Mehrere Neuronen lösen XOR",
-      "context": {
-        "title": "Zwei Teilentscheidungen",
-        "text": "Bei P = 0: OR liefert 1, wenn mindestens eine Bedingung erfüllt ist; NAND liefert 1, wenn nicht beide erfüllt sind. Das AND-Ausgabeneuron erhält die Ausgaben von OR und NAND als Eingaben. Es gibt nur dann 1 aus, wenn beide Zwischenwerte 1 sind.",
-        "explanation": "Die erste Zwischenentscheidung schliesst den Fall ohne Sonne und Freund:innen aus. Die zweite schliesst den Fall aus, in dem beide Bedingungen zutreffen. Das Ausgabeneuron verbindet beide Ergebnisse: Nur zwei Einsen ergeben Ja.",
-        "figure": {
-          "file": "or_nand_kombination.svg",
-          "caption": "Zwei Entscheidungsgrenzen: OR und NAND, dann die gemeinsame Ja-Region."
+          "file": "or_xor_trennraetsel.svg",
+          "caption": "Links die bisherige Regel; rechts der Trennversuch."
         }
       },
-      "prompt": "Tragen Sie für alle vier Fälle zuerst die Ausgaben von OR und NAND aus S und F ein. Verwenden Sie danach die beiden Zwischenwerte OR und NAND (nicht S und F) als Eingaben des AND-Neurons. Tragen Sie die endgültige Ausgabe in die letzte Spalte ein. Prüfen Sie Ihre Tabelle anschliessend in Experiment 1 des Netzwerk-Notebooks.",
+      "lines": 2
+    },
+    {
+      "title": "Wie helfen mehrere Neuronen?",
+      "prompt": "Beschriften Sie die drei Schichten des Netzes und erklären Sie, warum mehrere Neuronen helfen.",
+      "context": {
+        "title": "Zwei Teilentscheidungen",
+        "text": "Zwei Zwischenneuronen bilden zwei Grenzen.",
+        "explanation": "Das Ausgabeneuron kombiniert die Ergebnisse. Die Ja-Punkte liegen zwischen den beiden Geraden.",
+        "figure": {
+          "file": "netz_zwei_grenzen_arbeitsblatt.svg",
+          "caption": "Zwei Grenzen und drei Schichten zum Beschriften."
+        }
+      },
+      "lines": 2
+    },
+    {
+      "title": "Experimentieren Sie mit dem Netz",
+      "prompt": "Prüfen Sie die vier Fälle. Ändern Sie in Experiment 2 genau ein Gewicht oder den Bias. Notieren Sie den Wert und die Wirkung auf Grenze und Vorhersage. Stellen Sie die Startwerte wieder her.",
+      "context": {
+        "title": "Netz-Labor",
+        "text": "Die Gewichte sind zunächst vorgegeben.",
+        "explanation": "Ändern Sie nur einen Parameter, damit Sie dessen Wirkung erkennen."
+      },
+      "lines": 3,
       "table": {
         "head": [
-          "S",
-          "F",
-          "OR",
-          "NAND",
-          "AND(OR, NAND)"
+          "Geänderter Wert",
+          "Vorher",
+          "Nachher"
         ],
         "rows": [
           [
-            "0",
-            "0",
-            "",
-            "",
-            ""
-          ],
-          [
-            "0",
-            "1",
-            "",
-            "",
-            ""
-          ],
-          [
-            "1",
-            "0",
-            "",
-            "",
-            ""
-          ],
-          [
-            "1",
-            "1",
             "",
             "",
             ""
           ]
         ]
-      },
-      "lines": 3
+      }
     }
   ],
   "b05": [
