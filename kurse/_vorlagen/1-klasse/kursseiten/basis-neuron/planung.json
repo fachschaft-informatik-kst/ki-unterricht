@@ -14,7 +14,7 @@
       "question": "Leitfrage: Wie trifft ein künstliches Neuron Entscheidungen und wie lernt es aus Fehlern?",
       "motivation": "Ein künstliches Neuron rechnet, vergleicht und korrigiert. Sie untersuchen, was dabei gelernt wird und was unverändert bleibt.",
       "product": "Eine Schwimmbadrechnung, ein OR-Beispiel und eine Erklärung des Lernprozesses.",
-      "zeit": "90 Minuten: weniger Gatter und Protokolle; Lernprozess hat Vorrang. Falls er noch offen ist, in DL 3 zuerst 30 Minuten für Kapitel 4 und Experiment 3 verwenden.",
+      "zeit": "90 Minuten: Gatter kurz vergleichen; Lernprozess hat Vorrang. Falls er noch offen ist, in DL 3 zuerst 30 Minuten für Kapitel 4 und Experiment 3 verwenden.",
       "phases": [
         {
           "phase": "Ankommen",
@@ -78,14 +78,14 @@
         },
         {
           "phase": "Verarbeiten",
-          "titel": "OR und Lernprozess",
+          "titel": "Logische Gatter und Lernprozess",
           "minutes": 50,
           "schritte": [
             {
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 10,
-              "text": "Experiment 2: nur OR prüfen, keine weiteren Gatter."
+              "text": "Experiment 2: AND, OR und NAND anschauen und ihre Ausgaben vergleichen."
             },
             {
               "art": "Input",
