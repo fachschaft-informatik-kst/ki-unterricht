@@ -4,7 +4,7 @@
       "id": "04",
       "view": "basis-netze",
       "title": "Warum mehrere Neuronen?",
-      "rueckblick": "Zuerst den noch offenen Lernprozess aus DL 2 abschliessen; erst danach mit OR/XOR und der Zwischenschicht beginnen.",
+      "rueckblick": "In DL 2 haben Sie am Schwimmbad-Beispiel untersucht, wie ein künstliches Neuron Eingaben gewichtet, den Bias addiert und eine Ja/Nein-Entscheidung trifft. Im Neuron-Labor haben Sie ausprobiert, wie sich Gewichte und Bias auf die Ausgabe auswirken.",
       "rueckblick_figur": {
         "src": "grafiken/neuron_entscheider.svg",
         "alt": "Schwimmbad-Neuron: Sonne, Freund:innen und Prüfung werden gewichtet und führen zu einer Ja/Nein-Entscheidung.",
