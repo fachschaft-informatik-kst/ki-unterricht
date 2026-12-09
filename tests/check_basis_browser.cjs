@@ -277,9 +277,7 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     await assertCompactFigure('#perzeptron-4 .neuron-detail-learning',1050);
     assert((await page.locator('#perzeptron-4').innerText()).includes('Lernrate'),'DL3 must explain the perceptron learning rule');
     assert((await page.locator('#basis-neuron .ki-notebook-block[data-notebook="content/perzeptron_und_neuronale_netze.ipynb"]').count())>=1,'DL3 has the copied first-year neuron lab');
-    const neuronWeight=page.locator('#basis-neuron textarea[data-basis-answer]').first();
-    assert(await neuronWeight.count(),'Neuron chapter must offer a saved answer');
-    await neuronWeight.fill('Die Gewichte werden beim Lernen geändert.');
+    // DL2 observations are recorded on paper; the joint reflection follows in DL3.
     assert.equal(await page.locator('[data-basis-answer="sw_gs"]').count(),0,'No duplicate worksheet inputs');
     await page.locator('.nav > a[href="#basis-netze"]').click();
     await page.waitForFunction(()=>document.querySelector('.nav > a[href="#basis-netze"]')?.getAttribute('aria-expanded')==='true');
@@ -311,10 +309,10 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     await check.uncheck();
     await page.locator('.nav > a[href="#basis-netze"]').click();
     assert.equal(await page.locator('#basis-abschluss [data-basis-answer="reproduktion"]').count(),1);
-    const networkAnswer=page.locator('#basis-netze textarea[data-basis-answer]').first();
-    assert(await networkAnswer.count(),'Network lesson must offer a saved answer');
+    const networkAnswer=page.locator('#basis-netze textarea[data-basis-answer="projekt_bereit_check"]');
+    assert.equal(await networkAnswer.count(),1,'The joint DL2/DL3 journal field must be present once');
     const networkKey=await networkAnswer.getAttribute('data-basis-answer');
-    const networkText='Mehrere Neuronen kombinieren Teilentscheidungen.';
+    const networkText='Beim Lernen ändern sich Gewichte und Bias. Mehrere Neuronen kombinieren Teilentscheidungen.';
     await networkAnswer.fill(networkText);
     await page.locator('.nav > a[href="#basis-sprache"]').click();
     assert.equal(await page.locator('#basis-sprache details.kapitel').count(),7);
@@ -335,9 +333,6 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     assert.equal(await activeSubmenus.count(),1,'Reload should restore only the current lesson submenu');
     assert.equal(await page.locator('.nav > a[href="#basis-sprache"]').getAttribute('aria-expanded'),'true');
     await page.locator('.nav > a[href="#basis-ki"]').click();
-    await page.locator('.nav > a[href="#basis-neuron"]').click();
-    assert.equal(await neuronWeight.inputValue(),'Die Gewichte werden beim Lernen geändert.','Neuron reflection must survive reload');
-
     await page.locator('.nav > a[href="#basis-netze"]').click();
     assert.equal(await networkAnswer.inputValue(),networkText,'Network answer must survive reload');
     await page.locator('.nav > a[href="#basis-ki"]').click();
@@ -377,6 +372,8 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     await page.locator('.nav > a[href="#basis-ki"]').click();
     await note.fill('Wird durch Antwortdatei ersetzt');
     await timelineAnswer.fill('Noch nicht importiert');
+    await page.locator('.nav > a[href="#basis-netze"]').click();
+    await networkAnswer.fill('Wird durch die Antwortdatei ersetzt');
     await page.locator('.sidebar-bottom a[href="#basis-sicherung"]').click();
     await page.locator('#basis-sicherung').waitFor({state:'visible'});
     page.once('dialog',dialog=>dialog.accept());
@@ -401,9 +398,13 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
      assert(learningJournal.includes('Ada Beispiel')&&learningJournal.includes('1b'),'Identity belongs in printable journal');
      assert(reflections.includes('Entdeckerfrage zum Zeitstrahl')&&reflections.includes('Gesicherte Reflexion im ZIP.'));
      assert.equal(JSON.parse(await files.get('kursstand.json').text()).answers['ki_zeitstrahl'],'Jüngere Beispiele lernen aus Daten, feste Regeln bleiben wichtig.');
+     assert.equal(JSON.parse(await files.get('kursstand.json').text()).answers[networkKey],networkText,'Joint reflection is present in ZIP');
+     assert(learningJournal.includes(networkText),'Joint reflection belongs in printable journal');
     assert.equal(JSON.parse(await files.get('notebooks/basis_neuron.ipynb').text()).cells[0].source[0],'print("Mein Versuch")');
     await page.locator('.nav > a[href="#basis-ki"]').click();
     await note.fill('Wird beim Import ersetzt');
+    await page.locator('.nav > a[href="#basis-netze"]').click();
+    await networkAnswer.fill('Wird durch das ZIP ersetzt');
     await page.locator('.sidebar-bottom a[href="#basis-sicherung"]').click();
     await page.locator('#basis-sicherung').waitFor({state:'visible'});
     const restoredPhoto=page.waitForEvent('download');
@@ -412,6 +413,7 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     await restoredPhoto;
     assert.equal(await note.inputValue(),'Gesicherte Reflexion im ZIP.');
      assert.equal(await timelineAnswer.inputValue(),'Jüngere Beispiele lernen aus Daten, feste Regeln bleiben wichtig.');
+    assert.equal(await networkAnswer.inputValue(),networkText,'Joint reflection restored from ZIP');
     assert.equal(JSON.parse(await page.evaluate(()=>localStorage.getItem('kst-ki-basis-notebooks-v1')))['basis_neuron.ipynb'].cells[0].execution_count,1);
     // ZIP export/import must remain accessible when the navigation becomes mobile.
     const mobilePage=await newPage({viewport:{width:390,height:840}});
@@ -483,13 +485,16 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     await mobilePage.close();
     // The first-year buttons must launch the selected notebook directly inside
     // the same lab-panel component used in the fourth-year course.
-    for(const [lesson,link,notebook,title] of [
-      ['basis-neuron','perzeptron_und_neuronale_netze.ipynb','perzeptron_und_neuronale_netze.ipynb','Neuron-Labor · Doppellektion 2'],
-      ['basis-netze','mehrschichtige_netze.ipynb','mehrschichtige_netze.ipynb','Neuronale Netze']
+    for(const [lesson,notebook] of [
+      ['basis-neuron','perzeptron_und_neuronale_netze.ipynb'],
+      ['basis-netze','mehrschichtige_netze.ipynb']
     ]){
       const notebookPage=await newPage();
       await notebookPage.goto('http://127.0.0.1:8770/bok/1-klasse/#'+lesson);
-      await notebookPage.locator('#'+lesson+' .ki-notebook-block[data-notebook="content/'+notebook+'"] .ki-notebook-launch').first().click();
+      const notebookCard=notebookPage.locator('#'+lesson+' .ki-notebook-block[data-notebook="content/'+notebook+'"]').first();
+      const title=await notebookCard.getAttribute('data-title');
+      assert(title,'Notebook card must supply a title');
+      await notebookCard.locator('.ki-notebook-launch').click();
       await notebookPage.waitForFunction(()=>!!document.querySelector('#basis-lab-frame')?.getAttribute('src'));
       const source=await notebookPage.locator('#basis-lab-frame').getAttribute('src');
       assert.equal(new URL(source,notebookPage.url()).searchParams.get('path'),'portal/bok/1-klasse/'+notebook,
