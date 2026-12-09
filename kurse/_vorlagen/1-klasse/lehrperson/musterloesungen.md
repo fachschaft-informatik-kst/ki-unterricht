@@ -65,7 +65,7 @@ Es bildet die **gewichtete Summe plus Bias** und gibt ab Summe 0 die Ausgabe 1 a
 
 ### Zwei Grenzen und eine Zwischenschicht
 
-Zwei Zwischenneuronen erzeugen zwei gerade Grenzen. Ein Ausgabeneuron kombiniert die beiden Ergebnisse. Die Ja-Punkte liegen im gemeinsamen Gebiet. Es genügt, dieses Prinzip grafisch zu erklären; keine Gatterrechnung oder Prüfungsbedingung.
+OR und NAND erzeugen zwei gerade Grenzen. Das AND-Ausgabeneuron kombiniert die beiden Ergebnisse. Die Ja-Punkte liegen im gemeinsamen Gebiet. Die SuS erklären dieses Prinzip grafisch; keine zusätzliche Prüfungsbedingung oder Herleitung der Gewichte nötig.
 
 ### Ziffernerkennung
 
