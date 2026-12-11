@@ -18,4 +18,4 @@ Eingaben und Zielwerte unterscheiden. Überwachtes Lernen wiederholen.
 **15 Min. Puffer:** Bei Zeitmangel die offenen Lernschritte zu Beginn von DL 3 abschliessen. Dort sind 30 Minuten dafür eingeplant.
 
 ### Auswerten · 10 Min.
-Mündlich sichern: Wie entscheidet ein Neuron? Was wird beim Lernen geändert? Gemeinsames Journalfeld am Ende von DL 3.
+Einzeln im [Journalfeld von DL 2](index.html#perzeptron-7) sichern: Wie entscheidet ein Neuron? Was ändert sich beim Lernen, was bleibt gleich? Falls der Lernprozess noch offen ist, die Antwort nach dem Nachholen am Anfang von DL 3 ergänzen.

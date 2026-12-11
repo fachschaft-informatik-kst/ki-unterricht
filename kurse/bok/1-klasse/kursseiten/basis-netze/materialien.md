@@ -6,7 +6,7 @@
 Eine bekannte Neuronenrechnung wiederholen; Neuron-Labor öffnen; Arbeitsblatt austeilen.
 
 ### Vorwissen aktivieren · 25 Min. · DL 2 abschliessen
-**10 Min. Lehrperson:** Kapitel 4: falsche Vorhersage für (0,1) mit Ziel 1 zeigen, zuerst Vermutungen sammeln. Dann Auflösung öffnen und die Lernformel einmal gemeinsam anwenden. **15 Min. Tandem:** Experiment 3 (OR, Lernrate 0,2): zurücksetzen, erster Klick (0,0) ohne Korrektur, zweiter Klick (0,1) mit Korrektur. Aufgabe 1: Vorher/Nachher-Tabelle ausfüllen und erklären. Weitere Beispiele beobachten. Keine weiteren Gatter oder Lernraten. Erst wenn dieser Schritt verstanden ist, DL 3 beginnen.
+**10 Min. Lehrperson:** Kapitel 4: falsche Vorhersage für (0,1) mit Ziel 1 zeigen, zuerst Vermutungen sammeln. Dann Auflösung öffnen und die Lernformel einmal gemeinsam anwenden. **15 Min. Tandem:** Experiment 3 (OR, Lernrate 0,2): zurücksetzen, erster Klick (0,0) ohne Korrektur, zweiter Klick (0,1) mit Korrektur. Aufgabe 1: Vorher/Nachher-Tabelle ausfüllen und erklären. Weitere Beispiele beobachten. Keine weiteren Gatter oder Lernraten. Die [Journal-Sicherung von DL 2](index.html#perzeptron-7) ergänzen, falls noch offen. Erst dann DL 3 beginnen.
 
 ### Informieren · 20 Min. · DL 3
 **10 Min. Tandem:** Aufgabe 2: Trennrätsel auf Papier; Begriff XOR erst nach dem Versuch nennen. Kein separates XOR-Notebook. **10 Min. Lehrperson:** OR- und NAND-Grenzen grafisch zeigen und mit AND kombinieren; die drei Schichten erklären und Aufgabe 3 beschriften. Keine zusätzliche Prüfungseingabe.
@@ -15,6 +15,6 @@ Eine bekannte Neuronenrechnung wiederholen; Neuron-Labor öffnen; Arbeitsblatt a
 **15 Min. Tandem:** vier Eingabefälle prüfen, genau einen Parameter ändern und Beobachtung in Aufgabe 4 auf dem Arbeitsblatt festhalten. **5 Min. Klasse:** ein Trainingslauf mit mehreren Zwischenneuronen als Demo. **10 Min. Puffer:** Technik oder Lernprozess; bei Zeitmangel entfällt die Demo.
 
 ### Auswerten · 10 Min.
-**5 Min. Lehrperson:** Brücke zum Bildprojekt: MobileNet bleibt fest; das kleine Netz lernt aus den Klassenlabels. **5 Min. Einzeln:** Ein gemeinsames Journalfeld: Lernprozess, Nutzen mehrerer Neuronen und Bildprojekt; danach Selbstkontrolle.
+**5 Min. Lehrperson:** Brücke zum Bildprojekt: MobileNet bleibt fest; das kleine Netz lernt aus den Klassenlabels. **5 Min. Einzeln:** Journal DL 3: Nutzen mehrerer Neuronen und Bildprojekt; danach Selbstkontrolle.
 
 **Vorbereitungsauftrag bis DL 4:** Thema und zwei Klassen aus der [Themenliste](index.html#basis-daten) wählen, die kein anderes Tandem verwendet (Eintrag in die Klassenliste; Vorlage in den Materialien zu DL 4 im Projektteil; wer zuerst einträgt, behält die Klasse), und passende Gegenstände besorgen (zehn verschiedene Exemplare, fünf je Klasse). Noch nicht fotografieren: Fotografiert wird in DL 4 erst nach dem Lernpfad und der Abnahme der Exemplarliste. Die Lehrperson gibt Thema und Klassen am Anfang von DL 4 frei, wenn beide Klassen noch frei sind (etwa eine Minute je Tandem, während die Tandems den Lernpfad lesen).

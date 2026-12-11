@@ -277,7 +277,12 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     await assertCompactFigure('#perzeptron-4 .neuron-detail-learning',1050);
     assert((await page.locator('#perzeptron-4').innerText()).includes('Lernrate'),'DL3 must explain the perceptron learning rule');
     assert((await page.locator('#basis-neuron .ki-notebook-block[data-notebook="content/perzeptron_und_neuronale_netze.ipynb"]').count())>=1,'DL3 has the copied first-year neuron lab');
-    // DL2 observations are recorded on paper; the joint reflection follows in DL3.
+    // DL2 and DL3 each have one journal field; worksheet inputs stay on paper.
+    const neuronAnswer=page.locator('#basis-neuron textarea[data-basis-answer="perzeptron"]');
+    assert.equal(await neuronAnswer.count(),1,'DL2 has its own journal field');
+    const neuronKey=await neuronAnswer.getAttribute('data-basis-answer');
+    const neuronText='Gewichte und Bias werden beim Lernen angepasst; Eingaben und Ziel bleiben gleich.';
+    await neuronAnswer.fill(neuronText);
     assert.equal(await page.locator('[data-basis-answer="sw_gs"]').count(),0,'No duplicate worksheet inputs');
     await page.locator('.nav > a[href="#basis-netze"]').click();
     await page.waitForFunction(()=>document.querySelector('.nav > a[href="#basis-netze"]')?.getAttribute('aria-expanded')==='true');
@@ -310,9 +315,9 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     await page.locator('.nav > a[href="#basis-netze"]').click();
     assert.equal(await page.locator('#basis-abschluss [data-basis-answer="reproduktion"]').count(),1);
     const networkAnswer=page.locator('#basis-netze textarea[data-basis-answer="projekt_bereit_check"]');
-    assert.equal(await networkAnswer.count(),1,'The joint DL2/DL3 journal field must be present once');
+    assert.equal(await networkAnswer.count(),1,'The DL3 journal field must be present once');
     const networkKey=await networkAnswer.getAttribute('data-basis-answer');
-    const networkText='Beim Lernen ändern sich Gewichte und Bias. Mehrere Neuronen kombinieren Teilentscheidungen.';
+    const networkText='Mehrere Neuronen kombinieren Teilentscheidungen. MobileNet bleibt fest.';
     await networkAnswer.fill(networkText);
     await page.locator('.nav > a[href="#basis-sprache"]').click();
     assert.equal(await page.locator('#basis-sprache details.kapitel').count(),7);
@@ -369,6 +374,7 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     assert.equal(answerData.schema,'kst-ki-basis-v1');
     assert.equal(answerData.answers['ki_zeitstrahl'],'Jüngere Beispiele lernen aus Daten, feste Regeln bleiben wichtig.');
     assert.equal(answerData.answers[networkKey],networkText,'Network answer must be included');
+    assert.equal(answerData.answers[neuronKey],neuronText,'DL2 answer must be included');
     await page.locator('.nav > a[href="#basis-ki"]').click();
     await note.fill('Wird durch Antwortdatei ersetzt');
     await timelineAnswer.fill('Noch nicht importiert');
@@ -398,8 +404,9 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
      assert(learningJournal.includes('Ada Beispiel')&&learningJournal.includes('1b'),'Identity belongs in printable journal');
      assert(reflections.includes('Entdeckerfrage zum Zeitstrahl')&&reflections.includes('Gesicherte Reflexion im ZIP.'));
      assert.equal(JSON.parse(await files.get('kursstand.json').text()).answers['ki_zeitstrahl'],'Jüngere Beispiele lernen aus Daten, feste Regeln bleiben wichtig.');
-     assert.equal(JSON.parse(await files.get('kursstand.json').text()).answers[networkKey],networkText,'Joint reflection is present in ZIP');
-     assert(learningJournal.includes(networkText),'Joint reflection belongs in printable journal');
+     assert.equal(JSON.parse(await files.get('kursstand.json').text()).answers[networkKey],networkText,'DL3 reflection is present in ZIP');
+     assert(learningJournal.includes(networkText),'DL3 reflection belongs in printable journal');
+      assert(learningJournal.includes(neuronText),'DL2 reflection belongs in printable journal');
     assert.equal(JSON.parse(await files.get('notebooks/basis_neuron.ipynb').text()).cells[0].source[0],'print("Mein Versuch")');
     await page.locator('.nav > a[href="#basis-ki"]').click();
     await note.fill('Wird beim Import ersetzt');
@@ -413,7 +420,7 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     await restoredPhoto;
     assert.equal(await note.inputValue(),'Gesicherte Reflexion im ZIP.');
      assert.equal(await timelineAnswer.inputValue(),'Jüngere Beispiele lernen aus Daten, feste Regeln bleiben wichtig.');
-    assert.equal(await networkAnswer.inputValue(),networkText,'Joint reflection restored from ZIP');
+    assert.equal(await networkAnswer.inputValue(),networkText,'DL3 reflection restored from ZIP');
     assert.equal(JSON.parse(await page.evaluate(()=>localStorage.getItem('kst-ki-basis-notebooks-v1')))['basis_neuron.ipynb'].cells[0].execution_count,1);
     // ZIP export/import must remain accessible when the navigation becomes mobile.
     const mobilePage=await newPage({viewport:{width:390,height:840}});
