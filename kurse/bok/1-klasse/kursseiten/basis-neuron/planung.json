@@ -13,7 +13,7 @@
       "goal": "Gewichte und Bias erklären, die Ausgabe eines Neurons berechnen und einen Lernschritt nachvollziehen.",
       "question": "Leitfrage: Wie trifft ein künstliches Neuron Entscheidungen und wie lernt es aus Fehlern?",
       "motivation": "Ein künstliches Neuron rechnet, vergleicht und korrigiert. Sie untersuchen, was dabei gelernt wird und was unverändert bleibt.",
-      "product": "Eine Schwimmbadrechnung, ein OR-Beispiel und eine Erklärung des Lernprozesses.",
+      "product": "Eine Schwimmbadrechnung, ein OR-Beispiel und eine kurze Journal-Sicherung.",
       "zeit": "90 Minuten: Gatter kurz vergleichen; Lernprozess hat Vorrang. Falls er noch offen ist, in DL 3 zuerst 30 Minuten für Kapitel 4 und Experiment 3 verwenden.",
       "phases": [
         {
@@ -114,14 +114,14 @@
         },
         {
           "phase": "Auswerten",
-          "titel": "Mündliche Sicherung",
+          "titel": "Journal-Sicherung",
           "minutes": 10,
           "schritte": [
             {
               "art": "Auftrag",
-              "wer": "Tandem",
+              "wer": "Einzeln",
               "min": 10,
-              "text": "Mündlich erklären, wie das Neuron entscheidet und was sich beim Lernen ändert. Die gemeinsame schriftliche Sicherung folgt in DL 3."
+              "text": "Im Journal von DL 2 festhalten, wie das Neuron entscheidet und was sich beim Lernen ändert bzw. gleich bleibt. Falls der Lernprozess noch offen ist, die Antwort nach dem Nachholen am Anfang von DL 3 ergänzen."
             },
             {
               "art": "Ergebnis",

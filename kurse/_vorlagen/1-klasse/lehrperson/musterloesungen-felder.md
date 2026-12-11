@@ -68,7 +68,7 @@ Die alten Antwortschlüssel bleiben zur Wiederherstellung früherer Lernjournale
 |---|---|
 | `iris_richtig` | Beispielwert: 27 von 30; echte Notebook-Ausgabe übernehmen. |
 | `iris_gewicht` | Abhängig vom trainierten Versuch; das Merkmal mit dem grösseren Betrag des gelernten Gewichts eintragen und die Ausgabe nennen. |
-| `perzeptron` | Beim Entscheiden bleiben Gewichte und Bias gleich; das Neuron berechnet die Ausgabe. Beim überwachten Lernen wird die Ausgabe mit dem bekannten Ziel verglichen und bei einem Fehler werden Gewichte und Bias korrigiert. In diesen Parametern steckt das Gelernte. |
+| `perzeptron` | Beim Entscheiden bleiben Gewichte und Bias gleich; das Neuron berechnet die gewichtete Summe und daraus die Ausgabe. Beim überwachten Lernen vergleicht es die Ausgabe mit dem bekannten Ziel. Bei einem Fehler werden Gewichte und Bias angepasst; ein Gewicht zur Eingabe 0 bleibt gleich. Eingaben, Ziel und Rechenregel bleiben unverändert. |
 
 ## DL 4 · XOR und Ziffern
 
@@ -82,7 +82,7 @@ Die alten Antwortschlüssel bleiben zur Wiederherstellung früherer Lernjournale
 | `xornetz_start` | Nein; das Ergebnis kann mit anderen Startwerten variieren. |
 | `xornetz_beob` | Beispielsweise genügten 2 versteckte Neuronen bei einem Startwert; bei einem anderen scheiterte das Training. Ergebnisse nur als Beobachtung eines konkreten Laufs deuten. |
 | `netze` | Ein einzelnes Neuron erzeugt eine gerade Grenze. Zwei Zwischenneuronen bilden zwei Grenzen, das Ausgabeneuron verbindet ihre Ergebnisse. Die beiden XOR-Ja-Punkte liegen im Streifen zwischen den Grenzen. |
-| `projekt_bereit_check` | Beim überwachten Lernen vergleicht ein Neuron seine Vorhersage mit dem bekannten Ziel und korrigiert bei einem Fehler Gewichte und Bias. Bei einer Eingabe 0 bleibt das zugehörige Gewicht gleich. Eingaben, Ziel und Rechenregel bleiben unverändert. Ein einzelnes Neuron kann nur eine gerade Grenze bilden; zwei Zwischenneuronen bilden zwei Grenzen, deren Ergebnisse das Ausgabeneuron kombiniert. So lassen sich die beiden diagonalen XOR-Ja-Punkte einschliessen. Im Bildprojekt bleibt MobileNet fest; das kleine Netz lernt aus den bekannten Klassenlabels. |
+| `projekt_bereit_check` | Ein einzelnes Neuron kann nur eine gerade Grenze bilden; zwei Zwischenneuronen bilden zwei Grenzen, deren Ergebnisse das Ausgabeneuron kombiniert. So lassen sich die beiden diagonalen XOR-Ja-Punkte einschliessen. Im Bildprojekt bleibt MobileNet fest; das kleine Netz lernt aus den bekannten Klassenlabels. |
 | `zif_2` | Beispiel: 55 %; Notebookwert einsetzen. |
 | `zif_4` | Beispiel: 69 %; Notebookwert einsetzen. |
 | `zif_8` | Beispiel: 77 %; Notebookwert einsetzen. |

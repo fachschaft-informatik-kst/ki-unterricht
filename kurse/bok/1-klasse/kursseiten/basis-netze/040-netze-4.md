@@ -12,9 +12,9 @@
       </figure>
 </div>
 <div class="callout" id="projekt-bereit-check" data-p1-diagnostic>
-<label class="field answer"><span>Journal · Erklären Sie, wie ein Neuron lernt und warum mehrere Neuronen gemeinsam komplexere Aufgaben lösen können. Übertragen Sie die Idee kurz auf unser Bildprojekt: Was bleibt fest, was lernt und woher kommt das Ziel?</span><textarea data-answer="projekt_bereit_check" maxlength="10000" placeholder="Beim Lernen … / Mehrere Neuronen … / Im Bildprojekt …" rows="5"></textarea></label>
+<label class="field answer"><span>Journal: Warum können mehrere Neuronen gemeinsam komplexere Aufgaben lösen? Übertragen Sie die Idee kurz auf unser Bildprojekt: Was bleibt fest, was lernt und woher kommt das Ziel?</span><textarea data-answer="projekt_bereit_check" maxlength="10000" placeholder="Mehrere Neuronen … / Im Bildprojekt …" rows="4"></textarea></label>
 <details class="basis-hint"><summary>Selbstkontrolle und Hilfe</summary><div class="detail-body"><!-- MD:START -->
-Beim überwachten Lernen wird die Vorhersage mit dem bekannten Ziel verglichen. Bei einem Fehler werden Gewichte und Bias angepasst. Eingaben und Ziel bleiben gleich. Ein einzelnes Neuron bildet eine gerade Grenze. Mehrere Neuronen kombinieren mehrere Grenzen und können so XOR lösen. MobileNet bleibt fest; nur das kleine Netz lernt Gewichte und Bias aus den Klassenlabels.
+Ein einzelnes Neuron bildet eine gerade Grenze. Mehrere Neuronen kombinieren mehrere Grenzen und können so XOR lösen. MobileNet bleibt fest; nur das kleine Netz lernt Gewichte und Bias aus den Klassenlabels.
 <!-- MD:END --></div></details>
 </div>
   </div>

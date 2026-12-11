@@ -13,7 +13,7 @@
       "goal": "Einen Lernschritt erklären, die Grenze eines einzelnen Neurons grafisch erkennen und die Rolle einer Zwischenschicht beschreiben.",
       "question": "Leitfragen: Wie lernt ein Neuron? Warum helfen mehrere Neuronen?",
       "motivation": "Ein Netz kombiniert einfache Teilentscheidungen.",
-      "product": "Arbeitsblatt «Vom Neuron zum neuronalen Netz» (vier Aufgaben), eine gemeinsame Journal-Sicherung.",
+      "product": "Arbeitsblatt «Vom Neuron zum neuronalen Netz» (vier Aufgaben), je eine kurze Journal-Sicherung zu Neuron und Netz.",
       "zeit": "90 Minuten, davon 30 Minuten verbindlich für DL 2 (Lernprozess), 50 Minuten für DL 3 und 10 Minuten Puffer. Bei Zeitmangel Trainingsdemo auslassen, nicht den Lernprozess.",
       "phases": [
         {
@@ -49,7 +49,7 @@
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 15,
-              "text": "Experiment 3: OR, Lernrate 0,2, zurücksetzen. Erster Klick (0,0) korrekt, zweiter Klick (0,1) Korrektur. Aufgabe 1: Vorher/Nachher-Tabelle, danach weitere Beispiele beobachten. Mündlich prüfen, ob der Lernprozess verstanden ist. Erst danach DL 3 beginnen."
+              "text": "Experiment 3: OR, Lernrate 0,2, zurücksetzen. Erster Klick (0,0) korrekt, zweiter Klick (0,1) Korrektur. Aufgabe 1: Vorher/Nachher-Tabelle, danach weitere Beispiele beobachten. Journal-Sicherung in DL 2 ergänzen, falls noch offen. Erst danach DL 3 beginnen."
             },
             {
               "art": "Ergebnis",
@@ -127,7 +127,7 @@
               "art": "Auftrag",
               "wer": "Einzeln",
               "min": 5,
-              "text": "Ein Journalfeld am Ende: Wie lernt ein Neuron, warum helfen mehrere Neuronen und was lernt im Bildprojekt? Selbstkontrolle danach."
+              "text": "Journal DL 3: Warum helfen mehrere Neuronen und was lernt im Bildprojekt? Selbstkontrolle danach."
             },
             {
               "art": "Ergebnis",
