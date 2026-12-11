@@ -13,7 +13,7 @@
       <figure class="concept-figure learning-system-figure">
         <p class="eva-label"><strong>Lernendes System</strong><span>EVA-Modell mit Erfahrungsschatz</span></p>
         <img src="grafiken/eva_mit_erfahrungsschatz.svg" alt="EVA-Modell mit Erfahrungsschatz: Die Verarbeitung nutzt den Erfahrungsschatz und kann ihn verändern." loading="lazy"/>
-        <figcaption>Die Verarbeitung nutzt gelerntes Wissen:<img class="eva-programmierung" src="grafiken/ki_programmierung_daten.png" alt="Datengetriebene Programmierung: Aus Daten erzeugt maschinelles Lernen Regeln. Der Mensch stellt Daten bereit, aus denen Regeln erzeugt werden." loading="lazy"/></figcaption>
+        <figcaption>Die Verarbeitung nutzt Regeln, welche aus Daten gelernt wurden:<img class="eva-programmierung" src="grafiken/ki_programmierung_daten.png" alt="Datengetriebene Programmierung: Aus Daten erzeugt maschinelles Lernen Regeln. Der Mensch stellt Daten bereit, aus denen Regeln erzeugt werden." loading="lazy"/></figcaption>
       </figure>
     </div>
     <p><strong>Wissensbasiertes System · EVA-Modell ohne Erfahrungsschatz:</strong> Menschen haben vorher festgelegt, wie die Eingabe verarbeitet wird. Das Wissen des Systems besteht aus diesen Fakten und Regeln; deshalb heisst es <strong>wissensbasiert</strong>. Das Programm wendet diese Regeln immer gleich an: Dieselbe Eingabe führt immer zur selben Ausgabe. Das Programm verändert sich durch seinen Gebrauch nicht. So arbeiten ein Taschenrechner, ein Getränkeautomat oder ein Schachprogramm mit festen Bewertungsregeln.</p>
