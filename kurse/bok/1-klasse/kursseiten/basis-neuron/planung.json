@@ -13,8 +13,8 @@
       "goal": "Gewichte und Bias erklären, die Ausgabe eines Neurons berechnen und einen Lernschritt nachvollziehen.",
       "question": "Leitfrage: Wie trifft ein künstliches Neuron Entscheidungen und wie lernt es aus Fehlern?",
       "motivation": "Ein künstliches Neuron rechnet, vergleicht und korrigiert. Sie untersuchen, was dabei gelernt wird und was unverändert bleibt.",
-      "product": "Eine Schwimmbadrechnung, ein OR-Beispiel und eine kurze Journal-Sicherung.",
-      "zeit": "90 Minuten: Gatter kurz vergleichen; Lernprozess hat Vorrang. Falls er noch offen ist, in DL 3 zuerst 30 Minuten für Kapitel 4 und Experiment 3 verwenden.",
+      "product": "Arbeitsblatt DL 2: Türregeln, Schwimmbad-Neuron, Handrechnungen für AND/OR, Entscheidungsgrenzen und ein Lernschritt; Journal-Sicherung.",
+      "zeit": "90 Minuten. Lernprozess hat Vorrang; falls er noch offen ist, in DL 3 zuerst 30 Minuten für Kapitel 4 und Experiment 3 verwenden. Lernratenvergleich als Vertiefung.",
       "phases": [
         {
           "phase": "Ankommen",
@@ -25,7 +25,7 @@
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 5,
-              "text": "Sonne, Freund:innen, Prüfung als 0 oder 1 benennen. Neuron-Labor öffnen."
+              "text": "Aufgabe 1: zwei Türsensoren, AND und OR zuordnen; Neuron-Labor öffnen."
             },
             {
               "art": "Ergebnis",
@@ -67,7 +67,7 @@
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 10,
-              "text": "Eine eigene Rechnung, Experiment 1: ein Gewicht ändern und Wirkung beobachten."
+              "text": "Aufgabe 2, Experiment 1: Prüfungsgewicht so einstellen, dass alle acht Entscheidungen stimmen; Wirkung von Gewichten und Bias erklären."
             },
             {
               "art": "Ergebnis",
@@ -85,30 +85,36 @@
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 10,
-              "text": "Experiment 2: AND, OR und NAND anschauen und ihre Ausgaben vergleichen."
+              "text": "Aufgabe 3: AND und OR von Hand für alle vier Fälle berechnen; Ziel und Ausgabe vergleichen."
+            },
+            {
+              "art": "Auftrag",
+              "wer": "Tandem",
+              "min": 10,
+              "text": "Aufgabe 4, Experiment 2: AND, OR und NAND einstellen; Wirkung von Bias und Gewichten auf die Entscheidungsgrenze beschreiben."
             },
             {
               "art": "Input",
               "wer": "Lehrperson",
               "min": 10,
-              "text": "Kapitel 4: falsche Vorhersage (0,1) mit Ziel 1 zeigen, Vermutungen sammeln, Auflösung öffnen und einen Lernschritt gemeinsam rechnen."
+              "text": "Kapitel 4: falsche Vorhersage (0,1) mit Ziel 1 zeigen, Vermutungen sammeln; Lernformel gemeinsam anwenden."
             },
             {
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 15,
-              "text": "Experiment 3: OR, Lernrate 0,2, zurücksetzen; erster Klick (0,0) ohne Korrektur, zweiter Klick (0,1) mit Korrektur. Werte beobachten und erklären."
+              "text": "Aufgabe 5, Experiment 3: OR, Lernrate 0,2, zurücksetzen; erster Klick (0,0) ohne Korrektur. Zweiten Fall (0,1) berechnen, dann mit dem Versuch vergleichen."
             },
             {
               "art": "Auftrag",
               "wer": "Tandem",
-              "min": 15,
-              "text": "Puffer für Technik und Fragen; bei Zeitmangel Lernprozess am Anfang von DL 3 abschliessen."
+              "min": 5,
+              "text": "Puffer für Technik und Fragen; Aufgabe 6 als Vertiefung bei Zeit. Offenen Lernprozess zu Beginn von DL 3 abschliessen."
             },
             {
               "art": "Ergebnis",
               "wer": "Ergebnis",
-              "text": "Beobachtung des Lernschritts."
+              "text": "Handrechnung, Entscheidungsgrenze und Lernschritt nachvollzogen."
             }
           ]
         },
