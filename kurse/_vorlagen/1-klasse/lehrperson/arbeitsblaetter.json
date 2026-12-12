@@ -236,7 +236,7 @@
     },
     {
       "title": "Ein Neuron lernt",
-      "prompt": "Experiment 3: OR wählen, Lernrate 0,2, zurücksetzen. Der erste Klick (0,0) ist richtig. Beobachten Sie den zweiten Klick (0,1). Was ändert sich, was bleibt gleich? Falls Sie den Lernprozess in DL 3 abschliessen, verwenden Sie dort nur Aufgabe 1.",
+      "prompt": "Experiment 3: OR wählen, Lernrate 0,2, zurücksetzen. Der erste Klick (0,0) ist richtig. Beobachten Sie den zweiten Klick (0,1). Was ändert sich, was bleibt gleich?",
       "context": {
         "title": "DL 2 · Ein Fehler als Ausgangspunkt",
         "text": "OR: Sonne = 0, Freund:innen = 1, Ziel = 1. Startgewichte je 0,2, Bias −0,5, Lernrate 0,2.",
