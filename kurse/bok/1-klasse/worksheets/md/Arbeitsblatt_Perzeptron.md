@@ -69,7 +69,7 @@ Jeder Punkt steht für genau eine Kombination aus Sonne und Freund:innen. Änder
 
 
 
-Experiment 2 im Neuron-Labor: Wählen Sie nacheinander AND, OR und NAND. Finden Sie für AND und OR andere Einstellungen als in Aufgabe 3. Finden Sie auch für NAND passende Gewichte und einen passenden Bias, sodass bei jeder Regel alle vier Eingabekombinationen richtig entschieden werden. Notieren Sie die Gewichte, den Bias und die Anzahl richtiger Entscheidungen (von vier). Beobachten Sie: Wie verändert sich die Entscheidungsgrenze, wenn Sie ein Gewicht oder den Bias verändern? Vergleichen Sie die Linie vor und nach einer reinen Bias-Änderung und einer Gewichtsänderung. Markieren oder beschreiben Sie einen Punkt, dessen Vorhersage sich ändert, und begründen Sie diese Änderung.
+Experiment 2 im Neuron-Labor: Wählen Sie nacheinander AND, OR und NAND. Finden Sie für AND und OR andere Einstellungen als in Aufgabe 3. Finden Sie auch für NAND passende Gewichte und einen passenden Bias, sodass bei jeder Regel alle vier Eingabekombinationen richtig entschieden werden. Notieren Sie die Gewichte, den Bias und die Anzahl richtiger Entscheidungen (von vier). Beobachten Sie: Wie verändert sich die Entscheidungsgrenze, wenn Sie ein Gewicht oder den Bias verändern?
 
 | Regel | Gewicht w₁ | Gewicht w₂ | Bias (b) | Richtige Entscheidungen (von 4) |
 |---|---|---|---|---|
