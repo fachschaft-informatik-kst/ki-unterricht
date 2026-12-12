@@ -4,7 +4,7 @@
 <!-- MD:START -->
 **Experiment 1:** Testen Sie die vier Kombinationen von Sonne und Freund:innen. Die richtige Ausgabe lautet 0, 1, 1, 0.
 
-**Experiment 2:** Ändern Sie genau ein Gewicht oder den Bias eines Zwischenneurons. Beobachten Sie die Grenze und die Ausgabe. Halten Sie Ihre Beobachtung auf dem Arbeitsblatt fest. Stellen Sie danach die Startwerte wieder her.
+**Experiment 2:** Versuchen Sie, durch Änderung genau eines Gewichts oder Bias eines Zwischenneurons wieder die Regel «mindestens eine Bedingung» zu erhalten. Vermuten Sie zuerst die Wirkung auf die Grenze und prüfen Sie danach alle vier Ausgaben. Halten Sie Ihre Beobachtung auf dem Arbeitsblatt fest. Stellen Sie danach die Startwerte wieder her.
 <!-- MD:END -->
 <div class="ki-notebook-block" data-notebook="content/mehrschichtige_netze.ipynb" data-title="Neuronale Netze">
 <!-- MD:START -->

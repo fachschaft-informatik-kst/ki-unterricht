@@ -11,8 +11,8 @@
         "caption": "Rückblick: Wie entscheidet das Schwimmbad-Neuron? Was bewirken Gewichte und Bias?"
       },
       "goal": "Einen Lernschritt erklären, die Grenze eines einzelnen Neurons grafisch erkennen und die Rolle einer Zwischenschicht beschreiben.",
-      "question": "Leitfragen: Wie lernt ein Neuron? Warum helfen mehrere Neuronen?",
-      "motivation": "Ein Netz kombiniert einfache Teilentscheidungen.",
+      "question": "Leitfrage: Kann ein einzelnes Neuron jede Entscheidungsregel lernen? Wie hilft ein Netz?",
+      "motivation": "Ein korrigierter Fehler genügt nicht: Die Lernenden untersuchen, welche Regeln ein einzelnes Neuron überhaupt lernen kann.",
       "product": "Arbeitsblatt «Vom Neuron zum neuronalen Netz» (vier Aufgaben), je eine kurze Journal-Sicherung zu Neuron und Netz.",
       "zeit": "90 Minuten, davon 30 Minuten verbindlich für DL 2 (Lernprozess), 50 Minuten für DL 3 und 10 Minuten Puffer. Bei Zeitmangel Trainingsdemo auslassen, nicht den Lernprozess.",
       "phases": [
@@ -49,7 +49,7 @@
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 15,
-              "text": "Experiment 3: OR, Lernrate 0,2, zurücksetzen. Erster Klick (0,0) korrekt, zweiter Klick (0,1) Korrektur. Aufgabe 1: Vorher/Nachher-Tabelle, danach weitere Beispiele beobachten. Journal-Sicherung in DL 2 ergänzen, falls noch offen. Erst danach DL 3 beginnen."
+              "text": "Experiment 3: OR, Lernrate 0,2, zurücksetzen. Erster Klick (0,0) korrekt, zweiter Klick (0,1) Korrektur. Aufgabe 1: Vermutung, Vorher/Nachher-Tabelle; mit neuen Werten den Fall (1,0) ohne weiteres Training prüfen. Journal-Sicherung in DL 2 ergänzen, falls noch offen. Erst danach DL 3 beginnen."
             },
             {
               "art": "Ergebnis",
@@ -67,13 +67,13 @@
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 10,
-              "text": "Aufgabe 2: neue Schwimmbadregel als Trennrätsel auf Papier; zuerst selbst probieren, dann Begriff XOR nennen. Kein separates XOR-Notebook."
+              "text": "Aufgabe 2: zwei eigene Trennversuche und eine Idee mit zwei Grenzen auf Papier; erst danach Begriff XOR nennen. Kein separates XOR-Notebook."
             },
             {
               "art": "Input",
               "wer": "Lehrperson",
               "min": 10,
-              "text": "Kursseite Kapitel 2: OR und NAND bilden zwei Grenzen, AND kombiniert die Teilentscheidungen. Drei Schichten erklären; Aufgabe 3 beschriften."
+              "text": "Aufgabe 3: Teilentscheidungen für drei Fälle ermitteln; mit Kursseite Kapitel 2 vergleichen, OR/NAND allein hinterfragen, Schichten beschriften."
             },
             {
               "art": "Ergebnis",
@@ -91,7 +91,7 @@
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 15,
-              "text": "Nur Netz-Notebook: Aufgabe 4, vier Fälle prüfen, genau einen Parameter ändern, Wirkung auf Grenze und Vorhersage auf Arbeitsblatt notieren. Startwerte wiederherstellen."
+              "text": "Nur Netz-Notebook: Aufgabe 4, gezielt mit einem Parameter von XOR zu OR wechseln. Vermutung, vier Ausgaben und Erklärung festhalten; Startwerte wiederherstellen."
             },
             {
               "art": "Auftrag",
