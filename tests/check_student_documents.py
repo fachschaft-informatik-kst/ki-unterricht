@@ -100,10 +100,10 @@ def check(course: str) -> int:
             assert all(t.get("context", {}).get("explanation") for t in tasks), d["file"]
             assert source.count('class="explanation"') == len(tasks), d["file"]
             assert "KI entdecken" not in source, d["file"]
-            # Bias and logical operators AND, OR, NAND and XOR are valid technical terms.
+            # Bias and logical operators AND, OR, NAND, NOR and XOR are valid technical terms.
             # The XOR worksheet also preserves the rest of its course terminology.
             neuron_xor = lesson["id"] == "04"
-            terms = r"Labels?|NOR|Opacity|Scale|Damage|WMD|MobileNet|Tokens?|Memory|Deep Learning"
+            terms = r"Labels?|Opacity|Scale|Damage|WMD|MobileNet|Tokens?|Memory|Deep Learning"
             if not neuron_xor:
                 terms += r"|Notebook"
             assert not re.search(r"\b(?:" + terms + r")\b", json.dumps(tasks, ensure_ascii=False)), d["file"]
