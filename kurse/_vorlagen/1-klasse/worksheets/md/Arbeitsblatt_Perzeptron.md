@@ -7,9 +7,6 @@ lang: de-CH
 # Ein Neuron · Entscheiden und lernen
 
 ## 1 · Zwei Sensoren
-
-**Wie kann eine automatische Tür selbst lernen, wann sie sich öffnen soll, ohne dass wir ihr jede Entscheidungsregel vorgeben?**
-
 Die Sensoren melden 0 oder 1. Bei AND öffnet die Tür, wenn beide Sensoren aktiv sind; bei OR genügt ein aktiver Sensor.
 
 0 bedeutet: Der Sensor meldet nichts. 1 bedeutet: Der Sensor ist aktiv. Die Türentscheidung ist ebenfalls 0 (geschlossen) oder 1 (offen). Bei AND genügt ein einzelner aktiver Sensor nicht.

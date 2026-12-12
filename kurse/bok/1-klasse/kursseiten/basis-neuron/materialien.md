@@ -3,7 +3,7 @@
 **Bereitlegen:** [Neuron-Labor](index.html#perzeptron-5) · [Notebook herunterladen](materialien/downloads/perzeptron_und_neuronale_netze.ipynb).
 
 ### Ankommen · 5 Min.
-**2 Min. Klasse:** Wie kann eine automatische Tür selbst lernen, wann sie sich öffnen soll, ohne dass wir ihr jede Entscheidungsregel vorgeben? Vermutungen sammeln, ohne die Lösung vorwegzunehmen. **3 Min. Tandem:** Aufgabe 1: zwei Türsensoren, AND und OR zuordnen; Notebook starten.
+Aufgabe 1: zwei Türsensoren, AND und OR zuordnen; Notebook starten.
 
 ### Vorwissen aktivieren · 5 Min.
 Eingaben und Zielwerte unterscheiden. Überwachtes Lernen wiederholen.

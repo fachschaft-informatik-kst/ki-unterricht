@@ -18,25 +18,19 @@
       "phases": [
         {
           "phase": "Ankommen",
-          "titel": "Einstieg: eine lernende Tür",
+          "titel": "Schwimmbadentscheidung",
           "minutes": 5,
           "schritte": [
             {
               "art": "Auftrag",
-              "wer": "Klasse",
-              "min": 2,
-              "text": "Wie kann eine automatische Tür selbst lernen, wann sie sich öffnen soll, ohne dass wir ihr jede Entscheidungsregel vorgeben? Vermutungen sammeln, ohne die Lösung vorwegzunehmen."
-            },
-            {
-              "art": "Auftrag",
               "wer": "Tandem",
-              "min": 3,
+              "min": 5,
               "text": "Aufgabe 1: zwei Türsensoren, AND und OR zuordnen; Neuron-Labor öffnen."
             },
             {
               "art": "Ergebnis",
               "wer": "Ergebnis",
-              "text": "Eingaben, gewünschte Ausgabe und erste Vermutungen zum Lernen benannt."
+              "text": "Eingaben und gewünschte Ausgabe benannt."
             }
           ]
         },
