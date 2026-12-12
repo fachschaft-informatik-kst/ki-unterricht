@@ -6,8 +6,10 @@ lang: de-CH
 
 # Vom Neuron zum neuronalen Netz
 
-## 1 · Die Herausforderung: Kann ein Neuron jede Regel lernen?
-Kann ein einzelnes Neuron jede Entscheidungsregel lernen, wenn man nur die richtigen Gewichte findet? Bisher reicht mindestens eine Bedingung: Sonne oder Freund:innen. Neu gehen wir nur, wenn genau eine zutrifft. Lässt sich das mit einem einzigen Neuron lernen?
+## 1 · Eine neue Regel fürs Schwimmbad
+**Reichen neue Gewichte und ein neuer Bias, damit das Schwimmbad-Neuron auch diese Regel lernt?**
+
+Sie haben ein Neuron so eingestellt, dass Sie schwimmen gehen, wenn die Sonne scheint oder Freund:innen mitkommen – auch wenn beides zutrifft. Jetzt gilt eine neue Regel: Sie gehen nur schwimmen, wenn genau eine der beiden Bedingungen zutrifft. Wenn beide oder keine zutreffen, bleiben Sie zu Hause.
 
 Blauer Punkt = Ziel Ja, rotes Kreuz = Ziel Nein. Eine Gerade teilt die Fläche in zwei Entscheidungsgebiete.
 

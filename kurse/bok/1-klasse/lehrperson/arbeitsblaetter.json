@@ -515,11 +515,11 @@
   ],
   "04": [
     {
-      "title": "Die Herausforderung: Kann ein Neuron jede Regel lernen?",
+      "title": "Eine neue Regel fürs Schwimmbad",
       "prompt": "Zeichnen Sie rechts eine Gerade ein, die möglichst viele Fälle richtig trennt. Markieren Sie die Ja-Seite. Versuchen Sie es mit einer anders gelegenen Geraden (zweite Farbe oder gestrichelt). Welche Fälle sind jeweils falsch? Wie könnten Sie mit zwei Geraden ein Ja-Gebiet bilden? Zeichnen und begründen Sie Ihre Idee.",
       "context": {
-        "title": "Eine neue Schwimmbadregel",
-        "text": "Kann ein einzelnes Neuron jede Entscheidungsregel lernen, wenn man nur die richtigen Gewichte findet? Bisher reicht mindestens eine Bedingung: Sonne oder Freund:innen. Neu gehen wir nur, wenn genau eine zutrifft. Lässt sich das mit einem einzigen Neuron lernen?",
+        "title": "Reichen neue Gewichte und ein neuer Bias, damit das Schwimmbad-Neuron auch diese Regel lernt?",
+        "text": "Sie haben ein Neuron so eingestellt, dass Sie schwimmen gehen, wenn die Sonne scheint oder Freund:innen mitkommen – auch wenn beides zutrifft. Jetzt gilt eine neue Regel: Sie gehen nur schwimmen, wenn genau eine der beiden Bedingungen zutrifft. Wenn beide oder keine zutreffen, bleiben Sie zu Hause.",
         "explanation": "Blauer Punkt = Ziel Ja, rotes Kreuz = Ziel Nein. Eine Gerade teilt die Fläche in zwei Entscheidungsgebiete.",
         "figure": {
           "file": "or_xor_trennraetsel.svg",
