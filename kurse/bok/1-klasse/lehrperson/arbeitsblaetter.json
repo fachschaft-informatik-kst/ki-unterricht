@@ -236,7 +236,7 @@
     },
     {
       "title": "Ein Neuron lernt",
-      "prompt": "Experiment 3: OR wählen, Lernrate 0,2, zurücksetzen. Der erste Klick (0,0) ist richtig. Beobachten Sie den zweiten Klick (0,1). Was ändert sich, was bleibt gleich? Falls Sie den Lernprozess in DL 3 abschliessen, verwenden Sie dort nur Aufgabe 1.",
+      "prompt": "Experiment 3: OR wählen, Lernrate 0,2, zurücksetzen. Der erste Klick (0,0) ist richtig. Beobachten Sie den zweiten Klick (0,1). Was ändert sich, was bleibt gleich? Halten Sie die Werte vor und nach der Korrektur in der Tabelle fest.",
       "context": {
         "title": "DL 2 · Ein Fehler als Ausgangspunkt",
         "text": "OR: Sonne = 0, Freund:innen = 1, Ziel = 1. Startgewichte je 0,2, Bias −0,5, Lernrate 0,2.",
@@ -247,24 +247,7 @@
           "Bias neu = Bias alt + Lernrate × Fehler"
         ]
       },
-      "lines": 2
-    }
-  ],
-  "04": [
-    {
-      "title": "Ein Fehler ist korrigiert – hat das Neuron schon gelernt?",
-      "prompt": "Vermuten Sie zuerst, welche Zahlen sich beim Fall (0,1) ändern. Prüfen Sie im Neuron-Labor (Experiment 3: OR, Lernrate 0,2, zurücksetzen; zweimal «Nächstes Beispiel»). Füllen Sie die Tabelle beim zweiten Fall aus. Berechnen Sie mit den neuen Werten die Ausgabe für (1,0), ohne weiter zu trainieren. Ist jetzt auch dieser Fall richtig?",
-      "context": {
-        "title": "DL 2 · Ein Fehler als Ausgangspunkt",
-        "text": "OR: Sonne = 0, Freund:innen = 1, Ziel = 1. Startgewichte je 0,2, Bias −0,5, Lernrate 0,2.",
-        "explanation": "Ziel für (0,1) ist 1. Berechnen Sie zunächst die Ausgabe. Die erste Eingabe (0,0) ist bereits richtig.",
-        "formulas": [
-          "Fehler = Ziel − Ausgabe",
-          "Gewicht neu = Gewicht alt + Lernrate × Fehler × Eingabe",
-          "Bias neu = Bias alt + Lernrate × Fehler"
-        ]
-      },
-      "lines": 3,
+      "lines": 2,
       "table": {
         "head": [
           "Parameter",
@@ -294,13 +277,15 @@
           ]
         ]
       }
-    },
+    }
+  ],
+  "04": [
     {
-      "title": "Kann eine einzige Gerade die neue Regel erfüllen?",
-      "prompt": "Zeichnen Sie rechts eine Gerade ein, die möglichst viele Fälle richtig trennt. Markieren Sie die Ja-Seite. Versuchen Sie es mit einer anders gelegenen Gerade (zweite Farbe oder gestrichelt). Welche Fälle sind jeweils falsch? Wie könnten Sie mit zwei Geraden ein Ja-Gebiet bilden? Zeichnen und begründen Sie Ihre Idee.",
+      "title": "Die Herausforderung: Kann ein Neuron jede Regel lernen?",
+      "prompt": "Zeichnen Sie rechts eine Gerade ein, die möglichst viele Fälle richtig trennt. Markieren Sie die Ja-Seite. Versuchen Sie es mit einer anders gelegenen Geraden (zweite Farbe oder gestrichelt). Welche Fälle sind jeweils falsch? Wie könnten Sie mit zwei Geraden ein Ja-Gebiet bilden? Zeichnen und begründen Sie Ihre Idee.",
       "context": {
         "title": "Eine neue Schwimmbadregel",
-        "text": "Bisher reicht mindestens eine Bedingung: Sonne oder Freund:innen. Neu gehen wir nur, wenn genau eine zutrifft. Lässt sich das mit einem einzigen Neuron lernen?",
+        "text": "Kann ein einzelnes Neuron jede Entscheidungsregel lernen, wenn man nur die richtigen Gewichte findet? Bisher reicht mindestens eine Bedingung: Sonne oder Freund:innen. Neu gehen wir nur, wenn genau eine zutrifft. Lässt sich das mit einem einzigen Neuron lernen?",
         "explanation": "Blauer Punkt = Ziel Ja, rotes Kreuz = Ziel Nein. Eine Gerade teilt die Fläche in zwei Entscheidungsgebiete.",
         "figure": {
           "file": "or_xor_trennraetsel.svg",
@@ -311,7 +296,7 @@
     },
     {
       "title": "Bauen Sie aus Teilentscheidungen eine Lösung",
-      "prompt": "Füllen Sie die Tabelle für OR, NAND und AND aus. Prüfen Sie damit Ihre Idee aus Aufgabe 2. Welcher falsche Fall würde durchkommen, wenn nur OR bzw. nur NAND entscheiden dürfte? Beschriften Sie die drei Schichten der Grafik.",
+      "prompt": "Füllen Sie die Tabelle für OR, NAND und AND aus. Prüfen Sie damit Ihre Idee aus Aufgabe 1. Welcher falsche Fall würde durchkommen, wenn nur OR bzw. nur NAND entscheiden dürfte? Beschriften Sie die drei Schichten der Grafik.",
       "context": {
         "title": "Zwei Teilentscheidungen",
         "text": "OR erlaubt mindestens eine Bedingung. NAND erlaubt alle Fälle ausser dem mit beiden Bedingungen. AND erhält die beiden Teilergebnisse.",
