@@ -4,7 +4,7 @@
 
 **Zuteilung:** zyklisch (Tandem 1 prüft Tandem 2, …, das letzte Tandem prüft Tandem 1), sodass jedes Tandem ein Projekt prüft und von genau einem anderen geprüft wird. Eine Kontrolle der Klassen ist nicht nötig: Weil jede Bildklasse nur von einem Tandem gewählt wurde (Klassenliste, DL 4 und 5), sind die Klassen des geprüften Projekts garantiert andere als die eigenen. Nur wenn die Klassenliste nicht geführt wurde, vorher prüfen und bei Überschneidung die Zuteilung verschieben. Projekte mit Personenfotos nur zuteilen, wenn die Personen der Weitergabe zugestimmt haben.
 
-**Plan B:** Ein personenfreies Referenzpaket bereithalten (Journal-ZIP eines eigenen Probelaufs mit `testbilder/beispielbilder_fotostudio.json`, Notebook mit `MODUS = 'EIGENE_DATEN'` und `KLASSEN = ['Apfel', 'Banane']`, Abschlusstest einmal ausgeführt). Es dient bei Importproblemen und bei nicht weitergebbaren Personenfotos.
+**Plan B:** Ein personenfreies Referenzpaket bereithalten (Journal-ZIP eines eigenen Probelaufs mit `der Commons-Referenz-JSON (siehe Lehrpersonen-Guide)`, Notebook mit `MODUS = 'EIGENE_DATEN'` und `KLASSEN = ['Leopard', 'Jaguar'] bzw. ['Violine', 'Bratsche']`, Abschlusstest einmal ausgeführt). Es dient bei Importproblemen und bei nicht weitergebbaren Personenfotos.
 
 **Rückmeldungen:** Die Fremdauswertungs-ZIP enthalten die gemeinsame Rückmeldung. Sammeln, je Tandem in zwei Sätzen bündeln und zu Beginn von DL 9 («Ankommen») ausgeben.
 

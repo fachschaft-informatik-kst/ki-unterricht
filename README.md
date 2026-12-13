@@ -111,7 +111,7 @@ projekt/
 experimente/
   registry.json            # Eigene Notebooktitel und Projektzuordnung
 worksheets/                # Eigene Arbeitsblattquellen und archivierte Materialien
-testbilder/                # Eigene Bilddaten für die Fotoübungen
+testbilder/                # Ältere IRN-Bilddaten (optional)
 ```
 
 **Kursinhalte nur unter `kurse/<lehrperson>/<klasse>/` bearbeiten.** Es gibt keine Root-Kopien und keine Rücksynchronisation mehr. Unter `kurse/_vorlagen/` liegen die vollständigen Ursprungsdateien zum Kopieren für neue Kurse. Alle Kurse besitzen dieselbe vollständige Ordnerstruktur; spätere Änderungen bleiben kurslokal. Dateien in `_build/` oder `dist/` sind generiert und dürfen nicht manuell bearbeitet werden.
@@ -138,7 +138,7 @@ Diese Inhaltsvorschau enthält keine ausführbare JupyterLite-Laufzeit. Der voll
 | Einen Glossarbegriff ändern | Editor oder `kurse/<kurs>/kursseiten/glossar.json` |
 | Ein Python-Notebook ändern | `kurse/<kurs>/content/` |
 | Layout oder interaktive Funktionen ändern | `shared/portal/`, `shared/basis/` |
-| Kursgrafiken oder Bilddaten ändern | `kurse/<kurs>/assets/grafiken/`, `.../testbilder/` |
+| Kursgrafiken oder Bilddaten ändern | `kurse/<kurs>/assets/grafiken/`, `.../testbilder/` (IRN) bzw. [Lehrpersonenreferenz](docs/REFERENZ-FREMDMODELL.md) |
 | Neue Kapitel/Lektionen lokal anlegen | `scripts/new_chapter.py` / `scripts/new_lesson.py`, jeweils mit `--course irn/1-klasse` |
 | Einen neuen Kurs anlegen | `scripts/add_teacher_course.py` |
 

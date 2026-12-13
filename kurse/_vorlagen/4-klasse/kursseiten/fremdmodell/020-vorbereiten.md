@@ -50,7 +50,7 @@ open: false
     <ol>
       <li>Fragen Sie zuerst das Nachbartandem. Hilft das nicht, melden Sie sich bei der Lehrperson (Hand heben oder Zettel; sie führt gerade Gespräche).</li>
       <li><strong>Ohne Notebook weiterarbeiten:</strong> Lesen Sie in Etappe 2 nur die Schritte 1, 2 und 4 (Daten ansehen, Originalergebnisse lesen, beurteilen) mit dem Journal und <code>Versuchsprotokoll.json</code>. Den Nachlauf (Schritt 3) und fehlende Versuche kennzeichnen Sie im Prüfbericht ausdrücklich als «nicht durchgeführt». Keine Ergebnisse erfinden.</li>
-      <li><strong>Referenzpaket:</strong> Die Lehrperson hält ein personenfreies Referenzpaket (Apfel/Banane) bereit. Damit durchlaufen Sie Etappe 2 und 3 genau wie mit einem Tandem-Projekt.</li>
+      <li><strong>Referenzpaket:</strong> Die Lehrperson hält ein personenfreies Referenzpaket (Leopard/Jaguar oder Violine/Bratsche) bereit. Damit durchlaufen Sie Etappe 2 und 3 genau wie mit einem Tandem-Projekt.</li>
     </ol>
   </div>
 </details>

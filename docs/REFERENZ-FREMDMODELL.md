@@ -2,7 +2,7 @@
 
 Leopard, Jaguar, Violine und Bratsche sind reserviert und dürfen nicht
 als Schülerthema gewählt werden. Beide Paare gelten für beide BOK-Stufen.
-Apfel/Banane bleiben als bisheriges Beispiel unverändert.
+Die alten Apfel/Banane-Fotos und JSONs werden für BOK und Vorlagen entfernt; IRN bleibt unverändert.
 
 | Paar | Klasse | Quelle | Bilder |
 |---|---|---|---:|
@@ -27,6 +27,10 @@ müssen acht Aufnahmen desselben Exemplars je Gruppe manuell geprüft
 und fünf unabhängige Exemplare pro Klasse ausgewählt werden.
 
 ## Download und Test
+
+[Erfolgreicher Referenzlauf vom 13.12.2026](https://github.com/fachschaft-informatik-kst/ki-unterricht/actions/runs/49141298841) · [Artefakt herunterladen](https://github.com/fachschaft-informatik-kst/ki-unterricht/actions/runs/49141298841/artifacts/16688310206) (GitHub-Anmeldung erforderlich, Ablauf 13.03.2027).
+
+[Schritt-für-Schritt-Guide im Browser](LEHRPERSON-PROJEKT-GUIDE.md).
 
 GitHub Actions: Workflow **Lehrpersonenreferenz Commons**.
 Das Artefakt **Lehrpersonenreferenz-Commons** enthält die Bilder,
