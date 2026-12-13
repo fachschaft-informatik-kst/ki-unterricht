@@ -10,10 +10,10 @@
         "alt": "Schwimmbad-Neuron: Sonne, Freund:innen und Prüfung werden gewichtet und führen zu einer Ja/Nein-Entscheidung.",
         "caption": "Rückblick: Wie entscheidet das Schwimmbad-Neuron? Was bewirken Gewichte und Bias?"
       },
-      "goal": "Einen Lernschritt erklären, die Grenze eines einzelnen Neurons grafisch erkennen und die Rolle einer Zwischenschicht beschreiben.",
-      "question": "Leitfragen: Wie lernt ein Neuron? Warum helfen mehrere Neuronen?",
-      "motivation": "Ein Netz kombiniert einfache Teilentscheidungen.",
-      "product": "Arbeitsblatt «Vom Neuron zum neuronalen Netz» (vier Aufgaben), je eine kurze Journal-Sicherung zu Neuron und Netz.",
+      "goal": "Die Grenze eines einzelnen Neurons grafisch entdecken, Teilentscheidungen kombinieren und die Wirkung einer Parameteränderung begründen.",
+      "question": "Leitfrage: Kann ein einzelnes Neuron jede Entscheidungsregel lernen, wenn man nur die richtigen Gewichte findet?",
+      "motivation": "Die neue Schwimmbadregel lässt sich mit einer einzigen Entscheidungsgrenze nicht erfüllen. Die Lernenden entdecken, wie ein Netz mehrere Teilentscheidungen kombiniert.",
+      "product": "Arbeitsblatt «Vom Neuron zum neuronalen Netz» (drei Aufgaben), je eine kurze Journal-Sicherung zu Neuron und Netz.",
       "zeit": "90 Minuten, davon 30 Minuten verbindlich für DL 2 (Lernprozess), 50 Minuten für DL 3 und 10 Minuten Puffer. Bei Zeitmangel Trainingsdemo auslassen, nicht den Lernprozess.",
       "phases": [
         {
@@ -25,7 +25,7 @@
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 5,
-              "text": "Neuron kurz wiederholen; Neuron-Labor öffnen. Arbeitsblatt austeilen."
+              "text": "Neuron kurz wiederholen; Neuron-Labor und Arbeitsblatt DL 2 bereitlegen."
             },
             {
               "art": "Ergebnis",
@@ -49,7 +49,7 @@
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 15,
-              "text": "Experiment 3: OR, Lernrate 0,2, zurücksetzen. Erster Klick (0,0) korrekt, zweiter Klick (0,1) Korrektur. Aufgabe 1: Vorher/Nachher-Tabelle, danach weitere Beispiele beobachten. Journal-Sicherung in DL 2 ergänzen, falls noch offen. Erst danach DL 3 beginnen."
+              "text": "Experiment 3: OR, Lernrate 0,2, zurücksetzen. Erster Klick (0,0) korrekt, zweiter Klick (0,1) Korrektur. Arbeitsblatt DL 2, Aufgabe 5: zweiten Fall von Hand berechnen, mit dem Labor vergleichen und unveränderte Werte erklären. Arbeitsblatt DL 3 erst anschliessend einsetzen. Journal-Sicherung in DL 2 ergänzen, falls noch offen. Erst danach DL 3 beginnen."
             },
             {
               "art": "Ergebnis",
@@ -67,13 +67,13 @@
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 10,
-              "text": "Aufgabe 2: neue Schwimmbadregel als Trennrätsel auf Papier; zuerst selbst probieren, dann Begriff XOR nennen. Kein separates XOR-Notebook."
+              "text": "Arbeitsblatt DL 3, Aufgabe 1: neue Schwimmbadregel vorstellen; vermuten lassen, ob neue Gewichte und Bias genügen. Zwei eigene Trennversuche und eine Idee mit zwei Grenzen auf Papier; erst danach Begriff XOR nennen. Kein separates XOR-Notebook."
             },
             {
               "art": "Input",
               "wer": "Lehrperson",
               "min": 10,
-              "text": "Kursseite Kapitel 2: OR und NAND bilden zwei Grenzen, AND kombiniert die Teilentscheidungen. Drei Schichten erklären; Aufgabe 3 beschriften."
+              "text": "Aufgabe 2: Teilentscheidungen für drei Fälle ermitteln; mit Kursseite Kapitel 2 vergleichen, OR/NAND allein hinterfragen, Schichten beschriften."
             },
             {
               "art": "Ergebnis",
@@ -91,7 +91,7 @@
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 15,
-              "text": "Nur Netz-Notebook: Aufgabe 4, vier Fälle prüfen, genau einen Parameter ändern, Wirkung auf Grenze und Vorhersage auf Arbeitsblatt notieren. Startwerte wiederherstellen."
+              "text": "Nur Netz-Notebook: Aufgabe 3, gezielt mit einem Parameter von XOR zu OR wechseln. Vermutung, vier Ausgaben und Erklärung festhalten; Startwerte wiederherstellen."
             },
             {
               "art": "Auftrag",
