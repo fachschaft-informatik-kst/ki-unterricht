@@ -17,7 +17,7 @@
       </figure>
     </div>
     <p><strong>Wissensbasiertes System · EVA-Modell ohne Erfahrungsschatz:</strong> Menschen haben vorher festgelegt, wie die Eingabe verarbeitet wird. Das Wissen des Systems besteht aus diesen Fakten und Regeln; deshalb heisst es <strong>wissensbasiert</strong>. Das Programm wendet diese Regeln immer gleich an: Dieselbe Eingabe führt immer zur selben Ausgabe. Das Programm verändert sich durch seinen Gebrauch nicht. So arbeiten ein Taschenrechner, ein Getränkeautomat oder ein Schachprogramm mit festen Bewertungsregeln.</p>
-    <p><strong>Lernendes System · EVA-Modell mit Erfahrungsschatz:</strong> Hier kommt ein <strong>Erfahrungsschatz</strong> dazu, das gespeicherte Wissen des Systems. Er entsteht beim Lernen aus vielen Beispielen, zum Beispiel als neue Verzweigungen in einem Entscheidungsbaum. Weil das System seinen Erfahrungsschatz so selbst aufbaut, heisst es <strong>lernend</strong>. Die Verarbeitung greift darauf zurück, um zu entscheiden; die Ausgabe hängt also von der Eingabe <em>und</em> vom Erfahrungsschatz ab. Neue Erfahrungen können den Erfahrungsschatz verändern. Deshalb kann dieselbe Eingabe zu zwei verschiedenen Zeitpunkten zu zwei unterschiedlichen Ausgaben führen. Ein Beispiel ist ein Spamfilter, der aus markierten E-Mails gelernt hat, woran man Spam erkennt.</p>
+    <p><strong>Lernendes System · EVA-Modell mit Erfahrungsschatz:</strong> Hier kommt ein <strong>Erfahrungsschatz</strong> dazu, das gespeicherte Wissen des Systems. Er entsteht beim Lernen aus vielen Beispielen, zum Beispiel als neue Verzweigungen in einem Entscheidungsbaum. Weil das System seinen Erfahrungsschatz so selbst aufbaut, heisst es <strong>lernend</strong>. Die Verarbeitung greift darauf zurück, um zu entscheiden; die Ausgabe hängt also von der Eingabe <em>und</em> vom Erfahrungsschatz ab. Neue Erfahrungen können den Erfahrungsschatz verändern. Deshalb können zwei gleiche Eingaben zu zwei unterschiedlichen Ausgaben führen. Ein Beispiel ist ein Spamfilter, der aus markierten E-Mails gelernt hat, woran man Spam erkennt.</p>
     <div class="table-scroll">
       <table class="typen">
         <thead>
@@ -35,7 +35,7 @@
           </tr>
           <tr>
             <th>Verändert sich das System?</th>
-            <td>Nein, gleiche Eingabe ergibt immer gleiche Ausgabe.</td>
+            <td>Nein, gleiche Eingaben ergeben immer die gleiche Ausgabe.</td>
             <td>Ja, neue Erfahrungen können den Erfahrungsschatz verändern.</td>
           </tr>
           <tr>
