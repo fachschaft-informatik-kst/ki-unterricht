@@ -129,7 +129,7 @@ const server=http.createServer((req,res)=>{
         await page.waitForFunction(path=>document.querySelector("#path")?.textContent===path,solution);
         await page.locator("#worksheetLesson").selectOption(lesson);
         await page.locator("#worksheetFields .worksheet-task").first().getByLabel("Musterlösung").fill("Bearbeitete Musterlösung für "+slug);
-        await page.frameLocator("#preview").locator(".context").filter({hasText:"Bearbeitete Musterlösung für "+slug}).waitFor();
+        await page.frameLocator("#preview").locator(".solution-answer").filter({hasText:"Bearbeitete Musterlösung für "+slug}).waitFor();
         await page.locator("#stage").click();
         assert.equal(await page.locator("#pendingCount").textContent(),"2");
         if(!await page.locator("#publishPanel").isVisible())await page.locator("#toggleChanges").click();
@@ -138,7 +138,7 @@ const server=http.createServer((req,res)=>{
         await page.waitForFunction(()=>document.querySelector("#pendingCount")?.textContent==="0");
         assert.deepEqual(submitted.changes.map(c=>c.path),[worksheet,solution]);
         assert.equal(JSON.parse(submitted.changes[0].content)[lesson][0].context.explanation,"Bearbeitete Erklärung für "+slug);
-        assert.equal(JSON.parse(submitted.changes[1].content)[lesson][0],"Bearbeitete Musterlösung für "+slug);
+        assert.equal(typeof JSON.parse(submitted.changes[1].content)[lesson][0]==="string"?JSON.parse(submitted.changes[1].content)[lesson][0]:JSON.parse(submitted.changes[1].content)[lesson][0].text,"Bearbeitete Musterlösung für "+slug);
       }else assert(!await page.locator("#editWorksheets").isVisible(),"IRN uses Word, not HTML worksheets");
       console.log("PASS "+slug+": chapters, AVIVA, materials, private solutions, glossary, staged PR");
     }

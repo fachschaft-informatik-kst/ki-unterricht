@@ -2,77 +2,691 @@
   "10": [
     "Gleiche Regeln garantieren keine Fairness, wenn die Daten Nachteile enthalten. Beispiel Bildprojekt: Hintergrund kann falsche Vorhersagen bewirken. Folgen für Betroffene hängen vom Einsatz ab.",
     "Beispiel Kredit: Anträge aus einem Quartier werden häufiger abgelehnt. Betroffen sind Antragstellende. Entscheidend sind nachvollziehbare Belege über die Entscheidung und ihre Folgen.",
-    "Beispiel Kredit: Nachvollziehbarkeit gering (keine Erklärung), Reichweite hoch bei massenhaftem Einsatz, Schaden hoch bei ungerechter Ablehnung. Wenn ein Kriterium nicht belegt ist, «unklar» notieren.",
+    {
+      "text": "Beispiel Kredit: Nachvollziehbarkeit gering (keine Erklärung), Reichweite hoch bei massenhaftem Einsatz, Schaden hoch bei ungerechter Ablehnung. Wenn ein Kriterium nicht belegt ist, «unklar» notieren.",
+      "tables": [
+        [
+          [
+            "",
+            "Gering: keine Erklärung"
+          ],
+          [
+            "",
+            "Hoch bei massenhaftem Einsatz"
+          ],
+          [
+            "",
+            "Hoch bei ungerechter Ablehnung"
+          ]
+        ]
+      ]
+    },
     "Beispiel Kredit: Das Modell lehnt Anträge aus einem Quartier ab. Weniger Finanzierung kann zu Zahlungsproblemen führen. Neue Daten bestätigen scheinbar die ursprüngliche Einschätzung. Massnahme: Einspruch und unabhängige Prüfung; begründete Ablehnungen und Beschwerden vergleichen. Zielkonflikt: Transparenz und Datenschutz.",
-    "Pro: Modelle können Entscheidungen einheitlicher machen. Contra: verzerrte Daten können Nachteile verstärken. Urteil: nur mit Nachvollziehbarkeit, Einspruch und Prüfung der Folgen; konkrete Belege sind nötig.",
+    {
+      "text": "Pro: Modelle können Entscheidungen einheitlicher machen. Contra: verzerrte Daten können Nachteile verstärken. Urteil: nur mit Nachvollziehbarkeit, Einspruch und Prüfung der Folgen; konkrete Belege sind nötig.",
+      "tables": [
+        [
+          [
+            "Einheitlichere Entscheidungen",
+            "Verzerrte Daten verstärken Nachteile"
+          ]
+        ]
+      ]
+    },
     "Drei Beispiele: feste Regeln decken nicht alle Situationen ab; Bildnetz kann Hintergrund statt Objekt lernen; Sprachmodell kann falsche Fakten ausgeben. Erkenntnis: gute Vorhersagen allein reichen nicht. Offene Frage individuell."
   ],
   "01": [
     "Mögliche Definition: Intelligenz zeigt sich darin, eine Aufgabe zu lösen, sich in einer Umgebung zurechtzufinden und das Vorgehen an die Situation anzupassen. Roboter B kann eine Karte erstellen und seine Route planen; nach dieser Definition wirkt er intelligenter als A mit festem Fahrmuster. Andere begründete Kriterien sind möglich. Daraus allein folgt nicht, dass B maschinell gelernt hat.",
-    "Beispielregeln (nicht allgemeingültig): spitze Ohren → Katze; kurze Schnauze → Katze; eingerollter Schwanz → Hund; breite Schnauze → Hund; weisses Brustfell → Katze. Gegenbeispiele: Manche Hunde haben spitze Ohren; manche Katzen haben kein weisses Brustfell. Die Gruppe prüft ihre eigenen Regeln anhand konkreter Bilder.",
+    {
+      "text": "Beispielregeln, nicht allgemeingültig. Manche Hunde haben spitze Ohren; manche Katzen haben kein weisses Brustfell. Regeln anhand konkreter Bilder prüfen.",
+      "tables": [
+        [
+          [
+            "spitze Ohren",
+            "Katze"
+          ],
+          [
+            "kurze Schnauze",
+            "Katze"
+          ],
+          [
+            "eingerollter Schwanz",
+            "Hund"
+          ],
+          [
+            "breite Schnauze",
+            "Hund"
+          ],
+          [
+            "weisses Brustfell",
+            "Katze"
+          ]
+        ]
+      ]
+    },
     "Gegenbeispiele: Ein Chihuahua kann spitze Ohren haben; ein Hund hat ebenfalls einen langen Schwanz. Perspektive und Rasse verändern sichtbare Merkmale. Feste Regeln reichen nicht für alle Bilder.",
     "Ampel: keine KI. Schachsuche: regelbasierte KI. Gelernter Entscheidungsbaum: maschinelles Lernen. Tiefes Netz: viele Schichten. Generative KI: neue Inhalte. Ein von Menschen gezeichneter Baum wäre regelbasiert.",
     "Keine eindeutige Musterentscheidung. Asimovs erstes Gesetz verlangt, Menschen nicht zu schädigen; jede Option kann hier Schaden verursachen. Argumente zu Fahrgast, Kindern und Velofahrenden abwägen; Verantwortung liegt nicht allein beim Modell.",
     "Beispiel: Zeitschaltuhr folgt Regeln; trainierter Filter lernt aus markierten E-Mails. Ein eigenes Kriterium für Intelligenz begründet bestätigen oder ändern."
   ],
   "02": [
-    "Das Bild liefert sichtbare Merkmale (Form, Farbe und Muster); der Klassenname nennt die gewünschte Zuordnung. «Tier» ist eine allgemeinere Klasse als «Katze», «Enten» bezeichnet das zweite Motiv. Die Beschriftung hilft, weil beim Lernen bekannt ist, welche Ausgabe zum Beispiel erwartet wird. Schachprogramm: Menschen legen die Suchregeln fest; benötigt für diesen Ansatz keine beschrifteten Trainingsbeispiele, sondern vorgegebenes Wissen über das Spiel. Spamfilter: Das Lernverfahren bestimmt eine Entscheidungsregel aus beschrifteten Trainings-E-Mails (Spam / kein Spam).",
-    "Eingabe: neue E-Mail; Erfahrungsschatz: aus Trainingsmails gelernte Parameter; Ausgabe: unerwünschte E-Mail oder nicht.",
-    "Überwacht: richtige Klassen vorgegeben; unüberwacht: nach Ähnlichkeit gruppieren, mehrere plausible Gruppen; verstärkend: Rückmeldung auf Handlungen. Beobachtungen aus den tatsächlich gespielten Runden ergänzen.",
+    {
+      "text": "Das Bild liefert sichtbare Merkmale (Form, Farbe und Muster); der Klassenname nennt die gewünschte Zuordnung. «Tier» ist eine allgemeinere Klasse als «Katze», «Enten» bezeichnet das zweite Motiv. Die Beschriftung hilft, weil beim Lernen bekannt ist, welche Ausgabe zum Beispiel erwartet wird. Schachprogramm: Menschen legen die Suchregeln fest; benötigt für diesen Ansatz keine beschrifteten Trainingsbeispiele, sondern vorgegebenes Wissen über das Spiel. Spamfilter: Das Lernverfahren bestimmt eine Entscheidungsregel aus beschrifteten Trainings-E-Mails (Spam / kein Spam).",
+      "tables": [
+        [
+          [
+            "",
+            "Menschen: feste Suchregeln",
+            "Spielregeln; keine beschrifteten Trainingsdaten"
+          ],
+          [
+            "",
+            "Lernverfahren aus Beispielen",
+            "Beschriftete E-Mails (Spam / kein Spam)"
+          ]
+        ]
+      ]
+    },
+    {
+      "text": "",
+      "tables": [
+        [
+          [
+            "Neue E-Mail",
+            "Gelernte Parameter aus Trainings-E-Mails",
+            "Spam / kein Spam"
+          ]
+        ]
+      ]
+    },
+    {
+      "text": "Überwacht: richtige Klassen vorgegeben; unüberwacht: nach Ähnlichkeit gruppieren, mehrere plausible Gruppen; verstärkend: Rückmeldung auf Handlungen. Beobachtungen aus den tatsächlich gespielten Runden ergänzen.",
+      "tables": [
+        [
+          [
+            "",
+            "Richtige Klassen",
+            "Beobachtung aus eigener Runde"
+          ],
+          [
+            "",
+            "Ähnlichkeit",
+            "Eigene Gruppierung"
+          ],
+          [
+            "",
+            "Rückmeldung auf Handlung",
+            "Eigene Beobachtung"
+          ]
+        ]
+      ]
+    },
     "Beim Nim-Spiel können erfolgreiche Züge verstärkt werden, erfolglose verlieren an Gewicht. Die Rückmeldung erfolgt nach Handlungen statt als vorgegebene richtige Klasse. Eigene Beobachtung nennen.",
     "Nim: verstärkendes Lernen. Bildprojekt: überwachtes Lernen. Beispiel: beschriftete Tierbilder → überwachtes Lernen, da die richtige Klasse beim Training bekannt ist."
   ],
   "03": [
-    "AND: 0, 0, 0, 1. OR: 0, 1, 1, 1 (Reihenfolge 00, 01, 10, 11).",
-    "Start: Sonne +2, Freund:innen +2, Prüfung −1, Bias −1 → 5/8 richtig. Beispiel für alle acht Fälle richtig: Sonne +2, Freund:innen +2, Prüfung −4, Bias −1 → 8/8. Bei unveränderten übrigen Werten funktioniert jedes Prüfungsgewicht kleiner als −3; am Regler ab −3,5. Ein negatives Gewicht senkt bei Eingabe 1 die Summe; bei Eingabe 0 ist sein Beitrag 0. Ein höherer Bias erhöht die Summe und begünstigt Ausgabe 1, ein niedrigerer Bias Ausgabe 0.",
-    "a) AND: 00: 0·(1) + 0·(1) − 1,5 = −1,5 → 0; 01: 0·(1) + 1·(1) − 1,5 = −0,5 → 0; 10: 1·(1) + 0·(1) − 1,5 = −0,5 → 0; 11: 1·(1) + 1·(1) − 1,5 = 0,5 → 1. b) OR: 00: 0·(1) + 0·(1) − 0,5 = −0,5 → 0; 01: 0·(1) + 1·(1) − 0,5 = 0,5 → 1; 10: 1·(1) + 0·(1) − 0,5 = 0,5 → 1; 11: 1·(1) + 1·(1) − 0,5 = 1,5 → 1.",
-    "Andere mögliche Einstellungen (w₁, w₂, Bias b): AND (2, 2, −3); OR (2, 2, −1); NAND (−2, −2, 3). Alle liefern 4/4 richtige Ausgaben. Ja-Punkte: AND 11; OR 01, 10, 11; NAND 00, 01, 10. Andere passende Werte sind möglich.",
-    "Rechenbeispiel mit Start (w₁ = 0,2; w₂ = 0,2; b = −0,5), η = 0,2 und Eingabe (x₁ = 0; x₂ = 1): Summe −0,3 → berechnete Ausgabe 0, erwartete Ausgabe 1. Fehler e = 1 − 0 = 1. w₁ neu = 0,2 + 0,2 · 1 · 0 = 0,2; w₂ neu = 0,2 + 0,2 · 1 · 1 = 0,4; b neu = −0,5 + 0,2 · 1 = −0,3. Das Gewicht w₁ bleibt wegen x₁ = 0 gleich. Bei anderen Startwerten gilt dieselbe Formel; die eigenen Versuchswerte zählen.",
-    "Eine kleinere Lernrate bewirkt bei gleichem Fehler kleinere Korrekturschritte für Gewichte und Bias. Deshalb können mehr Runden nötig sein, bis alle Fälle stimmen. Beispiel für die Regel «keine der beiden», bei Start (0,2; 0,2; −0,5): 0,05 → 18, 0,2 → 7, 0,5 → 4, 1,0 → 4 Runden (mit letzter Runde ohne Korrektur). Tatsächliche Werte aus dem Versuch übernehmen; grössere Lernrate ist nicht immer besser."
+    {
+      "text": "",
+      "tables": [
+        [
+          [
+            "",
+            "",
+            "0",
+            "0"
+          ],
+          [
+            "",
+            "",
+            "0",
+            "1"
+          ],
+          [
+            "",
+            "",
+            "0",
+            "1"
+          ],
+          [
+            "",
+            "",
+            "1",
+            "1"
+          ]
+        ]
+      ]
+    },
+    {
+      "text": "Start: Sonne +2, Freund:innen +2, Prüfung −1, Bias −1 → 5/8 richtig. Beispiel für alle acht Fälle richtig: Sonne +2, Freund:innen +2, Prüfung −4, Bias −1 → 8/8. Bei unveränderten übrigen Werten funktioniert jedes Prüfungsgewicht kleiner als −3; am Regler ab −3,5. Ein negatives Gewicht senkt bei Eingabe 1 die Summe; bei Eingabe 0 ist sein Beitrag 0. Ein höherer Bias erhöht die Summe und begünstigt Ausgabe 1, ein niedrigerer Bias Ausgabe 0.",
+      "tables": [
+        [
+          [
+            "",
+            "+2",
+            "+2",
+            "−1",
+            "−1",
+            "5/8"
+          ],
+          [
+            "",
+            "+2",
+            "+2",
+            "−4",
+            "−1",
+            "8/8"
+          ]
+        ]
+      ]
+    },
+    {
+      "text": "",
+      "tables": [
+        [
+          [
+            "",
+            "",
+            "0 · 1 + 0 · 1 − 1,5 = −1,5",
+            "0",
+            "0"
+          ],
+          [
+            "",
+            "",
+            "0 · 1 + 1 · 1 − 1,5 = −0,5",
+            "0",
+            "0"
+          ],
+          [
+            "",
+            "",
+            "1 · 1 + 0 · 1 − 1,5 = −0,5",
+            "0",
+            "0"
+          ],
+          [
+            "",
+            "",
+            "1 · 1 + 1 · 1 − 1,5 = 0,5",
+            "1",
+            "1"
+          ]
+        ],
+        [
+          [
+            "",
+            "",
+            "0 · 1 + 0 · 1 − 0,5 = −0,5",
+            "0",
+            "0"
+          ],
+          [
+            "",
+            "",
+            "0 · 1 + 1 · 1 − 0,5 = 0,5",
+            "1",
+            "1"
+          ],
+          [
+            "",
+            "",
+            "1 · 1 + 0 · 1 − 0,5 = 0,5",
+            "1",
+            "1"
+          ],
+          [
+            "",
+            "",
+            "1 · 1 + 1 · 1 − 0,5 = 1,5",
+            "1",
+            "1"
+          ]
+        ]
+      ]
+    },
+    {
+      "text": "Andere mögliche Einstellungen (w₁, w₂, Bias b): AND (2, 2, −3); OR (2, 2, −1); NAND (−2, −2, 3). Alle liefern 4/4 richtige Ausgaben. Ja-Punkte: AND 11; OR 01, 10, 11; NAND 00, 01, 10. Andere passende Werte sind möglich.",
+      "tables": [
+        [
+          [
+            "",
+            "2",
+            "2",
+            "−3",
+            "4/4"
+          ],
+          [
+            "",
+            "2",
+            "2",
+            "−1",
+            "4/4"
+          ],
+          [
+            "",
+            "−2",
+            "−2",
+            "3",
+            "4/4"
+          ]
+        ]
+      ]
+    },
+    {
+      "text": "Rechenbeispiel mit Start (w₁ = 0,2; w₂ = 0,2; b = −0,5), η = 0,2 und Eingabe (x₁ = 0; x₂ = 1): Summe −0,3 → berechnete Ausgabe 0, erwartete Ausgabe 1. Fehler e = 1 − 0 = 1. w₁ neu = 0,2 + 0,2 · 1 · 0 = 0,2; w₂ neu = 0,2 + 0,2 · 1 · 1 = 0,4; b neu = −0,5 + 0,2 · 1 = −0,3. Das Gewicht w₁ bleibt wegen x₁ = 0 gleich. Bei anderen Startwerten gilt dieselbe Formel; die eigenen Versuchswerte zählen.",
+      "tables": [
+        [
+          [
+            "",
+            "0,2",
+            "0",
+            "0,2"
+          ],
+          [
+            "",
+            "0,2",
+            "+0,2",
+            "0,4"
+          ],
+          [
+            "",
+            "−0,5",
+            "+0,2",
+            "−0,3"
+          ]
+        ]
+      ]
+    },
+    {
+      "text": "Eine kleinere Lernrate bewirkt bei gleichem Fehler kleinere Korrekturschritte für Gewichte und Bias. Deshalb können mehr Runden nötig sein, bis alle Fälle stimmen. Beispiel für die Regel «keine der beiden», bei Start (0,2; 0,2; −0,5): 0,05 → 18, 0,2 → 7, 0,5 → 4, 1,0 → 4 Runden (mit letzter Runde ohne Korrektur). Tatsächliche Werte aus dem Versuch übernehmen; grössere Lernrate ist nicht immer besser.",
+      "tables": [
+        [
+          [
+            "",
+            "18"
+          ],
+          [
+            "",
+            "7"
+          ],
+          [
+            "",
+            "4"
+          ],
+          [
+            "",
+            "4"
+          ]
+        ]
+      ]
+    }
   ],
   "04": [
     "z = 1 · 0 + 1 · 1 − 0,5 = 0,5. Die Summe ist positiv, daher Ausgabe 1.",
-    "Für 00, 01, 10, 11 sind die Summen −0,5; 0,5; 0,5; 1,5 und die Ausgaben 0, 1, 1, 1. Die grüne Gerade ist die Entscheidungsgrenze: Sie trennt die Punkte mit Ausgabe 0 von denen mit Ausgabe 1.",
+    {
+      "text": "Für 00, 01, 10, 11 sind die Summen −0,5; 0,5; 0,5; 1,5 und die Ausgaben 0, 1, 1, 1. Die grüne Gerade ist die Entscheidungsgrenze: Sie trennt die Punkte mit Ausgabe 0 von denen mit Ausgabe 1.",
+      "tables": [
+        [
+          [
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "0,5",
+            "1"
+          ],
+          [
+            "",
+            "",
+            "0,5",
+            "1"
+          ],
+          [
+            "",
+            "",
+            "1,5",
+            "1"
+          ]
+        ]
+      ]
+    },
     "OR: F = −S + 0,5; Achsenschnittpunkte (0; 0,5) und (0,5; 0). Für (0,0), (0,1), (1,0), (1,1) sind die Ausgaben 0, 1, 1, 1. Auf und oberhalb der Geraden gilt Ausgabe 1. NAND: F = −S + 1,5; Achsenschnittpunkte (0; 1,5) und (1,5; 0). Die Ausgaben sind 1, 1, 1, 0. Auf und unterhalb der Geraden gilt Ausgabe 1. Beide Geraden haben die Steigung −1. Ein grösserer Bias verschiebt OR parallel nach links/unten, NAND parallel nach rechts/oben. Bei beiden wird die Ja-Seite grösser.",
-    "XOR-Ziele für 00, 01, 10, 11: 0, 1, 1, 0. Nur bei (1,1) unterscheidet sich die neue Regel von OR.",
+    {
+      "text": "XOR-Ziele für 00, 01, 10, 11: 0, 1, 1, 0. Nur bei (1,1) unterscheidet sich die neue Regel von OR.",
+      "tables": [
+        [
+          [
+            "",
+            "",
+            "",
+            "0"
+          ],
+          [
+            "",
+            "",
+            "",
+            "1"
+          ],
+          [
+            "",
+            "",
+            "",
+            "1"
+          ],
+          [
+            "",
+            "",
+            "",
+            "0"
+          ]
+        ]
+      ]
+    },
     "Beispiel: Die OR-Gerade F = −S + 0,5 mit Ja oberhalb oder auf der Geraden ordnet (1,1) falsch zu. Die NAND-Gerade F = −S + 1,5 mit Ja unterhalb oder auf der Geraden ordnet (0,0) falsch zu. Beide Versuche ergeben 3 von 4 richtigen Punkten. Die Ja-Punkte liegen diagonal gegenüber, ebenso die Nein-Punkte. Beide Diagonalen haben denselben Mittelpunkt; eine einzelne Gerade kann sie nicht vollständig trennen.",
-    "00: b < 0; 01: w₂ + b ≥ 0; 10: w₁ + b ≥ 0; 11: w₁ + w₂ + b < 0. Addition der mittleren Zeilen: w₁ + w₂ + 2b ≥ 0, also w₁ + w₂ + b ≥ −b > 0. Das widerspricht der letzten Zeile. Mehr Lernrunden ändern daran nichts.",
-    "Für 00: OR 0, NAND 1, AND 0; für 01: 1, 1, 1; für 10: 1, 1, 1; für 11: 1, 0, 0. Bei S = F = 1: z_OR = 1 · 1 + 1 · 1 − 0,5 = 1,5 → OR = 1; z_NAND = −1 · 1 − 1 · 1 + 1,5 = −0,5 → NAND = 0. AND verwendet OR = 1 und NAND = 0 als Eingaben: z_AND = 1 · 1 + 1 · 0 − 1,5 = −0,5 → Ausgabe 0. Nur wenn OR und NAND beide 1 ausgeben, liefert AND die Ausgabe 1."
+    {
+      "text": "00: b < 0; 01: w₂ + b ≥ 0; 10: w₁ + b ≥ 0; 11: w₁ + w₂ + b < 0. Addition der mittleren Zeilen: w₁ + w₂ + 2b ≥ 0, also w₁ + w₂ + b ≥ −b > 0. Das widerspricht der letzten Zeile. Mehr Lernrunden ändern daran nichts.",
+      "tables": [
+        [
+          [
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "w₂ + b ≥ 0"
+          ],
+          [
+            "",
+            "",
+            "w₁ + b ≥ 0"
+          ],
+          [
+            "",
+            "",
+            "w₁ + w₂ + b < 0"
+          ]
+        ]
+      ]
+    },
+    {
+      "text": "Für 00: OR 0, NAND 1, AND 0; für 01: 1, 1, 1; für 10: 1, 1, 1; für 11: 1, 0, 0. Bei S = F = 1: z_OR = 1 · 1 + 1 · 1 − 0,5 = 1,5 → OR = 1; z_NAND = −1 · 1 − 1 · 1 + 1,5 = −0,5 → NAND = 0. AND verwendet OR = 1 und NAND = 0 als Eingaben: z_AND = 1 · 1 + 1 · 0 − 1,5 = −0,5 → Ausgabe 0. Nur wenn OR und NAND beide 1 ausgeben, liefert AND die Ausgabe 1.",
+      "tables": [
+        [
+          [
+            "",
+            "",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "",
+            "",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "",
+            "",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "",
+            "",
+            "1",
+            "0",
+            "0"
+          ]
+        ]
+      ]
+    }
   ],
   "05": [
     "Das feste Bildnetz liefert 1280 Merkmale. Nur das kleine Netz lernt die eigenen Klassen. Neue unabhängige Exemplare sind für die Beurteilung entscheidend.",
-    "T1/T2: Gewichte lernen. V1: Varianten vergleichen und auswählen. P1/P2: einmaliger unabhängiger Abschlusstest. Kopien desselben Trainingsbilds sind keine unabhängigen Testdaten.",
+    {
+      "text": "T1/T2: Gewichte lernen. V1: Varianten vergleichen und auswählen. P1/P2: einmaliger unabhängiger Abschlusstest. Kopien desselben Trainingsbilds sind keine unabhängigen Testdaten.",
+      "tables": [
+        [
+          [
+            "",
+            "Gewichte lernen (T1/T2)"
+          ],
+          [
+            "",
+            "Varianten auswählen (V1)"
+          ],
+          [
+            "",
+            "Unabhängig testen (P1/P2)"
+          ]
+        ]
+      ]
+    },
     "Beispiel Apfel/Birne: Hilft grössere Vielfalt der Trainingsbilder bei neuen Exemplaren? Vermutung: B könnte besser abschneiden.",
-    "Beispiel: Apfel/Birne. T1: A1/B1; T2: A2/B2; V1: A3/B3; P1: A4/B4; P2: A5/B5. Pro Exemplar acht Fotos, 80 insgesamt. Je Gruppe andere Exemplare, beide Klassen unter vergleichbaren Bedingungen; P2 mit verändertem Hintergrund für beide Klassen.",
+    {
+      "text": "Beispiel: Apfel/Birne. T1: A1/B1; T2: A2/B2; V1: A3/B3; P1: A4/B4; P2: A5/B5. Pro Exemplar acht Fotos, 80 insgesamt. Je Gruppe andere Exemplare, beide Klassen unter vergleichbaren Bedingungen; P2 mit verändertem Hintergrund für beide Klassen.",
+      "tables": [
+        [
+          [
+            "",
+            "Apfel A1",
+            "Birne B1"
+          ],
+          [
+            "",
+            "Apfel A2",
+            "Birne B2"
+          ],
+          [
+            "",
+            "Apfel A3",
+            "Birne B3"
+          ],
+          [
+            "",
+            "Apfel A4",
+            "Birne B4"
+          ],
+          [
+            "",
+            "Apfel A5",
+            "Birne B5"
+          ]
+        ]
+      ]
+    },
     "Exemplarliste freigeben lassen, 80 Bilder planen, Übertragung testen, Rollen und Tagesziel festhalten, Journal sichern."
   ],
   "06": [
     "Individuell: Datenstand und ein konkretes Tagesziel, z. B. alle Bilder prüfen und A/B auf V1 vergleichen.",
     "A: acht Fotos aus T1 je Klasse. B: vier aus T1 und vier aus T2 je Klasse. Gleich bleiben Bildzahl, Netz, Epochen, Startwert und V1. Nur die Vielfalt der Exemplare wird gezielt verändert.",
-    "Fiktive Ergebnisse: Start 11: A 11/16, B 14/16; 22: A 12/16, B 13/16; 33: A 13/16, B 12/16. Vorteil nicht in allen Läufen stabil. Alle eigenen Werte angeben.",
+    {
+      "text": "Fiktive Ergebnisse: Start 11: A 11/16, B 14/16; 22: A 12/16, B 13/16; 33: A 13/16, B 12/16. Vorteil nicht in allen Läufen stabil. Alle eigenen Werte angeben.",
+      "tables": [
+        [
+          [
+            "11",
+            "11/16",
+            "14/16",
+            "B besser"
+          ],
+          [
+            "22",
+            "12/16",
+            "13/16",
+            "B besser"
+          ],
+          [
+            "33",
+            "13/16",
+            "12/16",
+            "A besser"
+          ]
+        ]
+      ]
+    },
     "Fiktives Beispiel: A 11/16, B 14/16 auf V1. B vor dem Test wählen, weil drei Bilder mehr richtig erkannt werden. Das ist kein allgemeiner Beweis; Licht oder Hintergrund können mitwirken. Bei Gleichstand mit konkreten Beispielen begründen. Beispiel über drei Startwerte: B liegt zweimal vorne und einmal hinten; deshalb vorsichtig urteilen.",
     "Beispiel: Daten sauber getrennt; Rückfrage: Ist der Hintergrund vergleichbar? Nächster Schritt: Modellwahl vor Test dokumentieren. Eigene Rückmeldung verwenden."
   ],
   "07": [
     "Modellwahl und Begründung vor Test festgehalten; P1/P2 unberührt; keine Optimierung nach Test. Fehlende Belege vor dem Test ergänzen.",
-    "Fiktives Beispiel: 26/32 richtige Vorhersagen = 81,25 %. Apfel → Apfel (richtig), Birne → Apfel (falsch), Birne → Birne (richtig). Nur die tatsächlich beobachteten Bilder und Zahlen verwenden. Keine weitere Optimierung nach Testeinsicht.",
+    {
+      "text": "Fiktives Beispiel: 26/32 richtige Vorhersagen = 81,25 %. Apfel → Apfel (richtig), Birne → Apfel (falsch), Birne → Birne (richtig). Nur die tatsächlich beobachteten Bilder und Zahlen verwenden. Keine weitere Optimierung nach Testeinsicht.",
+      "tables": [
+        [
+          [
+            "",
+            "26/32 (Beispiel)",
+            "81,25 %"
+          ],
+          [
+            "",
+            "Apfel → Apfel",
+            "Richtig"
+          ],
+          [
+            "",
+            "Birne → Apfel",
+            "Falsch"
+          ],
+          [
+            "",
+            "Birne → Birne",
+            "Richtig"
+          ]
+        ]
+      ]
+    },
     "Eine hohe Trefferquote gilt für die geprüften Bilder. Wenige Exemplare, Licht und Hintergrund können das Ergebnis beeinflussen. Nächster Versuch: neue Exemplare unter vergleichbaren Bedingungen untersuchen.",
     "Foto → Merkmale aus dem festen Netz → kleines trainierbares Netz → Vorhersage. Beim Lernen wird die Vorhersage mit der richtigen Klasse verglichen. Modellwahl mit V1-Werten und konkreten Bildern begründen.",
     "Alle fünf Reflexionen, eigene Daten, Versuchsausgaben und Protokoll sichern, Wiederherstellung prüfen, fristgerecht abgeben und Fotosammlung bereithalten."
   ],
   "08": [
-    "Beispiel: Fremdes Modell Gabel/Löffel, eigene Klassen Apfel/Birne. Das Modell kann nur Gabel oder Löffel ausgeben. Eine Trennung der eigenen Klassen ist keine korrekte Erkennung von Apfel und Birne.",
-    "Fiktiv: Original A 11/16, B 13/16; B gewählt; P1/P2 25/32. Nachlauf mit Startwert 11 ergibt dieselben Werte. Abweichungen mit tatsächlichen Zahlen dokumentieren, keine neue Auswahl.",
+    {
+      "text": "Beispiel: Fremdes Modell Gabel/Löffel, eigene Klassen Apfel/Birne. Das Modell kann nur Gabel oder Löffel ausgeben. Eine Trennung der eigenen Klassen ist keine korrekte Erkennung von Apfel und Birne.",
+      "tables": [
+        [
+          [
+            "Gabel",
+            "Apfel"
+          ],
+          [
+            "Löffel",
+            "Birne"
+          ]
+        ]
+      ]
+    },
+    {
+      "text": "Fiktiv: Original A 11/16, B 13/16; B gewählt; P1/P2 25/32. Nachlauf mit Startwert 11 ergibt dieselben Werte. Abweichungen mit tatsächlichen Zahlen dokumentieren, keine neue Auswahl.",
+      "tables": [
+        [
+          [
+            "",
+            "B 13/16",
+            "B 13/16"
+          ],
+          [
+            "",
+            "25/32",
+            "25/32"
+          ]
+        ]
+      ]
+    },
     "Vermutung vor dem Fremdtest: Das Modell kann nur Gabel/Löffel ausgeben; Äpfel und Birnen könnten unterschiedlich oft denselben Ausgaben zugeordnet werden.",
-    "Beispiel: Fremdes Modell Gabel/Löffel, eigene Klassen Apfel/Birne. Das Modell kann nur Gabel oder Löffel ausgeben. Eine Trennung der eigenen Klassen ist keine korrekte Erkennung von Apfel und Birne. Fiktive Ausgaben: Apfel 23/17, Birne 19/21. Bessere Zuordnung: (23+21)/80 = 55 % Trennschärfe, keine Trefferquote für Apfel/Birne. Eigene Zahlen und Bilder übernehmen.",
+    {
+      "text": "Beispiel: Fremdes Modell Gabel/Löffel, eigene Klassen Apfel/Birne. Das Modell kann nur Gabel oder Löffel ausgeben. Eine Trennung der eigenen Klassen ist keine korrekte Erkennung von Apfel und Birne. Fiktive Ausgaben: Apfel 23/17, Birne 19/21. Bessere Zuordnung: (23+21)/80 = 55 % Trennschärfe, keine Trefferquote für Apfel/Birne. Eigene Zahlen und Bilder übernehmen.",
+      "tables": [
+        [
+          [
+            "Apfel / eigenes Bild",
+            "Gabel oder Löffel (eigener Wert)",
+            "Richtige Klasse fehlt"
+          ],
+          [
+            "Birne / eigenes Bild",
+            "Gabel oder Löffel (eigener Wert)",
+            "Richtige Klasse fehlt"
+          ]
+        ]
+      ]
+    },
     "Beispiel: Fremdes Modell Gabel/Löffel, eigene Klassen Apfel/Birne. Das Modell kann nur Gabel oder Löffel ausgeben. Eine Trennung der eigenen Klassen ist keine korrekte Erkennung von Apfel und Birne. Originaltest: neue Exemplare bekannter Klassen. Fremdtest: richtige Klasse fehlt. Kontrollversuch mit vergleichbarem Hintergrund; Rückmeldung anhand konkreter Beobachtungen."
   ],
   "09": [
     "«Heute gehen wir schwimmen» oder «Heute gehen wir einkaufen» sind plausible Fortsetzungen. Ob jemand tatsächlich schwimmen geht, lässt sich daraus nicht ableiten.",
-    "Beispieltexte (erfunden): zwei Wörter sichtbar: «Am Samstag gehe ich Brot und der Hund …»; vier Wörter: «Am Samstag gehe ich mit Freunden ins Schwimmbad …». Der längere Zusammenhang kann eine passendere Fortsetzung ermöglichen. Eigene Texte beurteilen.",
-    "Nur eine Einstellung je Vergleich verändern. Längere Wortfolge kann zusammenhängender sein, grössere Temperatur kann die Auswahl abwechslungsreicher machen. Fiktiv gelungen: «Die Katze schläft auf dem Sofa.» Problematisch: «Das Kind ist zwölf. Gestern wurde es achtzig.» Eigene Ausgaben und Begründungen verwenden.",
+    {
+      "text": "Beispieltexte (erfunden): zwei Wörter sichtbar: «Am Samstag gehe ich Brot und der Hund …»; vier Wörter: «Am Samstag gehe ich mit Freunden ins Schwimmbad …». Der längere Zusammenhang kann eine passendere Fortsetzung ermöglichen. Eigene Texte beurteilen.",
+      "tables": [
+        [
+          [
+            "",
+            "Beispiel: Am Samstag gehe ich Brot und der Hund …"
+          ],
+          [
+            "",
+            "Beispiel: Am Samstag gehe ich mit Freunden ins Schwimmbad …"
+          ]
+        ]
+      ]
+    },
+    {
+      "text": "Nur eine Einstellung je Vergleich verändern. Längere Wortfolge kann zusammenhängender sein, grössere Temperatur kann die Auswahl abwechslungsreicher machen. Fiktiv gelungen: «Die Katze schläft auf dem Sofa.» Problematisch: «Das Kind ist zwölf. Gestern wurde es achtzig.» Eigene Ausgaben und Begründungen verwenden.",
+      "tables": [
+        [
+          [
+            "Wortfolge",
+            "Zusammenhang kann zunehmen; eigene Ausgabe"
+          ],
+          [
+            "Temperatur",
+            "Auswahl kann abwechslungsreicher werden; eigene Ausgabe"
+          ],
+          [
+            "Eine weitere Einstellung",
+            "Eigene Ausgabe und Begründung"
+          ]
+        ]
+      ]
+    },
     "Die Papagei-Tabelle kennt nur bereits beobachtete Wortfolgen. Das Netz kann aus ähnlichen Zahlen für ähnliche Wörter und gelernten Gewichten auch bei neuen Wortfolgen eine Vorhersage machen. Es überprüft keine Fakten.",
-    "1: falsch, vierte Landessprache Rätoromanisch (Bundesverfassung Art. 4). 2: richtig, sieben Bundesratsmitglieder (admin.ch). 3: falsch, Bevölkerungszahl anhand BFS prüfen (Bezugsjahr nennen). 4: nicht belegbar, angegebene Behörde/Quelle nicht nachgewiesen. Eigene Quellen dokumentieren.",
+    {
+      "text": "1: falsch, vierte Landessprache Rätoromanisch (Bundesverfassung Art. 4). 2: richtig, sieben Bundesratsmitglieder (admin.ch). 3: falsch, Bevölkerungszahl anhand BFS prüfen (Bezugsjahr nennen). 4: nicht belegbar, angegebene Behörde/Quelle nicht nachgewiesen. Eigene Quellen dokumentieren.",
+      "tables": [
+        [
+          [
+            "",
+            "Falsch",
+            "Bundesverfassung Art. 4: Rätoromanisch"
+          ],
+          [
+            "",
+            "Richtig",
+            "admin.ch: sieben Bundesratsmitglieder"
+          ],
+          [
+            "",
+            "Falsch",
+            "BFS; Bezugsjahr prüfen"
+          ],
+          [
+            "",
+            "Nicht belegbar",
+            "Behörde / Quelle nicht nachgewiesen"
+          ]
+        ]
+      ]
+    },
     "Plausibilität betrifft sprachliche Passung, nicht Wahrheit. Ich prüfe mit einer unabhängigen Quelle und vergleiche die Behauptung mit überprüfbaren Daten."
   ]
 }

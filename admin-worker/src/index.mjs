@@ -298,18 +298,20 @@ async function publish(req,token){
         const changedW=JSON.stringify(oldW[id])!==JSON.stringify(tasks),changedS=JSON.stringify(oldS[id])!==JSON.stringify(solutions);
         if(!changedW&&!changedS)continue;
         const name="DL"+String(lesson.number).padStart(2,"0"),prefix=root+"/lehrperson/dokumente/"+name;
-        if(changedW){
+        {
           const names=[...new Set(tasks.map(t=>t.context.figure?.file).filter(Boolean))];
           const graphics=new Map(await Promise.all(names.map(async file=>{
             const path=root+"/assets/grafiken/"+file;
             if(!worksheetGraphic(path)||!known.has(path))throw Error("Kursgrafik fehlt: "+file);
             return [file,await readText(path)];
           })));
+          if(changedW){
           const rendered=documentHtml(lesson,lesson.number,profile.grade,tasks,file=>graphics.get(file));
           generatedDocuments.set(prefix+"_Arbeitsmaterial.html",rendered);
           if(id==="04")generatedDocuments.set(root+"/assets/arbeitsblatt-neuron-xor.html",rendered);
+          }
+          generatedDocuments.set(prefix+"_Musterloesung.html",solutionHtml(lesson,lesson.number,profile.grade,tasks,solutions,file=>graphics.get(file)));
         }
-        generatedDocuments.set(prefix+"_Musterloesung.html",solutionHtml(lesson,lesson.number,profile.grade,tasks,solutions));
       }
     }
     }
