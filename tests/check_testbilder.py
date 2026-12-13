@@ -11,15 +11,15 @@ import matplotlib
 matplotlib.use('Agg')
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'kurse/bok/4-klasse/content/ki_projekt'))
+sys.path.insert(0, str(ROOT / 'kurse/irn/4-klasse/content/ki_projekt'))
 import ki_foto_tools as foto  # noqa: E402
 
-JSON_PFAD = ROOT / 'kurse/bok/4-klasse/testbilder/beispielbilder_fotostudio.json'
+JSON_PFAD = ROOT / 'kurse/irn/4-klasse/testbilder/beispielbilder_fotostudio.json'
 doc = json.loads(JSON_PFAD.read_text(encoding='utf-8'))
 assert doc['schema'] == 'fotostudio-v1' and doc['pipeline'] == foto.PIPELINE and not doc.get('synthetic')
 assert len(doc['records']) == 80
 
-for folder in sorted((ROOT / 'kurse').glob('*/*-klasse/testbilder')):
+for folder in sorted((ROOT / 'kurse/irn').glob('*-klasse/testbilder')):
     collection = json.loads((folder / 'beispielbilder_fotostudio.json').read_text(encoding='utf-8'))
     sources = json.loads((folder / 'quellen.json').read_text(encoding='utf-8'))
     assert sources['license'] == 'CC BY-SA 4.0'

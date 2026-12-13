@@ -9,14 +9,15 @@ const course=require("../shared/course-sites.json").courses.find(c=>c.slug===slu
 if(!course)throw Error("Unbekannter Kurs: "+slug);
 const base=path.join(__dirname,"..",course.courseRoot);
 const core = require(path.join(base,"content/ki_projekt/fotostudio_core.js"));
-const root = path.join(base,"testbilder");
+// Optional local reference folder (never part of a published course).
+const root = process.argv[3] ? path.resolve(process.argv[3]) : path.join(base,"testbilder");
 const GRUPPEN = ['T1', 'T2', 'V1', 'P1', 'P2'];
 const provenance=JSON.parse(fs.readFileSync(path.join(root,"quellen.json"),"utf8"));
 (async () => {
   await tf.ready();
   const model = await mobilenet.load(core.MODEL);
   const records = [];
-  for (const label of ['Apfel', 'Banane']) {
+  for (const label of (provenance.labels || ['Apfel', 'Banane'])) {
     for (const group of GRUPPEN) {
       const dir = path.join(root, label, group);
       for (const filename of fs.readdirSync(dir).filter(f => f.endsWith('.jpg')).sort()) {
@@ -28,9 +29,9 @@ const provenance=JSON.parse(fs.readFileSync(path.join(root,"quellen.json"),"utf8
         small.getContext('2d').drawImage(canvas, 0, 0, 64, 64);
         const attribution=provenance.records.find(record=>record.path===label+"/"+group+"/"+filename);
         if(!attribution)throw Error("Bildquelle fehlt: "+filename);
-        const source=provenance.author+" · "+provenance.dataset+" · "+provenance.license+
-          " · "+provenance.licenseUrl+" · "+attribution.url+
-          " · Original: Hintergrund freigestellt, 100×100; Vorschau und Merkmale aufbereitet";
+        const source=(attribution.author || provenance.author)+" · "+provenance.dataset+" · "+(attribution.license || provenance.license)+
+          " · "+(attribution.licenseUrl || provenance.licenseUrl)+" · "+attribution.url+
+          " · "+(attribution.original || "Original: Hintergrund freigestellt, 100×100")+"; Vorschau und Merkmale aufbereitet";
         records.push({ id, group, label, source, filename, features, preview: small.toDataURL('image/png') });
       }
     }

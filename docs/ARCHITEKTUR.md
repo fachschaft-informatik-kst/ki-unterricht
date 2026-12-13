@@ -32,7 +32,7 @@ nachträgliche Template-Synchronisation gibt es nicht.
 | ehemaliges `lehrperson/` | Lösungen und Materialien ausschliesslich unter `<kurs>/lehrperson/`. |
 | ehemaliges `experimente/` | Notebooktitel und Projektzuordnung unter `<kurs>/experimente/registry.json`. |
 | ehemaliges `worksheets/` | Arbeitsblätter, SVGs und Archive unter `<kurs>/worksheets/`; PDF-/SVG-Generatoren unter `scripts/`, Satzvorlage unter `shared/worksheet-pdf/`. |
-| ehemaliges `testbilder/` | Unterrichtsbilddaten unter `<kurs>/testbilder/`. |
+| ehemaliges `testbilder/` | Ältere IRN-Bilddaten unter `<kurs>/testbilder/`; BOK/Vorlagen nutzen die [Commons-Referenz](REFERENZ-FREMDMODELL.md). |
 
 Makefile, Python-Abhängigkeiten, JupyterLite-Konfiguration und die beiden
 plattformweiten Einstiegsseiten bleiben im Root.

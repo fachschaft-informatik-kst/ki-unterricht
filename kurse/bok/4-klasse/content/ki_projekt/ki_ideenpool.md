@@ -1,6 +1,6 @@
 # Ideenpool: Bildklassifikation im Tandem
 
-Wählen Sie ein Thema und **genau zwei Klassen**. Eigene Vorschläge sind möglich. Entscheidend sind verfügbare unterschiedliche Exemplare und eine prüfbare Frage. **Jede Bildklasse verwendet nur ein Tandem:** Tragen Sie Ihre zwei Klassen in die Klassenliste der Lehrperson ein und wählen Sie keine Klasse, die ein anderes Tandem schon eingetragen hat. Dasselbe Thema dürfen mehrere Tandems wählen, wenn ihre Klassen verschieden sind (zum Beispiel andere Kartenfarben oder andere Baumarten). Alle verwenden denselben technischen Ablauf und dieselben Bewertungskriterien.
+Wählen Sie ein Thema und **genau zwei Klassen**. Eigene Vorschläge sind möglich. Entscheidend sind verfügbare unterschiedliche Exemplare und eine prüfbare Frage. **Jede Bildklasse verwendet nur ein Tandem:** Tragen Sie Ihre zwei Klassen in die Klassenliste der Lehrperson ein und wählen Sie keine Klasse, die ein anderes Tandem schon eingetragen hat. Leopard, Jaguar, Violine und Bratsche sind für Referenzversuche der Lehrperson reserviert und dürfen auch bei eigenen Themen nicht gewählt werden. Dasselbe Thema dürfen mehrere Tandems wählen, wenn ihre Klassen verschieden sind (zum Beispiel andere Kartenfarben oder andere Baumarten). Alle verwenden denselben technischen Ablauf und dieselben Bewertungskriterien.
 
 | Thema | Mögliche Klassen | Mögliche Frage / Herausforderung |
 |---|---|---|
