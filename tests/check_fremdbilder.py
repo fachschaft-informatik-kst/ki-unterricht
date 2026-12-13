@@ -14,15 +14,16 @@ ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--course", choices=["bok/1-klasse", "bok/4-klasse"], required=True)
 parser.add_argument("--output", type=Path, required=True)
+parser.add_argument("--reference", type=Path, required=True)
 args = parser.parse_args()
 sys.path.insert(0, str(ROOT / "kurse" / args.course / "content/ki_projekt"))
 import ki_foto_tools as foto
 import ki_projekt_tools as ki
 
-reference = ROOT / "kurse/bok/4-klasse"
+reference = args.reference
 sets = [
-    (reference / "testbilder", ["Apfel", "Banane"]),
-    (reference / "fremdbilder", ["Pfirsich", "Pflaume"]),
+    (reference / "wildtiere", ["Leopard", "Jaguar"]),
+    (reference / "instrumente", ["Violine", "Bratsche"]),
 ]
 assert set(sets[0][1]).isdisjoint(sets[1][1])
 args.output.mkdir(parents=True, exist_ok=True)
@@ -34,7 +35,7 @@ for folder, labels in sets:
     doc = json.loads(collection.read_text(encoding="utf-8"))
     assert not doc.get("synthetic", False)
     assert len(manifest["records"]) == len(doc["records"]) == 80
-    assert manifest["license"] == "CC BY-SA 4.0"
+    assert manifest["dataset"] == "ImageNet" and manifest["labels"] == labels
     by_path = {r["path"]: r for r in manifest["records"]}
     collections = {}
     for r in doc["records"]:
@@ -51,6 +52,8 @@ for folder, labels in sets:
     assert len(d.val) == 16 and len(d.test) == 32
     exp = foto.vergleichen(d)
     validation = {r["variante"]: float(r["val"]) for r in exp["laeufe"]}
+    foto.vergleich_zeigen(exp)
+    plt.savefig(args.output / ("-".join(labels) + "-validierung.png"), dpi=130, bbox_inches="tight")
     repeat = []
     if args.course.endswith("4-klasse"):
         more = foto.vergleichen(d, wiederholen=True)
@@ -62,9 +65,11 @@ for folder, labels in sets:
     reason = f"Auswahl {choice} anhand der Validierungswerte vor dem Abschlusstest, bei Gleichstand A."
     assert foto.projekt_test(exp, choice, reason, False) is None
     result = foto.projekt_test(exp, choice, reason, True)
+    plt.savefig(args.output / ("-".join(labels) + "-testbeispiele.png"), dpi=130, bbox_inches="tight")
     assert result["n_bilder"] == 32
     protocol = ki.protokoll(exp, export=False)
     protocol["validierungswiederholungen"] = repeat
+    protocol["referenz_gruppierung"] = manifest["grouping"]
     (args.output / ("-".join(labels) + "-protokoll.json")).write_text(
         json.dumps(protocol, ensure_ascii=False, indent=2), encoding="utf-8")
     reports.append({"klassen": labels, "validierung": validation, "wiederholungen": repeat,

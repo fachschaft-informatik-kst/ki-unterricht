@@ -11,7 +11,7 @@
     <div class="callout warn" id="projekt-klassenliste">
       <strong>Jede Bildklasse nur einmal.</strong>
       <!-- MD:START -->
-Ihr Tandem wählt zwei Klassen, die kein anderes Tandem verwendet. Tragen Sie sie in die Klassenliste Ihrer Lehrperson ein, bevor Sie Gegenstände besorgen: Wer zuerst einträgt, behält die Klasse. Apfel, Banane, Pfirsich und Pflaume sind für Referenzversuche der Lehrperson reserviert und dürfen auch bei eigenen Themen nicht gewählt werden. «Als Thema vormerken» speichert Ihre Wahl nur in Ihrem Browser. Dasselbe Thema ist möglich, wenn die Klassen verschieden sind (zum Beispiel andere Kartenfarben oder andere Baumarten). Nur so prüft ein anderes Tandem Ihr Modell in Doppellektion 6 mit wirklich anderen Klassen.
+Ihr Tandem wählt zwei Klassen, die kein anderes Tandem verwendet. Tragen Sie sie in die Klassenliste Ihrer Lehrperson ein, bevor Sie Gegenstände besorgen: Wer zuerst einträgt, behält die Klasse. Leopard, Jaguar, Violine und Bratsche sind für Referenzversuche der Lehrperson reserviert und dürfen auch bei eigenen Themen nicht gewählt werden. «Als Thema vormerken» speichert Ihre Wahl nur in Ihrem Browser. Dasselbe Thema ist möglich, wenn die Klassen verschieden sind (zum Beispiel andere Kartenfarben oder andere Baumarten). Nur so prüft ein anderes Tandem Ihr Modell in Doppellektion 6 mit wirklich anderen Klassen.
 <!-- MD:END -->
     </div>
     <div class="topic-controls js-only js-flex">
@@ -69,7 +69,7 @@ Klassen: Faust, offene Hand
       <article class="card topic" data-kind="leicht" data-topic="Früchte">
         <h3><span aria-hidden="true" class="topic-icon">🍎</span>Früchte</h3>
         <!-- MD:START -->
-Klassen: Birne, Orange
+Klassen: Apfel, Birne
 <!-- MD:END -->
         <details>
           <summary>Untersuchungsidee</summary>

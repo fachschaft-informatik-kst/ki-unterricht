@@ -9,17 +9,15 @@ const course=require("../shared/course-sites.json").courses.find(c=>c.slug===slu
 if(!course)throw Error("Unbekannter Kurs: "+slug);
 const base=path.join(__dirname,"..",course.courseRoot);
 const core = require(path.join(base,"content/ki_projekt/fotostudio_core.js"));
-const dataset = process.argv[3] || "beispiel";
-if (!["beispiel", "fremd"].includes(dataset)) throw Error("Unbekannter Datensatz: " + dataset);
-const root = path.join(base, dataset === "fremd" ? "fremdbilder" : "testbilder");
-const labels = dataset === "fremd" ? ["Pfirsich", "Pflaume"] : ["Apfel", "Banane"];
+// Optional local reference folder (never part of a published course).
+const root = process.argv[3] ? path.resolve(process.argv[3]) : path.join(base,"testbilder");
 const GRUPPEN = ['T1', 'T2', 'V1', 'P1', 'P2'];
 const provenance=JSON.parse(fs.readFileSync(path.join(root,"quellen.json"),"utf8"));
 (async () => {
   await tf.ready();
   const model = await mobilenet.load(core.MODEL);
   const records = [];
-  for (const label of labels) {
+  for (const label of (provenance.labels || ['Apfel', 'Banane'])) {
     for (const group of GRUPPEN) {
       const dir = path.join(root, label, group);
       for (const filename of fs.readdirSync(dir).filter(f => f.endsWith('.jpg')).sort()) {
@@ -33,7 +31,7 @@ const provenance=JSON.parse(fs.readFileSync(path.join(root,"quellen.json"),"utf8
         if(!attribution)throw Error("Bildquelle fehlt: "+filename);
         const source=provenance.author+" · "+provenance.dataset+" · "+provenance.license+
           " · "+provenance.licenseUrl+" · "+attribution.url+
-          " · Original: Hintergrund freigestellt, 100×100; Vorschau und Merkmale aufbereitet";
+          " · "+(attribution.original || "Original: Hintergrund freigestellt, 100×100")+"; Vorschau und Merkmale aufbereitet";
         records.push({ id, group, label, source, filename, features, preview: small.toDataURL('image/png') });
       }
     }

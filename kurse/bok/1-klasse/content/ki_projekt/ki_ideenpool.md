@@ -8,7 +8,7 @@ Wählen Sie ein Thema und **genau zwei Klassen**. Eigene Vorschläge sind mögli
 | Schreibmaterial | Stift, Radiergummi, Lineal | Wie gut überträgt es auf andere Modelle und Farben? |
 | Besteck | Gabel, Messer, Löffel | Helfen mehr unterschiedliche Exemplare? |
 | Handgesten | Faust, offene Hand, Peace | Erkennt das Modell Gesten neuer Personen? |
-| Früchte | Birne, Orange, Kiwi | Welche Verwechslungen treten bei neuen Früchten auf? |
+| Früchte | Apfel, Birne, Banane | Welche Verwechslungen treten bei neuen Früchten auf? |
 | Blätter | zwei bis drei Baumarten | Erkennt es Blattform oder Aufnahmehintergrund? Saison beachten: Sammlung früh planen. |
 | Kleidungsstücke | Schuh, Mütze, Handschuh | Funktioniert es mit anderen Farben und Materialien? |
 | Werkzeuge | Hammer, Zange, Schraubenzieher | Wie gut erkennt es andere Bauformen? |

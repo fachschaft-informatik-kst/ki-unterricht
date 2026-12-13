@@ -1,6 +1,6 @@
 # Ideenpool: Bildklassifikation im Tandem
 
-Wählen Sie ein Thema und **genau zwei Klassen**. Eigene Vorschläge sind möglich. Entscheidend sind verfügbare unterschiedliche Exemplare und eine prüfbare Frage. **Jede Bildklasse verwendet nur ein Tandem:** Tragen Sie Ihre zwei Klassen in die Klassenliste der Lehrperson ein und wählen Sie keine Klasse, die ein anderes Tandem schon eingetragen hat. Apfel, Banane, Pfirsich und Pflaume sind für Referenzversuche der Lehrperson reserviert und dürfen auch bei eigenen Themen nicht gewählt werden. Dasselbe Thema dürfen mehrere Tandems wählen, wenn ihre Klassen verschieden sind (zum Beispiel andere Kartenfarben oder andere Baumarten). Alle verwenden denselben technischen Ablauf und dieselben Bewertungskriterien.
+Wählen Sie ein Thema und **genau zwei Klassen**. Eigene Vorschläge sind möglich. Entscheidend sind verfügbare unterschiedliche Exemplare und eine prüfbare Frage. **Jede Bildklasse verwendet nur ein Tandem:** Tragen Sie Ihre zwei Klassen in die Klassenliste der Lehrperson ein und wählen Sie keine Klasse, die ein anderes Tandem schon eingetragen hat. Leopard, Jaguar, Violine und Bratsche sind für Referenzversuche der Lehrperson reserviert und dürfen auch bei eigenen Themen nicht gewählt werden. Dasselbe Thema dürfen mehrere Tandems wählen, wenn ihre Klassen verschieden sind (zum Beispiel andere Kartenfarben oder andere Baumarten). Alle verwenden denselben technischen Ablauf und dieselben Bewertungskriterien.
 
 | Thema | Mögliche Klassen | Mögliche Frage / Herausforderung |
 |---|---|---|
@@ -8,7 +8,7 @@ Wählen Sie ein Thema und **genau zwei Klassen**. Eigene Vorschläge sind mögli
 | Schreibmaterial | Stift, Radiergummi, Lineal | Wie gut überträgt es auf andere Modelle und Farben? |
 | Besteck | Gabel, Messer, Löffel | Helfen mehr unterschiedliche Exemplare? |
 | Handgesten | Faust, offene Hand, Peace | Erkennt das Modell Gesten neuer Personen? |
-| Früchte | Birne, Orange, Kiwi | Welche Verwechslungen treten bei neuen Früchten auf? |
+| Früchte | Apfel, Birne, Banane | Welche Verwechslungen treten bei neuen Früchten auf? |
 | Blätter | zwei bis drei Baumarten | Erkennt es Blattform oder Aufnahmehintergrund? Saison beachten: Sammlung früh planen. |
 | Kleidungsstücke | Schuh, Mütze, Handschuh | Funktioniert es mit anderen Farben und Materialien? |
 | Werkzeuge | Hammer, Zange, Schraubenzieher | Wie gut erkennt es andere Bauformen? |
