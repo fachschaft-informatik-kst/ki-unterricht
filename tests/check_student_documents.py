@@ -86,14 +86,20 @@ def check(course: str) -> int:
             tasks = worksheets[lesson["id"]]
             solution = (folder / d["solutionFile"]).read_text(encoding="utf-8")
             assert len(solutions[lesson["id"]]) == len(tasks), d["file"]
-            assert solution.count("Mögliche Lösung</h3>") == len(tasks), d["file"]
+            assert solution.count('class="exercise"') == len(tasks), d["file"]
+            assert solution.count('class="context"') == len(tasks), d["file"]
+            assert re.findall(r"<aside class=\"context\">.*?</aside>", source, re.S) == re.findall(r"<aside class=\"context\">.*?</aside>", solution, re.S), d["file"]
+            assert source.count("<table>") == solution.count("<table>"), d["file"]
+            assert 'class="solution-value"' not in source, d["file"]
             assert "<!doctype html>" in solution and "@page{size:A4" in solution
             styles = [re.search(r"<style>(.*?)</style>", html, re.S).group(1) for html in (source, solution)]
             if common_style is None:
                 common_style = styles[0]
             assert all(style == common_style for style in styles), (d["file"], "uneinheitliches Layout")
             assert "--accent:#3653a3" in common_style if grade == "1-klasse" else "--accent:#076959" in common_style and "--accent:#3653a3" not in common_style
-            assert all(escape(answer, quote=False).replace('"', "&quot;") in solution for answer in solutions[lesson["id"]]), d["file"]
+            for answer in solutions[lesson["id"]]:
+                values = [answer] if isinstance(answer, str) else [answer["text"], *[cell for table in answer["tables"] for row in table for cell in row]]
+                assert all(escape(value, quote=False).replace('"', "&quot;") in solution for value in values if value), d["file"]
             assert len(tasks) == source.count('class="exercise"'), d["file"]
             assert len(tasks) == source.count('class="context"'), d["file"]
             assert all(t.get("context", {}).get("text") for t in tasks), d["file"]

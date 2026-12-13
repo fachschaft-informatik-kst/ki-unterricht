@@ -1335,7 +1335,28 @@ function renderWorksheetFields(){
     const summary=document.createElement("summary");
     summary.textContent="Aufgabe "+(i+1)+(solutions?"":" · "+task.title);box.append(summary);
     const body=document.createElement("div");body.className="detail-body";box.append(body);root.append(box);
-    if(solutions){field(body,"Musterlösung",task,v=>update(i,v));return;}
+    if(solutions){
+      const structured=typeof task!=="string";
+      const change=fn=>{const current=JSON.parse($("source").value)[id][i];update(i,fn(current));};
+      field(body,"Musterlösung",structured?task.text:task,v=>change(current=>typeof current==="string"?v:{...current,text:v}));
+      if(structured){
+        task.tables.forEach((rows,k)=>{
+          const table=document.createElement("table");table.className="worksheet-edit-table";body.append(table);
+          rows.forEach((row,r)=>{
+            const tr=document.createElement("tr");table.append(tr);
+            row.forEach((value,c)=>{
+              const td=document.createElement("td");tr.append(td);
+              if(value===""){td.textContent="Vorgabe";return;}
+              const input=document.createElement("textarea");input.rows=2;input.value=value;
+              input.setAttribute("aria-label","Lösungstabelle "+(k+1)+", Zeile "+(r+1)+", Spalte "+(c+1));
+              input.addEventListener("input",()=>change(current=>{current.tables[k][r][c]=input.value;return current;}));
+              td.append(input);
+            });
+          });
+        });
+      }
+      return;
+    }
     const edit=(label,value,setter,kind)=>field(body,label,value,v=>update(i,t=>setter(t,v)),kind);
     edit("Aufgabentitel",task.title,(t,v)=>{t.title=v;summary.textContent="Aufgabe "+(i+1)+" · "+v;},"text");
     edit("Überschrift der Erklärung",task.context.title,(t,v)=>t.context.title=v,"text");
@@ -1379,15 +1400,14 @@ async function previewWorksheet(){
   try{
     const tasks=(solutionMode?await worksheetFile(worksheetPath()):data)[id];
     let rendered;
-    if(solutionMode)rendered=solutionHtml(lesson,lesson.number,courseGrade(),tasks,data[id]);
-    else{
+    {
       const names=[...new Set(tasks.map(t=>t.context.figure?.file).filter(Boolean))],graphics={};
       await Promise.all(names.map(async file=>{
         const asset=coursePath("assets/grafiken/"+file);
         if(!worksheetGraphicCache.has(asset))worksheetGraphicCache.set(asset,api("/api/file?path="+encodeURIComponent(asset)).then(r=>r.content).catch(e=>{worksheetGraphicCache.delete(asset);throw e;}));
         graphics[file]=await worksheetGraphicCache.get(asset);
       }));
-      rendered=documentHtml(lesson,lesson.number,courseGrade(),tasks,file=>graphics[file]);
+      rendered=solutionMode?solutionHtml(lesson,lesson.number,courseGrade(),tasks,data[id],file=>graphics[file]):documentHtml(lesson,lesson.number,courseGrade(),tasks,file=>graphics[file]);
     }
     if(revision===worksheetPreviewRevision&&state.current?.path===path&&state.course===course)$("preview").srcdoc=rendered;
   }catch(e){
