@@ -33,7 +33,7 @@ Klärt Etappenplan, fünf Reflexionen, Raster, Abgabekanal, Frist **vor DL8** un
 
 **Fortschrittstafel:** Auf einem Plakat oder an der Tafel tragen die Tandems selbst ihre Meilensteine ein (Liste abgenommen · Fotos importiert · A/B-Vergleich · Test · ZIP). Die Lehrperson erkennt bei Rundgängen, wer Unterstützung braucht.
 
-**Klassenliste (Voraussetzung für DL 8):** Jedes Tandem wählt zwei Bildklassen, die kein anderes Tandem verwendet. Führen Sie die Liste ab DL 4 (Plakat im Zimmer oder gemeinsames Dokument): Wer zuerst einträgt, behält die Klasse; bei Überschneidung wählt das spätere Tandem eine andere Klasse oder ein anderes Thema. Freigabe in DL 5 nur, wenn beide Klassen frei sind. Dasselbe Thema ist möglich, wenn die Klassen verschieden sind. Eigene Themen als neue Zeile ergänzen.
+**Klassenliste (Voraussetzung für DL 8):** Jedes Tandem wählt zwei Bildklassen, die kein anderes Tandem verwendet. Führen Sie die Liste ab DL 4 (Plakat im Zimmer oder gemeinsames Dokument): Wer zuerst einträgt, behält die Klasse; bei Überschneidung wählt das spätere Tandem eine andere Klasse oder ein anderes Thema. Freigabe in DL 5 nur, wenn beide Klassen frei sind. Dasselbe Thema ist möglich, wenn die Klassen verschieden sind. Eigene Themen als neue Zeile ergänzen. Apfel, Banane, Pfirsich und Pflaume sind für Referenzversuche der Lehrperson reserviert und dürfen auch bei eigenen Themen nicht gewählt werden.
 
 | Thema | Klassen zur Auswahl | Vergeben an (Tandem · gewählte Klassen) |
 |---|---|---|
@@ -41,7 +41,7 @@ Klärt Etappenplan, fünf Reflexionen, Raster, Abgabekanal, Frist **vor DL8** un
 | Schreibmaterial | Stift, Radiergummi, Lineal | ____________________ |
 | Besteck | Gabel, Messer, Löffel | ____________________ |
 | Handgesten | Faust, offene Hand, Peace | ____________________ |
-| Früchte | Apfel, Birne, Banane | ____________________ |
+| Früchte | Birne, Orange, Kiwi | ____________________ |
 | Blätter | zwei bis drei Baumarten | ____________________ |
 | Kleidungsstücke | Schuh, Mütze, Handschuh | ____________________ |
 | Werkzeuge | Hammer, Zange, Schraubenzieher | ____________________ |

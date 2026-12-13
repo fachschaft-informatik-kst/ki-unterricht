@@ -28,16 +28,23 @@ COLLECTIONS = {
 }
 
 
+FREMD_COLLECTIONS = {
+    "Pfirsich": ["Peach 1", "Peach 2", "Peach 3", "Peach 4", "Peach 5"],
+    "Pflaume": ["Plum 1", "Plum 2", "Plum 3", "Plum 4", "Plum 5"],
+}
+
+
 def fetch(url):
     with urlopen(Request(url, headers={"User-Agent": "KI-Unterricht-photo-import"}),
                  timeout=60) as response:
         return response.read()
 
 
-def generate(course):
-    output = ROOT / course["courseRoot"] / "testbilder"
+def generate(course, dataset="beispiel"):
+    output = ROOT / course["courseRoot"] / ("fremdbilder" if dataset == "fremd" else "testbilder")
+    collections_by_label = FREMD_COLLECTIONS if dataset == "fremd" else COLLECTIONS
     records, downloads = [], []
-    for label, collections in COLLECTIONS.items():
+    for label, collections in collections_by_label.items():
         for group, collection in zip(GROUPS, collections):
             folder = "Training/" + collection
             listing = json.loads(fetch(
@@ -83,8 +90,9 @@ def generate(course):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--course", default="bok/4-klasse")
+    parser.add_argument("--dataset", choices=["beispiel", "fremd"], default="beispiel")
     args = parser.parse_args()
     course = next((c for c in load_registry() if c["slug"] == args.course), None)
     if course is None:
         parser.error(f"Unknown course: {args.course}")
-    generate(course)
+    generate(course, args.dataset)
