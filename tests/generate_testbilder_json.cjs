@@ -29,8 +29,8 @@ const provenance=JSON.parse(fs.readFileSync(path.join(root,"quellen.json"),"utf8
         small.getContext('2d').drawImage(canvas, 0, 0, 64, 64);
         const attribution=provenance.records.find(record=>record.path===label+"/"+group+"/"+filename);
         if(!attribution)throw Error("Bildquelle fehlt: "+filename);
-        const source=provenance.author+" · "+provenance.dataset+" · "+provenance.license+
-          " · "+provenance.licenseUrl+" · "+attribution.url+
+        const source=(attribution.author || provenance.author)+" · "+provenance.dataset+" · "+(attribution.license || provenance.license)+
+          " · "+(attribution.licenseUrl || provenance.licenseUrl)+" · "+attribution.url+
           " · "+(attribution.original || "Original: Hintergrund freigestellt, 100×100")+"; Vorschau und Merkmale aufbereitet";
         records.push({ id, group, label, source, filename, features, preview: small.toDataURL('image/png') });
       }

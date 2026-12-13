@@ -1,58 +1,52 @@
 # Lehrpersonenreferenz: Wildtiere und Musikinstrumente
 
-Die vier Klassen Leopard, Jaguar, Violine und Bratsche sind für
-Lehrpersonen reserviert und bei Schülerprojekten ausgeschlossen.
-Beide Referenzdatensätze gelten für beide BOK-Klassenstufen.
-Das bisherige Apfel/Banane-Beispiel bleibt unverändert.
+Leopard, Jaguar, Violine und Bratsche sind reserviert und dürfen nicht
+als Schülerthema gewählt werden. Beide Paare gelten für beide BOK-Stufen.
+Apfel/Banane bleiben als bisheriges Beispiel unverändert.
 
-| Referenz | Klasse | ImageNet-Synset | Bilder |
+| Paar | Klasse | Quelle | Bilder |
 |---|---|---|---:|
-| Wildtiere | Leopard | n02128385 | 40 |
-| Wildtiere | Jaguar | n02128925 | 40 |
-| Instrumente | Violine | n04536866 | 40 |
-| Instrumente | Bratsche | n04536335 | 40 |
+| Wildtiere | Leopard | [Panthera pardus](https://commons.wikimedia.org/wiki/Category:Panthera_pardus) und Unterkategorien | 40 |
+| Wildtiere | Jaguar | [Panthera onca](https://commons.wikimedia.org/wiki/Category:Panthera_onca) und Unterkategorien | 40 |
+| Instrumente | Violine | [Violins](https://commons.wikimedia.org/wiki/Category:Violins) | 40 |
+| Instrumente | Bratsche | [Viola (music)](https://commons.wikimedia.org/wiki/Category:Viola_(music)) und Unterkategorien | 40 |
 
-Leopard, Jaguar und Violine sind in ImageNet-1K enthalten.
-Bratsche ist in der erweiterten ImageNet-21K-Klassenliste enthalten.
-Siehe https://www.image-net.org/download.php und
-https://gist.github.com/BIGBALLON/63d153b966f64a7dbf7a06d7a28396c2.
+Der Commons-Import fragt die MediaWiki-API ab, akzeptiert JPEGs mit
+CC BY/CC BY-SA, CC0 oder Public Domain und protokolliert für jede Datei
+Autor, Lizenz, Lizenz-URL, Dateiseite, Original-URL, SHA-1 und SHA-256.
+Er schliesst offensichtliche Fehltypen per Dateinamen aus und prüft auf
+Duplikate (Datei-Hash und einfacher perceptual hash).
+Die Fotos werden verkleinert (max. 640 px) und als JPEG gespeichert.
+Dateinamenfilter ersetzen keine visuelle Prüfung. Die Kontaktbögen
+vor der Verwendung auf passende Motive und Lizenzangaben kontrollieren.
 
-## Zugang und lokale Verarbeitung
+**Grenze:** Automatisch gebildete Gruppen sind keine gesicherten
+Exemplargruppen. Die Daten sind eine technische Ablaufdemo, kein
+Nachweis des Effekts von Exemplarvielfalt. Für diesen Nachweis
+müssen acht Aufnahmen desselben Exemplars je Gruppe manuell geprüft
+und fünf unabhängige Exemplare pro Klasse ausgewählt werden.
 
-ImageNet-Bilder sind nicht automatisch frei lizenziert. Nur mit
-berechtigtem Zugang und für die erlaubte Nutzung beziehen. Keine Bilder,
-Merkmale oder Vorschaubilder in dieses veröffentlichte Repository oder
-öffentliche CI-Artefakte einchecken. Es wird kein Download vorgetäuscht.
+## Download und Test
 
-Nach Bezug der vier Synsets liegen die Bilder lokal unter
-`/pfad/imagenet/n02128385/` usw. Für echte Exemplargruppen ordnen Sie
-vorab acht verschiedene Aufnahmen desselben Exemplars pro Gruppe den
-fünf Unterordnern T1/T2/V1/P1/P2 zu. Dann beim Import `--grouped` setzen.
-Ohne dieses Flag erfolgt ein reproduzierbarer Bildsplit; das ist nur
-eine technische Ablaufdemo, kein Nachweis unabhängiger Exemplare oder
-eines Effekts von Exemplarvielfalt. Nahe Duplikate und Klassenlabels
-müssen visuell kontrolliert werden.
+GitHub Actions: Workflow **Lehrpersonenreferenz Commons**.
+Das Artefakt **Lehrpersonenreferenz-Commons** enthält die Bilder,
+Kontaktbögen, Quellen, Fotostudio-JSONs und (bei erfolgreichem Lauf)
+die Ergebnisse für beide Klassenstufen. Kein automatischer Upload
+in den Schülerbereich. Ein Fehlschlag wird nicht als Erfolg ausgegeben.
 
-Installation gemäss requirements.txt; zusätzlich Pillow und für
-Merkmalsberechnung @tensorflow/tfjs 4.22.0,
-@tensorflow-models/mobilenet 2.1.1 und @napi-rs/canvas.
+Lokal nach Installation gemäss requirements.txt plus Pillow und
+Node-Paketen @tensorflow/tfjs 4.22.0, @tensorflow-models/mobilenet 2.1.1,
+@napi-rs/canvas:
 
-    python tests/import_imagenet_reference.py --source /pfad/imagenet --output /pfad/referenz
-    node tests/generate_testbilder_json.cjs bok/4-klasse /pfad/referenz/wildtiere
-    node tests/generate_testbilder_json.cjs bok/4-klasse /pfad/referenz/instrumente
-    python tests/check_fremdbilder.py --course bok/1-klasse --reference /pfad/referenz --output /pfad/ergebnisse/1-klasse
-    python tests/check_fremdbilder.py --course bok/4-klasse --reference /pfad/referenz --output /pfad/ergebnisse/4-klasse
+    python tests/import_commons_reference.py --output referenzbilder
+    node tests/generate_testbilder_json.cjs bok/4-klasse referenzbilder/wildtiere
+    node tests/generate_testbilder_json.cjs bok/4-klasse referenzbilder/instrumente
+    python tests/check_fremdbilder.py --course bok/1-klasse --reference referenzbilder --output referenz-ergebnisse/1-klasse
+    python tests/check_fremdbilder.py --course bok/4-klasse --reference referenzbilder --output referenz-ergebnisse/4-klasse
 
-Das Original-Fotostudio berechnet 1280 MobileNet-Merkmale pro Bild.
-Die erzeugte JSON-Datei wird mit den jeweiligen zwei Klassen und
-MODUS = EIGENE_DATEN im Originalnotebook geladen.
-
-Der Referenztest nutzt die kurslokalen Python-Hilfsprogramme: A/B,
-V1-Auswahl, P1/P2, Reproduktion, Protokolle und gegenseitige Fremdprüfung.
-In der 4. Klasse zusätzlich drei Startwerte für die Validierung;
-Abschlusstest ausschliesslich mit Startwert 11. Keine Mindestquote.
-
-MobileNet wurde auf ImageNet trainiert: Diese Referenz ist kein
-unabhängiger Test eines Bildmerkmalsextraktors. Die Fremdklassen sind
-neu für das kleine Tandemnetz, nicht zwingend für MobileNet selbst.
-Kein vollständiger Browser- oder ZIP-Test.
+Die JSONs sind mit dem Fotostudio-Format kompatibel und im
+Versuchsnotebook mit EIGENE_DATEN und den entsprechenden Klassen
+nutzbar. A/B, V1-Auswahl, P1/P2, Reproduktion, Protokolle und
+gegenseitige Fremdprüfung mit den Original-Hilfsprogrammen.
+Vierte Klasse zusätzlich drei Startwerte in V1; Abschlusstest mit
+Startwert 11. Keine Mindesttrefferquote. Kein kompletter Browser-/ZIP-Test.

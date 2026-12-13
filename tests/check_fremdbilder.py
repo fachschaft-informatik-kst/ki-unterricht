@@ -35,14 +35,14 @@ for folder, labels in sets:
     doc = json.loads(collection.read_text(encoding="utf-8"))
     assert not doc.get("synthetic", False)
     assert len(manifest["records"]) == len(doc["records"]) == 80
-    assert manifest["dataset"] == "ImageNet" and manifest["labels"] == labels
+    assert manifest["dataset"] == "Wikimedia Commons" and manifest["labels"] == labels
     by_path = {r["path"]: r for r in manifest["records"]}
     collections = {}
     for r in doc["records"]:
         rel = f"{r['label']}/{r['group']}/{r['filename']}"
         source = by_path[rel]
         assert hashlib.sha256((folder / rel).read_bytes()).hexdigest() == source["sha256"]
-        assert source["url"] in r["source"] and manifest["licenseUrl"] in r["source"]
+        assert all(source[k] in r["source"] for k in ("url", "licenseUrl", "author", "license"))
         key = (r["label"], source["collection"])
         assert collections.setdefault(key, r["group"]) == r["group"]
     for label in labels:
