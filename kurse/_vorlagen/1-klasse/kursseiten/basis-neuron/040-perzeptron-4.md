@@ -25,7 +25,7 @@ Bei einer richtigen Vorhersage wird nichts korrigiert. Eingaben, Ziel und Rechen
 <!-- MD:END -->
 </details>
 <!-- MD:START -->
-Halten Sie die Beobachtung auf dem Arbeitsblatt fest. Weiter zu [Experiment 3](#perzeptron-5).
+Halten Sie die Beobachtung auf dem Arbeitsblatt fest. Führen Sie Experiment 3 im [Neuron-Labor](#perzeptron-3) durch.
 <!-- MD:END -->
   </div>
 </details>

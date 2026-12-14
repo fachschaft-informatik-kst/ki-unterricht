@@ -1,5 +1,5 @@
 <details class="kapitel" id="perzeptron-6" data-kurz="Gewichte, Bias und Lernen zusammenfassen." open>
-  <summary><span class="kapitel-nr">6</span>
+  <summary><span class="kapitel-nr">5</span>
     <h2 class="kapitel-titel">Das Neuron auf den Punkt gebracht</h2>
   </summary>
   <div class="kapitel-body">
