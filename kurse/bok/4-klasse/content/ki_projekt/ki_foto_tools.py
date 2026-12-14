@@ -213,12 +213,12 @@ def vorhersagen_zeigen(exp, variante='B'):
     for ax,j,i in zip(axes.ravel(),range(len(d.val)),d.val):
         ki._bild_zeigen(ax,d,i)
         ok=pred[j]==d.y[i]
-        ax.set_title(f"{'✓' if ok else '✗'} {d.klassen[d.y[i]]}\nNetz: {d.klassen[pred[j]]} ({sure[j]:.0%})",fontsize=9,color='#176c63' if ok else '#b84d27')
+        ax.set_title(f"Nr. {j} · {'✓' if ok else '✗'} {d.klassen[d.y[i]]}\nNetz: {d.klassen[pred[j]]} ({sure[j]:.0%})",fontsize=9,color='#176c63' if ok else '#b84d27')
     fig.suptitle(f'Alle {len(d.val)} Validierungsbilder · Variante {variante} · ✓ richtig, ✗ Fehler')
     plt.tight_layout();plt.show()
     unsicher=int(np.argmin(sure))
     print(f'{int(np.sum(pred==d.y[d.val]))} von {len(d.val)} richtig. Unsicherstes Bild: Nr. {unsicher} ({d.klassen[d.y[d.val[unsicher]]]}, Modellwert {sure[unsicher]:.0%}).')
-    print('Titel: erste Zeile = Label (tatsächliche Klasse), zweite Zeile = Vorhersage des Netzes mit Modellwert.')
+    print('Titel: Bildnummer und Label (tatsächliche Klasse), zweite Zeile = Vorhersage des Netzes mit Modellwert.')
     print('Keine Fehler: nicht erfinden. Auch dann Grenzen der Daten benennen.')
 
 

@@ -46,7 +46,7 @@
       </section>
       <section class="card ab-card ab-work">
         <h3><span class="ab-number">3</span> Durchführen und auswerten</h3>
-        <p>Arbeiten Sie im <strong>Notebook «Unser Versuch»</strong>. Dort sind alle Schritte vorbereitet – kein weiteres Lernlabor und kein eigener Python-Code nötig.</p>
+        <p>Arbeiten Sie im <strong>Notebook «Unser Versuch»</strong>. Dort sind alle Schritte vorbereitet. Sie ändern nur Einstellungen und analysieren die Ausgaben; eigener Python-Code ist nicht nötig.</p>
         <div class="ab-actions"><a class="btn primary" href="#projekt-werkbank">Notebook «Unser Versuch» öffnen</a><a class="btn" href="#projekt-reflexionen">Reflexion 3 im Journal</a></div>
         <ol class="ab-checks">
           <li><b>Daten prüfen:</b> eigene Fotostudio-JSON importieren oder mit Leopard/Jaguar einen Probelauf machen.</li>
