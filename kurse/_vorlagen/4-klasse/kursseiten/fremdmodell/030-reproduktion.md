@@ -11,9 +11,13 @@ open: false
 
 ## Wie verlässlich sind die Datenaufteilung und die Ergebnisse des fremden Projekts?
 
-<p class="section-intro">Arbeiten Sie im <strong>privaten Fenster</strong> mit dem <a href="#projekt-werkbank">importierten Notebook</a> und dem fremden <code>Versuchsprotokoll.json</code>. Sie müssen <strong>keinen neuen Modellvergleich planen</strong>. Ein Durchlauf genügt.</p>
+<p class="section-intro">Arbeiten Sie im <strong>privaten Fenster</strong> mit dem separaten Notebook «Fremdmodell prüfen» und dem fremden <code>Versuchsprotokoll.json</code>. Sie müssen <strong>keinen neuen Modellvergleich planen</strong>. Ein Durchlauf genügt.</p>
 
-<p class="project-workplace"><strong>Durchgeführt wird der Nachlauf im Notebook:</strong> <a href="#projekt-werkbank">Journal &amp; Notebook öffnen</a>. Zurück zu dieser Doppellektion führt die Navigation: «Fremdmodell prüfen».</p>
+<div class="ki-notebook-block" data-notebook="content/ki_projekt/ki_fremdmodell.ipynb" data-title="Fremdmodell prüfen">
+  <h3>Jupyter-Notebook · Fremdmodell prüfen</h3>
+  <p>Führen Sie die Abschnitte 1 und 2 aus: fremde Daten laden, ursprüngliche Variante mit Startwert 11 wiederherstellen und die Ergebnisse vergleichen.</p>
+  <button type="button" class="ki-notebook-launch" data-lab="ki_fremdmodell.ipynb">Notebook öffnen</button>
+</div>
 
 <div class="dl8-section-head"><h3>Ihr Auftrag in 4 Schritten</h3><span class="dl8-meta">Im Tandem</span></div>
 <ol class="dl8-steps">
@@ -30,7 +34,7 @@ open: false
   <li>
     <div class="dl8-step-top"><span class="dl8-step-num" aria-hidden="true">03</span><span class="dl8-step-time">7 Min.</span></div>
     <h4>Selbst ausprobieren</h4>
-    <div class="dl8-step-copy"><p>Führen Sie im <a href="#projekt-werkbank">Notebook</a> mit der <strong>fremden Fotostudio-JSON</strong> die Zellen zum Datenimport und <code>foto.vergleichen(daten)</code> aus; behalten Sie die ursprünglichen Klassen, Einstellungen und den Startwert <strong>11</strong> bei. Übernehmen Sie die <strong>ursprünglich gewählte Variante</strong>, setzen Sie <code>TEST_FREIGEBEN = True</code> und wiederholen Sie den Abschlusstest. Vergleichen Sie <strong>einen V1-Wert und das Testergebnis</strong> mit dem Protokoll. Nicht nachträglich optimieren.</p></div>
+    <div class="dl8-step-copy"><p>Führen Sie im separaten Notebook die Abschnitte 1 und 2 aus. Laden Sie die fremde Fotostudio-JSON, übernehmen Sie Klassenreihenfolge, ursprünglich gewählte Variante und Begründung aus dem Protokoll. Der Nachlauf verwendet Startwert 11. Vergleichen Sie einen V1-Wert und das Testergebnis mit dem Originalprotokoll. Nicht nachträglich optimieren.</p></div>
   </li>
   <li>
     <div class="dl8-step-top"><span class="dl8-step-num" aria-hidden="true">04</span><span class="dl8-step-time">3 Min.</span></div>
@@ -61,13 +65,6 @@ open: false
 <label class="field answer"><span>Gemeinsamer Prüfbericht (unbenotet): je Prüfpunkt 1–5 eine Zeile mit Beleg oder Beobachtung, dazu eine faire Rückfrage</span><textarea data-journal="reproduktion" data-optional="" maxlength="20000" rows="6" placeholder="1 T1/T2: Klassen …, Trainingsexemplar …&#10;2 V1: …&#10;3 P1/P2: Testexemplar …, Hintergrund/Quelle …; nicht ins Training, weil …&#10;4 A/B auf V1: Original …, unser Nachlauf …; Modellwahl …&#10;5 Originaltest: Original …, unser Nachlauf … / Unsere Rückfrage: …"></textarea></label>
 
 <p class="small"><strong>Technischer Hinweis:</strong> Der Nachlauf prüft die <strong>Wiederholbarkeit</strong> (gleiche Daten, gleicher Startwert), nicht, ob das Modell mit anderen Daten gleich abschneiden würde. Stimmen Ergebnisse nicht genau überein, dokumentieren Sie dies; meist liegt eine verwechselte Datei vor. Eine identische <code>daten_sha256</code>-Prüfsumme kann zusätzlich helfen. Falls das Notebook nicht startet, folgen Sie der <a href="#dl8-notfall">Notfallkarte</a> und kennzeichnen den fehlenden eigenen Versuch ausdrücklich.</p>
-
-<details>
-  <summary>Drei Startwerte vergleichen</summary>
-  <div class="detail-body">
-    <p>Vor dem Abschlusstest: <code>wiederholung = foto.vergleichen(daten, wiederholen=True)</code> und danach <code>foto.vergleich_zeigen(wiederholung)</code>. Vergleichen Sie die Startwerte 11, 22 und 33. Eine zusätzliche hohe Trefferquote ist kein Bewertungsvorteil.</p>
-  </div>
-</details>
 
 <nav class="page-next" aria-label="Weiter in Doppellektion 8">
   <a class="btn" href="#dl8-vorbereiten">‹ Dateien vorbereiten</a>

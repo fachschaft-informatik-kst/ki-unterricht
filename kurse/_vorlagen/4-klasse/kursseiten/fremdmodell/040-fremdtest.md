@@ -13,7 +13,11 @@ open: false
 
 <p class="section-intro">Sie zeigen dem fremden Modell Ihre zwei eigenen Klassen, ohne neu zu trainieren. Halten Sie zuerst Ihre Erwartung fest.</p>
 
-<p class="project-workplace"><strong>Durchgeführt wird der Versuch im Notebook (Abschnitt 6):</strong> <a href="#projekt-werkbank">Journal &amp; Notebook öffnen</a>. Zurück zu dieser Doppellektion führt die Navigation: «Fremdmodell prüfen».</p>
+<div class="ki-notebook-block" data-notebook="content/ki_projekt/ki_fremdmodell.ipynb" data-title="Fremdmodell prüfen">
+  <h3>Jupyter-Notebook · Fremdmodell prüfen</h3>
+  <p>Öffnen Sie dasselbe Notebook wie in Etappe 2. Fahren Sie bei Abschnitt 3 weiter. Falls Python nach einem Reload neu gestartet wurde, stellen Sie zuerst das ursprüngliche Modell erneut mit denselben Angaben wieder her.</p>
+  <button type="button" class="ki-notebook-launch" data-lab="ki_fremdmodell.ipynb">Notebook öffnen</button>
+</div>
 
 <div class="dl8-section-head"><h3>Ihr Auftrag in 4 Schritten</h3><span class="dl8-meta">Im Tandem</span></div>
 <ol class="dl8-steps">
@@ -25,7 +29,7 @@ open: false
   <li>
     <div class="dl8-step-top"><span class="dl8-step-num" aria-hidden="true">02</span><span class="dl8-step-time">5 Min.</span></div>
     <h4>Selbst ausprobieren</h4>
-    <div class="dl8-step-copy"><p>Öffnen Sie im privaten Fenster das <a href="#projekt-werkbank">nachtrainierte fremde Notebook</a> aus <a href="#reproduktion">Etappe 2</a> und gehen Sie zu <strong>«6 · Fremdauswertung»</strong>. Tragen Sie bei <code>EIGENE_KLASSEN = ['C', 'D']</code> die <strong>zwei echten Klassen Ihres Projekts</strong> ein, laden Sie die <strong>eigene Fotostudio-JSON</strong> (nicht das eigene ZIP wiederherstellen!) und führen Sie die Fremdtest-Zelle aus. <strong>Nicht neu trainieren.</strong></p></div>
+    <div class="dl8-step-copy"><p>Öffnen Sie im privaten Fenster erneut das separate Notebook aus <a href="#reproduktion">Etappe 2</a> und gehen Sie zu <strong>«3 · Eigene andere Klassen testen»</strong>. Tragen Sie bei <code>EIGENE_KLASSEN = ['C', 'D']</code> die <strong>zwei echten Klassen Ihres Projekts</strong> ein, laden Sie die <strong>eigene Fotostudio-JSON</strong> (nicht das eigene ZIP wiederherstellen!) und führen Sie die Fremdtest-Zelle aus. <strong>Nicht neu trainieren.</strong></p></div>
   </li>
   <li>
     <div class="dl8-step-top"><span class="dl8-step-num" aria-hidden="true">03</span><span class="dl8-step-time">5 Min.</span></div>

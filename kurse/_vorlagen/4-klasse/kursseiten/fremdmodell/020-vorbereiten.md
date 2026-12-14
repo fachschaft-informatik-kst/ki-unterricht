@@ -13,7 +13,7 @@ open: false
 
 <p class="section-intro">Halten Sie das <strong>fremde und das eigene Abgabe-ZIP</strong> sowie Ihre persönliche Gesprächszeit bereit. Mit dem fremden Projekt arbeiten Sie ausschliesslich in einem privaten Fenster. Richtwert für diese Etappe: <strong>10 Minuten</strong>. Die Lehrperson hat Ihnen ein Projekt zugeteilt. Weil jedes Tandem zwei einzigartige Klassen hat, sind dessen Klassen garantiert andere als Ihre. Sollte doch eine Klasse übereinstimmen, melden Sie das, bevor Sie weiterarbeiten.</p>
 
-<p class="project-workplace"><strong>Werkzeuge für diese Etappe:</strong> <a href="#sicherung">Notizen &amp; Projekt</a> (ZIP wiederherstellen) · <a href="#projekt-werkbank">Journal &amp; Notebook</a>. Zurück zu dieser Doppellektion führt die Navigation: «Fremdmodell prüfen».</p>
+<p class="project-workplace"><strong>Werkzeuge für diese Etappe:</strong> <a href="#sicherung">Notizen &amp; Projekt</a> (ZIP wiederherstellen) · <a href="#reproduktion">Separates Fremdmodell-Notebook</a>. Zurück zu dieser Doppellektion führt die Navigation: «Fremdmodell prüfen».</p>
 
 <div class="dl8-section-head"><h3>Ihr Auftrag in 5 Schritten</h3><span class="dl8-meta">Im Tandem · ca. 10 Min.</span></div>
 <ol class="dl8-steps">
@@ -39,8 +39,8 @@ open: false
   </li>
   <li>
     <div class="dl8-step-top"><span class="dl8-step-num" aria-hidden="true">05</span><span class="dl8-step-time">2 Min.</span></div>
-    <h4>Notebook finden</h4>
-    <div class="dl8-step-copy"><p>Öffnen Sie <a href="#projekt-werkbank">Journal → «Notebook hier öffnen»</a>. Dort liegt das importierte Projekt-Notebook. Es wird in <a href="#reproduktion">Etappe 2 (Daten &amp; Ergebnisse)</a> ausgeführt.</p></div>
+    <h4>Separates Notebook finden</h4>
+    <div class="dl8-step-copy"><p>Das wiederhergestellte Journal und Projekt-Notebook bleiben als Originalnachweis erhalten. Öffnen Sie in <a href="#reproduktion">Etappe 2 (Daten &amp; Ergebnisse)</a> das separate Notebook «Fremdmodell prüfen». Halten Sie die fremde Fotostudio-JSON und das Originalprotokoll bereit.</p></div>
   </li>
 </ol>
 
