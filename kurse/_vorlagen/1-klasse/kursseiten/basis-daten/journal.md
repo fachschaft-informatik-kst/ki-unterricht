@@ -22,50 +22,50 @@ Die Python-Zellen hier öffnen, bearbeiten und mit Shift + Enter ausführen.
 <!-- MD:END -->
     <button type="button" class="ki-notebook-launch" id="start-project" data-lab="ki_tandemprojekt.ipynb">Notebook hier öffnen</button>
   </div>
-  <p class="small">Eigene Fotostudio-JSON auswählen und die Zellen der Reihe nach ausführen. Den Abschlusstest erst nach Ihrer begründeten Auswahl freigeben. Vor der Abgabe die Fotostudio-JSON unter <a href="#basis-sicherung">Notizen &amp; Projekt</a> hinzufügen und das ZIP sichern.</p>
+  <p class="small">Eigene Fotostudio-JSON auswählen und die Zellen der Reihe nach ausführen. Den Abschlusstest erst nach Ihrer begründeten Auswahl freigeben. Die direkt im Notebook geladene JSON wird beim ZIP-Export mitgesichert; zusätzliche Dateien nur bei Bedarf unter <a href="#basis-sicherung">Notizen &amp; Projekt</a> ergänzen.</p>
   
 </div>
 <div id="projekt-reflexionen">
   <!-- MD:START -->
 ## 2 · Ergebnisse im Journal festhalten
 <!-- MD:END -->
-  <p>Füllen Sie die fünf Reflexionen passend zu Ihren Projektetappen aus. Der Probelauf mit Leopard und Jaguar im Notebook «Unser Versuch» zeigt, wie sich Training und Validierung unterscheiden können. Übertragen Sie diese Art der Analyse auf die tatsächlichen Ergebnisse Ihrer eigenen zwei Klassen. Bei einem vereinbarten Referenz-Ersatz geben Sie die Datenquelle und die nicht geprüfte Exemplaridentität ausdrücklich an. Das Journal ist Teil des <a href="#basis-sicherung">Abgabepakets</a>; ein zusätzliches Lerntagebuch ist nicht nötig.</p>
+  <p>Bearbeiten Sie die fünf Reflexionen passend zu Ihren Projektetappen. <strong>Das Notebook dokumentiert Einstellungen, Messwerte, Bilder und Ihre begründete Modellwahl automatisch.</strong> Im Journal erklären Sie, was die Ergebnisse bedeuten, und begründen Ihre Überlegungen. Verweisen Sie gezielt auf Bildnummern, Kurven und aussagekräftige Zahlen; schreiben Sie keine vollständigen Tabellen ab. Kurze, nachvollziehbare Antworten genügen. Bei einem vereinbarten Referenz-Ersatz nennen Sie die Quelle und die nicht geprüfte Exemplaridentität. Das Journal gehört zum Abgabepaket; kein zusätzliches Lerntagebuch nötig.</p>
   <details class="journal-step" open="">
     <summary>1 · Anwendung &amp; Vermutung<span class="completion" data-completion="0"></span></summary>
     <div class="detail-body">
-      <label class="field"><span>Was soll Ihr Modell unterscheiden? Wofür könnte es nützlich sein?</span><textarea data-basis-answer="purpose" maxlength="20000" placeholder="Unsere zwei Klassen …; nützlich für …" rows="3"></textarea></label>
-      <label class="field"><span>Welche Variante wird vermutlich besser funktionieren? Warum?</span><textarea data-basis-answer="hypothesis" maxlength="20000" placeholder="Wir vermuten …, weil …" rows="3"></textarea></label>
+      <label class="field"><span>Was soll Ihr Modell unterscheiden, und wofür wäre das nützlich?</span><textarea data-basis-answer="purpose" maxlength="20000" placeholder="Unsere Anwendung …; ein Beispiel …" rows="3"></textarea></label>
+      <label class="field"><span>Welche Variante erwarten Sie als besser? Warum könnte Bildvielfalt helfen?</span><textarea data-basis-answer="hypothesis" maxlength="20000" placeholder="Wir vermuten …, weil …" rows="3"></textarea></label>
     </div>
   </details>
   <details class="journal-step">
     <summary>2 · Datenplan &amp; Quellen<span class="completion" data-completion="1"></span></summary>
     <div class="detail-body">
-      <label class="field"><span>Welche Exemplare gehören zu den fünf Datengruppen? Woher stammen Ihre Fotos?</span><textarea data-basis-answer="groups" maxlength="20000" placeholder="T1 …, T2 …, V1 …, P1 …, P2 …; Quelle …" rows="3"></textarea></label>
+      <label class="field"><span>Welche unterschiedlichen Exemplare stehen hinter T1, T2, V1, P1 und P2? Woher stammen die Fotos? Die Bildzahlen stehen bereits im Notebook.</span><textarea data-basis-answer="groups" maxlength="20000" placeholder="Exemplare und Herkunft …" rows="3"></textarea></label>
       
-      <label class="field"><span>Welches Problem könnte bei Ihren Bildern auftreten?</span><textarea data-basis-answer="data_limits" maxlength="20000" placeholder="Zum Beispiel Licht, Hintergrund oder ähnliche Exemplare …" rows="3"></textarea></label>
+      <label class="field"><span>Nennen Sie ein konkretes Bildproblem. Was könnte das Netz dadurch fälschlicherweise lernen?</span><textarea data-basis-answer="data_limits" maxlength="20000" placeholder="Beobachtung …; mögliche Folge …" rows="3"></textarea></label>
     </div>
   </details>
   <details class="journal-step">
-    <summary>3 · Vergleich &amp; Auswahl – vor dem Test<span class="completion" data-completion="2"></span></summary>
+    <summary>3 · Lernen &amp; Vergleich – vor dem Test<span class="completion" data-completion="2"></span></summary>
     <div class="detail-body">
-      <label class="field"><span>Welche Neuronenzahl, Lernrate und welchen Startwert haben Sie gewählt? Warum? Wie schneiden A und B auf V1 ab? Was blieb gleich? Wenn Sie die Parametererkundung gemacht haben: Was ist Ihnen aufgefallen?</span><textarea data-basis-answer="comparison" maxlength="20000" placeholder="Neuronenzahl …; Lernrate …; Startwert …; Begründung …&#10;A: … von 16; B: … von 16; gleich blieb …" rows="5"></textarea></label>
-      <label class="field"><span>Welche Variante wählen Sie? Begründen Sie vor dem Abschlusstest.</span><textarea data-basis-answer="selection" maxlength="20000" placeholder="Wir wählen …, weil …" rows="3"></textarea></label>
+      <label class="field"><span>Warum haben Sie diese Netzgrösse und Lernrate gewählt? Erklären Sie eine Auffälligkeit im Lernverlauf und im Vergleich von Training und V1. Nutzen Sie die Ausgaben als Belege; schreiben Sie nicht alle Zahlen ab.</span><textarea data-basis-answer="comparison" maxlength="20000" placeholder="Unsere Einstellungen passen, weil …; auffällig ist …; das könnte bedeuten …" rows="5"></textarea></label>
+      <label class="field"><span>Warum ist A/B ein fairer Vergleich? Was macht das Ergebnis trotzdem unsicher? Die eigentliche Wahl A oder B und ihre Begründung tragen Sie nur im Notebook ein.</span><textarea data-basis-answer="selection" maxlength="20000" placeholder="Fair, weil …; unsicher bleibt …" rows="3"></textarea></label>
     </div>
   </details>
   <details class="journal-step">
     <summary>4 · Abschlusstest &amp; Grenzen<span class="completion" data-completion="3"></span></summary>
     <div class="detail-body">
-      <label class="field"><span>Wie gut funktioniert Ihr Modell auf P1/P2? Warum erst jetzt testen?</span><textarea data-basis-answer="test" maxlength="20000" placeholder="… von … richtig; erst jetzt, weil …" rows="3"></textarea></label>
-      <label class="field"><span>Untersuchen Sie zwei konkrete Vorhersagen. Wo liegen die Grenzen Ihres Modells?</span><textarea data-basis-answer="examples" maxlength="20000" placeholder="Bild 1: Label …, Vorhersage …; Bild 2: …; Grenze …" rows="3"></textarea></label>
+      <label class="field"><span>Vergleichen Sie V1 mit dem Abschlusstest. Was bedeutet der Unterschied? Warum darf jetzt nicht mehr trainiert werden?</span><textarea data-basis-answer="test" maxlength="20000" placeholder="Im Vergleich zu V1 …; unabhängig, weil …" rows="3"></textarea></label>
+      <label class="field"><span>Wählen Sie ein konkretes Testbild (Bildnummer). Erklären Sie die Vorhersage und eine mögliche Ursache für einen Fehler oder eine Unsicherheit. Wenn alles richtig ist, nennen Sie eine nicht geprüfte Situation.</span><textarea data-basis-answer="examples" maxlength="20000" placeholder="Bild Nr. …; Beobachtung …; mögliche Erklärung …" rows="3"></textarea></label>
       
     </div>
   </details>
   <details class="journal-step">
     <summary>5 · Fazit<span class="completion" data-completion="4"></span></summary>
     <div class="detail-body">
-      <label class="field"><span>Was haben Sie über den Einfluss der Bildvielfalt gelernt?</span><textarea data-basis-answer="conclusion" maxlength="20000" placeholder="Wir haben beobachtet …" rows="3"></textarea></label>
-      <label class="field"><span>Was würden Sie beim nächsten Versuch verbessern?</span><textarea data-basis-answer="contribution" maxlength="20000" placeholder="Beim nächsten Versuch würden wir …" rows="3"></textarea></label>
-      <details><summary>Verwendete Hilfen dokumentieren</summary><label class="field"><span>Welche Hilfen (auch KI) haben Sie benutzt? (Nur falls verwendet.)</span><textarea data-basis-answer="ki_nutzung" data-optional="" maxlength="20000" placeholder="Hilfe … wofür … ; keine Zahlen oder Deutungen aus einer KI-Ausgabe übernommen." rows="3"></textarea></label></details>
+      <label class="field"><span>Was können Sie aus Ihrem Versuch über Bildvielfalt schliessen? Was noch nicht?</span><textarea data-basis-answer="conclusion" maxlength="20000" placeholder="Unsere Vermutung …; die Grenze …" rows="3"></textarea></label>
+      <label class="field"><span>Welche konkrete Änderung würden Sie als Nächstes untersuchen, und warum?</span><textarea data-basis-answer="contribution" maxlength="20000" placeholder="Nächster Versuch …, weil …" rows="3"></textarea></label>
+      <details><summary>Verwendete Hilfen dokumentieren</summary><label class="field"><span>Welche Hilfen haben Sie genutzt und wofür? Nur falls verwendet.</span><textarea data-basis-answer="ki_nutzung" data-optional="" maxlength="20000" placeholder="Hilfe …; wofür …" rows="3"></textarea></label></details>
     </div>
   </details>
 </div>
