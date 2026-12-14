@@ -50,7 +50,7 @@ async function simulate(name, fail = false, twice = false, modification = '', no
     let activateManager;
     const activation = new Promise(resolve => { activateManager=resolve; });
     let subscribed = false, requested = null;
-    const sandbox={INotebookTracker:{}, CodeCell:{}, Widget:class{}, console};
+    const sandbox={INotebookTracker:{}, CodeCell:{}, Widget:class{}, console, performance:{getEntriesByType:()=>[{type:'navigate'}]}};
     vm.runInNewContext(source, sandbox);
     const started = sandbox.plugin.activate({
       activatePlugin:id=>{ requested=id; return activation; },
@@ -93,10 +93,18 @@ async function simulate(name, fail = false, twice = false, modification = '', no
   assert.deepEqual(packages('ki_projekt/ki_tandemprojekt.ipynb'), ['numpy','pillow'],
     'The saved project journal must not block startup on unused plotting/training packages');
   const journalCells = JSON.parse(fs.readFileSync(path.join(root,'kurse/bok/4-klasse/content/ki_projekt/ki_tandemprojekt.ipynb'))).cells;
-  assert(journalCells[11].source.join('').includes("await pyodide_js.loadPackage(['matplotlib'])"),
-    'Only the first visualisation should fetch plotting dependencies');
-  assert(journalCells[14].source.join('').includes("await pyodide_js.loadPackage(['scipy', 'scikit-learn'])"),
+  const manualCell = id => {
+    const cell = journalCells.find(c=>c.id===id && c.cell_type==='code');
+    assert(cell, 'Expected manual cell: '+id);
+    assert(!cell.metadata.tags?.includes('ki-autostart'), id+' must remain manual');
+    return cell.source.join('');
+  };
+  assert(manualCell('9190756c').includes("await pyodide_js.loadPackage(['matplotlib'])"),
+    'Data visualisation should fetch plotting dependencies when started');
+  assert(manualCell('21a119f4').includes("await pyodide_js.loadPackage(['scipy', 'scikit-learn'])"),
     'Training should fetch scientific packages only when started');
+  assert(manualCell('parameter-run').includes("await pyodide_js.loadPackage(['matplotlib', 'scipy', 'scikit-learn'])"),
+    'Parameter exploration should fetch its dependencies only when started');
   for (const name of ['ki_projekt/ki_lernlabor.ipynb','ki_projekt/ki_tandemprojekt.ipynb']) {
     assert(packages(name).includes('pillow'), 'Image-project experiments still need Pillow');
   }
