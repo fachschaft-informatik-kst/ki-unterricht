@@ -6,7 +6,7 @@ import {notebookSessions} from '../projekt/notebook-sessions.js';
 // The basic course has its own backup schema and does not alter the fourth-year portal.
 const KEY='kst-ki-basis-v1', NBKEY='kst-ki-basis-notebooks-v1', SCHEMA='ki-basis-zip-v1';
 const notebookNames=['basis_neuron.ipynb','xor_einzelne_neuronen.ipynb','basis_netze.ipynb','basis_bildmodell.ipynb','basis_fotoprojekt.ipynb',
-  'perzeptron_und_neuronale_netze.ipynb','mehrschichtige_netze.ipynb','ziffernerkennung.ipynb','daten_training.ipynb','ki_lernlabor.ipynb','ki_tandemprojekt.ipynb'];
+  'perzeptron_und_neuronale_netze.ipynb','mehrschichtige_netze.ipynb','ziffernerkennung.ipynb','daten_training.ipynb','ki_lernlabor.ipynb','ki_tandemprojekt.ipynb','ki_fremdmodell.ipynb'];
 // The fourth-year course uses the same fixed lab panel and direct JupyterLite path.
 const notebookTitles={
  'basis_neuron.ipynb':'Ein Neuron',
