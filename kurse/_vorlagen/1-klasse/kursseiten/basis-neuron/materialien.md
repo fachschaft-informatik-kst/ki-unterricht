@@ -1,6 +1,6 @@
 ## Doppellektion 02 · Wie entscheidet und lernt ein Neuron?
 
-**Bereitlegen:** [Neuron-Labor](index.html#perzeptron-5) · [Notebook herunterladen](materialien/downloads/perzeptron_und_neuronale_netze.ipynb).
+**Bereitlegen:** [Neuron-Labor](index.html#perzeptron-3) · [Notebook herunterladen](materialien/downloads/perzeptron_und_neuronale_netze.ipynb).
 
 ### Ankommen · 5 Min.
 Aufgabe 1: zwei Türsensoren, AND und OR zuordnen; Notebook starten.

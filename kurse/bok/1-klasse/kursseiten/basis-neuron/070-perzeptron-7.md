@@ -1,5 +1,5 @@
 <details class="kapitel" id="perzeptron-7" data-kurz="Gewicht, Bias und Lernen im Journal sichern." open>
-  <summary><span class="kapitel-nr">7</span>
+  <summary><span class="kapitel-nr">6</span>
     <h2 class="kapitel-titel">Festhalten</h2>
   </summary>
   <div class="kapitel-body">
