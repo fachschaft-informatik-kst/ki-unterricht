@@ -210,8 +210,16 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     assert.equal(await p.evaluate(()=>window.scrollY),historyScrollBefore,'Opening another popup keeps position');
     await historyDialog.locator('.milestone-close').click();
 
-    for(const [id,n] of Object.entries({einstieg:6,lernarten:9,perzeptron:7,netze:5,sprache:7,gesellschaft:6,projekt:5}))assert.equal(await p.locator('#'+id+' details.kapitel').count(),n,id);
-    assert.equal(await p.locator('.nav-sub a').count(),6);
+    // Keep structural chapter coverage without freezing teaching content.
+    for(const id of ['einstieg','lernarten','perzeptron','netze','sprache','gesellschaft','projekt']){
+      const ids=await p.locator('#'+id+' details.kapitel').evaluateAll(nodes=>nodes.map(el=>el.id));
+      assert(ids.length>0 && ids.every(Boolean) && new Set(ids).size===ids.length,
+        id+': chapters must have unique navigation targets');
+    }
+    const introIds=await p.locator('#einstieg details.kapitel').evaluateAll(nodes=>nodes.map(el=>el.id));
+    const introLinks=await p.locator('.nav-sub a').evaluateAll(nodes=>nodes.map(el=>el.hash));
+    for(const id of introIds)assert.equal(introLinks.filter(h=>h==='#'+id).length,1,
+      'Introduction navigation must reflect the authored chapters: '+id);
     assert.equal(await p.locator('.kapitel-uebersicht, .kapitel-karte').count(),0,'Duplicate chapter overview must be absent');
     await p.locator('#einstieg-3 > summary').click();
     assert.equal(await p.locator('#einstieg-3').evaluate(e=>e.open),false);
