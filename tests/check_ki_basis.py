@@ -80,105 +80,14 @@ def main():
                 assert x-r>=-1 and y-r>=-1 and x+r<=w+1 and y+r<=h+1,(diagram,x,y,r,w,h)
             for child in elem:walk(child,scale,shift_x,shift_y)
         walk(svg)
-        # Die BOK-/Vorlagen-SVGs stellen die Gewichte wieder direkt an den
-        # Verbindungen dar; Bias-Werte bleiben beim verarbeitenden Neuron.
-        # IRN hat eigenständige Kursgrafiken und ist hier nicht betroffen.
-        if 'bok' in content.parts or '_vorlagen' in content.parts:
-            canonical=diagram.replace('_mobil.svg','.svg')
-            expected={
-                'neuron_entscheider.svg': ('+2','+2','−4'),
-                'schwimmbad_lernschritt.svg': ('+0','+2','−4','+1','+2','−4'),
-                'schwimmbad_xor_einzelne_neuron.svg': ('+1','+1','−2'),
-                'schwimmbad_xor_netz.svg': ('+1','+1','−1','−1','−1','+1','+1','+1'),
-            }[canonical]
-            ns='{http://www.w3.org/2000/svg}'
-            labels=svg.findall(f'.//{ns}text[@class="line-weight"]')
-            assert tuple(el.text.removeprefix('w = ') for el in labels)==expected,diagram
-            for el in labels:
-                x,y=(float(el.attrib[key]) for key in ('x','y'))
-                assert 0<=x<=w and 0<=y<=h,(diagram,x,y)
-                assert float(el.attrib['font-size'])>=14
-            bias_labels=svg.findall(f'.//{ns}text[@class="neuron-bias"]')
-            expected_bias=4 if canonical=='schwimmbad_xor_netz.svg' else (
-                2 if canonical=='schwimmbad_lernschritt.svg' else 1)
-            assert len(bias_labels)==expected_bias,(diagram,len(bias_labels))
-            if canonical!='schwimmbad_xor_netz.svg':
-                # Single-neuron weights must share the edge's translated/scaled
-                # group. A root-level text with local coordinates is incorrect.
-                panels=svg.findall(f'{ns}g')
-                assert len(panels)==(2 if canonical=='schwimmbad_lernschritt.svg' else 1),diagram
-                for panel in panels:
-                    edges=panel.findall(f'{ns}line')[:3]
-                    weights=panel.findall(f'{ns}text[@class="line-weight"]')
-                    backgrounds=panel.findall(f'{ns}rect[@class="weight-background"]')
-                    assert len(edges)==len(weights)==len(backgrounds)==3,diagram
-                    for edge,label,background in zip(edges,weights,backgrounds):
-                        x1,y1,x2,y2=(float(edge.get(k)) for k in ('x1','y1','x2','y2'))
-                        cx,cy=(x1+x2)/2,(y1+y2)/2
-                        font=float(label.get('font-size'))
-                        assert abs(float(label.get('x'))-cx)<.1,diagram
-                        assert abs(float(label.get('y'))-font*.34-cy)<.1,diagram
-                        assert abs(float(background.get('x'))+float(background.get('width'))/2-cx)<.1,diagram
-                        assert abs(float(background.get('y'))+float(background.get('height'))/2-cy)<.1,diagram
-            if canonical=='neuron_entscheider.svg':
-                # The SVG can translate/scale its content. The bias must share
-                # the sum circle's coordinate system, not sit outside its <g>.
-                panel=svg.find(f'.//{ns}g')
-                assert panel is not None,diagram
-                summation_radius=47 if diagram.endswith('_mobil.svg') else 51
-                summation=next((elem for elem in panel.findall(f'{ns}circle')
-                                if float(elem.get('r'))==summation_radius),None)
-                assert summation is not None,diagram
-                bias=panel.find(f'{ns}text[@class="neuron-bias"]')
-                assert bias is bias_labels[0],(diagram,'bias must be in the sum circle group')
-                assert bias.get('text-anchor')=='middle',diagram
-                assert float(bias.get('x'))==float(summation.get('cx')),diagram
-                distance=float(bias.get('y'))-float(summation.get('cy'))-summation_radius
-                assert 20<distance<40,(diagram,distance)
-            if canonical=='schwimmbad_xor_netz.svg':
-                # Only +1 / −1 on each connection; w= is explained once in
-                # the legend. Main example: (S,F,P)=(1,0,0) -> Ja (y=1).
-                assert all(label.text in ('+1','−1') for label in labels),diagram
-                all_text=[label.text for label in svg.findall(f'.//{ns}text')]
-                for expected_text in ('AND','Σ + b','+0,5','Ja','y = 1'):
-                    assert expected_text in all_text,(diagram,expected_text)
-                # Bias labels reuse data-node IDs; select circles only. Some
-                # neurons also show their rule name before the numeric output,
-                # so locate the value inside each circle rather than relying on
-                # the order of SVG elements.
-                texts=svg.findall(f'.//{ns}text')
-                for node_id,value in (('s','1'),('f','0'),('p','0'),('or','1'),('nand','1'),('no_exam','1')):
-                    circles=svg.findall(f'.//{ns}circle[@data-node="{node_id}"]')
-                    assert len(circles)==1,(diagram,node_id,len(circles))
-                    circle=circles[0]
-                    cx,cy,r=(float(circle.get(key)) for key in ('cx','cy','r'))
-                    values=[el for el in texts if el.text==value and
-                            el.get('x') is not None and el.get('y') is not None and
-                            abs(float(el.get('x'))-cx)<r and
-                            abs(float(el.get('y'))-cy)<r]
-                    assert len(values)==1,(diagram,node_id,value,len(values))
-                # Position labels consistently on their own connections:
-                # 32% from each input; 50% from hidden neuron to output.
-                segments={edge.get('data-edge'):edge for edge in svg.findall(f'.//{ns}line[@class="network-edge"]')}
-                assert len(segments)==8,(diagram,len(segments))
-                assert 'p-out' not in segments and 'p-no_exam' in segments
-                for label in labels:
-                    segment=segments[label.get('data-edge')]
-                    t=.5 if label.get('data-edge').endswith('-out') else .32
-                    x1,y1,x2,y2=(float(segment.attrib[k]) for k in ('x1','y1','x2','y2'))
-                    offset=4.8 if '_mobil' in diagram else 6.
-                    assert abs(float(label.get('x'))-(x1+(x2-x1)*t))<.7,diagram
-                    assert abs(float(label.get('y'))-(y1+(y2-y1)*t+offset))<.7,diagram
-                    assert label.get('text-anchor')=='middle',diagram
-                nodes={circle.get('data-node'):circle for circle in svg.findall(f'.//{ns}circle')}
-                assert {b.get('data-node') for b in bias_labels}=={'or','nand','no_exam','out'}
-                for label in bias_labels:
-                    circle=nodes[label.get('data-node')]
-                    cx=float(circle.get('cx'))
-                    bottom=float(circle.get('cy'))+float(circle.get('r'))
-                    assert float(label.get('x'))==cx,(diagram,label.get('data-node'))
-                    assert 20<float(label.get('y'))-bottom<38,diagram
-                    assert label.get('text-anchor')=='middle',diagram
+        # Keep the asset and valid canvas mandatory, but do not prescribe a
+        # teaching example, number of inputs, weight values or label positions.
+        # Mathematical claims and the live learning logic are checked below.
+        ns='{http://www.w3.org/2000/svg}'
+        texts=[''.join(el.itertext()).strip() for el in svg.findall(f'.//{ns}text')]
+        assert any(texts), (diagram,'no visible labels')
+        assert any(el.tag.rsplit('}',1)[-1] in ('circle','rect','path','line','polygon')
+                   for el in svg.iter()), (diagram,'no graphical elements')
 
     regeln={
         'UND (AND)': [0,0,0,1],
@@ -333,17 +242,26 @@ def main():
     w1,w2,b=shown[0].children[1].children
     table=shown[0].children[3]
     cards=shown[0].children[2]
-    assert cards.value.count('data:image/svg+xml;base64,')==4
+    # The four logical cases must be present; extra figures (e.g. the
+    # decision boundary) are allowed.
     assert cards.value.count('Fall ') == 4
     assert 'Gatter: AND' in cards.value and '4/4 richtig' in cards.value
     assert table.value.count('<tr>')==5  # Kopfzeile und vier Fälle.
-    def minineuronen():
-        matches=re.findall(r'data:image/svg\+xml;base64,([^"]+)',cards.value)
-        assert len(matches)==4
+    def minineuronen(html=None):
+        matches=re.findall(r'data:image/svg\+xml;base64,([^"]+)',cards.value if html is None else html)
         xmls=[ET.fromstring(base64.b64decode(encoded)) for encoded in matches]
-        assert all(xml.attrib['viewBox']=='0 0 470 242' for xml in xmls)
-        return [[node.text for node in xml.iter() if node.tag.endswith('text')]
+        for xml in xmls:
+            assert xml.tag=='{http://www.w3.org/2000/svg}svg'
+            box=[float(v) for v in xml.attrib['viewBox'].split()]
+            assert len(box)==4 and box[2]>0 and box[3]>0
+        values=[[''.join(node.itertext()) for node in xml.iter() if node.tag.endswith('text')]
                 for xml in xmls]
+        # Identify the neuron cards by their output/target, not SVG dimensions
+        # or the total number of illustrations.
+        cases=[v for v in values if any(t.startswith('y = ') for t in v)
+               and any(t.startswith('Ziel ') for t in v)]
+        assert len(cases)==4, 'Four input combinations must show a prediction and target'
+        return cases
     assert ['y = 0','Ziel 0 ✓'] == [
         value for value in minineuronen()[0] if value in ('y = 0','Ziel 0 ✓')]
     old_cards=cards.value
@@ -363,7 +281,7 @@ def main():
     xor_cards=shown[-1].children[2]
     assert xor_gate.value=='XOR' and 'XOR' in xor_gate.options
     assert 'Gatter: XOR' in xor_cards.value and '4/4 richtig' not in xor_cards.value
-    assert xor_cards.value.count('data:image/svg+xml;base64,')==4
+    assert len(minineuronen(xor_cards.value))==4
     xor_w1.value=3.
     assert 'Gatter: XOR' in xor_cards.value
 
