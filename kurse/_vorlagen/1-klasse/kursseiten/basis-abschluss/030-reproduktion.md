@@ -15,7 +15,7 @@ open: false
 
 <div class="ki-notebook-block" data-notebook="content/ki_projekt/ki_fremdmodell.ipynb" data-title="Fremdmodell prüfen">
   <h3>Jupyter-Notebook · Fremdmodell prüfen</h3>
-  <p>Führen Sie die Abschnitte 1 und 2 aus: fremde Daten laden, ursprüngliche Variante mit Startwert 11 wiederherstellen und die Ergebnisse vergleichen.</p>
+  <p>Führen Sie die Abschnitte 1 und 2 aus: fremde Daten laden, ursprüngliche Variante mit den protokollierten Netzparametern wiederherstellen und die Ergebnisse vergleichen.</p>
   <button type="button" class="ki-notebook-launch" data-lab="ki_fremdmodell.ipynb">Notebook öffnen</button>
 </div>
 

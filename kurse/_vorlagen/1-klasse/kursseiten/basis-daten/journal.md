@@ -48,7 +48,7 @@ Die Python-Zellen hier öffnen, bearbeiten und mit Shift + Enter ausführen.
   <details class="journal-step">
     <summary>3 · Vergleich &amp; Auswahl – vor dem Test<span class="completion" data-completion="2"></span></summary>
     <div class="detail-body">
-      <label class="field"><span>Wie schneiden A und B auf V1 ab? Was blieb beim Vergleich gleich?</span><textarea data-basis-answer="comparison" maxlength="20000" placeholder="A: … von 16; B: … von 16; gleich blieb …" rows="3"></textarea></label>
+      <label class="field"><span>Welche Neuronenzahl, Lernrate und welchen Startwert haben Sie gewählt? Warum? Wie schneiden A und B auf V1 ab? Was blieb gleich? Wenn Sie die Parametererkundung gemacht haben: Was ist Ihnen aufgefallen?</span><textarea data-basis-answer="comparison" maxlength="20000" placeholder="Neuronenzahl …; Lernrate …; Startwert …; Begründung …&#10;A: … von 16; B: … von 16; gleich blieb …" rows="5"></textarea></label>
       <label class="field"><span>Welche Variante wählen Sie? Begründen Sie vor dem Abschlusstest.</span><textarea data-basis-answer="selection" maxlength="20000" placeholder="Wir wählen …, weil …" rows="3"></textarea></label>
     </div>
   </details>

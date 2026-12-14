@@ -15,7 +15,7 @@ open: false
 
 <div class="ki-notebook-block" data-notebook="content/ki_projekt/ki_fremdmodell.ipynb" data-title="Fremdmodell prüfen">
   <h3>Jupyter-Notebook · Fremdmodell prüfen</h3>
-  <p>Führen Sie die Abschnitte 1 und 2 aus: fremde Daten laden, ursprüngliche Variante mit Startwert 11 wiederherstellen und die Ergebnisse vergleichen.</p>
+  <p>Führen Sie die Abschnitte 1 und 2 aus: fremde Daten laden, ursprüngliche Variante mit den protokollierten Netzparametern wiederherstellen und die Ergebnisse vergleichen.</p>
   <button type="button" class="ki-notebook-launch" data-lab="ki_fremdmodell.ipynb">Notebook öffnen</button>
 </div>
 
@@ -34,7 +34,7 @@ open: false
   <li>
     <div class="dl8-step-top"><span class="dl8-step-num" aria-hidden="true">03</span><span class="dl8-step-time">7 Min.</span></div>
     <h4>Selbst ausprobieren</h4>
-    <div class="dl8-step-copy"><p>Führen Sie im separaten Notebook die Abschnitte 1 und 2 aus. Laden Sie die fremde Fotostudio-JSON, übernehmen Sie Klassenreihenfolge, ursprünglich gewählte Variante und Begründung aus dem Protokoll. Der Nachlauf verwendet Startwert 11. Vergleichen Sie einen V1-Wert und das Testergebnis mit dem Originalprotokoll. Nicht nachträglich optimieren.</p></div>
+    <div class="dl8-step-copy"><p>Führen Sie im separaten Notebook die Abschnitte 1 und 2 aus. Laden Sie die fremde Fotostudio-JSON, übernehmen Sie Klassenreihenfolge, ursprünglich gewählte Variante und Begründung aus dem Protokoll. Übernehmen Sie Neuronenzahl, Lernrate, Startwert und die Regel für die Bildauswahl aus dem Protokoll. Vergleichen Sie einen V1-Wert und das Testergebnis mit dem Originalprotokoll. Nicht nachträglich optimieren.</p></div>
   </li>
   <li>
     <div class="dl8-step-top"><span class="dl8-step-num" aria-hidden="true">04</span><span class="dl8-step-time">3 Min.</span></div>
@@ -64,7 +64,7 @@ open: false
 
 <label class="field answer"><span>Gemeinsamer Prüfbericht (unbenotet): je Prüfpunkt 1–5 eine Zeile mit Beleg oder Beobachtung, dazu eine faire Rückfrage</span><textarea data-journal="reproduktion" data-optional="" maxlength="20000" rows="6" placeholder="1 T1/T2: Klassen …, Trainingsexemplar …&#10;2 V1: …&#10;3 P1/P2: Testexemplar …, Hintergrund/Quelle …; nicht ins Training, weil …&#10;4 A/B auf V1: Original …, unser Nachlauf …; Modellwahl …&#10;5 Originaltest: Original …, unser Nachlauf … / Unsere Rückfrage: …"></textarea></label>
 
-<p class="small"><strong>Technischer Hinweis:</strong> Der Nachlauf prüft die <strong>Wiederholbarkeit</strong> (gleiche Daten, gleicher Startwert), nicht, ob das Modell mit anderen Daten gleich abschneiden würde. Stimmen Ergebnisse nicht genau überein, dokumentieren Sie dies; meist liegt eine verwechselte Datei vor. Eine identische <code>daten_sha256</code>-Prüfsumme kann zusätzlich helfen. Falls das Notebook nicht startet, folgen Sie der <a href="#dl8-notfall">Notfallkarte</a> und kennzeichnen den fehlenden eigenen Versuch ausdrücklich.</p>
+<p class="small"><strong>Technischer Hinweis:</strong> Der Nachlauf prüft die <strong>Wiederholbarkeit</strong> (gleiche Daten, gleiche Netzparameter und gleicher Startwert), nicht, ob das Modell mit anderen Daten gleich abschneiden würde. Stimmen Ergebnisse nicht genau überein, dokumentieren Sie dies; meist liegt eine verwechselte Datei vor. Eine identische <code>daten_sha256</code>-Prüfsumme kann zusätzlich helfen. Falls das Notebook nicht startet, folgen Sie der <a href="#dl8-notfall">Notfallkarte</a> und kennzeichnen den fehlenden eigenen Versuch ausdrücklich.</p>
 
 <nav class="page-next" aria-label="Weiter in Doppellektion 8">
   <a class="btn" href="#dl8-vorbereiten">‹ Dateien vorbereiten</a>

@@ -21,7 +21,7 @@
             </div>
           </div>
           <p class="ab-legend"><span><i class="ab-photo t1"></i> T1</span><span><i class="ab-photo t2"></i> T2</span><small>Jedes Kästchen steht für ein Foto; dargestellt ist eine der beiden Klassen.</small></p>
-          <div class="ab-constants"><strong>Bleibt gleich</strong><div><span>16 Trainingsbilder</span><span>16 Neuronen</span><span>60 Epochen</span><span>Startwert 11</span><span>V1: 16 Bilder</span></div></div>
+          <div class="ab-constants"><strong>Bleibt gleich</strong><div><span>16 Trainingsbilder</span><span>Gewählte Neuronenzahl</span><span>Gewählte Lernrate</span><span>Gewählter Startwert</span><span>60 Epochen</span><span>V1: 16 Bilder</span></div></div>
         </article>
         <p class="ab-note">Bei eigenen Daten: vergleichbare Beleuchtung, Hintergründe und Perspektiven wählen. Unterschiede können trotzdem mehrere Ursachen haben.</p>
       </section>
@@ -34,7 +34,7 @@
         <ol class="project-train-flow">
           <li><strong>1 · Fotos</strong><span>80 Bilder, zwei Labels.</span></li>
           <li class="model-fixed"><strong>2 · MobileNet</strong><span>1280 Merkmale pro Foto.</span><em>Vortrainiert · bleibt unverändert</em></li>
-          <li class="model-trained"><strong>3 · Kleines Netz</strong><span>16 Neuronen · 60 Epochen · Vorhersage mit Label vergleichen.</span><em>Hier wird wirklich trainiert!</em></li>
+          <li class="model-trained"><strong>3 · Kleines Netz</strong><span>4–32 Neuronen · 60 Epochen · Vorhersage mit Label vergleichen.</span><em>Hier wird wirklich trainiert!</em></li>
           <li><strong>4 · Ausgabe</strong><span>Zwei Klassenwerte; Prüfung mit neuen Bildern.</span></li>
         </ol>
         <div class="project-who-knows" id="projekt-wer-weiss-was">
@@ -48,11 +48,18 @@
       <section class="card ab-card ab-work">
         <h3><span class="ab-number">3</span> Durchführen und auswerten</h3>
         <p>Arbeiten Sie im <strong>Notebook «Unser Versuch»</strong>. Dort sind alle Schritte vorbereitet. Sie ändern nur Einstellungen und analysieren die Ausgaben; eigener Python-Code ist nicht nötig.</p>
+        <div class="ab-decisions">
+          <div><strong>Neuronenzahl · 4–32</strong><p>Ausgang: 16. Mehr Neuronen können komplexere Muster lernen, aber auch überanpassen.</p></div>
+          <div><strong>Lernrate · 0,001–0,03</strong><p>Ausgang: 0,003. Kleine Werte ändern Gewichte vorsichtiger, grössere stärker.</p></div>
+          <div><strong>Startwert · 11 / 22 / 33</strong><p>Ausgang: 11. Bestimmt die zufällige Initialisierung und Lernreihenfolge. Höher ist nicht besser; die Bildauswahl bleibt gleich.</p></div>
+        </div>
         <div class="ab-actions"><a class="btn primary" href="#projekt-werkbank">Notebook «Unser Versuch» öffnen</a><a class="btn" href="#projekt-reflexionen">Reflexion 3 im Journal</a></div>
         <ol class="ab-checks">
+          <li><b>Parameter erkunden:</b> Die Lehrperson kann eine Änderung mit Leopard/Jaguar gemeinsam demonstrieren.</li>
           <li><b>Daten prüfen:</b> eigene Fotostudio-JSON importieren oder mit Leopard/Jaguar einen Probelauf machen.</li>
+          <li><b>Gemeinsame Einstellungen festlegen:</b> gewählte Neuronenzahl, Lernrate und Startwert im Journal begründen. Für A und B gleich halten.</li>
           <li><b>A und B trainieren:</b> Lernfehler und Trefferquoten ansehen.</li>
-          <li><b>Ein Bild untersuchen:</b> Merkmale, Aktivierungen der 16 Neuronen und Klassenwerte vergleichen.</li>
+          <li><b>Ein Bild untersuchen:</b> Merkmale, Aktivierungen der Neuronen und Klassenwerte vergleichen.</li>
           <li><b>V1 auswerten:</b> richtige, falsche und unsichere Vorhersagen vergleichen.</li>
         </ol>
         <p class="ab-note">Der Probelauf verwendet 80 Commons-Fotos von Leopard und Jaguar. Die Gruppen wurden automatisch gebildet; die Exemplaridentität ist nicht geprüft. Für das eigene Projekt die eigenen Daten verwenden; Ersatz nach Absprache.</p>
