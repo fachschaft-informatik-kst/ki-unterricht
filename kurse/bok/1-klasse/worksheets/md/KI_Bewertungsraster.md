@@ -5,8 +5,8 @@
 ## Pflichtnachweise
 
 1. **DL 4:** Zwei Bildklassen, Datenquelle und Vermutung, gruppierte Trainings-/Validierungs-/Testbilder; Datenleck am Beispiel erklären.
-2. **DL 5:** A/B bei gleicher Trainingsbildzahl und gleichen Parametern vergleichen; V1-Ergebnisse und Modellwahl **vor** der Testeinsicht dokumentieren.
-3. **DL 5:** Nur die gewählte Variante einmal auf P1/P2 testen und danach nicht optimieren; zwei konkrete Beispiele, Unsicherheit und Fazit mit Grenzen festhalten; als ZIP einreichen.
+2. **DL 5:** A/B bei gleicher Trainingsbildzahl und gleichen Parametern vergleichen; V1-Ergebnisse automatisch sichern und die Modellwahl **vor** der Testeinsicht einmal im Notebook begründen.
+3. **DL 5:** Nur die gewählte Variante einmal auf P1/P2 testen und danach nicht optimieren; ein konkretes Bildbeispiel, Unsicherheit und Fazit mit Grenzen festhalten; als ZIP einreichen.
 4. **DL 6:** Jede Person erklärt das ganze Projekt im Einzelgespräch. Parallel wird ein fremdes Projekt anhand der Daten und Ergebnisse kritisch geprüft (unbenotet).
 
 **Datenwege:** Angestrebt sind 80 selbst aufgenommene, personenfreie Gegenstandsfotos mit unabhängigen Exemplaren. Die vorbereiteten Commons-Referenzfotos (Leopard/Jaguar) sind nach Absprache ein gleichwertiger Ersatz. Die Datenquelle gibt **keinen** Notenbonus. Die nicht geprüfte Exemplaridentität muss benannt werden; die Referenz erlaubt keinen Nachweis des Effekts von Exemplarvielfalt.

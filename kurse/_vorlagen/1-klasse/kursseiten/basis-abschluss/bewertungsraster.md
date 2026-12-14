@@ -5,13 +5,15 @@
 ## Pflichtnachweise
 
 1. **DL 4:** Zwei Bildklassen, Datenquelle und Vermutung, gruppierte Trainings-/Validierungs-/Testbilder; Datenleck am Beispiel erklären.
-2. **DL 5:** A/B bei gleicher Trainingsbildzahl und gleichen Parametern vergleichen; V1-Ergebnisse und Modellwahl **vor** der Testeinsicht dokumentieren.
-3. **DL 5:** Nur die gewählte Variante einmal auf P1/P2 testen und danach nicht optimieren; zwei konkrete Beispiele, Unsicherheit und Fazit mit Grenzen festhalten; als ZIP einreichen.
+2. **DL 5:** A/B bei gleicher Trainingsbildzahl und gleichen Parametern vergleichen; V1-Ergebnisse automatisch sichern und die Modellwahl **vor** der Testeinsicht einmal im Notebook begründen.
+3. **DL 5:** Nur die gewählte Variante einmal auf P1/P2 testen und danach nicht optimieren; ein konkretes Bildbeispiel, Unsicherheit und Fazit mit Grenzen festhalten; als ZIP einreichen.
 4. **DL 6:** Jede Person erklärt das ganze Projekt im Einzelgespräch. Parallel wird ein fremdes Projekt anhand der Daten und Ergebnisse kritisch geprüft (unbenotet).
 
 **Datenwege:** Angestrebt sind 80 selbst aufgenommene, personenfreie Gegenstandsfotos mit unabhängigen Exemplaren. Die vorbereiteten Commons-Referenzfotos (Leopard/Jaguar) sind nach Absprache ein gleichwertiger Ersatz. Die Datenquelle gibt **keinen** Notenbonus. Die nicht geprüfte Exemplaridentität muss benannt werden; die Referenz erlaubt keinen Nachweis des Effekts von Exemplarvielfalt.
 
 ## Bewertung: maximal 30 Punkte
+
+Journal, Notebook-Ausgaben und Versuchsprotokoll bilden gemeinsam den Leistungsnachweis. Die Modellwahl wird nur im Notebook begründet. Bewertet wird die Erklärung anhand konkreter Belege, nicht das erneute Abschreiben von Messwerten.
 
 | Bereich | Punkte | Bewertung |
 |:---|---:|:---|
@@ -24,7 +26,7 @@
 
 <div class="table-scroll assessment-table" role="region" aria-label="3 Kriterien mit je 0–4 Punkten" tabindex="0"><table class="rubric project-rubric"><caption>3 Kriterien mit je 0–4 Punkten</caption><thead><tr><th scope="col">Kriterium</th><th scope="col">0 Punkte</th><th scope="col">1 Punkt</th><th scope="col">2 Punkte</th><th scope="col">3 Punkte</th><th scope="col">4 Punkte</th></tr></thead><tbody><tr><th scope="row">Forschungsfrage, Vermutung und Datenplan</th><td>Nachweis fehlt.</td><td>Einzelne Angaben vorhanden.</td><td>Frage oder Datenplan teilweise nachvollziehbar.</td><td>Frage, Vermutung, Quelle und unabhängige Datengruppen vollständig dokumentiert.</td><td>Zusätzlich Datentrennung und mögliche Datenprobleme differenziert mit Belegen erklärt.</td></tr>
 <tr><th scope="row">Fairer A/B-Vergleich, Modellwahl und Test</th><td>Nachweis fehlt.</td><td>Einzelne Versuchsschritte vorhanden.</td><td>Vergleich oder Auswahl-/Testreihenfolge teilweise nachvollziehbar.</td><td>Gleiche Bedingungen, Auswahl auf V1 und einmaliger unabhängiger Test auf P1/P2 vollständig belegt.</td><td>Zusätzlich Wahl, faire Bedingungen und Testunabhängigkeit differenziert mit konkreten Belegen begründet.</td></tr>
-<tr><th scope="row">Vorhersagen, Fazit, Grenzen und Dokumentation</th><td>Nachweis fehlt.</td><td>Einzelne Ergebnisse genannt.</td><td>Ergebnisse oder Fazit teilweise nachvollziehbar.</td><td>Zwei Beispiele, Fazit, Grenzen und Dokumentation vollständig nachvollziehbar.</td><td>Zusätzlich Aussagekraft und Grenzen differenziert anhand eigener Belege eingeordnet.</td></tr></tbody></table></div>
+<tr><th scope="row">Vorhersagen, Fazit, Grenzen und Dokumentation</th><td>Nachweis fehlt.</td><td>Einzelne Ergebnisse genannt.</td><td>Ergebnisse oder Fazit teilweise nachvollziehbar.</td><td>Ein konkretes Bildbeispiel, Fazit, Grenzen und Dokumentation vollständig nachvollziehbar.</td><td>Zusätzlich Aussagekraft und Grenzen differenziert anhand eigener Belege eingeordnet.</td></tr></tbody></table></div>
 
 ### Individuelles Fachgespräch · 18 Punkte
 

@@ -29,7 +29,7 @@ K11: gemeinsamer Daten- und Ergebnischeck (unbenotet). K12: persönliche kritisc
 </div>
 <p class="callout"><strong>Gemeinsamer Check K11 (unbenotet):</strong> Trainingsgruppen T1/T2, Validierung V1, Testgruppen P1/P2, ein nachgerechnetes Ergebnis und eine kurze Rückmeldung untersuchen. Diese Arbeit ist die Grundlage der persönlichen Reflexion, wird aber nicht mit zusätzlichen Punkten bewertet.</p>
 <p class="small"><strong>Stufe 2 ist die Sollstufe:</strong> Wer alle Anforderungen vollständig erfüllt, erreicht sie. Alle elf Kriterien auf Stufe 2 ergeben 22 Punkte und die Note 4,25. Für eine 5 sind vier Punkte mehr nötig, zum Beispiel Stufe 3 in vier Kriterien. Stufe 3 verlangt zusätzlich Begründung, Vertiefung oder Übertragung. Es gilt die höchste vollständig erfüllte Stufe. Eine hohe Trefferquote allein gibt keine zusätzlichen Punkte. Fehlerfreie Testdaten: richtige Beispiele untersuchen und Grenzen benennen, keine Fehler erfinden.</p>
-<h2>Gemeinsames Projekt · 18 Punkte</h2>
+<h2>Gemeinsames Projekt · 18 Punkte</h2><p>Journal, Notebook-Ausgaben und Versuchsprotokoll bilden gemeinsam den Leistungsnachweis. Einstellungen, Messwerte und Modellwahl müssen nicht nochmals abgeschrieben werden. Entscheidend ist die begründete Interpretation; die Punkte bleiben unverändert.</p>
 <div class="table-scroll assessment-table" role="region" aria-label="Gemeinsames Projekt · 18 Punkte" tabindex="0">
 <table class="rubric project-rubric"><caption>K1–K6 · 6 Kriterien</caption><thead><tr><th scope="col">Kompetenz / Nachweis</th><th scope="col">0 Punkte</th><th scope="col">1 Punkt</th><th scope="col">2 Punkte</th><th scope="col">3 Punkte</th><th scope="col">Selbstcheck</th></tr></thead><tbody>
 <tr>
@@ -176,7 +176,7 @@ Jede Person kommt einzeln und erklärt das gemeinsame Projekt selbstständig. Da
           <li>Was lässt sich daraus noch nicht schliessen?</li>
           <li>Wie würden wir ein neues Problem untersuchen?</li>
         </ul>
-        <p class="small muted">Dazu kommen eine kurze Grundlagenfrage zu Neuron oder Zwischenschicht (K7) und die Belegfrage «Wo steht das im Journal, welche Zahl?».</p>
+        <p class="small muted">Dazu kommen eine kurze Grundlagenfrage zu Neuron oder Zwischenschicht (K7) und die Belegfrage «Wo ist der Beleg im Journal oder Notebook?».</p>
         <p class="small muted">Doppellektion 8 · 20 Einzelgespräche mit einer Lehrperson: je 4 Minuten Gespräch plus 1 Minute Notizen/Wechsel. Insgesamt 100 Minuten, davon die letzten 10 direkt nach den 90 Unterrichtsminuten. Die festen Gesprächsfenster werden vorab mitgeteilt; die übrigen arbeiten selbstständig. Keine Zeitreserve und keine Ersatztermine.</p>
       </div>
     </div>

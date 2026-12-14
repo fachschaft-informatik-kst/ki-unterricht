@@ -69,7 +69,7 @@
         <div class="ab-decisions">
           <div><strong>Beobachten</strong><p>Training und V1 vergleichen. Welche Variante erkennt wie viele der 16 V1-Bilder richtig? Welche konkreten Vorhersagen fallen auf?</p></div>
           <div><strong>Einordnen</strong><p>B muss nicht besser sein. V1 enthält bei eigenen Daten nur ein Exemplar je Klasse; 16 Fotos sind nicht 16 unabhängige Exemplare. Kleine Unterschiede sind kein sicherer Beleg.</p></div>
-          <div><strong>Entscheiden</strong><p>Wahl A oder B und Begründung in Reflexion 3 dokumentieren und von der Lehrperson prüfen lassen. Bei ähnlichen Ergebnissen konkrete Beispiele als zusätzliches Argument nutzen.</p></div>
+          <div><strong>Entscheiden</strong><p>Wahl A oder B und Begründung einmal im Notebook dokumentieren und von der Lehrperson prüfen lassen. Bei ähnlichen Ergebnissen konkrete Beispiele als zusätzliches Argument nutzen.</p></div>
         </div>
         <div class="ab-test-lock"><strong>P1/P2 bleiben gesperrt</strong><span>Erst nach der begründeten Wahl einmal testen. Danach keine neue Modellwahl und kein weiteres Training.</span></div>
       </section>

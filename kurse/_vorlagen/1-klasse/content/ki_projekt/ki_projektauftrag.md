@@ -18,10 +18,12 @@ MobileNet liefert feste Merkmale; nur das kleine Netz lernt mit Ihren Labels. F�
 
 ## Fünf Reflexionen im Journal
 
+Das Notebook speichert Einstellungen, Lernkurven, Vorhersagen und Modellwahl. Schreiben Sie keine vollständigen Messwerttabellen ab. Begründen Sie Entscheidungen und interpretieren Sie die Ergebnisse anhand gezielt ausgewählter Belege.
+
 1. Anwendung und Vermutung: Klassen, Nutzen und Vermutung.
 2. Datenplan und Quellen: Gruppen, Herkunft und mögliches Datenproblem.
-3. Vergleich und Auswahl: V1-Werte, gleiche Bedingungen und begründete Modellwahl.
-4. Abschlusstest und Grenzen: Testergebnis, zwei konkrete Vorhersagen und Grenzen.
+3. Lernen und Vergleich: Parameterwahl erklären, Lernverlauf und fairen Vergleich beurteilen. Modellwahl einmal im Notebook begründen.
+4. Abschlusstest und Grenzen: Unterschied zu V1 deuten und ein konkretes Testbild erklären.
 5. Fazit: Erkenntnis und nächster Versuch.
 
 Antworten Sie kurz und mit eigenen Belegen. Kein zusätzlicher Bericht oder Zeitplan.

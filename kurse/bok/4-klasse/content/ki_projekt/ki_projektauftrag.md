@@ -20,13 +20,15 @@ V1 dient der Auswahl. Erst nach der begründeten Wahl wird auf P1/P2 getestet. D
 
 ## Fünf Reflexionen im Journal
 
+Das Notebook speichert Einstellungen, Lernkurven, Vorhersagen und Modellwahl. Schreiben Sie keine vollständigen Messwerttabellen ab. Begründen Sie Entscheidungen und interpretieren Sie die Ergebnisse anhand gezielt ausgewählter Belege.
+
 1. **Was möchten wir erkennen?** Zwei Klassen, ein möglicher Grenzfall und unsere Vermutung zu mehr Bildvielfalt. Kurzer Etappenplan.
 2. **Sind unsere Bilder geeignet?** Fünf Gruppen, Herkunft und Aufnahmebedingungen sowie ein mögliches Datenproblem.
-3. **Was unterscheidet A und B?** Ergebnisse auf V1 und eine konkrete Vorhersage; mögliche Erklärung. **Vor dem Test** die Modellwahl begründen.
-4. **Was passiert mit neuen Bildern?** Testergebnis und drei konkrete Vorhersagen beschreiben; Nutzen und Grenzen nennen. Auch richtige Beispiele sind interessant – keine Fehler erfinden.
+3. **Was unterscheidet A und B?** Ergebnisse auf V1 und eine konkrete Vorhersage; mögliche Erklärung. **Vor dem Test** die Modellwahl einmal im Notebook begründen; im Journal die Belastbarkeit beurteilen.
+4. **Was passiert mit neuen Bildern?** Unterschied zwischen V1 und Test deuten und zwei konkrete Testbilder vergleichend analysieren; Grenzen erklären. Auch richtige Beispiele sind interessant – keine Fehler erfinden.
 5. **Was haben wir gelernt?** Fazit, nächster Versuch, Arbeitsteilung und verwendete Hilfen (einschliesslich KI).
 
-Ein einziger Lauf und wenige Exemplare sind eine begrenzte Untersuchung. Eine hohe Trefferquote oder eine bestätigte Vermutung ist keine Voraussetzung für eine gute Note. Darum wiederholen Sie den Vergleich vor der Auswahl mit den drei festgelegten Startwerten 11, 22 und 33 bei gleicher Bildauswahl; alle Ergebnisse berichten. Der vorab gewählte Startwert gilt für den Abschlusstest.
+Ein einziger Lauf und wenige Exemplare sind eine begrenzte Untersuchung. Eine hohe Trefferquote oder eine bestätigte Vermutung ist keine Voraussetzung für eine gute Note. Darum wiederholen Sie den Vergleich vor der Auswahl mit den drei festgelegten Startwerten 11, 22 und 33 bei gleicher Bildauswahl; alle Ergebnisse im Notebook sichern und im Journal die Stabilität beurteilen. Der vorab gewählte Startwert gilt für den Abschlusstest.
 
 ## Etappen-Check: Bereit für den nächsten Schritt?
 
@@ -51,13 +53,13 @@ Die fünf Checks helfen Ihnen, den eigenen Fortschritt einzuschätzen. Sie sind 
 - [ ] Wir haben A und B mit unseren begründet gewählten, für A und B identischen Einstellungen trainiert.
 - [ ] Wir kennen den Unterschied zwischen den Trainingsbildern von A und B.
 - [ ] Wir haben die Resultate auf V1 und mindestens eine konkrete Vorhersage angesehen.
-- [ ] Wir haben **vor Einsicht in P1/P2** in Reflexion 3 begründet, welches Modell wir auswählen.
+- [ ] Wir haben **vor Einsicht in P1/P2** im Notebook begründet, welches Modell wir auswählen.
 
 **Weiter, wenn:** Unsere Modellwahl feststeht. Eine hohe Trefferquote ist nicht nötig.
 
 ### 4. Abschlusstest verstehen
 - [ ] Wir haben nur die ausgewählte Variante auf P1/P2 getestet und danach nichts mehr optimiert.
-- [ ] Wir können drei konkrete Vorhersagen erklären, auch wenn alle richtig sind.
+- [ ] Wir können zwei unterschiedliche Testbilder erklären, auch wenn alle richtig sind.
 - [ ] Wir unterscheiden, was unsere Ergebnisse zeigen und was wir damit noch nicht wissen.
 
 **Weiter, wenn:** Testausgaben und Reflexion 4 gesichert sind.
@@ -117,7 +119,7 @@ Elf benotete Kriterien mit je **0–3 Punkten**, maximal **33 Punkte**. K1–K6:
 
 ## Hilfsmittel und KI
 
-Erlaubt ist KI als **Sprachhilfe** (Formulieren, Korrigieren, Begriffe erklären). **Zahlen, Beobachtungen und Deutungen** stammen von Ihnen und aus Ihrem Versuch, nicht aus einer KI-Ausgabe. Geben Sie im Journal an, welche Hilfen Sie wofür benutzt haben; im Gespräch müssen Sie jede Zahl und jede Aussage am Journal belegen können («Wo steht das im Journal, welche Zahl?»).
+Erlaubt ist KI als **Sprachhilfe** (Formulieren, Korrigieren, Begriffe erklären). **Zahlen, Beobachtungen und Deutungen** stammen von Ihnen und aus Ihrem Versuch, nicht aus einer KI-Ausgabe. Geben Sie im Journal an, welche Hilfen Sie wofür benutzt haben; im Gespräch müssen Sie jede Zahl und jede Aussage am Journal belegen können («Wo ist der Beleg im Journal oder Notebook?»).
 
 Die Leistungsstufen stehen im [Bewertungsraster](../../worksheets/md/KI_Bewertungsraster.md) und auf der [Kursseite](https://fachschaft-informatik-kst.github.io/ki-unterricht/projekt/#bewertung). Die Punkteauswahl dient nur der Selbsteinschätzung.
 
