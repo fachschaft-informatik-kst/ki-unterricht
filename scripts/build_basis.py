@@ -110,6 +110,15 @@ def assemble(manifest_path: str = "kurse/bok/1-klasse/kursseiten/manifest.json",
                 label = section["navigation"]["label"]
         nav.append(f'<a href="#{ident}"><span>{label}</span>{html.escape(section["navigation"]["title"])}</a>')
     template = (SOURCE / "index.template.html").read_text(encoding="utf-8")
+    # The newer BOK/reference project imports training JSON in its notebook.
+    # First-year storage only accepts an additional JSON, not original photos.
+    if (pages_root.parent / "content/ki_projekt/referenz_wildtiere.json").is_file():
+        template = template.replace(
+            "<h2>Dateien ergänzen</h2><p>Nur nötig, wenn ihr eine Fotostudio-Sammlung verwendet.</p>",
+            "<h2>Zusätzliche Dateien für die Abgabe</h2><p>Nur für eine noch nicht im Notebook gesicherte Fotostudio-JSON.</p>")
+        template = template.replace(
+            "Ladet die Fotostudio-Sammlung dort zuerst als JSON herunter und fügt sie hier hinzu. Originalfotos zusätzlich separat aufbewahren.",
+            '<strong>Für das Training:</strong> Ladet die Fotostudio-JSON direkt im <a href="#projekt-werkbank">Notebook «Unser Versuch»</a> über «JSON wählen» hoch. Sie wird beim Sichern automatisch ins Projekt-ZIP übernommen und muss hier nicht nochmals hinzugefügt werden. Originalfotos separat aufbewahren.')
     # The full picture-project journal is an opt-in course source. Other
     # first-year courses retain their existing journal and storage schema.
     if journal:

@@ -184,7 +184,7 @@ def _trainieren(d, ids, neuronen, epochen, lernrate, seed):
 
 def experiment_starten(d, weg='vielfalt', bilder_pro_klasse=24, neuronen=24,
                        mengen=(12,48), netzgroessen=(8,48), wenige_personen=None,
-                       epochen=60, lernrate=.003, seeds=(11,22,33), daten_seed=2026):
+                       epochen=60, lernrate=.003, seeds=(11,22,33), daten_seed=2026, auswahl_startwert=None):
     """Vorab definierte A/B-Vergleiche; keine Testauswertung oder automatische Auswahl."""
     pruefe(not d.test_verwendet, 'Abschlusstest bereits angesehen. Nicht mit denselben Testdaten weiter optimieren.')
     pruefe(weg in ['menge', 'vielfalt', 'netz', 'ausgang'], 'Weg: menge, vielfalt oder netz.')
@@ -205,10 +205,12 @@ def experiment_starten(d, weg='vielfalt', bilder_pro_klasse=24, neuronen=24,
         variants = [('A', d.train_personen, bilder_pro_klasse, neuronen)]
     settings = dict(weg=weg, epochen=epochen, lernrate=lernrate, seeds=list(seeds), daten_seed=daten_seed,
                     varianten=[dict(name=n, personen=list(p), bilder_pro_klasse=b, neuronen=h) for n,p,b,h in variants])
+    if auswahl_startwert is not None:
+        settings['auswahl_startwert'] = auswahl_startwert
     result = dict(daten=d, einstellungen=copy.deepcopy(settings), laeufe=[], test=None)
     for seed in seeds:
         for name, personen, anzahl, h in variants:
-            ids = _auswahl(d, personen, anzahl, daten_seed+seed)
+            ids = _auswahl(d, personen, anzahl, daten_seed+(seed if auswahl_startwert is None else auswahl_startwert))
             model, history = _trainieren(d, ids, h, epochen, lernrate, seed)
             majority = Counter(d.y[ids]).most_common(1)[0][0]
             result['laeufe'].append(dict(variante=name, seed=seed, ids=ids, netz=model, verlauf=history,
@@ -317,6 +319,8 @@ def protokoll(exp, export=True):
                 laeufe=[dict(variante=r['variante'],seed=r['seed'],train=r['train'],val=r['val'],
                              baseline=r['baseline'],training_ids=[d.ids[i] for i in r['ids']]) for r in exp['laeufe']],
                 abschlusstest=copy.deepcopy(exp['test']))
+    if 'startwertvergleich' in exp:
+        result['startwertvergleich'] = copy.deepcopy(exp['startwertvergleich'])
     if export:download(json.dumps(result,ensure_ascii=False,indent=2),'Versuchsprotokoll.json')
     return result
 

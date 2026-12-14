@@ -12,7 +12,7 @@ kurz: Buchstabenmodell prüfen · Fotoprojekt vorbereiten
 
 **Weg A (freiwillig):** Zwei Gegenstandsklassen, acht Bilder pro Klasse und Gruppe T1, T2, V1, P1 und P2 (80 Bilder insgesamt). Verwendet pro Gruppe andere Gegenstände, keine doppelten Bilder. Ladet die Fotostudio-JSON herunter und bewahrt die Originalfotos separat auf.
 
-**Weg B (Standard im Unterricht):** Nutzt die bereits im Notebook vorhandenen **synthetischen Übungsdaten** (Kreis/Dreieck). Ihr trainiert damit denselben Klassifikationskopf und vergleicht A/B auf V1; die Daten sind ein Lernmodell und kein Nachweis für Erkennung echter Alltagsfotos.
+**Weg B (Probelauf oder Ersatz nach Absprache):** Nutzt die vorbereiteten **Commons-Referenzfotos von Leopard und Jaguar**. Ihr trainiert denselben Klassifikationskopf und analysiert A/B auf V1. Die Identität der Exemplare pro Gruppe ist nicht geprüft; die Daten zeigen den Ablauf, nicht den Effekt von Exemplarvielfalt.
 
 **Zeitplanung:** In DL 7 startet ihr direkt mit Weg B oder einer bereits vorbereiteten Sammlung aus Weg A. Eigene Fotos werden nicht als Hausaufgabe verlangt. Überlegt euch schon jetzt eine überprüfbare Vermutung: Wie wirkt sich die Vielfalt der Trainingsbilder auf die Erkennung unbekannter Gegenstände aus?
 

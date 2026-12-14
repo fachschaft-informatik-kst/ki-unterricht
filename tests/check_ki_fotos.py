@@ -19,14 +19,14 @@ def rejected(fn):
 
 
 def main():
-    d=foto.daten_laden()
+    d=foto.daten_laden(profil='vertiefung')
     assert d.X.shape==(192,1280) and d.bilder.shape==(192,64,64,3)
     np.testing.assert_allclose(np.linalg.norm(d.X,axis=1),1,atol=1e-6)
     path=Path(foto.__file__).with_name('foto_uebungsdaten.json')
     doc=json.loads(path.read_text())
     def load(document):
         payload=json.dumps(document).encode()
-        return foto.daten_laden(modus='EIGENE_DATEN',upload=SimpleNamespace(value=({'content':memoryview(payload)},)))
+        return foto.daten_laden(modus='EIGENE_DATEN',profil='vertiefung',upload=SimpleNamespace(value=({'content':memoryview(payload)},)))
     rejected(lambda:load(doc)) # Synthetic data may not be labelled own photos.
     # Test own-photo schema separately; this modified copy is test-only.
     own=copy.deepcopy(doc);own.pop('synthetic')
@@ -34,8 +34,8 @@ def main():
     bad=copy.deepcopy(own);bad['pipeline']='other';rejected(lambda:load(bad))
     bad=copy.deepcopy(own);bad['records'][0]['features']=[0]*1280;rejected(lambda:load(bad))
     bad=copy.deepcopy(own);bad['records'][1]['features']=bad['records'][0]['features'];rejected(lambda:load(bad))
-    rejected(lambda:foto.daten_laden(val=('G01','G06')))
-    rejected(lambda:foto.daten_laden(train=('G01','G02','G03','G04','G99')))
+    rejected(lambda:foto.daten_laden(profil='vertiefung',val=('G01','G06')))
+    rejected(lambda:foto.daten_laden(profil='vertiefung',train=('G01','G02','G03','G04','G99')))
     for weg in ['menge','vielfalt','netz']:
         exp=ki.experiment_starten(d,weg=weg,epochen=5)
         for seed in (11,22,33):

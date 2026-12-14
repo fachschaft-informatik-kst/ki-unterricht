@@ -31,9 +31,11 @@ const PORT=process.env.PROJECT_PAGES_PORT||'8766';
   assert.deepEqual(await visiblePages(p),[],'The roadmap shows no project page');
   assert(await p.locator('#projekt .roadmap').isVisible(),'Roadmap is visible on the project home');
   const menu=await subnav(p);
-  assert.deepEqual(menu.map(x=>x.href),['#projekt','#projekt-regeln','#projekt-2','#projekt-3','#projekt-4','#projekt-abschluss','#journal'],'Project navigation order follows the work flow');
+  const hasRubricNav=!course.startsWith('irn/');
+  const expectedMenu=['#projekt','#projekt-regeln','#projekt-2','#projekt-3','#projekt-4','#projekt-abschluss',...(hasRubricNav?['#bewertung']:[]),'#journal'];
+  assert.deepEqual(menu.map(x=>x.href),expectedMenu,'Project navigation order follows the work flow');
   assert.deepEqual(menu.filter(x=>x.current).map(x=>x.href),['#projekt'],'Roadmap is the current navigation item');
-  assert.equal(menu.length,7,'Project navigation lists the roadmap, five pages and the journal');
+  assert.equal(menu.length,expectedMenu.length,'Project navigation lists the roadmap, pages and utility views');
   assert((await p.locator('.nav-sub a').nth(4).innerText()).replace(/\s+/g,' ').includes('3–4'),'Navigation numbers are the stage numbers');
 
   // Eine Seite zur Zeit; der Sprung über die Navigation öffnet genau diese Seite.
@@ -85,11 +87,11 @@ const PORT=process.env.PROJECT_PAGES_PORT||'8766';
   assert(await p.locator('#projekt-etappe-1').evaluate(el=>el.classList.contains('is-next')));
 
   // Journal, Bewertung und Sichern behalten die Projektnavigation.
-  for(const [hash,current] of [['#journal','#journal'],['#bewertung',null],['#sicherung',null]]){
+  for(const [hash,current] of [['#journal','#journal'],['#bewertung',hasRubricNav?'#bewertung':null],['#sicherung',null]]){
    await p.evaluate(h=>{location.hash=h},hash);
    await settle(p,hash);
    const items=await subnav(p);
-   assert.equal(items.length,7,hash+' keeps the project navigation');
+   assert.equal(items.length,expectedMenu.length,hash+' keeps the project navigation');
    assert.deepEqual(items.filter(x=>x.current).map(x=>x.href),current?[current]:[],hash+' marks the matching item');
    assert.equal(await p.locator('.nav a[aria-current="page"]').first().getAttribute('href'),'#projekt','The project entry stays highlighted');
   }

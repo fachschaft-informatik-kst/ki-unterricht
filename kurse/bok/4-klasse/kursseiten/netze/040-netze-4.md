@@ -46,7 +46,7 @@
 1. **Brücke:** MobileNet liefert feste 1280 Merkmale; nur das kleine Netz lernt Gewichte und Bias. Eingaben und Ausgabeklassen bleiben gleich. Das richtige Ziel ist das Klassenlabel des Fotos.
 2. **Vorschau:** Testbilder bleiben bis zum Schluss ungesehen, damit die Prüfung auf neuen Daten unabhängig ist. Das folgt in DL 5.
 
-Falls etwas unklar ist, wiederholen Sie die passende Aufgabe oder nutzen Sie das Lernlabor.
+Falls etwas unklar ist, wiederholen Sie die passende Aufgabe oder nutzen Sie später den Probelauf im Notebook «Unser Versuch».
 <!-- MD:END -->
         </div>
       </details>

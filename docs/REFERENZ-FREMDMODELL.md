@@ -35,8 +35,7 @@ und fünf unabhängige Exemplare pro Klasse ausgewählt werden.
 GitHub Actions: Workflow **Lehrpersonenreferenz Commons**.
 Das Artefakt **Lehrpersonenreferenz-Commons** enthält die Bilder,
 Kontaktbögen, Quellen, Fotostudio-JSONs und (bei erfolgreichem Lauf)
-die Ergebnisse für beide Klassenstufen. Kein automatischer Upload
-in den Schülerbereich. Ein Fehlschlag wird nicht als Erfolg ausgegeben.
+die Ergebnisse für beide Klassenstufen. Die geprüften Fotostudio-JSONs und Quellenlisten aus Lauf 49141298841 liegen dauerhaft in den BOK- und Vorlagen-Kursordnern unter `content/ki_projekt/referenz_wildtiere*.json` und `referenz_instrumente*.json`. Die Fotos werden als 64 × 64 Vorschauen mit den vorab berechneten Merkmalen bereitgestellt; die Originale bleiben im Referenzartefakt. Ein Fehlschlag wird nicht als Erfolg ausgegeben.
 
 Lokal nach Installation gemäss requirements.txt plus Pillow und
 Node-Paketen @tensorflow/tfjs 4.22.0, @tensorflow-models/mobilenet 2.1.1,
@@ -48,9 +47,16 @@ Node-Paketen @tensorflow/tfjs 4.22.0, @tensorflow-models/mobilenet 2.1.1,
     python tests/check_fremdbilder.py --course bok/1-klasse --reference referenzbilder --output referenz-ergebnisse/1-klasse
     python tests/check_fremdbilder.py --course bok/4-klasse --reference referenzbilder --output referenz-ergebnisse/4-klasse
 
-Die JSONs sind mit dem Fotostudio-Format kompatibel und im
-Versuchsnotebook mit EIGENE_DATEN und den entsprechenden Klassen
-nutzbar. A/B, V1-Auswahl, P1/P2, Reproduktion, Protokolle und
+Leopard/Jaguar ist der voreingestellte Übungsmodus im Lernlabor und Projekt-Notebook. Eigene Projekte verwenden weiterhin EIGENE_DATEN. Violine/Bratsche ist ausschliesslich als zugeteilte Referenz im separaten Fremdmodell-Notebook vorgesehen. Ein vollständiger Referenz-Probelauf kann dort auch ohne eigene Uploads durchgeführt werden. A/B, V1-Auswahl, P1/P2, Reproduktion, Protokolle und
 gegenseitige Fremdprüfung mit den Original-Hilfsprogrammen.
 Vierte Klasse zusätzlich drei Startwerte in V1; Abschlusstest mit
 Startwert 11. Keine Mindesttrefferquote. Kein kompletter Browser-/ZIP-Test.
+
+## Referenzwerte (Startwert 11, Lauf 13.12.2026)
+
+| Klassen | Training A/B | V1 A | V1 B | Test B |
+|---|---:|---:|---:|---:|
+| Leopard/Jaguar | 100 % / 100 % | 8/16 (50 %) | 10/16 (62,5 %) | 16/32 (50 %) |
+| Violine/Bratsche | 100 % / 100 % | 7/16 (43,75 %) | 8/16 (50 %) | 14/32 (43,75 %) |
+
+Die Werte dienen als Orientierung, nicht als Zielvorgabe. Andere Laufzeitversionen können abweichen. Die Auswahl B wurde im Referenzlauf vor dem Test festgelegt. Die Gruppen sind automatisch gebildet, kein kausaler Nachweis für Exemplarvielfalt.

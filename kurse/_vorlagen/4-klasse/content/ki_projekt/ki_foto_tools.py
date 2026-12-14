@@ -37,12 +37,25 @@ def fotostudio():
     ki.download(page, 'fotostudio.html', 'text/html')
 
 
-def daten_laden(modus='UEBUNG', klassen=('Kreis', 'Dreieck'),
-                train=('G01', 'G02', 'G03', 'G04'), val=('G05', 'G06'),
-                test=('G07', 'G08'), dateien=(), upload=None, profil='vertiefung'):
+def daten_laden(modus='UEBUNG', klassen=None, train=None, val=None,
+                test=None, dateien=(), upload=None, profil='basis'):
+    # The old geometric fixture is available only to internal technical tests.
+    legacy = profil == 'vertiefung'
+    if klassen is None:
+        klassen = ('Kreis', 'Dreieck') if legacy else ('Leopard', 'Jaguar')
+    if train is None: train = ('G01','G02','G03','G04') if legacy else ('T1','T2')
+    if val is None: val = ('G05','G06') if legacy else ('V1',)
+    if test is None: test = ('G07','G08') if legacy else ('P1','P2')
     ki.pruefe(modus in ('UEBUNG', 'EIGENE_DATEN', 'ERSATZ'), 'Modus: UEBUNG, EIGENE_DATEN oder ERSATZ.')
     if modus in ('UEBUNG', 'ERSATZ'):
-        dateien = [Path(__file__).with_name('foto_uebungsdaten.json')]
+        if legacy:
+            name = 'foto_uebungsdaten.json'
+        else:
+            pairs = {frozenset(('Leopard','Jaguar')):'wildtiere', frozenset(('Violine','Bratsche')):'instrumente'}
+            pair = pairs.get(frozenset(klassen))
+            ki.pruefe(pair is not None, 'Übungsdaten: Leopard/Jaguar; Instrumente nur als Fremdmodellreferenz.')
+            name = f'referenz_{pair}.json'
+        dateien = [Path(__file__).with_name(name)]
         upload = None
     docs = [json.loads(Path(p).read_text(encoding='utf-8')) for p in dateien]
     if upload is not None:
@@ -50,14 +63,6 @@ def daten_laden(modus='UEBUNG', klassen=('Kreis', 'Dreieck'),
         docs += [json.loads(bytes(f['content']).decode('utf-8')) for f in values]
     ki.pruefe(bool(docs), 'JSON-Dateien aus dem Fotostudio auswählen.')
     ki.pruefe(profil in ('basis', 'vertiefung'), 'Profil: basis oder vertiefung.')
-    if profil == 'basis' and modus in ('UEBUNG', 'ERSATZ'):
-        mapping = dict(G01='T1', G02='T2', G05='V1', G07='P1', G08='P2')
-        chosen=[]
-        for g, new in mapping.items():
-            for label in ('Kreis', 'Dreieck'):
-                rows=sorted([r for r in docs[0]['records'] if r['group']==g and r['label']==label],key=lambda r:r['id'])[:8]
-                chosen += [dict(r, group=new) for r in rows]
-        docs=[dict(docs[0], records=chosen)]
     if profil == 'basis':
         ki.pruefe(len(klassen)==2, 'Im Projekt genau zwei Klassen wählen.')
     by_id = {}
@@ -112,13 +117,14 @@ def daten_laden(modus='UEBUNG', klassen=('Kreis', 'Dreieck'),
                      tfjs='4.22.0',mobilenet='2.1.1',
                      bilder=[{k:r[k] for k in ['id','group','label','source','filename']} for r in records])
     print(f'{modus}: {len(X)} Bilder, {len(klassen)} Klassen (die Labels), 1280 feste Merkmale pro Bild.')
-    if modus != 'EIGENE_DATEN':print('Synthetische geometrische Formen; keine Aussage über echte Fotoanwendungen.')
+    if modus != 'EIGENE_DATEN':
+        print('Interne synthetische Testdaten.' if legacy else 'Commons-Referenzfotos: Exemplaridentität der Gruppen nicht geprüft; technische Lern- und Auswertungsdemo, kein Nachweis des Effekts von Exemplarvielfalt.')
     print('Gruppe | '+' | '.join(klassen))
     for g in list(train)+list(val):print(g,'|',' | '.join(str(int(np.sum((gruppen==g)&(y==c)))) for c in range(len(klassen))))
     return d
 
 
-def projekt_laden(modus='UEBUNG', klassen=('Kreis','Dreieck'), dateien=(), upload=None):
+def projekt_laden(modus='UEBUNG', klassen=('Leopard','Jaguar'), dateien=(), upload=None):
     """80 Fotos: zwei Klassen, fünf unabhängige Gruppen, acht Bilder je Klasse/Gruppe."""
     return daten_laden(modus,klassen,train=('T1','T2'),val=('V1',),test=('P1','P2'),
                        dateien=dateien,upload=upload,profil='basis')
@@ -135,31 +141,64 @@ def gruppen_zeigen(daten, je=3):
             for k,i in enumerate(ids):
                 ax=axes[c][g*je+k];ki._bild_zeigen(ax,daten,i);ax.axis('off')
                 ax.set_title(f'{label}\n{gruppe}',fontsize=9)
-    fig.suptitle('Jede Gruppe zeigt ein anderes Exemplar: Training T1/T2, Validierung V1')
+    fig.suptitle('Training T1/T2, Validierung V1 · '+('eigene Fotos' if daten.modus=='EIGENE_DATEN' else 'Referenzfotos'))
     plt.tight_layout();plt.show()
-    print('Gleiche Gruppe = dasselbe Exemplar in verschiedenen Fotos. Andere Gruppe = anderes Exemplar.')
+    print('Bei eigenen Fotos: gleiche Gruppe = dasselbe Exemplar, andere Gruppe = anderes Exemplar. Bei Referenzfotos ist die Exemplaridentität nicht geprüft.')
     print('P1/P2 bleiben bis zum Abschlusstest ungezeigt.')
 
 
 def bild_durchs_netz(exp, variante='B', nr=0):
-    """Ein Validierungsbild von der Vorschau über die 1280 Merkmale bis zum Modellwert."""
+    """Ein V1-Bild, echte normierte Eingaben, Aktivierungen und Modellwerte."""
     import matplotlib.pyplot as plt
     d=exp['daten']
     ki.pruefe(0<=nr<len(d.val), f'nr: Zahl von 0 bis {len(d.val)-1}.')
     runs=[r for r in exp['laeufe'] if r['variante']==variante]
     ki.pruefe(bool(runs),'Variante A oder B wählen.')
-    i=d.val[nr];netz=runs[0]['netz'];probs=netz.predict_proba(d.X[i:i+1])[0]
+    i=d.val[nr];netz=runs[0]['netz'];x=d.X[i]
+    aktiv=np.maximum(0, x @ netz.coefs_[0] + netz.intercepts_[0])
+    probs=netz.predict_proba(x[None,:])[0]
     guess=int(np.argmax(probs));ok=guess==d.y[i]
-    fig,axes=plt.subplots(1,3,figsize=(12,3.4),gridspec_kw=dict(width_ratios=[1,2.6,1.6]))
-    ki._bild_zeigen(axes[0],d,i);axes[0].axis('off')
-    axes[0].set_title('1 · Foto\n224 × 224 RGB (hier 64 × 64)',fontsize=10)
-    axes[1].bar(np.arange(1280),d.X[i],width=1,color='#52656a')
-    axes[1].set(title='2 · MobileNet (eingefroren): 1280 Merkmale',xlabel='Merkmal Nr.',ylabel='Wert (normiert)')
-    axes[2].barh(d.klassen,probs*100,color=['#176c63' if j==guess else '#c9d3d6' for j in range(len(d.klassen))])
-    axes[2].set(xlim=(0,100),xlabel='Modellwert (%)',title=f'3 · Unser Netz ({netz.hidden_layer_sizes[0]} Neuronen)')
+    fig,axes=plt.subplots(2,2,figsize=(9,6.5),gridspec_kw=dict(width_ratios=[1,1.6]))
+    ki._bild_zeigen(axes[0,0],d,i);axes[0,0].axis('off')
+    axes[0,0].set_title(f'1 · Bild aus V1 (Nr. {nr})\nLabel: {d.klassen[d.y[i]]}',fontsize=11)
+    axes[0,1].bar(np.arange(1,len(x)+1),x,width=1,color='#30628c')
+    quelle='MobileNet · fest'
+    axes[0,1].set(title=f'2 · {len(x)} Eingaben ({quelle})',xlabel='Merkmal Nr.',ylabel='Wert (normiert)')
+    axes[1,0].bar(np.arange(1,len(aktiv)+1),aktiv,color='#176c63')
+    axes[1,0].set(title=f'3 · Kleines Netz: {len(aktiv)} Neuronen',xlabel='Neuron Nr.',ylabel='Aktivierung (ReLU)')
+    axes[1,0].set_xticks([1,4,8,12,16] if len(aktiv)==16 else np.arange(1,len(aktiv)+1))
+    axes[1,1].barh(d.klassen,probs*100,color=['#176c63' if j==guess else '#c9d3d6' for j in range(len(d.klassen))])
+    axes[1,1].set(xlim=(0,100),xlabel='Modellwert (%)',title='4 · Ausgabe: Klassenwerte')
+    for j,v in enumerate(probs*100):
+        axes[1,1].text(min(float(v)+2,94),j,f'{v:.0f} %',va='center',fontsize=9)
+    fig.suptitle(f'Variante {variante} · Ein Bild durch das trainierte Netz',weight='bold')
     plt.tight_layout();plt.show()
-    print(f'Bild {nr} aus V1 · Label (tatsächliche Klasse): {d.klassen[d.y[i]]} · Netz: {d.klassen[guess]} ({probs[guess]:.0%}) · '+('richtig' if ok else 'Fehler'))
-    print('Der Modellwert zeigt die Sicherheit des Netzes, nicht die Wahrscheinlichkeit, richtig zu liegen.')
+    print(f'Label: {d.klassen[d.y[i]]} · Vorhersage: {d.klassen[guess]} ({probs[guess]:.0%}) · '+('richtig' if ok else 'Fehler'))
+    print('Erste acht Eingabewerte:',np.round(x[:8],4))
+    print('Aktivierungen der Neuronen:',np.round(aktiv,4))
+    print('Beim binären Modell entstehen die zwei Klassenwerte aus einer Sigmoid-Ausgabe. Der Modellwert ist keine Garantie für eine richtige Vorhersage.')
+
+
+def training_zeigen(exp):
+    """Bereits aufgezeichnetes Training darstellen; kein neues Training und kein Testzugriff."""
+    import matplotlib.pyplot as plt
+    fig,axes=plt.subplots(1,2,figsize=(9,3.5))
+    seed=exp['einstellungen']['seeds'][0]
+    for name,color in [('A','#30628c'),('B','#176c63')]:
+        run=next((r for r in exp['laeufe'] if r['variante']==name and r['seed']==seed),None)
+        if run is None:
+            continue
+        h=np.asarray(run['verlauf'])
+        axes[0].plot(h[:,0],h[:,1],marker='o',markersize=3,color=color,label=name)
+        axes[1].plot(h[:,0],h[:,2]*100,marker='o',markersize=3,color=color,label=name)
+    axes[0].set(title='Lernfehler',xlabel='Epoche',ylabel='Fehlerwert')
+    axes[1].set(title='Richtige Trainingsvorhersagen',xlabel='Epoche',ylabel='Trefferquote (%)',ylim=(0,105))
+    for ax in axes:
+        ax.grid(alpha=.2);ax.legend(title='Variante')
+    fig.suptitle(f'Wie das kleine Netz lernt · Startwert {seed}',weight='bold')
+    plt.tight_layout();plt.show()
+    print('Eine Epoche ist hier ein Durchgang über die Trainingsbilder. Gewichte und Bias werden angepasst; die 1280 Eingabewerte bleiben fest.')
+    print('Der Verlauf zeigt nur Training, nicht den unabhängigen Abschlusstest. Eine sinkende Fehlerfunktion bedeutet nicht automatisch gute Vorhersagen bei neuen Exemplaren.')
 
 
 def vorhersagen_zeigen(exp, variante='B'):
@@ -175,21 +214,75 @@ def vorhersagen_zeigen(exp, variante='B'):
     for ax,j,i in zip(axes.ravel(),range(len(d.val)),d.val):
         ki._bild_zeigen(ax,d,i)
         ok=pred[j]==d.y[i]
-        ax.set_title(f"{'✓' if ok else '✗'} {d.klassen[d.y[i]]}\nNetz: {d.klassen[pred[j]]} ({sure[j]:.0%})",fontsize=9,color='#176c63' if ok else '#b84d27')
+        ax.set_title(f"Nr. {j} · {'✓' if ok else '✗'} {d.klassen[d.y[i]]}\nNetz: {d.klassen[pred[j]]} ({sure[j]:.0%})",fontsize=9,color='#176c63' if ok else '#b84d27')
     fig.suptitle(f'Alle {len(d.val)} Validierungsbilder · Variante {variante} · ✓ richtig, ✗ Fehler')
     plt.tight_layout();plt.show()
     unsicher=int(np.argmin(sure))
     print(f'{int(np.sum(pred==d.y[d.val]))} von {len(d.val)} richtig. Unsicherstes Bild: Nr. {unsicher} ({d.klassen[d.y[d.val[unsicher]]]}, Modellwert {sure[unsicher]:.0%}).')
-    print('Titel: erste Zeile = Label (tatsächliche Klasse), zweite Zeile = Vorhersage des Netzes mit Modellwert.')
+    print('Titel: Bildnummer und Label (tatsächliche Klasse), zweite Zeile = Vorhersage des Netzes mit Modellwert.')
     print('Keine Fehler: nicht erfinden. Auch dann Grenzen der Daten benennen.')
 
 
-def vergleichen(daten, wiederholen=False):
-    """Gleiche Bildzahl: A ein Exemplar, B zwei Exemplare pro Klasse."""
+def parameter_pruefen(neuronen, lernrate, startwert):
+    ki.pruefe(isinstance(neuronen, (int, np.integer)) and not isinstance(neuronen, bool) and 4 <= neuronen <= 32,
+               'Neuronenzahl: eine ganze Zahl von 4 bis 32.')
+    ki.pruefe(isinstance(lernrate, (int, float)) and .001 <= lernrate <= .03,
+               'Lernrate: Zahl von 0.001 bis 0.03 (Dezimalpunkt).')
+    ki.pruefe(startwert in (11,22,33) and isinstance(startwert, (int, np.integer)),
+               'Startwert 11, 22 oder 33 wählen.')
+
+
+def vergleichen(daten, wiederholen=False, neuronen=16, lernrate=.003, startwert=11, feste_auswahl=False):
+    """Gleiche Bildzahl und identische Einstellungen für A und B.
+    Für neue Projekte feste_auswahl=True: Bildauswahl bleibt auch bei anderem Startwert gleich.
+    Standard ohne Option bleibt kompatibel mit älteren Referenzprotokollen.
+    """
     ki.pruefe(len(daten.klassen)==2, 'Vergleich mit genau zwei Klassen.')
+    parameter_pruefen(neuronen, lernrate, startwert)
     return ki.experiment_starten(daten,weg='vielfalt',bilder_pro_klasse=8,
-        wenige_personen=daten.train_personen[:1],neuronen=16,epochen=60,
-        seeds=(11,22,33) if wiederholen else (11,))
+        wenige_personen=daten.train_personen[:1],neuronen=neuronen,epochen=60,
+        lernrate=lernrate,seeds=(11,22,33) if wiederholen else (startwert,),
+        auswahl_startwert=11 if feste_auswahl else None)
+
+
+def parameter_erkunden(neuronen=8, lernrate=.003, startwert=11):
+    """Zwei Netze auf denselben Wildtier-Trainingsbildern; nur einen Parameter ändern."""
+    import matplotlib.pyplot as plt
+    parameter_pruefen(neuronen, lernrate, startwert)
+    basis=(16,.003,11)
+    wahl=(neuronen,lernrate,startwert)
+    ki.pruefe(sum(a!=b for a,b in zip(basis,wahl))==1,
+               'Ändern Sie gegenüber 16 / 0.003 / 11 genau eine Einstellung.')
+    d=projekt_laden('UEBUNG', ['Leopard','Jaguar'])
+    ids=ki._auswahl(d,d.train_personen,8,2037)
+    fig,axes=plt.subplots(1,2,figsize=(9,3.6))
+    for titel,werte,farbe in [('Ausgang',basis,'#30628c'),('Änderung',wahl,'#176c63')]:
+        h,lr,seed=werte
+        netz,verlauf=ki._trainieren(d,ids,h,60,lr,seed)
+        axes[0].plot(verlauf[:,0],verlauf[:,1],marker='o',markersize=3,label=titel,color=farbe)
+        axes[1].plot(verlauf[:,0],verlauf[:,2]*100,ls='--',label=titel+' Training',color=farbe)
+        axes[1].plot(verlauf[:,0],verlauf[:,3]*100,label=titel+' V1',color=farbe)
+        print(f'{titel}: {h} Neuronen · Lernrate {lr:g} · Startwert {seed} | Lernfehler {verlauf[0,1]:.3f} → {verlauf[-1,1]:.3f} | Training {netz.score(d.X[ids],d.y[ids]):.1%} · V1 {netz.score(d.X[d.val],d.y[d.val]):.1%}')
+    axes[0].set(title='Lernfehler',xlabel='Epoche')
+    axes[1].set(title='Training und Validierung',xlabel='Epoche',ylabel='Richtig (%)',ylim=(0,105))
+    for ax in axes:ax.grid(alpha=.2);ax.legend(fontsize=8)
+    plt.tight_layout();plt.show()
+    print('Gleiche 16 Trainingsbilder (Variante B), gleiche V1-Bilder, 60 Epochen. Nur eine Einstellung verändert. P1/P2 bleiben unbenutzt.')
+
+
+def startwerte_pruefen(exp):
+    """Nur V1: Wiederholung mit gleicher Konfiguration und derselben Bildauswahl."""
+    e=exp['einstellungen']
+    ki.pruefe(not exp['daten'].test_verwendet, 'Nach dem Abschlusstest nicht weiter trainieren.')
+    wiederholung=vergleichen(exp['daten'],wiederholen=True,
+        neuronen=e['varianten'][0]['neuronen'],lernrate=e['lernrate'],
+        startwert=e['seeds'][0],feste_auswahl=True)
+    exp['startwertvergleich']=[dict(variante=r['variante'],seed=r['seed'],train=r['train'],val=r['val']) for r in wiederholung['laeufe']]
+    vergleich_zeigen(wiederholung)
+    for r in exp['startwertvergleich']:
+        print(f"Startwert {r['seed']} · {r['variante']}: V1 {r['val']:.1%}")
+    print(f"Für den Abschlusstest bleibt der vorher festgelegte Startwert {e['seeds'][0]} massgebend.")
+    return wiederholung
 
 
 def vergleich_zeigen(exp):
@@ -212,12 +305,14 @@ def vergleich_zeigen(exp):
     plt.tight_layout();plt.show()
     for name,train,val in zeilen:print(f'{name}: Training {train:.0f} % · Validierung {val:.0f} % · Abstand {train-val:+.0f} Prozentpunkte')
     print('Gestrichelt: Training. Diese Bilder kennt das Netz; V1 zeigt neue Exemplare. Ein grosser Abstand heisst: Das Netz erkennt Gesehenes besser als Neues (Überanpassung).')
-    print('Beide Varianten: 8 Trainingsbilder pro Klasse, dasselbe Netz und dieselben Einstellungen.')
+    e=exp['einstellungen']
+    print(f"Beide Varianten: 8 Trainingsbilder pro Klasse · {e['varianten'][0]['neuronen']} Neuronen · Lernrate {e['lernrate']:g} · {e['epochen']} Epochen · Startwert(e) {e['seeds']}.")
     print('A: 8 Fotos aus T1. B: je 4 aus T1 und T2. Validierung: nur V1.')
+    if exp['daten'].modus != 'EIGENE_DATEN':print('Referenzgruppen: keine gesicherte Exemplaridentität. Keine kausale Aussage über Exemplarvielfalt.')
     print('Ein Lauf und eine Validierungsgruppe: eine Beobachtung, kein Beweis allgemeiner Überlegenheit.')
 
 
-def beispiele(exp, variante='B', test=False):
+def beispiele(exp, variante='B', test=False, nummern=None):
     """Maximal drei Fehler, ansonsten richtige Beispiele ausdrücklich als solche."""
     import matplotlib.pyplot as plt
     d=exp['daten']
@@ -226,22 +321,31 @@ def beispiele(exp, variante='B', test=False):
         ki.pruefe(variante==exp['test']['variante'], 'Nach Testeinsicht nur die festgelegte Variante betrachten.')
     runs=[r for r in exp['laeufe'] if r['variante']==variante]
     ki.pruefe(bool(runs),'Variante A oder B wählen.')
-    ids=d.test if test else d.val;pred=runs[0]['netz'].predict(d.X[ids])
+    ids=d.test if test else d.val
+    probs=runs[0]['netz'].predict_proba(d.X[ids]);pred=probs.argmax(axis=1)
     wrong=np.flatnonzero(pred!=d.y[ids]);right=np.flatnonzero(pred==d.y[ids])
-    chosen=np.r_[wrong[:3],right[:max(0,3-len(wrong))]]
-    fig,axes=plt.subplots(1,len(chosen),figsize=(8,3),squeeze=False)
+    if nummern is None:
+        chosen=np.r_[wrong[:3],right[:max(0,3-len(wrong))]]
+    else:
+        ki.pruefe(isinstance(nummern,(list,tuple)) and 1 <= len(nummern) <= 3
+                  and all(isinstance(j,int) and not isinstance(j,bool) and 0 <= j < len(ids) for j in nummern)
+                  and len(set(nummern)) == len(nummern), f'Wählen Sie 1 bis 3 verschiedene Bildnummern von 0 bis {len(ids)-1}.')
+        chosen=nummern
+    fig,axes=plt.subplots(1,len(chosen),figsize=(max(3,3*len(chosen)),3.5),squeeze=False)
     for ax,j in zip(axes[0],chosen):
         ki._bild_zeigen(ax,d,ids[j]);ax.axis('off')
-        ax.set_title(f'{"✗ Fehler" if pred[j]!=d.y[ids[j]] else "✓ Richtig"}\nBild: {d.klassen[d.y[ids[j]]]}\nNetz: {d.klassen[pred[j]]}',fontsize=10)
+        ax.set_title(f'{"✗ Fehler" if pred[j]!=d.y[ids[j]] else "✓ Richtig"}\n{d.personen[ids[j]]} · Bild Nr. {j}\nLabel: {d.klassen[d.y[ids[j]]]}\nNetz: {d.klassen[pred[j]]} ({probs[j,pred[j]]:.0%})',fontsize=10)
     fig.suptitle(('Abschlusstest' if test else 'Validierung')+f' · Variante {variante} · erster festgelegter Lauf')
     plt.tight_layout();plt.show()
-    print(f'{len(wrong)} Fehlvorhersagen von {len(ids)} Bildern. Gezeigt: zuerst Fehler, sonst richtige Beispiele.')
+    print(f'{len(wrong)} Fehlvorhersagen von {len(ids)} Bildern. '+('Gezeigt: zuerst Fehler, sonst richtige Beispiele.' if nummern is None else 'Gezeigt: ausgewählte Bildnummern.'))
     print('Falls keine Fehler auftreten: Grenzen benennen, keine Fehler erfinden.')
 
 
 def projekt_test(exp, variante='B', begruendung='', freigabe=False):
     result=ki.abschlusstest(exp,variante,begruendung,freigabe)
-    if result is not None:beispiele(exp,variante,test=True)
+    if result is not None:
+        print(f"Modellwahl: {result['variante']} · Begründung: {result['begruendung']}")
+        beispiele(exp,variante,test=True)
     return result
 
 

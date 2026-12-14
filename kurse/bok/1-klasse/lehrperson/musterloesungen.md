@@ -77,31 +77,33 @@ Ein handgeschriebenes Ziffernbild hat **64 Pixelwerte** (8 × 8), die versteckte
 
 ## DL 4–6 · Geführtes Tandemprojekt: Erwartungshorizont
 
-Alle Zahlen sind fiktive Beispiele; im Unterricht müssen eigene Messwerte verwendet werden.
+Die folgenden Projektwerte stammen aus dem Commons-Referenzlauf vom 13.12.2026. Im eigenen Projekt tatsächliche Messwerte einsetzen.
 
 ### DL 4 · Datenregeln und Planung
 
 Ein Ziffernnetz hat keine Buchstaben-Ausgabe. Training passt Gewichte an, V1 dient der Auswahl, P1/P2 dem unabhängigen Abschlusstest. Dasselbe Exemplar in T1 und P1 wäre ein Datenleck; beim Daten-Notebook ist der Wert mit Kopien daher zu optimistisch.
 
-Reflexion 1: «Wir unterscheiden Äpfel und Birnen für eine Sortierhilfe. B könnte besser sein, weil es mehr verschiedene Exemplare kennt.»
+Reflexion 1: Referenz-Probelauf: Leopard und Jaguar unterscheiden. Ein solches Netz könnte beim Vorsortieren von Wildtieraufnahmen helfen, müsste aber mit weiteren unabhängigen Daten geprüft werden. B könnte auf V1 besser abschneiden, weil die Trainingsbilder aus T1 und T2 stammen. Bei den automatisch gebildeten Referenzgruppen ist die Exemplaridentität nicht geprüft; ein Unterschied beweist keinen Effekt der Exemplarvielfalt.
 
-Reflexion 2: Je Gruppe ein anderer Apfel und eine andere Birne, je acht Fotos (80 insgesamt). Eigene Fotos bei ähnlichem Licht und Hintergrund. Mögliche Grenze: alle Äpfel sind rot, alle Birnen grün.
+Reflexion 2: Die Wildtierbilder stammen aus Wikimedia Commons. Die Dateien sind getrennt in T1/T2, V1 und P1/P2; die Identität der Tiere ist aber nicht geprüft. Bei eigenen Fotos werden pro Gruppe die konkreten verschiedenen Exemplare genannt. So wird geprüft, ob das Netz auf neue Exemplare überträgt, statt dieselben Tiere wiederzuerkennen.
 
 ### DL 5 · A/B, Test und Fazit
 
+Beispiel für eine Parameterwahl: 16 Neuronen als überschaubare Netzgrösse, Lernrate 0.003 als vorsichtiger Ausgangspunkt, Startwert 11 vorab gewählt. Eigene Werte und Begründung eintragen. Der historische Referenzlauf mit drei Startwerten verwendete noch startwertabhängige Bildauswahlen; die neuen Stabilitätswerte dürfen deshalb abweichen.
+
 MobileNet bleibt unverändert und liefert Merkmale; nur das kleine Netz lernt anhand der Labels. Beide Varianten erhalten gleich viele Bilder, dieselben Einstellungen und dieselbe Validierung. Nur die Vielfalt der Exemplare unterscheidet sich.
 
-Reflexion 3: A 11/16, B 14/16 auf V1. Wir wählen B vor Testeinsicht. Das Ergebnis ist eine Beobachtung, kein allgemeiner Beweis.
+Reflexion 3: 16 Neuronen und Lernrate 0.003 sind ein überschaubarer, vorsichtiger Ausgangspunkt. Im historischen Referenzlauf erreichen A und B im Training 100 %, auf V1 aber deutlich weniger. B erkennt zwei V1-Bilder mehr. Das Netz kann Gesehenes gut erkennen, ohne neue Bilder zuverlässig zu unterscheiden. Die Lernkurve des eigenen Laufs nutzen, um eine Auffälligkeit zu erklären; keine Werte erfinden. A und B erhalten gleich viele Bilder, dieselben Netzparameter und dieselben V1-Bilder. Nur die Auswahl der Trainingsgruppen ändert sich. Zwei Bilder Unterschied sind bei dieser kleinen Validierungsgruppe kein sicherer Beleg. Auch Licht und Hintergrund könnten mitwirken. Die konkrete Modellwahl wird nur im Notebook begründet.
 
-Reflexion 4: B 26/32 auf P1/P2. Ein Apfel wird richtig erkannt, eine Birne als Apfel ausgegeben. Hintergrund oder Farbe könnten eine Rolle spielen. P1/P2 wurden vorher nicht zur Auswahl genutzt.
+Reflexion 4: Im historischen Referenzlauf fällt B von 62,5 % auf V1 auf 50 % im Test. Das spricht gegen eine zuverlässige Übertragbarkeit. P1/P2 bleiben bis zur Wahl unbenutzt, damit sie nicht indirekt die Einstellung oder Auswahl bestimmen. Nach der Testeinsicht würde weiteres Optimieren diesen unabhängigen Nachweis entwerten. Testbild 13 aus dem lokalen Referenz-Nachlauf: Leopard wird mit 95 % als Jaguar vorhergesagt. Ähnliche Fellzeichnungen könnten eine Ursache sein; ohne kontrollierten Folgeversuch wissen wir das nicht. Hohe Modellwerte garantieren keine richtige Vorhersage. Eigenes tatsächliches Testbild verwenden.
 
-Reflexion 5: B war hier besser; nächstes Mal mehr unabhängige Exemplare bei vergleichbaren Bedingungen prüfen.
+Reflexion 5: Der historische Referenzlauf stützt die Vermutung auf V1, aber der Test ist schwach. Wir können nicht behaupten, dass Bildvielfalt allein die Ursache ist. Nächster Versuch: fünf sicher verschiedene Tiere je Klasse mit je acht Bildern sammeln, vergleichbare Aufnahmebedingungen und unabhängige Gruppen sicherstellen. Dieselbe Bildzahl und dieselben Netzeinstellungen beibehalten.
 
 ### DL 6 · Fachgespräch und Fremdmodell
 
 Leitfragen: Was lernt? Warum ist der Vergleich fair? Was zeigen V1 und P1/P2? Was bedeuten die eigenen Vorhersagen und Grenzen?
 
-Beispiel: Das fremde Modell kennt Gabel und Löffel. T1/T2, V1 und P1/P2 enthalten unterschiedliche Exemplare; V1 A 11/16, B 13/16; Wahl B, Test 25/32. Ursprüngliches Modell mit Startwert 11 wiederherstellen, nicht neu auswählen. Es gibt bei Äpfeln und Birnen weiterhin nur Gabel oder Löffel aus. Auch eine gute Trennung der neuen Klassen belegt keine richtige Erkennung. Je eine persönliche Antwort mit konkreter Beobachtung und Erklärung genügt. Fremdauswertung unbenotet.
+Referenzbeispiel: Instrumente-Referenzlauf (13.12.2026): Violine/Bratsche, 80 Fotos, 8 pro Klasse und Gruppe; Exemplaridentität nicht geprüft. V1 A 7/16, B 8/16, B vor Test gewählt, P1/P2 B 14/32. Mit Startwert 11 und Originalbegründung reproduzieren; Abweichungen offen dokumentieren. Referenzlauf: 38 von 40 Leoparden und alle 40 Jaguare werden als Bratsche ausgegeben. Ein möglicher Einfluss ist der Hintergrund; das müsste mit kontrollierten neuen Bildern überprüft werden. Das Instrumentemodell kennt nur Violine/Bratsche. Bei Leopard/Jaguar fehlt das richtige Label unter den möglichen Ausgaben. Die Trennschärfe von 52,5 % ist keine Trefferquote für Wildtiere. Die Fremdauswertung bleibt unbenotet.
 
 ## 7 · Sprachmodelle (Doppellektion 7)
 

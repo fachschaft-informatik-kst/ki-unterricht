@@ -55,7 +55,7 @@ Fünf unabhängige Gruppen, zwei Klassen, je acht Fotos; jedes Foto bekommt sein
       <div class="roadmap-body">
         <div class="roadmap-head"><strong>A und B trainieren</strong><span class="roadmap-meta">DL 5</span></div>
         <!-- MD:START -->
-Importieren Sie Ihre vorbereitete Fotostudio-JSON. A lernt aus einem Exemplar je Klasse, B aus zwei. Beide erhalten acht Bilder je Klasse. Das Netz lernt überwacht: Es vergleicht seine Vorhersage mit dem Label (der Klasse) jedes Trainingsbildes. Der Vergleich läuft einmal mit dem festen Startwert 11.
+Importieren Sie Ihre vorbereitete Fotostudio-JSON. A lernt aus einem Exemplar je Klasse, B aus zwei. Beide erhalten acht Bilder je Klasse. Das Netz lernt überwacht: Es vergleicht seine Vorhersage mit dem Label (der Klasse) jedes Trainingsbildes. Wählen Sie gemeinsam Neuronenzahl, Lernrate und Startwert. Beide Varianten verwenden dieselben Einstellungen.
 <!-- MD:END -->
         <label class="check"><input data-check="phase-3" type="checkbox"/><span>Unser A/B-Vergleich läuft; wir verstehen die beiden Varianten.</span></label>
       </div>
@@ -106,7 +106,7 @@ Halten Sie Fazit, Grenzen und den nächsten Versuch fest. Sichern Sie Journal, F
 **DL 5:** Daten prüfen, A/B vergleichen, Modellwahl mit der Lehrperson kontrollieren, Abschlusstest und Journal fertigstellen.
 <!-- MD:END -->
   <p><strong>Verbindlich:</strong> Fünf unabhängige Datengruppen, fairer A/B-Vergleich, fünf Reflexionen und eine begründete Modellwahl <strong>vor</strong> dem Abschlusstest. Danach keine Optimierung. <strong>Abgabe vor Beginn der Doppellektion 6.</strong></p>
-  <p>Weitere <a href="materialien/downloads/ki_projektauftrag.md">Etappen-Checks im Projektauftrag</a> dienen der Orientierung.</p>
+  <p class="actions"><a class="btn" href="materialien/downloads/ki_projektauftrag.html">Projekt-Checkliste öffnen →</a> <a class="btn" href="#basis-bewertung">Bewertungsraster →</a></p>
 </div>
 <div class="facts">
   <div class="fact">

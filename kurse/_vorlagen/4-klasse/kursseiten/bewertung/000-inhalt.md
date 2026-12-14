@@ -29,21 +29,10 @@ K11: gemeinsamer Daten- und Ergebnischeck (unbenotet). K12: persönliche kritisc
 </div>
 <p class="callout"><strong>Gemeinsamer Check K11 (unbenotet):</strong> Trainingsgruppen T1/T2, Validierung V1, Testgruppen P1/P2, ein nachgerechnetes Ergebnis und eine kurze Rückmeldung untersuchen. Diese Arbeit ist die Grundlage der persönlichen Reflexion, wird aber nicht mit zusätzlichen Punkten bewertet.</p>
 <p class="small"><strong>Stufe 2 ist die Sollstufe:</strong> Wer alle Anforderungen vollständig erfüllt, erreicht sie. Alle elf Kriterien auf Stufe 2 ergeben 22 Punkte und die Note 4,25. Für eine 5 sind vier Punkte mehr nötig, zum Beispiel Stufe 3 in vier Kriterien. Stufe 3 verlangt zusätzlich Begründung, Vertiefung oder Übertragung. Es gilt die höchste vollständig erfüllte Stufe. Eine hohe Trefferquote allein gibt keine zusätzlichen Punkte. Fehlerfreie Testdaten: richtige Beispiele untersuchen und Grenzen benennen, keine Fehler erfinden.</p>
-<div aria-label="Bewertungsraster, horizontal scrollbar" class="table-scroll" role="region" tabindex="0">
-  <table class="rubric">
-    <caption>11 benotete Kriterien × 0–3 Punkte = maximal 33 Punkte</caption>
-    <thead>
-      <tr>
-        <th scope="col">Kompetenz / Nachweis</th>
-        <th scope="col">0 Punkte</th>
-        <th scope="col">1 Punkte</th>
-        <th scope="col">2 Punkte</th>
-        <th scope="col">3 Punkte</th>
-        <th scope="col">Selbstcheck</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
+<h2>Gemeinsames Projekt · 18 Punkte</h2><p>Journal, Notebook-Ausgaben und Versuchsprotokoll bilden gemeinsam den Leistungsnachweis. Einstellungen, Messwerte und Modellwahl müssen nicht nochmals abgeschrieben werden. Entscheidend ist die begründete Interpretation; die Punkte bleiben unverändert.</p>
+<div class="table-scroll assessment-table" role="region" aria-label="Gemeinsames Projekt · 18 Punkte" tabindex="0">
+<table class="rubric project-rubric"><caption>K1–K6 · 6 Kriterien</caption><thead><tr><th scope="col">Kompetenz / Nachweis</th><th scope="col">0 Punkte</th><th scope="col">1 Punkt</th><th scope="col">2 Punkte</th><th scope="col">3 Punkte</th><th scope="col">Selbstcheck</th></tr></thead><tbody>
+<tr>
         <th scope="row">K1 · Anwendung &amp; Vermutung<small>Projekt</small></th>
         <td>Frage oder Klassen fehlen.</td>
         <td>Idee erkennbar; Klassen oder Vermutung unklar.</td>
@@ -51,7 +40,7 @@ K11: gemeinsamer Daten- und Ergebnischeck (unbenotet). K12: persönliche kritisc
         <td>Zusätzlich Grenzfälle und Nutzen nachvollziehbar begründet.</td>
         <td><select aria-label="Punkte K1: Anwendung &amp; Vermutung" data-score="k1"><option value="">–</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></td>
       </tr>
-      <tr>
+<tr>
         <th scope="row">K2 · Daten &amp; Gruppentrennung<small>Projekt</small></th>
         <td>Herkunft oder Aufteilung nicht nachvollziehbar.</td>
         <td>Daten beschrieben; Quellen oder Gruppentrennung lückenhaft.</td>
@@ -59,7 +48,7 @@ K11: gemeinsamer Daten- und Ergebnischeck (unbenotet). K12: persönliche kritisc
         <td>Zusätzlich Auswahl, Vielfalt und mögliche Verzerrungen begründet.</td>
         <td><select aria-label="Punkte K2: Daten &amp; Gruppentrennung" data-score="k2"><option value="">–</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></td>
       </tr>
-      <tr>
+<tr>
         <th scope="row">K3 · Fairer A/B-Vergleich<small>Projekt</small></th>
         <td>Kein nachvollziehbarer Vergleich.</td>
         <td>Mehrere Bedingungen ändern sich unkontrolliert.</td>
@@ -67,7 +56,7 @@ K11: gemeinsamer Daten- und Ergebnischeck (unbenotet). K12: persönliche kritisc
         <td>Zusätzlich kontrollierte Bedingungen erklärt und vollständig belegt.</td>
         <td><select aria-label="Punkte K3: Fairer A/B-Vergleich" data-score="k3"><option value="">–</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></td>
       </tr>
-      <tr>
+<tr>
         <th scope="row">K4 · Modellwahl &amp; Abschlusstest<small>Projekt</small></th>
         <td>Keine nachvollziehbare Auswahl oder kein unabhängiger Test.</td>
         <td>Auswahl oder Reihenfolge unklar dokumentiert.</td>
@@ -75,7 +64,7 @@ K11: gemeinsamer Daten- und Ergebnischeck (unbenotet). K12: persönliche kritisc
         <td>Zusätzlich Entscheidung mit Zahlen belegt und Unabhängigkeit erklärt.</td>
         <td><select aria-label="Punkte K4: Modellwahl &amp; Abschlusstest" data-score="k4"><option value="">–</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></td>
       </tr>
-      <tr>
+<tr>
         <th scope="row">K5 · Ergebnisse &amp; Beispiele<small>Projekt</small></th>
         <td>Ergebnisse fehlen oder werden falsch gelesen.</td>
         <td>Trefferquoten genannt; Vergleich oder Beispiele unklar.</td>
@@ -83,7 +72,7 @@ K11: gemeinsamer Daten- und Ergebnischeck (unbenotet). K12: persönliche kritisc
         <td>Zusätzlich Vorhersagen erklärt; Beobachtung und Vermutung getrennt.</td>
         <td><select aria-label="Punkte K5: Ergebnisse &amp; Beispiele" data-score="k5"><option value="">–</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></td>
       </tr>
-      <tr>
+<tr>
         <th scope="row">K6 · Fazit &amp; Grenzen<small>Projekt</small></th>
         <td>Fazit ohne Bezug zu den Ergebnissen.</td>
         <td>Allgemeines Fazit; Grenzen nur genannt.</td>
@@ -91,7 +80,11 @@ K11: gemeinsamer Daten- und Ergebnischeck (unbenotet). K12: persönliche kritisc
         <td>Zusätzlich Folgen der Grenzen für die Aussage und eine dazu passende nächste Untersuchung begründet.</td>
         <td><select aria-label="Punkte K6: Fazit &amp; Grenzen" data-score="k6"><option value="">–</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></td>
       </tr>
-      <tr>
+</tbody></table></div>
+<h2>Individuelles Fachgespräch · 12 Punkte</h2>
+<div class="table-scroll assessment-table" role="region" aria-label="Individuelles Fachgespräch · 12 Punkte" tabindex="0">
+<table class="rubric project-rubric"><caption>K7–K10 · 4 Kriterien</caption><thead><tr><th scope="col">Kompetenz / Nachweis</th><th scope="col">0 Punkte</th><th scope="col">1 Punkt</th><th scope="col">2 Punkte</th><th scope="col">3 Punkte</th><th scope="col">Selbstcheck</th></tr></thead><tbody>
+<tr>
         <th scope="row">K7 · Modell erklären<small>Gespräch</small></th>
         <td>Zentrale Modellschritte nicht erklärbar.</td>
         <td>Einzelne Begriffe richtig, Ablauf noch lückenhaft.</td>
@@ -99,7 +92,7 @@ K11: gemeinsamer Daten- und Ergebnischeck (unbenotet). K12: persönliche kritisc
         <td>Zusätzlich Zusammenhang von Gewichten, Training und Vorhersage am Projekt erklärt.</td>
         <td><select aria-label="Punkte K7: Modell erklären" data-score="k7"><option value="">–</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></td>
       </tr>
-      <tr>
+<tr>
         <th scope="row">K8 · Entscheidungen begründen<small>Gespräch</small></th>
         <td>Daten- und Versuchsentscheidungen nicht erklärbar.</td>
         <td>Entscheidungen genannt, Begründungen bleiben unklar.</td>
@@ -107,7 +100,7 @@ K11: gemeinsamer Daten- und Ergebnischeck (unbenotet). K12: persönliche kritisc
         <td>Zusätzlich Alternativen verglichen und deren Folgen richtig abgeschätzt.</td>
         <td><select aria-label="Punkte K8: Entscheidungen begründen" data-score="k8"><option value="">–</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></td>
       </tr>
-      <tr>
+<tr>
         <th scope="row">K9 · Ergebnisse kritisch einordnen<small>Gespräch</small></th>
         <td>Zahlen oder Zuverlässigkeit falsch eingeordnet.</td>
         <td>Ergebnisse beschrieben; Reichweite bleibt unklar.</td>
@@ -115,7 +108,7 @@ K11: gemeinsamer Daten- und Ergebnischeck (unbenotet). K12: persönliche kritisc
         <td>Zusätzlich mögliche andere Erklärungen und nötige Belege diskutiert.</td>
         <td><select aria-label="Punkte K9: Ergebnisse kritisch einordnen" data-score="k9"><option value="">–</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></td>
       </tr>
-      <tr>
+<tr>
         <th scope="row">K10 · Individuelles Verständnis &amp; Transfer<small>Gespräch</small></th>
         <td>Eigenes Projektverständnis nicht erkennbar.</td>
         <td>Nur einzelne Arbeitsteile erklärbar; viel Unterstützung nötig.</td>
@@ -123,7 +116,11 @@ K11: gemeinsamer Daten- und Ergebnischeck (unbenotet). K12: persönliche kritisc
         <td>Überträgt das Vorgehen selbstständig auf eine neue Anwendung und begründet notwendige Anpassungen.</td>
         <td><select aria-label="Punkte K10: Individuelles Verständnis und Transfer" data-score="k10"><option value="">–</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></td>
       </tr>
-      <tr>
+</tbody></table></div>
+<h2>Persönliche Fremdreflexion · 3 Punkte</h2>
+<div class="table-scroll assessment-table" role="region" aria-label="Persönliche Fremdreflexion · 3 Punkte" tabindex="0">
+<table class="rubric project-rubric"><caption>K12 · 1 Kriterium</caption><thead><tr><th scope="col">Kompetenz / Nachweis</th><th scope="col">0 Punkte</th><th scope="col">1 Punkt</th><th scope="col">2 Punkte</th><th scope="col">3 Punkte</th><th scope="col">Selbstcheck</th></tr></thead><tbody>
+<tr>
         <th scope="row">K12 · Fremdtest und Daten kritisch reflektieren<small>Fremdauswertung · individuell</small></th>
         <td>Keine nachvollziehbare persönliche Interpretation.</td>
         <td>Ergebnisse beschrieben, aber Datenaufteilung und Modellgrenzen kaum fachlich eingeordnet.</td>
@@ -131,9 +128,7 @@ K11: gemeinsamer Daten- und Ergebnischeck (unbenotet). K12: persönliche kritisc
         <td>Zusätzlich mögliche Ursachen und einen prüfbaren Folgetest nachvollziehbar begründet.</td>
         <td><select aria-label="Punkte K12: Fremdtest kritisch reflektieren" data-score="k12"><option value="">–</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></td>
       </tr>
-    </tbody>
-  </table>
-</div>
+</tbody></table></div>
 <div class="card grade-calculator">
   <!-- MD:START -->
 ## Punkte → Note
@@ -181,7 +176,7 @@ Jede Person kommt einzeln und erklärt das gemeinsame Projekt selbstständig. Da
           <li>Was lässt sich daraus noch nicht schliessen?</li>
           <li>Wie würden wir ein neues Problem untersuchen?</li>
         </ul>
-        <p class="small muted">Dazu kommen eine kurze Grundlagenfrage zu Neuron oder Zwischenschicht (K7) und die Belegfrage «Wo steht das im Journal, welche Zahl?».</p>
+        <p class="small muted">Dazu kommen eine kurze Grundlagenfrage zu Neuron oder Zwischenschicht (K7) und die Belegfrage «Wo ist der Beleg im Journal oder Notebook?».</p>
         <p class="small muted">Doppellektion 8 · 20 Einzelgespräche mit einer Lehrperson: je 4 Minuten Gespräch plus 1 Minute Notizen/Wechsel. Insgesamt 100 Minuten, davon die letzten 10 direkt nach den 90 Unterrichtsminuten. Die festen Gesprächsfenster werden vorab mitgeteilt; die übrigen arbeiten selbstständig. Keine Zeitreserve und keine Ersatztermine.</p>
       </div>
     </div>

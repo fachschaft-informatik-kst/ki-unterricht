@@ -55,7 +55,7 @@ Fünf unabhängige Gruppen, zwei Klassen, je acht Fotos; jedes Foto bekommt sein
       <div class="roadmap-body">
         <div class="roadmap-head"><strong>A und B trainieren</strong><span class="roadmap-meta">Richtwert DL 6</span></div>
         <!-- MD:START -->
-Erst den Ablauf mit Übungsdaten starten, dann eigene Daten importieren. A lernt aus einem Exemplar je Klasse, B aus zwei. Beide erhalten acht Bilder je Klasse. Das Netz lernt überwacht: Es vergleicht seine Vorhersage mit dem Label (der Klasse) jedes Trainingsbildes. Der Vergleich läuft zuerst mit dem festen Startwert 11; danach wiederholen Sie ihn mit den Startwerten 11, 22 und 33.
+Erst den Ablauf mit Übungsdaten starten, dann eigene Daten importieren. A lernt aus einem Exemplar je Klasse, B aus zwei. Beide erhalten acht Bilder je Klasse. Das Netz lernt überwacht: Es vergleicht seine Vorhersage mit dem Label (der Klasse) jedes Trainingsbildes. Sie erkunden zuerst eine Netzparameteränderung mit Leopard/Jaguar und wählen Neuronenzahl, Lernrate und Startwert für A und B gemeinsam. Vor der Modellwahl vergleichen Sie die drei Startwerte 11, 22 und 33 bei gleicher Bildauswahl.
 <!-- MD:END -->
         <label class="check"><input data-check="phase-3" type="checkbox"/><span>Unser A/B-Vergleich läuft; wir verstehen die beiden Varianten.</span></label>
       </div>
@@ -104,7 +104,8 @@ Halten Sie Fazit, Grenzen und den nächsten Versuch fest. Sichern Sie Journal, F
 In den Doppellektionen 5–7 legen Sie als Tandem Tagesziele, Aufgaben und Tempo selbst fest. Die sechs Etappen sind fachlich geordnet, aber keine festen Lektionstermine; die Richtwerte zeigen nur, wo sie im Unterricht voraussichtlich liegen.
 <!-- MD:END -->
   <p><strong>Verbindlich:</strong> Fünf unabhängige Datengruppen, fairer A/B-Vergleich, fünf Reflexionen und eine begründete Modellwahl <strong>vor</strong> dem Abschlusstest. Danach keine Optimierung. <strong>Abgabe vor Beginn der Doppellektion 8.</strong></p>
-  <p>Halten Sie in Reflexion 1 Ihren Plan und in Reflexion 5 die Anpassungen fest. Weitere <a href="materialien/downloads/ki_projektauftrag.md">Etappen-Checks im Projektauftrag</a> dienen der Orientierung.</p>
+  <p>Halten Sie in Reflexion 1 Ihren Plan und in Reflexion 5 die Anpassungen fest. Die Checkliste dient der Orientierung.</p>
+  <p class="actions"><a class="btn" href="materialien/downloads/ki_projektauftrag.html">Projekt-Checkliste öffnen →</a> <a class="btn" href="#bewertung">Bewertungsraster →</a></p>
 </div>
 <div class="facts">
   <div class="fact">

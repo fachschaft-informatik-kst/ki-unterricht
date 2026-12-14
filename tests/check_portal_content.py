@@ -138,9 +138,11 @@ for key in ['kst-ki-kursportal-v1', 'data-answer', 'data-journal', 'download-bac
 for key in ['ki-projekt-seitenstand-v1', 'data-check', 'data-skill']:
     assert key in progress, key
 for notebook in ["perzeptron_und_neuronale_netze.ipynb", "mehrschichtige_netze.ipynb",
-                 "daten_training.ipynb", "ki_lernlabor.ipynb"]:
+                 "daten_training.ipynb", "ki_fremdmodell.ipynb"]:
     assert notebook in rendered, notebook
 assert (ROOT / "kurse/bok/4-klasse/content/ki_projekt/ki_tandemprojekt.ipynb").is_file()
 assert "projectName" in js and "showNotebook(projectName" in js
+assert soup.select_one('#projekt-4 .ab-actions a[href="#projekt-werkbank"]')
+assert not soup.select_one('#projekt-4 [data-lab="ki_lernlabor.ipynb"]')
 
 print("PASS lossless assembled course, stable form keys, Markdown authoring, export/import hooks")

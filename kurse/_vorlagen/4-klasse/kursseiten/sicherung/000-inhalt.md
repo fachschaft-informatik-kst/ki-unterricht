@@ -14,10 +14,10 @@
     <p class="small muted">Enthält Textfelder, Auswahlantworten, Projektjournal, Checkliste und Selbsteinschätzungen. Das Hochladen ersetzt nur diese Angaben, <strong>nicht</strong> die Notebooks oder Fotodateien.</p>
   </section>
   <section class="card transfer-step">
-    <div class="transfer-step-heading"><span class="transfer-step-number" aria-hidden="true">2</span><div><h2>Dateien ergänzen</h2><p>Nur nötig, wenn Sie eigene Fotos oder eine Fotostudio-Sammlung verwenden.</p></div></div>
-    <label class="field"><span>Fotostudio-JSON, Originalfotos oder Foto-ZIP auswählen</span><input accept=".json,.zip,.jpg,.jpeg,.png,.webp" id="attachments" multiple="" type="file"/></label>
+    <div class="transfer-step-heading"><span class="transfer-step-number" aria-hidden="true">2</span><div><h2>Zusätzliche Dateien für die Abgabe</h2><p>Nur für Dateien, die noch nicht im Notebook gesichert sind.</p></div></div>
+    <label class="field"><span>Originalfotos, Foto-ZIP oder noch nicht importierte Fotostudio-JSON auswählen</span><input accept=".json,.zip,.jpg,.jpeg,.png,.webp" id="attachments" multiple="" type="file"/></label>
     <ul class="attachment-list" id="attachment-list" aria-label="Hinzugefügte Projektdateien"></ul>
-    <p class="small muted">Dateien, die Sie direkt im Notebook hochgeladen haben, werden automatisch mitgesichert. Eine Fotostudio-Sammlung zuerst dort als JSON herunterladen und bei Bedarf hier hinzufügen.</p>
+    <p class="small muted"><strong>Für das Training:</strong> Laden Sie die Fotostudio-JSON direkt im <a href="#projekt-werkbank">Notebook «Unser Versuch»</a> über «JSON wählen» hoch. Diese Datei wird beim Sichern automatisch ins Projekt-ZIP übernommen. Sie müssen sie hier nicht nochmals hinzufügen. Hier können Sie zusätzliche Dateien für die Abgabe ergänzen.</p>
   </section>
 
   <section class="card transfer-step">

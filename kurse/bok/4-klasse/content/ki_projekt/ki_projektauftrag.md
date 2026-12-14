@@ -10,21 +10,25 @@ Wählen Sie eine Anwendung aus dem Ideenpool und genau zwei Klassen, die kein an
 
 Das vortrainierte Bildmodell liefert feste Merkmale. Sie trainieren darauf ein eigenes kleines neuronales Netz, überwacht mit Ihren zwei Klassen als Labels. Sie untersuchen Daten und Ergebnisse; Sie müssen den Hilfscode nicht selbst programmieren.
 
+Wählen Sie vor dem eigenen Versuch eine gemeinsame Konfiguration (4–32 Neuronen, Lernrate 0.001–0.03, Startwert 11/22/33). Untersuchen Sie vorher mindestens eine Parameteränderung mit Leopard/Jaguar. Begründung und Beobachtungen im Journal festhalten.
+
 | Variante A | Variante B | Gleich bleibt |
 |---|---|---|
-| Ein Exemplar je Klasse, acht Fotos aus T1 | Zwei Exemplare je Klasse, je vier Fotos aus T1 und T2 | Acht Bilder je Klasse, 16 Neuronen, 60 Epochen, Startwert 11, Validierungsbilder |
+| Ein Exemplar je Klasse, acht Fotos aus T1 | Zwei Exemplare je Klasse, je vier Fotos aus T1 und T2 | Acht Bilder je Klasse, gewählte Neuronenzahl (4–32), Lernrate (0.001–0.03), Startwert (11/22/33), 60 Epochen, Validierungsbilder |
 
 V1 dient der Auswahl. Erst nach der begründeten Wahl wird auf P1/P2 getestet. Danach nichts mehr optimieren. Die technische Sperre unterstützt diese Arbeitsregel; sie ist kein Zugriffsschutz.
 
 ## Fünf Reflexionen im Journal
 
+Das Notebook speichert Einstellungen, Lernkurven, Vorhersagen und Modellwahl. Schreiben Sie keine vollständigen Messwerttabellen ab. Begründen Sie Entscheidungen und interpretieren Sie die Ergebnisse anhand gezielt ausgewählter Belege.
+
 1. **Was möchten wir erkennen?** Zwei Klassen, ein möglicher Grenzfall und unsere Vermutung zu mehr Bildvielfalt. Kurzer Etappenplan.
 2. **Sind unsere Bilder geeignet?** Fünf Gruppen, Herkunft und Aufnahmebedingungen sowie ein mögliches Datenproblem.
-3. **Was unterscheidet A und B?** Ergebnisse auf V1 und eine konkrete Vorhersage; mögliche Erklärung. **Vor dem Test** die Modellwahl begründen.
-4. **Was passiert mit neuen Bildern?** Testergebnis und drei konkrete Vorhersagen beschreiben; Nutzen und Grenzen nennen. Auch richtige Beispiele sind interessant – keine Fehler erfinden.
+3. **Was unterscheidet A und B?** Ergebnisse auf V1 und eine konkrete Vorhersage; mögliche Erklärung. **Vor dem Test** die Modellwahl einmal im Notebook begründen; im Journal die Belastbarkeit beurteilen.
+4. **Was passiert mit neuen Bildern?** Unterschied zwischen V1 und Test deuten und zwei konkrete Testbilder vergleichend analysieren; Grenzen erklären. Auch richtige Beispiele sind interessant – keine Fehler erfinden.
 5. **Was haben wir gelernt?** Fazit, nächster Versuch, Arbeitsteilung und verwendete Hilfen (einschliesslich KI).
 
-Ein einziger Lauf und wenige Exemplare sind eine begrenzte Untersuchung. Eine hohe Trefferquote oder eine bestätigte Vermutung ist keine Voraussetzung für eine gute Note. Darum wiederholen Sie den Vergleich vor der Auswahl mit den drei festgelegten Startwerten 11, 22 und 33; alle Ergebnisse berichten.
+Ein einziger Lauf und wenige Exemplare sind eine begrenzte Untersuchung. Eine hohe Trefferquote oder eine bestätigte Vermutung ist keine Voraussetzung für eine gute Note. Darum wiederholen Sie den Vergleich vor der Auswahl mit den drei festgelegten Startwerten 11, 22 und 33 bei gleicher Bildauswahl; alle Ergebnisse im Notebook sichern und im Journal die Stabilität beurteilen. Der vorab gewählte Startwert gilt für den Abschlusstest.
 
 ## Etappen-Check: Bereit für den nächsten Schritt?
 
@@ -46,16 +50,16 @@ Die fünf Checks helfen Ihnen, den eigenen Fortschritt einzuschätzen. Sie sind 
 **Weiter, wenn:** Der Datenimport funktioniert und wir erklären können, weshalb Trainings- und Prüfbilder getrennt sind.
 
 ### 3. Modelle A und B vergleichen
-- [ ] Wir haben A und B mit den vorgegebenen gleichen Einstellungen trainiert.
+- [ ] Wir haben A und B mit unseren begründet gewählten, für A und B identischen Einstellungen trainiert.
 - [ ] Wir kennen den Unterschied zwischen den Trainingsbildern von A und B.
 - [ ] Wir haben die Resultate auf V1 und mindestens eine konkrete Vorhersage angesehen.
-- [ ] Wir haben **vor Einsicht in P1/P2** in Reflexion 3 begründet, welches Modell wir auswählen.
+- [ ] Wir haben **vor Einsicht in P1/P2** im Notebook begründet, welches Modell wir auswählen.
 
 **Weiter, wenn:** Unsere Modellwahl feststeht. Eine hohe Trefferquote ist nicht nötig.
 
 ### 4. Abschlusstest verstehen
 - [ ] Wir haben nur die ausgewählte Variante auf P1/P2 getestet und danach nichts mehr optimiert.
-- [ ] Wir können drei konkrete Vorhersagen erklären, auch wenn alle richtig sind.
+- [ ] Wir können zwei unterschiedliche Testbilder erklären, auch wenn alle richtig sind.
 - [ ] Wir unterscheiden, was unsere Ergebnisse zeigen und was wir damit noch nicht wissen.
 
 **Weiter, wenn:** Testausgaben und Reflexion 4 gesichert sind.
@@ -74,7 +78,7 @@ In **Doppellektion 5–7** steuern Sie Ihre Arbeit im Tandem selbst. Es gibt kei
 
 **Daten prüfen → A/B vergleichen → Auswahl begründen → Abschlusstest → Fazit und Abgabe.**
 
-- **Sie entscheiden:** Thema im genehmigten Rahmen, Tagesziele, Zeitverteilung, Rollen und benötigte Hilfen. Nutzen Sie das Lernlabor einmal als Orientierung, falls Sie den Ablauf noch nicht kennen.
+- **Sie entscheiden:** Thema im genehmigten Rahmen, Tagesziele, Zeitverteilung, Rollen und benötigte Hilfen. Nutzen Sie bei Bedarf den Referenz-Probelauf im Notebook «Unser Versuch», bevor Sie Ihre eigenen Daten importieren.
 - **Verbindlich bleiben:** Datenplan, fairer Vergleich, fünf Reflexionen, Auswahl vor Testeinsicht, keine Optimierung danach und die Abgabefrist.
 - **Planen:** Ergänzen Sie in Reflexion 1 einen kurzen Etappenplan mit Zuständigkeiten, Zeitbedarf und Reserve. Beide übernehmen praktische und erklärende Aufgaben; wechseln Sie die Rollen.
 - **Steuern:** Am Ende jeder Arbeitsphase im bestehenden Journal kurz ergänzen: erreicht, offen, nächster Schritt, benötigte Hilfe. Passen Sie den Plan bei Bedarf an; kein zusätzliches Lerntagebuch.
@@ -101,7 +105,7 @@ Die **20 Einzelgespräche** finden mit **einer Lehrperson** direkt ab Beginn der
 Arbeiten Sie im Tandem selbstständig und pausieren Sie jeweils nur für Ihr persönliches Einzelgespräch; die andere Person kann weiterarbeiten. Die gemeinsame Fremdauswertung ist **unbenotet (K11)**; nur die persönliche Reflexion K12 zählt 3 Punkte; die bewertete eigene Abgabe bleibt unverändert.
 
 1. **Dateien vorbereiten, ca. 10 Minuten:** Öffnen Sie das zugeteilte fremde Projekt im **privaten Browserfenster**. Die Lehrperson teilt Ihnen ein Projekt mit anderen Klassen als Ihren zu. Legen Sie Ihre eigene Fotostudio-JSON separat bereit; stellen Sie das eigene ZIP dort nicht wieder her. Datenrechte und Bildfreigaben beachten. Läuft nichts, hilft die Notfallkarte auf der Seite «Dateien vorbereiten» (Referenzpaket der Lehrperson).
-2. **Daten und Ergebnisse untersuchen, ca. 20 Minuten:** Vergleichen Sie T1/T2 (Training), V1 (Validierung) und P1/P2 (unabhängiger Abschlusstest) im fremden Projekt. Prüfen Sie mindestens ein konkretes Trainings- und Testexemplar und lesen Sie Originalwerte A/B sowie das Testergebnis. Lassen Sie das fremde Notebook einmal mit Startwert 11 nachlaufen und vergleichen Sie einen Wert.
+2. **Daten und Ergebnisse untersuchen, ca. 20 Minuten:** Vergleichen Sie T1/T2 (Training), V1 (Validierung) und P1/P2 (unabhängiger Abschlusstest) im fremden Projekt. Prüfen Sie mindestens ein konkretes Trainings- und Testexemplar und lesen Sie Originalwerte A/B sowie das Testergebnis. Stellen Sie das fremde Modell im separaten Fremdmodell-Notebook einmal mit den ursprünglichen Netzparametern wieder her und vergleichen Sie einen Wert.
 3. **Versuch mit den eigenen Klassen, ca. 15 Minuten:** Lassen Sie dasselbe Modell eigene Bilder aus Ihren **zwei anderen Klassen** vorhersagen. Protokollieren Sie die Vorhersagen und untersuchen Sie Beispiele. Die Vorhersagen sind **keine Trefferquote für diese Klassen**: Das fremde Modell kennt nur seine ursprünglichen zwei Klassen. Seine P1/P2-Bilder sind dagegen neue Exemplare **derselben** Klassen und gehören gerade nicht ins Training.
 4. **Erst danach reflektieren:** Gemeinsam zwei Sätze als Rückmeldung für das geprüfte Tandem formulieren (die Lehrperson gibt sie in Doppellektion 9 aus); jede Person beantwortet **zwei kurze Fragen** zu Originalergebnissen, Experiment, Datenrollen, Grenzen und nächstem Test. Separates ZIP herunterladen und einreichen, danach fremdes ZIP und entpackten Ordner löschen; das private Fenster erst nach dem Download schliessen.
 
@@ -115,7 +119,7 @@ Elf benotete Kriterien mit je **0–3 Punkten**, maximal **33 Punkte**. K1–K6:
 
 ## Hilfsmittel und KI
 
-Erlaubt ist KI als **Sprachhilfe** (Formulieren, Korrigieren, Begriffe erklären). **Zahlen, Beobachtungen und Deutungen** stammen von Ihnen und aus Ihrem Versuch, nicht aus einer KI-Ausgabe. Geben Sie im Journal an, welche Hilfen Sie wofür benutzt haben; im Gespräch müssen Sie jede Zahl und jede Aussage am Journal belegen können («Wo steht das im Journal, welche Zahl?»).
+Erlaubt ist KI als **Sprachhilfe** (Formulieren, Korrigieren, Begriffe erklären). **Zahlen, Beobachtungen und Deutungen** stammen von Ihnen und aus Ihrem Versuch, nicht aus einer KI-Ausgabe. Geben Sie im Journal an, welche Hilfen Sie wofür benutzt haben; im Gespräch müssen Sie jede Zahl und jede Aussage am Journal belegen können («Wo ist der Beleg im Journal oder Notebook?»).
 
 Die Leistungsstufen stehen im [Bewertungsraster](../../worksheets/md/KI_Bewertungsraster.md) und auf der [Kursseite](https://fachschaft-informatik-kst.github.io/ki-unterricht/projekt/#bewertung). Die Punkteauswahl dient nur der Selbsteinschätzung.
 

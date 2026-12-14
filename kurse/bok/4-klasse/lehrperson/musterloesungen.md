@@ -171,13 +171,13 @@ Insgesamt **80 Bilder**, davon **32 im Trainingspool**, **16 in der Validierung*
 
 ### Reflexion 4 – Abschlusstest und Grenzen
 
-**Testfreigabe:** Variante und Begründung zuerst im Journal und Notebook eintragen, danach die Testfreigabe-Variable auf **True** setzen. Der Test verwendet **32 Bilder aus P1 und P2**; nach Einsicht nicht weiter optimieren.
+**Testfreigabe:** Variante und Begründung einmal im Notebook eintragen, danach die Testfreigabe-Variable auf **True** setzen. Der Test verwendet **32 Bilder aus P1 und P2**; nach Einsicht nicht weiter optimieren.
 
-**Fiktives Zahlenbeispiel:** 26 von 32 korrekt = **81,25 %**. Drei konkrete Vorhersagen müssen wirklich beobachtet und erklärt werden; **keine Fehler erfinden**, wenn alle richtig sind.
+**Fiktives Zahlenbeispiel:** 26 von 32 korrekt = **81,25 %**. Zwei unterschiedliche Testbilder müssen wirklich beobachtet und vergleichend erklärt werden; **keine Fehler erfinden**, wenn alle richtig sind.
 
 «Unser Modell wurde nur an wenigen neuen Fruchtexemplaren geprüft. Es ist nicht belegt, dass es bei allen Sorten, Lichtsituationen oder Kameras zuverlässig ist.»
 
-**Ergänzte Frage in Reflexion 4:** «Welcher Teil hat unsere zwei Klassen unterscheiden gelernt?» Erwartung: das kleine Netz auf den festen MobileNet-Merkmalen, nicht MobileNet selbst. Gute Antworten nennen mögliche Abkürzungen: «Hintergrund oder Licht könnten mitgeholfen haben; ein Stresstest mit P2 an einem anderen Ort oder weitere neue Exemplare würden das prüfen.»
+**Zusammenhang in Reflexion 3:** «Welcher Teil hat unsere zwei Klassen unterscheiden gelernt?» Erwartung: das kleine Netz auf den festen MobileNet-Merkmalen, nicht MobileNet selbst. Gute Antworten nennen mögliche Abkürzungen: «Hintergrund oder Licht könnten mitgeholfen haben; ein Stresstest mit P2 an einem anderen Ort oder weitere neue Exemplare würden das prüfen.»
 
 ### Reflexion 5 – Fazit, Zusammenarbeit, nächster Versuch
 
@@ -185,9 +185,23 @@ Insgesamt **80 Bilder**, davon **32 im Trainingspool**, **16 in der Validierung*
 
 **Abgabe:** Journal, Notebook mit Ausgaben, Versuchsprotokoll, Fotostudio-JSON und Originaldateien in die ZIP-Sicherung übernehmen und über den Abgabekanal einreichen. Beide können Trainingsgruppen, eingefrorenes MobileNet, eigenes trainiertes Netz, Modellauswahl und Grenzen erklären.
 
+### Konkreter Referenz-Probelauf · Leopard/Jaguar
+
+Wikimedia Commons, Quellen und Lizenzen stehen in den Referenzdateien. Licht, Perspektive und Hintergrund variieren. Die Dateien sind in Trainings-, Validierungs- und Testgruppen getrennt; die Identität der Tiere ist nicht gesichert. Bei eigenen Fotos konkrete Exemplare und Herkunft nennen. Nur eine unabhängige Aufteilung erlaubt eine aussagekräftige Prüfung der Übertragbarkeit.
+
+Beim Parametervergleich eine konkrete Änderung und ihre beobachtete Wirkung auf Lernfehler und V1 erklären; die Resultate der neuen Erkundung sind hier nicht vorweggenommen. 16 Neuronen und Lernrate 0.003 sind ein plausibler Ausgangspunkt, aber keine erwiesene optimale Wahl. Historischer Referenzlauf: A und B erreichen 100 % im Training, auf V1 jedoch 50 % bzw. 62,5 %. Das spricht für begrenzte Übertragbarkeit. V1-Bild 0 (Leopard) wurde in einem lokalen Nachlauf von B mit 59 % als Jaguar eingeordnet. MobileNet liefert feste Merkmale; das kleine Netz lernt Gewichte und Bias. Eine Aktivierung entsteht aus den gewichteten Eingaben und ReLU, ist aber kein eindeutiger Nachweis für ein sichtbares Fellmerkmal. Eigene konkrete Lernkurven und Bildwerte einsetzen.
+
+Die drei Startwerte mit identischer Trainingsbildauswahl aus dem eigenen Notebook vergleichen: Bleibt der Vorteil bestehen oder ändert sich die Reihenfolge? Ein wechselnder Vorteil spricht gegen eine robuste Aussage. Die Trainingsbildauswahl muss gleich bleiben, damit Unterschiede nicht zugleich durch andere Bilder entstehen. Auch ähnliche Hintergründe oder Beleuchtung können V1 beeinflussen. Die historische Messung verwendete bei weiteren Startwerten andere Bildauswahlen; daraus keine neuen Stabilitätswerte ableiten. Die konkrete Modellwahl und Begründung stehen im Notebook.
+
+Im historischen Referenzlauf fällt B von 62,5 % auf V1 auf 50 % im Test. Das spricht gegen eine zuverlässige Übertragbarkeit. P1/P2 bleiben bis zur Wahl unbenutzt, damit sie nicht indirekt die Einstellung oder Auswahl bestimmen. Nach der Testeinsicht würde weiteres Optimieren diesen unabhängigen Nachweis entwerten.
+
+Im lokalen Referenz-Nachlauf wird Testbild 3 (Jaguar) richtig als Jaguar mit 79 % erkannt, Bild 13 (Leopard) hingegen mit 95 % als Jaguar. Das falsche Bild erhält sogar den höheren Modellwert. Eine ähnliche Fellzeichnung, Perspektive oder Hintergrund könnten eine Ursache sein; anhand der Werte allein lässt sich das nicht feststellen. Eigene Bilder konkret vergleichen, sichtbare Eigenschaften beschreiben und Vermutungen als solche kennzeichnen.
+
+Der Vorteil von B auf V1 reicht nicht aus, um zuverlässige Übertragbarkeit oder einen kausalen Effekt von Exemplarvielfalt zu behaupten. Das Netz ist keine verlässliche Artbestimmung. Als Folgeversuch bei gesicherter Exemplaridentität gezielt den Hintergrund zwischen den Gruppen kontrollieren, Bildzahl, Netzparameter und Datenrollen konstant halten und auf neuen Exemplaren prüfen: Bleibt der Vorteil bestehen, spricht das eher für den untersuchten Faktor; verschwindet er, war der Hintergrund eine plausible alternative Erklärung.
+
 ### Fremdauswertung (Doppellektion 8)
 
-Trainingsbilder T1/T2, Validierungsbilder V1 und die unabhängigen Testbilder P1/P2 des fremden Modells anhand konkreter Exemplare, Quellen und Originalresultate prüfen. Ein Nachlauf mit Startwert **11** liefert einen weiteren Beleg. Danach die eigenen, völlig anderen Bildklassen ausprobieren. **Ungelesene Testbilder derselben Klassen** sind erwünscht; **ganz andere Klassen** hat das Modell nie gelernt. Eine scheinbar gute Trennschärfe ist deshalb keine Klassifikationsgenauigkeit. Das fremde Modell hat überwacht nur die ursprünglichen zwei Klassen (seine Labels) gelernt; **eine Umbenennung seiner Ausgänge ist kein neues Training**. Entscheidend sind die begründete Prüfung und die Grenzen, nicht eine bestimmte Erfolgsquote.
+Trainingsbilder T1/T2, Validierungsbilder V1 und die Testbilder P1/P2 des fremden Modells anhand konkreter Exemplare, Quellen und Originalresultate prüfen. Instrumente-Referenzlauf (13.12.2026): Violine/Bratsche, 80 Fotos, 8 pro Klasse und Gruppe; Exemplaridentität nicht geprüft. V1 A 7/16, B 8/16, B vor Test gewählt, P1/P2 B 14/32. Mit Startwert 11 und Originalbegründung reproduzieren; Abweichungen offen dokumentieren. Das Instrumentemodell kennt nur Violine/Bratsche. Bei Leopard/Jaguar fehlt das richtige Label unter den möglichen Ausgaben. Die Trennschärfe von 52,5 % ist keine Trefferquote für Wildtiere. Referenzlauf: 38 von 40 Leoparden und alle 40 Jaguare werden als Bratsche ausgegeben. Ein möglicher Einfluss ist der Hintergrund; das müsste mit kontrollierten neuen Bildern überprüft werden. Ein Nachlauf mit Startwert **11** liefert einen weiteren Beleg. Danach die eigenen, völlig anderen Bildklassen ausprobieren. **Ungelesene Testbilder derselben Klassen** sind erwünscht; **ganz andere Klassen** hat das Modell nie gelernt. Eine scheinbar gute Trennschärfe ist deshalb keine Klassifikationsgenauigkeit. Das fremde Modell hat überwacht nur die ursprünglichen zwei Klassen (seine Labels) gelernt; **eine Umbenennung seiner Ausgänge ist kein neues Training**. Entscheidend sind die begründete Prüfung und die Grenzen, nicht eine bestimmte Erfolgsquote.
 
 ## 9 · Sprachmodelle (Doppellektion 9)
 

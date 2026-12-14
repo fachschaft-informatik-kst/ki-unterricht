@@ -8,43 +8,74 @@
 ## Daten fair aufteilen.
 <!-- MD:END -->
     <p class="section-intro">Drei Datenrollen · Datenlecks erkennen · fünf Gruppen planen.</p>
-    <div class="card">
+    <div class="data-learning-path">
+    <div class="card data-path-intro">
       <!-- MD:START -->
-### Selbstlernauftrag · Daten fair aufteilen (ca. 20–30 Minuten)
+### Selbstlernauftrag · 20–30 Minuten
 
 **Das lernen Sie hier ohne Einführung der Lehrperson:** Sie können die drei Datenrollen unterscheiden, ein Datenleck erkennen und Ihre eigenen Fotos so auf fünf Gruppen verteilen, dass das Ergebnis aussagekräftig bleibt.
 
-**Arbeitsweg:** (1) Erklärungen lesen → (2) Fälle selbst lösen → (3) mit der Lösung vergleichen → (4) Notebook ausprobieren → (5) eigene fünf Gruppen planen (auf der Seite [«Daten &amp; Fotos»](#projekt-3)). Arbeiten Sie zu zweit, halten Sie die erste Vermutung aber jeweils allein fest. Bei Fehlern: Erklärung nochmals lesen und die Lösung verbessern.
+<!-- MD:END -->
+      <ol class="data-path-route" aria-label="Arbeitsweg">
+        <li><b>1</b><span>Erklärungen lesen</span></li>
+        <li><b>2</b><span>Fälle selbst lösen</span></li>
+        <li><b>3</b><span>Lösungen vergleichen</span></li>
+        <li><b>4</b><span>Notebook ausprobieren</span></li>
+        <li><b>5</b><span>Eigene Gruppen planen</span></li>
+      </ol>
+      <!-- MD:START -->
+Arbeiten Sie zu zweit, halten Sie die erste Vermutung aber jeweils allein fest. Bei Fehlern: Erklärung nochmals lesen und die Lösung verbessern.
+<!-- MD:END -->
+    </div>
+    <div class="card data-path-panel">
+      <!-- MD:START -->
+### 1 · Verstehen: Datenrollen und fünf Gruppen
 
-**Die fünf Gruppen:** Ihre Fotos werden in fünf Gruppen sortiert, benannt mit Anfangsbuchstabe und Nummer: **T1 und T2** (T = Training), **V1** (V = Validierung) und **P1 und P2** (P = Prüfung, der Abschlusstest). Jede Gruppe enthält pro Klasse ein anderes Exemplar mit acht Fotos; die Übersicht steht auf der Seite [«Daten &amp; Fotos»](#projekt-3). Welche Aufgabe jede Gruppe hat, zeigen die drei folgenden Karten.
+Jede der fünf Gruppen enthält pro Klasse ein anderes Exemplar mit acht Fotos. Die Übersicht steht auf der Seite [«Daten &amp; Fotos»](#projekt-3).
+<!-- MD:END -->
+      <div class="data-path-groups" aria-label="Fünf unabhängige Gruppen: zwei für Training, eine für Validierung, zwei für Test">
+        <div class="data-role-training"><strong>Training</strong><div><span>T1</span><span>T2</span></div><small>Gewichte lernen</small></div>
+        <div class="data-role-validation"><strong>Validierung</strong><div><span>V1</span></div><small>Variante auswählen</small></div>
+        <div class="data-role-test"><strong>Test (Prüfung)</strong><div><span>P1</span><span>P2</span></div><small>Unabhängig prüfen</small></div>
+      </div>
+      <!-- MD:START -->
 
 **Überwachtes Lernen braucht Labels:** Ihr Bildmodell lernt überwacht, wie das Neuron in Doppellektion 3 und das Ziffernnetz in Doppellektion 4. Jedes Foto trägt als **Label** seine Klasse (zum Beispiel «Apfel»), die Sie beim Sortieren im Fotostudio festlegen. Training, Validierung und Test nutzen dieselben Labels, aber verschieden: Das Training lernt daran. Validierung und Test vergleichen nur die Vorhersage mit dem Label, ohne danach zu lernen.
 <!-- MD:END -->
-      <div class="lesson-steps">
-        <article>
+      <div class="lesson-steps data-role-cards">
+        <article class="data-role-training">
           <b>1 · Training: Gewichte lernen</b>
           <!-- MD:START -->
 Mit den **Trainingsbildern** passt unser **kleines Netz** seine Gewichte an: Es vergleicht seine Vorhersage mit dem Label jedes Bildes. Das MobileNet davor bleibt unverändert ([Wer weiss was?](#projekt-wer-weiss-was)). Beispiele aus T1 und T2 dürfen beim Lernen verwendet werden. Dass das Netz diese Bilder erkennt, sagt allein noch nicht, ob es neue Bilder erkennt.
 <!-- MD:END -->
         </article>
-        <article>
+        <article class="data-role-validation">
           <b>2 · Validierung: Variante auswählen</b>
           <!-- MD:START -->
 **V1** enthält neue Exemplare, deren Bilder nicht im Training waren. Mit diesen Ergebnissen vergleichen Sie Modell A und B und entscheiden **vor** dem Abschlusstest, welche Variante Sie behalten.
 <!-- MD:END -->
         </article>
-        <article>
+        <article class="data-role-test">
           <b>3 · Test: unabhängig prüfen</b>
           <!-- MD:START -->
 **P1 und P2** bleiben bis nach der Auswahl unbenutzt. Sie zeigen, wie die **festgelegte** Variante mit bisher unbekannten Exemplaren zurechtkommt. Nach dem Test werden weder die Gewichte noch die Modellwahl nachträglich angepasst.
 <!-- MD:END -->
         </article>
       </div>
+    </div>
+    <div class="card data-path-panel">
       <!-- MD:START -->
-### Fallbeispiel · Zwei Äpfel
+### 2 · Fallbeispiel: Zwei Äpfel
 
 Ein Tandem fotografiert einen roten Apfel **achtmal** mit verschiedenen Hintergründen. Vier Fotos legt es nach T1, vier nach P1. Der Test ergibt eine sehr hohe Trefferquote.
 
+<!-- MD:END -->
+      <div class="data-path-case" aria-label="Derselbe rote Apfel: vier Fotos in T1 und vier Fotos in P1">
+        <div class="data-role-training"><strong>T1 · Training</strong><span class="data-case-apple" aria-hidden="true">🍎</span><small>4 Fotos desselben Apfels</small></div>
+        <div class="data-path-case-link">Dasselbe Exemplar</div>
+        <div class="data-role-test"><strong>P1 · Test</strong><span class="data-case-apple" aria-hidden="true">🍎</span><small>4 weitere Fotos</small></div>
+      </div>
+      <!-- MD:START -->
 **Überlegen Sie ohne Lösung:** Kann das ein überzeugender unabhängiger Test sein? Entscheidend ist nicht nur, ob zwei Bilddateien verschieden sind, sondern **ob derselbe reale Gegenstand** schon beim Training vorkam.
 <!-- MD:END -->
       <details>
@@ -55,8 +86,10 @@ Ein Tandem fotografiert einen roten Apfel **achtmal** mit verschiedenen Hintergr
 <!-- MD:END -->
         </div>
       </details>
+    </div>
+    <div class="card data-path-panel">
       <!-- MD:START -->
-### Selbstcheck · Drei Entscheidungen
+### 3 · Selbstcheck: Drei Entscheidungen
 
 Ordnen Sie zunächst ohne Hilfe zu und begründen Sie kurz:
 
@@ -79,10 +112,18 @@ Vergleichen Sie Ihre Antworten erst, wenn Sie alle drei gelöst haben.
 <!-- MD:END -->
         </div>
       </details>
+    </div>
+    <div class="card data-path-panel">
       <!-- MD:START -->
-### Interaktiver Versuch · Datenleck erkennen
+### 4 · Interaktiver Versuch: Datenleck erkennen
 
-Öffnen Sie das Notebook und bearbeiten Sie der Reihe nach **«Drei Aufgaben für Daten»**, **«Ein Datenleck entdecken»** und **«Vergleich · Drei Werte»**. Notieren Sie jeweils zuerst eine Vermutung und führen Sie dann die Zelle aus. Beim Datenleck-Versuch ändern Sie danach `TRAININGSBILDER` auf 40 und auf 400. Vergleichen Sie Ihre Beobachtung mit dem Merksatz.
+Notieren Sie jeweils zuerst eine Vermutung und führen Sie dann die Zelle aus. Bearbeiten Sie die drei Abschnitte in dieser Reihenfolge:
+
+1. **Drei Aufgaben für Daten**
+2. **Ein Datenleck entdecken** – ändern Sie danach `TRAININGSBILDER` auf 40 und auf 400.
+3. **Vergleich · Drei Werte**
+
+Vergleichen Sie Ihre Beobachtung mit dem Merksatz.
 <!-- MD:END -->
       <div class="ki-notebook-block" data-notebook="content/daten_training.ipynb" data-title="Daten fair aufteilen">
         <!-- MD:START -->
@@ -105,6 +146,14 @@ Die Python-Zellen hier öffnen, bearbeiten und mit Shift + Enter ausführen.
 <!-- MD:END -->
         </div>
       </details>
+    </div>
+    <div class="card data-path-panel">
+      <!-- MD:START -->
+### 5 · Übertragen: Eigene Gruppen planen
+
+Nutzen Sie die Datenregeln anschliessend für Ihren eigenen Datenplan auf der Seite [«Daten &amp; Fotos»](#projekt-3). Wählen Sie zuerst Ihr Thema.
+<!-- MD:END -->
+    </div>
     </div>
     <nav class="page-next" aria-label="Weiter im Projekt">
       <a class="btn" href="#projekt">‹ Fahrplan</a>

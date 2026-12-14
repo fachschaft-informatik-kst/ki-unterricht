@@ -136,7 +136,7 @@
     ],
     "data-lab": [
       "daten_training.ipynb",
-      "ki_lernlabor.ipynb",
+      "ki_fremdmodell.ipynb",
       "mehrschichtige_netze.ipynb",
       "perzeptron_und_neuronale_netze.ipynb"
     ],

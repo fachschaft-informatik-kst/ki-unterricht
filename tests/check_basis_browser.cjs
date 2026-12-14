@@ -255,7 +255,20 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     assert.equal(await page.locator('#basis-ki #basis-lernen').count(),1,'Compact learning-types section is present');
     await page.locator('.nav > a[href="#basis-neuron"]').click();
     await page.locator('#perzeptron-1').waitFor({state:'visible'});
-    assert.equal(await page.locator('#basis-neuron details.kapitel').count(),7,'DL3 must reproduce all seven advanced neuron chapters');
+    // Lessons may gain, merge or remove chapters. The navigation must follow
+    // the authored course rather than a fixed chapter count.
+    const assertChapterNavigation=async lesson=>{
+      const chapters=page.locator(lesson+' details.kapitel');
+      const ids=await chapters.evaluateAll(nodes=>nodes.map(el=>el.id));
+      assert(ids.length>0 && ids.every(Boolean) && new Set(ids).size===ids.length,
+        lesson+': chapters must have unique navigation targets');
+      await page.waitForFunction(id=>document.querySelector('.nav > a[href="'+id+'"]')?.getAttribute('aria-expanded')==='true',lesson);
+      assert.equal(await activeSubmenus.count(),1);
+      const hrefs=await activeSubmenus.locator('a').evaluateAll(nodes=>nodes.map(el=>el.hash));
+      for(const id of ids)assert.equal(hrefs.filter(h=>h==='#'+id).length,1,
+        lesson+': each chapter must be reachable exactly once: '+id);
+    };
+    await assertChapterNavigation('#basis-neuron');
     assert.equal(await page.locator('#basis-neuron img[src="grafiken/neuron_biologisch.svg"]').count(),1);
     assert.equal(await page.locator('#basis-neuron img[src="grafiken/neuron_entscheider.svg"]').count(),1);
     assert.equal(await page.locator('#perzeptron-4 img[src="grafiken/schwimmbad_lernschritt.svg"]').count(),1,'DL3 learning diagram must show the updated parameters');
@@ -293,8 +306,10 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     assert(await page.locator('#basis-netze .ki-notebook-block[data-notebook="content/mehrschichtige_netze.ipynb"]').count(),'Network notebook must be reachable');
     assert.equal(await page.locator('#basis-daten .ki-notebook-block[data-notebook="content/basis_bildmodell.ipynb"]').count(),1);
     assert.equal(await page.locator('#basis-daten .ki-notebook-block[data-notebook="content/daten_training.ipynb"]').count(),1);
-    assert.equal(await page.locator('#basis-daten .ki-notebook-block[data-notebook="content/ki_projekt/ki_lernlabor.ipynb"]').count(),1);
+    assert.equal(await page.locator('#basis-daten .ki-notebook-block[data-notebook="content/ki_projekt/ki_lernlabor.ipynb"]').count(),0);
+    assert.equal(await page.locator('#projekt-4 .ab-actions a[href="#projekt-werkbank"]').count(),1);
     assert.equal(await page.locator('#basis-journal .ki-notebook-block[data-notebook="content/ki_projekt/ki_tandemprojekt.ipynb"]').count(),1);
+    assert.equal(await page.locator('#projekt-reflexionen [data-basis-answer]:not([data-optional])').count(),10,'Two required fields per reflection');
     // Project chapter navigation and progress must work with the first-year storage.
     await page.locator('.nav > a[href="#basis-daten"]').click();
     const check=page.locator('#basis-daten [data-check="phase-1"]');
@@ -320,7 +335,7 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     const networkText='Mehrere Neuronen kombinieren Teilentscheidungen. MobileNet bleibt fest.';
     await networkAnswer.fill(networkText);
     await page.locator('.nav > a[href="#basis-sprache"]').click();
-    assert.equal(await page.locator('#basis-sprache details.kapitel').count(),7);
+    await assertChapterNavigation('#basis-sprache');
     assert.equal(await page.locator('#basis-sprache #basis-sprache-papagei iframe').count(),1);
     const language=page.locator('[data-basis-language]');
     assert.equal(await language.locator('[data-language-options] button').count(),3);

@@ -168,7 +168,7 @@
       perzeptron_und_neuronale_netze: "Ein Neuron entscheidet",
       ziffernerkennung: "Ziffernerkennung", daten_training: "Daten fair aufteilen",
       basis_bildmodell: "Ziffern und Buchstaben", basis_fotoprojekt: "Eigene Fotos erkennen",
-      ki_lernlabor: "Projekt-Lernlabor", ki_tandemprojekt: "Unser Versuch"
+      ki_lernlabor: "Projekt-Lernlabor", ki_tandemprojekt: "Unser Versuch", ki_fremdmodell: "Fremdmodell prüfen"
     };
     for (const link of document.querySelectorAll("main a[href]")) {
       if (link.closest(".ki-notebook-block")) continue;
@@ -197,13 +197,13 @@
   const basicNotebooks = new Set([
     "basis_neuron.ipynb", "xor_einzelne_neuronen.ipynb", "basis_netze.ipynb",
     "basis_bildmodell.ipynb", "basis_fotoprojekt.ipynb",
-    "daten_training.ipynb", "ki_lernlabor.ipynb", "ki_tandemprojekt.ipynb",
+    "daten_training.ipynb", "ki_lernlabor.ipynb", "ki_tandemprojekt.ipynb", "ki_fremdmodell.ipynb",
     "perzeptron_und_neuronale_netze.ipynb", "mehrschichtige_netze.ipynb", "ziffernerkennung.ipynb"
   ]);
   const advancedNotebooks = new Set([
     "perzeptron_und_neuronale_netze.ipynb", "xor_einzelne_neuronen.ipynb",
     "mehrschichtige_netze.ipynb", "ziffernerkennung.ipynb",
-    "daten_training.ipynb", "ki_lernlabor.ipynb", "ki_tandemprojekt.ipynb"
+    "daten_training.ipynb", "ki_lernlabor.ipynb", "ki_tandemprojekt.ipynb", "ki_fremdmodell.ipynb"
   ]);
 
   for (const card of document.querySelectorAll(".ki-notebook-block[data-notebook]")) {

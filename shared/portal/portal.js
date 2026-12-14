@@ -106,7 +106,7 @@ function missing(){
  if(!state.journal.names?.trim())items.push('Namen');
  if(!state.journal.class?.trim())items.push('Klasse / Projekttitel');
  const required=['purpose','hypothesis','groups','sources','data_limits','comparison','selection','test','examples','limits','conclusion','contribution'];
- const absent=required.filter(k=>!state.journal[k]?.trim()).length;if(absent)items.push(absent+' Journalfelder');
+ const absent=required.filter(k=>!journalFields.some(e=>e.dataset.journal===k&&e.hasAttribute('data-optional'))&&!state.journal[k]?.trim()).length;if(absent)items.push(absent+' Journalfelder');
  if(!notebook)items.push('Versuchsnotebook');
  if(!protocol?.abschlusstest)items.push('Protokoll mit Abschlusstest');
  if(!state.files.some(f=>/\.json$/i.test(f.name)))items.push('Fotostudio-JSON');
@@ -115,7 +115,7 @@ function missing(){
  return items;
 }
 function updateChecks(){
- all('.journal-step').forEach(d=>{const inputs=[...d.querySelectorAll('[data-journal]')];d.querySelector('.completion').textContent=inputs.filter(e=>e.value.trim()).length+' / '+inputs.length;});
+ all('.journal-step').forEach(d=>{const inputs=[...d.querySelectorAll('[data-journal]:not([data-optional])')];d.querySelector('.completion').textContent=inputs.filter(e=>e.value.trim()).length+' / '+inputs.length;});
  const absent=missing(),check=$('submission-check');
  check.classList.toggle('complete',absent.length===0);
  check.replaceChildren();
@@ -394,7 +394,10 @@ async function pack(submission){
   for(const name of savedNames)entries.push({name:'notebooks/'+name,data:JSON.stringify(checkNotebook(others[name]),null,1)});
   for(const name of archivedNames)entries.push({name:'notebooks/archiv/'+name,data:JSON.stringify(checkNotebook(previousNetze[name]),null,1)});
   for(const f of state.files)entries.push({name:archiveName(f),data:files.get(f.id)});
-  if(nb||savedNames.length){for(const file of ['ki_foto_tools.py','ki_projekt_tools.py','foto_uebungsdaten.json','unterricht_tools.py']){
+  const referenceFiles=names['ki_fremdmodell.ipynb']
+    ? ['referenz_wildtiere.json','referenz_wildtiere_quellen.json',...(!submission&&savedNames.includes('ki_fremdmodell.ipynb')?['referenz_instrumente.json','referenz_instrumente_quellen.json']:[])]
+    : ['foto_uebungsdaten.json'];
+  if(nb||savedNames.length){for(const file of ['ki_foto_tools.py','ki_projekt_tools.py',...referenceFiles,'unterricht_tools.py']){
    const r=await fetch('runtime/'+file);if(!r.ok)throw Error('Hilfsdateien konnten nicht geladen werden. Internetverbindung prüfen.');
    const data=await r.blob(),name=file==='unterricht_tools.py'?file:'ki_projekt/'+file;
    entries.push({name,data});if(savedNames.length)entries.push({name:'notebooks/'+name,data});

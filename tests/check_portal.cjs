@@ -175,6 +175,8 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     assert.equal(await p.locator('#journal #studio-frame').count(),0,'Do not duplicate photo studio on the journal page');
     assert.equal(await p.locator('#journal #start-studio').count(),0,'Journal is for the model experiment, not photo preparation');
     assert.equal(await p.locator('#journal #projekt-reflexionen .journal-step').count(),5,'All five saved reflections remain available');
+    assert.equal(await p.locator('#projekt-reflexionen [data-journal]:not([data-optional])').count(),10,'Two required fields per reflection');
+    assert.equal(await p.locator('#projekt-reflexionen [data-journal][data-optional]').count(),3,'Optional legacy fields remain available');
 
 
 
@@ -208,8 +210,16 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     assert.equal(await p.evaluate(()=>window.scrollY),historyScrollBefore,'Opening another popup keeps position');
     await historyDialog.locator('.milestone-close').click();
 
-    for(const [id,n] of Object.entries({einstieg:6,lernarten:9,perzeptron:7,netze:5,sprache:7,gesellschaft:6,projekt:5}))assert.equal(await p.locator('#'+id+' details.kapitel').count(),n,id);
-    assert.equal(await p.locator('.nav-sub a').count(),6);
+    // Keep structural chapter coverage without freezing teaching content.
+    for(const id of ['einstieg','lernarten','perzeptron','netze','sprache','gesellschaft','projekt']){
+      const ids=await p.locator('#'+id+' details.kapitel').evaluateAll(nodes=>nodes.map(el=>el.id));
+      assert(ids.length>0 && ids.every(Boolean) && new Set(ids).size===ids.length,
+        id+': chapters must have unique navigation targets');
+    }
+    const introIds=await p.locator('#einstieg details.kapitel').evaluateAll(nodes=>nodes.map(el=>el.id));
+    const introLinks=await p.locator('.nav-sub a').evaluateAll(nodes=>nodes.map(el=>el.hash));
+    for(const id of introIds)assert.equal(introLinks.filter(h=>h==='#'+id).length,1,
+      'Introduction navigation must reflect the authored chapters: '+id);
     assert.equal(await p.locator('.kapitel-uebersicht, .kapitel-karte').count(),0,'Duplicate chapter overview must be absent');
     await p.locator('#einstieg-3 > summary').click();
     assert.equal(await p.locator('#einstieg-3').evaluate(e=>e.open),false);
@@ -386,9 +396,11 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
    if(process.env.CHECK_TRAINING){
     const cells=p.frameLocator('#project-frame').locator('.jp-NotebookPanel:not(.lm-mod-hidden) .jp-CodeCell');
     assert.equal(await cells.nth(3).locator('.jp-InputPrompt').innerText(),'[ ]:');
-    for(let i=0;i<=5;i++){
+    const testCellIndex=(await cells.allInnerTexts()).findIndex(t=>t.includes('AUSGEWAEHLT ='));
+    assert(testCellIndex>=0,'Final test cell exists');
+    for(let i=0;i<=testCellIndex;i++){
      const editor=cells.nth(i).locator('.cm-content');await editor.click();
-     if(i===5)await editor.fill("AUSGEWAEHLT = 'B'\nBEGRUENDUNG = 'Wir wählen B anhand der Validierung; bei Gleichstand bevorzugen wir die vielfältigere Trainingsauswahl.'\nTEST_FREIGEBEN = True\ntest = foto.projekt_test(experiment, AUSGEWAEHLT, BEGRUENDUNG, TEST_FREIGEBEN)");
+     if(i===testCellIndex)await editor.fill("AUSGEWAEHLT = 'B'\nBEGRUENDUNG = 'Wir wählen B anhand der Validierung; bei Gleichstand bevorzugen wir die vielfältigere Trainingsauswahl.'\nTEST_FREIGEBEN = True\ntest = foto.projekt_test(experiment, AUSGEWAEHLT, BEGRUENDUNG, TEST_FREIGEBEN)");
      await p.keyboard.press('Shift+Enter');
      await p.waitForFunction(i=>{const text=document.querySelector('#project-frame').contentDocument.querySelectorAll('.jp-CodeCell')[i].querySelector('.jp-InputPrompt').textContent;return /\[\d+\]/.test(text);},i,{timeout:180000});
      assert.equal(await cells.nth(i).locator('.jp-OutputArea-error').count(),0,await cells.nth(i).innerText());
@@ -489,16 +501,15 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     await digitFrame.getByRole('button',{name:/Vorhersage berechnen/}).first().waitFor({state:'visible',timeout:60000});
     assert.equal(await digitFrame.locator('.jp-OutputArea-error').count(),0,'Optional digit notebook must start with controls, not model errors');
 
-    await dismissNotebook();await p.locator('.nav a[href="#projekt"]').click();await p.locator('#projekt-etappe-3 a.roadmap-go[href="#projekt-4"]').click();await p.locator('#projekt-4 [data-lab="ki_lernlabor.ipynb"]').click();
-    await p.waitForFunction(()=>document.querySelector('#project-frame').dataset.ready==='yes'&&document.querySelector('#project-frame').dataset.path==='portal/bok/4-klasse/ki_lernlabor.ipynb',null,{timeout:180000});
-    const labCells=p.frameLocator('#project-frame').locator('.jp-CodeCell');
-    assert((await p.frameLocator('#project-frame').locator('.ki-autostart-status').innerText()).includes('Bereit'),
-      'The lightweight trusted setup must complete before the notebook reports ready');
-    assert(!/\[\d+\]/.test(await labCells.nth(2).locator('.jp-InputPrompt').innerText()),
-      'The learning-lab training must wait until the student executes its cell');
-
+    await dismissNotebook();await p.locator('.nav a[href="#projekt"]').click();await p.locator('#projekt-etappe-3 a.roadmap-go[href="#projekt-4"]').click();
+    assert.equal(await p.locator('#projekt-4 [data-lab="ki_lernlabor.ipynb"]').count(),0);
+    await p.locator('#projekt-4 .ab-actions a[href="#projekt-werkbank"]').click();
+    await p.locator('#start-project').waitFor({state:'visible'});
+    if(!await p.locator('#project-lab').isVisible())await p.locator('#start-project').click();
+    await p.waitForFunction(()=>document.querySelector('#project-frame').dataset.ready==='yes'&&document.querySelector('#project-frame').dataset.path==='portal/bok/4-klasse/ki_tandemprojekt.ipynb',null,{timeout:180000});
+    assert.equal(await p.locator('#project-frame').getAttribute('data-kernel-id'),kernelBefore,'A/B course page reopens the same project kernel');
     await dismissNotebook();await p.locator('.sidebar-bottom a[href="#journal"]').click();await p.waitForFunction(()=>document.querySelector('#project-frame').dataset.ready==='yes'&&document.querySelector('#project-frame').dataset.path==='portal/bok/4-klasse/ki_tandemprojekt.ipynb',null,{timeout:180000});assert.equal(await p.locator('#project-frame').count(),1);
-    assert((await cells.nth(5).innerText()).includes('Abschlusstest'));
+    assert((await cells.nth(testCellIndex).innerText()).includes('Abschlusstest'));
     assert.equal(await p.locator('#project-frame').getAttribute('data-kernel-id'),kernelBefore,
       'Returning to the trained project must reuse its original Python kernel');
     await dismissNotebook();await p.locator('a[href="#sicherung"]').first().click();downloaded=p.waitForEvent('download');await p.locator('#download-backup').click();await(await downloaded).saveAs('/tmp/ki-portal-after-switch.zip');

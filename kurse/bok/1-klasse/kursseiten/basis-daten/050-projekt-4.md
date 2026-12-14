@@ -5,88 +5,75 @@
   <div class="kapitel-body detail-body" id="versuch">
     <span id="basis-training"></span>
     <p class="page-crumb"><a href="#basis-daten">‹ Fahrplan</a><span>Etappen 3–4 · Richtwert DL 5</span></p>
-    <!-- MD:START -->
-## Helfen vielfältigere Bilder?
-<!-- MD:END -->
-    <p class="section-intro">Gleiche Bildzahl. Gleiches Netz. Unterschiedliche Exemplare.</p>
-    <article class="experiment" data-experiment="vielfalt">
-      <div class="versus">
-        <div class="variant">
-          A · weniger Vielfalt<strong>1 Exemplar</strong>
-          <!-- MD:START -->
-8 Fotos aus T1 pro Klasse
-<!-- MD:END -->
-        </div>
-        <div class="variant">
-          B · mehr Vielfalt<strong>2 Exemplare</strong>
-          <!-- MD:START -->
-4 Fotos aus T1 + 4 aus T2 pro Klasse
-<!-- MD:END -->
-        </div>
-      </div>
-      <!-- MD:START -->
-Beide: gleich viele Trainingsbilder, dasselbe Netz und dieselben Einstellungen (Startwert 11) sowie dieselben Validierungsbilder.
-<!-- MD:END -->
-    </article>
-    <p class="project-workplace"><strong>Durchgeführt wird der Versuch im Journal:</strong> <a href="#projekt-werkbank">Notebook «Unser Versuch» öffnen</a> · <a href="#projekt-reflexionen">Reflexion 3 festhalten</a></p>
-    <details class="project-background" open>
-      <summary>Hintergrund: Was wird trainiert – und wer weiss was?</summary>
-      <div class="detail-body">
-        <!-- Klarer Überblick vor dem ersten Training: nur das zweite Netz lernt. -->
-        <div class="project-train-overview" aria-labelledby="projekt-training-titel">
-          <h2 id="projekt-training-titel">Was wird hier eigentlich trainiert?</h2>
-          <ol class="project-train-flow">
-            <li><strong>1 · Unsere Bilder</strong><span>80 Bilder aus zwei Klassen, z. B. Apfel und Birne. Jedes Bild hat sein Label: seine Klasse.</span></li>
-            <li class="model-fixed"><strong>2 · MobileNet</strong><span>Erkennt Merkmale wie Formen, Farben und Muster.</span><em>Vortrainiert · bleibt unverändert</em></li>
-            <li class="model-trained"><strong>3 · Unser kleines Netz</strong><span>Lernt überwacht: Vorhersage mit dem Label vergleichen und Gewichte anpassen.</span><em>Hier wird wirklich trainiert!</em></li>
-            <li><strong>4 · Vorhersage &amp; Test</strong><span>Welche Klasse ist es? Funktioniert das auch mit neuen Bildern?</span></li>
-          </ol>
-          <p class="project-train-note"><strong>Merken Sie sich:</strong> Die Merkmale kommen aus einem fertigen Modell. <strong>Trainiert wird nur unser nachgeschaltetes kleines Netz.</strong></p>
-        </div>
-        <div class="project-who-knows" id="projekt-wer-weiss-was" aria-labelledby="projekt-wer-weiss-titel">
-          <h2 id="projekt-wer-weiss-titel">Wer weiss was?</h2>
-          <div class="who-grid">
-            <article class="who-card model-fixed">
-              <strong>MobileNet <em>vortrainiert · bleibt unverändert</em></strong>
-              <p><b>Kennt:</b> Formen, Texturen und Muster aus vielen beschrifteten Fotos.</p>
-              <p><b>Kennt nicht:</b> Ihre zwei Klassen. Seine ursprünglichen Klassen werden hier nicht benutzt.</p>
-            </article>
-            <article class="who-card model-trained">
-              <strong>Unser kleines Netz <em>lernt aus Ihren Fotos</em></strong>
-              <p><b>Lernt:</b> Welche Merkmale zu Ihren beiden Klassen gehören, mithilfe der Labels Ihrer Fotos.</p>
-              <p><b>Kennt nicht:</b> Was ein «Apfel» ist. Es sieht nur Zahlen und Ihre Beispiele, also auch Hintergrund und Licht.</p>
-            </article>
+    <div class="ab-path">
+      <section class="card ab-card">
+        <h3><span class="ab-number">1</span> Versuchsaufbau · Helfen vielfältigere Bilder?</h3>
+        <p>Beide Varianten trainieren mit 16 Bildern. Nur die Auswahl aus den Trainingsgruppen unterscheidet sich.</p>
+        <article class="experiment ab-experiment" data-experiment="vielfalt">
+          <div class="ab-variants">
+            <div class="ab-variant"><div class="ab-variant-title"><strong>A · weniger Vielfalt</strong><span>1 Exemplar je Klasse</span></div>
+              <div class="ab-photos" role="img" aria-label="8 Fotos aus T1 pro Klasse"><span class="ab-photo t1" aria-hidden="true"></span><span class="ab-photo t1" aria-hidden="true"></span><span class="ab-photo t1" aria-hidden="true"></span><span class="ab-photo t1" aria-hidden="true"></span><span class="ab-photo t1" aria-hidden="true"></span><span class="ab-photo t1" aria-hidden="true"></span><span class="ab-photo t1" aria-hidden="true"></span><span class="ab-photo t1" aria-hidden="true"></span></div>
+              <p><b>8 aus T1</b> · je Klasse</p>
+            </div>
+            <div class="ab-variant"><div class="ab-variant-title"><strong>B · mehr Vielfalt</strong><span>2 Exemplare je Klasse</span></div>
+              <div class="ab-photos" role="img" aria-label="4 Fotos aus T1 und 4 Fotos aus T2 pro Klasse"><span class="ab-photo t1" aria-hidden="true"></span><span class="ab-photo t1" aria-hidden="true"></span><span class="ab-photo t1" aria-hidden="true"></span><span class="ab-photo t1" aria-hidden="true"></span><span class="ab-photo t2" aria-hidden="true"></span><span class="ab-photo t2" aria-hidden="true"></span><span class="ab-photo t2" aria-hidden="true"></span><span class="ab-photo t2" aria-hidden="true"></span></div>
+              <p><b>4 aus T1 + 4 aus T2</b> · je Klasse</p>
+            </div>
           </div>
-          <p class="project-train-note"><strong>Darum zählt der Test mit neuen Exemplaren:</strong> Ob das Netz Ihre Klassen oder nur Hintergrund und Licht unterscheidet, zeigt sich erst bei Bildern, die es nie gesehen hat.</p>
+          <p class="ab-legend"><span><i class="ab-photo t1"></i> T1</span><span><i class="ab-photo t2"></i> T2</span><small>Jedes Kästchen steht für ein Foto; dargestellt ist eine der beiden Klassen.</small></p>
+          <div class="ab-constants"><strong>Bleibt gleich</strong><div><span>16 Trainingsbilder</span><span>Gewählte Neuronenzahl</span><span>Gewählte Lernrate</span><span>Gewählter Startwert</span><span>60 Epochen</span><span>V1: 16 Bilder</span></div></div>
+        </article>
+        <p class="ab-note">Bei eigenen Daten: vergleichbare Beleuchtung, Hintergründe und Perspektiven wählen. Unterschiede können trotzdem mehrere Ursachen haben.</p>
+      </section>
+      <section class="card ab-card">
+        <h3 id="projekt-training-titel"><span class="ab-number">2</span> Was lernt das Netz?</h3>
+        <figure class="concept-figure">
+          <img src="grafiken/mobilenet_bruecke.svg" alt="Foto, festes MobileNet, 1280 Merkmale, trainierbares kleines Netz und Vorhersage." loading="lazy"/>
+          <figcaption>Nur das kleine Netz passt Gewichte und Bias an.</figcaption>
+        </figure>
+        <ol class="project-train-flow">
+          <li><strong>1 · Fotos</strong><span>80 Bilder, zwei Labels.</span></li>
+          <li class="model-fixed"><strong>2 · MobileNet</strong><span>1280 Merkmale pro Foto.</span><em>Vortrainiert · bleibt unverändert</em></li>
+          <li class="model-trained"><strong>3 · Kleines Netz</strong><span>4–32 Neuronen · 60 Epochen · Vorhersage mit Label vergleichen.</span><em>Hier wird wirklich trainiert!</em></li>
+          <li><strong>4 · Ausgabe</strong><span>Zwei Klassenwerte; Prüfung mit neuen Bildern.</span></li>
+        </ol>
+        <div class="project-who-knows" id="projekt-wer-weiss-was">
+          <h4>Wer weiss was?</h4>
+          <div class="who-grid">
+            <article class="who-card model-fixed"><strong>MobileNet · fest</strong><p>Vortrainiert mit vielen beschrifteten Fotos. Liefert Zahlenmuster zu Formen und Texturen. Die ursprünglichen Ausgabeklassen werden nicht verwendet.</p></article>
+            <article class="who-card model-trained"><strong>Unser Netz · lernt</strong><p>Ordnet die Merkmale den beiden eigenen Labels zu. Es kann auch zufällige Eigenschaften wie Hintergrund oder Licht nutzen.</p></article>
+          </div>
         </div>
-      </div>
-    </details>
-    <div class="ki-notebook-block" data-notebook="content/ki_projekt/ki_lernlabor.ipynb" data-title="Projekt-Lernlabor">
-      <!-- MD:START -->
-### Projekt-Lernlabor · Demonstration
-<!-- MD:END -->
-      <!-- MD:START -->
-Die Lehrperson zeigt anhand des Lernlabors, wie Merkmale und Vorhersagen entstehen. Ihren eigenen A/B-Versuch führen Sie unter «Unser Versuch» im Journal durch.
-<!-- MD:END -->
-      <button type="button" class="ki-notebook-launch" data-lab="ki_lernlabor.ipynb">Notebook hier öffnen</button>
+      </section>
+      <section class="card ab-card ab-work">
+        <h3><span class="ab-number">3</span> Durchführen und auswerten</h3>
+        <p>Arbeiten Sie im <strong>Notebook «Unser Versuch»</strong>. Dort sind alle Schritte vorbereitet. Sie ändern nur Einstellungen und analysieren die Ausgaben; eigener Python-Code ist nicht nötig.</p>
+        <div class="ab-decisions">
+          <div><strong>Neuronenzahl · 4–32</strong><p>Ausgang: 16. Mehr Neuronen können komplexere Muster lernen, aber auch überanpassen.</p></div>
+          <div><strong>Lernrate · 0,001–0,03</strong><p>Ausgang: 0,003. Kleine Werte ändern Gewichte vorsichtiger, grössere stärker.</p></div>
+          <div><strong>Startwert · 11 / 22 / 33</strong><p>Ausgang: 11. Bestimmt die zufällige Initialisierung und Lernreihenfolge. Höher ist nicht besser; die Bildauswahl bleibt gleich.</p></div>
+        </div>
+        <div class="ab-actions"><a class="btn primary" href="#projekt-werkbank">Notebook «Unser Versuch» öffnen</a><a class="btn" href="#projekt-reflexionen">Reflexion 3 im Journal</a></div>
+        <ol class="ab-checks">
+          <li><b>Parameter erkunden:</b> Die Lehrperson kann eine Änderung mit Leopard/Jaguar gemeinsam demonstrieren.</li>
+          <li><b>Daten prüfen:</b> eigene Fotostudio-JSON importieren oder mit Leopard/Jaguar einen Probelauf machen.</li>
+          <li><b>Gemeinsame Einstellungen festlegen:</b> gewählte Neuronenzahl, Lernrate und Startwert im Journal begründen. Für A und B gleich halten.</li>
+          <li><b>A und B trainieren:</b> Lernfehler und Trefferquoten ansehen.</li>
+          <li><b>Ein Bild untersuchen:</b> Merkmale, Aktivierungen der Neuronen und Klassenwerte vergleichen.</li>
+          <li><b>V1 auswerten:</b> richtige, falsche und unsichere Vorhersagen vergleichen.</li>
+        </ol>
+        <p class="ab-note">Der Probelauf verwendet 80 Commons-Fotos von Leopard und Jaguar. Die Gruppen wurden automatisch gebildet; die Exemplaridentität ist nicht geprüft. Für das eigene Projekt die eigenen Daten verwenden; Ersatz nach Absprache.</p>
+      </section>
+      <section class="card ab-card">
+        <h3><span class="ab-number">4</span> Modellwahl begründen · vor dem Test</h3>
+        <div class="ab-decisions">
+          <div><strong>Beobachten</strong><p>Training und V1 vergleichen. Welche Variante erkennt wie viele der 16 V1-Bilder richtig? Welche konkreten Vorhersagen fallen auf?</p></div>
+          <div><strong>Einordnen</strong><p>B muss nicht besser sein. V1 enthält bei eigenen Daten nur ein Exemplar je Klasse; 16 Fotos sind nicht 16 unabhängige Exemplare. Kleine Unterschiede sind kein sicherer Beleg.</p></div>
+          <div><strong>Entscheiden</strong><p>Wahl A oder B und Begründung einmal im Notebook dokumentieren und von der Lehrperson prüfen lassen. Bei ähnlichen Ergebnissen konkrete Beispiele als zusätzliches Argument nutzen.</p></div>
+        </div>
+        <div class="ab-test-lock"><strong>P1/P2 bleiben gesperrt</strong><span>Erst nach der begründeten Wahl einmal testen. Danach keine neue Modellwahl und kein weiteres Training.</span></div>
+      </section>
     </div>
-    <div class="callout">
-      <strong>Ein Lauf ist eine Beobachtung, kein Beweis.</strong>
-      <!-- MD:START -->
-Wenige Exemplare und ein Startwert begrenzen die Aussage. B muss nicht besser sein. **V1 sind 16 Bilder, aber nur ein Exemplar je Klasse:** Mehrere Fotos desselben Exemplars sind keine unabhängigen Tests. Kleine Unterschiede sind kein sicherer Beleg für einen Vorteil. Bei Gleichstand begründen Sie Ihre Wahl mit einem anderen Argument, zum Beispiel mit einzelnen Vorhersagen.
-<!-- MD:END -->
-    </div>
-    <details>
-      <summary>Was halten wir fest?</summary>
-      <div class="detail-body">
-        <!-- MD:START -->
-Vorher: Vermutung. Nachher: richtig/gesamt auf V1 (zum Beispiel 11 von 16), Unterschied in Bildern und konkrete Beispiele. Modellwahl vor dem Abschlusstest begründen.
-<!-- MD:END -->
-        <!-- MD:START -->
-Die Bilder von A und B unterscheiden sich. Ähnliche Aufnahmebedingungen verwenden; mögliche Einflüsse von Hintergrund und Licht offen benennen. Gleich bleiben bei A und B: Bildzahl, Netz, Epochen, Startwert und Validierungsbilder. Nur so lässt sich ein Unterschied der Vielfalt zuschreiben.
-<!-- MD:END -->
-      </div>
-    </details>
     <nav class="page-next" aria-label="Weiter im Projekt">
       <a class="btn" href="#projekt-3">‹ Daten &amp; Fotos</a>
       <a class="btn primary" href="#projekt-abschluss">Weiter: Abschluss &amp; Abgabe →</a>
