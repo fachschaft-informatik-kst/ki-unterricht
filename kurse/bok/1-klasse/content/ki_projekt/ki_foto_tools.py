@@ -265,13 +265,14 @@ def beispiele(exp, variante='B', test=False):
         ki.pruefe(variante==exp['test']['variante'], 'Nach Testeinsicht nur die festgelegte Variante betrachten.')
     runs=[r for r in exp['laeufe'] if r['variante']==variante]
     ki.pruefe(bool(runs),'Variante A oder B wählen.')
-    ids=d.test if test else d.val;pred=runs[0]['netz'].predict(d.X[ids])
+    ids=d.test if test else d.val
+    probs=runs[0]['netz'].predict_proba(d.X[ids]);pred=probs.argmax(axis=1)
     wrong=np.flatnonzero(pred!=d.y[ids]);right=np.flatnonzero(pred==d.y[ids])
     chosen=np.r_[wrong[:3],right[:max(0,3-len(wrong))]]
-    fig,axes=plt.subplots(1,len(chosen),figsize=(8,3),squeeze=False)
+    fig,axes=plt.subplots(1,len(chosen),figsize=(max(3,3*len(chosen)),3.5),squeeze=False)
     for ax,j in zip(axes[0],chosen):
         ki._bild_zeigen(ax,d,ids[j]);ax.axis('off')
-        ax.set_title(f'{"✗ Fehler" if pred[j]!=d.y[ids[j]] else "✓ Richtig"}\nBild: {d.klassen[d.y[ids[j]]]}\nNetz: {d.klassen[pred[j]]}',fontsize=10)
+        ax.set_title(f'{"✗ Fehler" if pred[j]!=d.y[ids[j]] else "✓ Richtig"}\n{d.personen[ids[j]]} · Bild Nr. {j}\nLabel: {d.klassen[d.y[ids[j]]]}\nNetz: {d.klassen[pred[j]]} ({probs[j,pred[j]]:.0%})',fontsize=10)
     fig.suptitle(('Abschlusstest' if test else 'Validierung')+f' · Variante {variante} · erster festgelegter Lauf')
     plt.tight_layout();plt.show()
     print(f'{len(wrong)} Fehlvorhersagen von {len(ids)} Bildern. Gezeigt: zuerst Fehler, sonst richtige Beispiele.')

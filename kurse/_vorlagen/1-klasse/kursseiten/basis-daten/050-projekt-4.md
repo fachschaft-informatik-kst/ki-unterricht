@@ -77,7 +77,7 @@ Beim A/B-Versuch im Journal sehen Sie nach dem Training den Lernfehler über 60 
 ### Projekt-Lernlabor · Demonstration
 <!-- MD:END -->
       <!-- MD:START -->
-Die Lehrperson zeigt anhand des Lernlabors, wie Merkmale und Vorhersagen entstehen. Ihren eigenen A/B-Versuch führen Sie unter «Unser Versuch» im Journal durch.
+Im Lernlabor untersuchen Sie die 80 vorbereiteten Commons-Fotos von Leopard und Jaguar: Merkmale, Lernkurven und Vorhersagen. Die Referenzgruppen sind automatisch eingeteilt; die Identität einzelner Tiere ist nicht geprüft. Deshalb dient das Beispiel zur Analyse, nicht zum Nachweis des Effekts von Exemplarvielfalt. Den eigenen A/B-Versuch führen Sie unter «Unser Versuch» im Journal durch.
 <!-- MD:END -->
       <button type="button" class="ki-notebook-launch" data-lab="ki_lernlabor.ipynb">Notebook hier öffnen</button>
     </div>
