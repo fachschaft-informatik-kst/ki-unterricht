@@ -142,24 +142,56 @@ def gruppen_zeigen(daten, je=3):
 
 
 def bild_durchs_netz(exp, variante='B', nr=0):
-    """Ein Validierungsbild von der Vorschau über die 1280 Merkmale bis zum Modellwert."""
+    """Ein V1-Bild, echte normierte Eingaben, Aktivierungen und Modellwerte."""
     import matplotlib.pyplot as plt
     d=exp['daten']
     ki.pruefe(0<=nr<len(d.val), f'nr: Zahl von 0 bis {len(d.val)-1}.')
     runs=[r for r in exp['laeufe'] if r['variante']==variante]
     ki.pruefe(bool(runs),'Variante A oder B wählen.')
-    i=d.val[nr];netz=runs[0]['netz'];probs=netz.predict_proba(d.X[i:i+1])[0]
+    i=d.val[nr];netz=runs[0]['netz'];x=d.X[i]
+    aktiv=np.maximum(0, x @ netz.coefs_[0] + netz.intercepts_[0])
+    probs=netz.predict_proba(x[None,:])[0]
     guess=int(np.argmax(probs));ok=guess==d.y[i]
-    fig,axes=plt.subplots(1,3,figsize=(12,3.4),gridspec_kw=dict(width_ratios=[1,2.6,1.6]))
-    ki._bild_zeigen(axes[0],d,i);axes[0].axis('off')
-    axes[0].set_title('1 · Foto\n224 × 224 RGB (hier 64 × 64)',fontsize=10)
-    axes[1].bar(np.arange(1280),d.X[i],width=1,color='#52656a')
-    axes[1].set(title='2 · MobileNet (eingefroren): 1280 Merkmale',xlabel='Merkmal Nr.',ylabel='Wert (normiert)')
-    axes[2].barh(d.klassen,probs*100,color=['#176c63' if j==guess else '#c9d3d6' for j in range(len(d.klassen))])
-    axes[2].set(xlim=(0,100),xlabel='Modellwert (%)',title=f'3 · Unser Netz ({netz.hidden_layer_sizes[0]} Neuronen)')
+    fig,axes=plt.subplots(2,2,figsize=(9,6.5),gridspec_kw=dict(width_ratios=[1,1.6]))
+    ki._bild_zeigen(axes[0,0],d,i);axes[0,0].axis('off')
+    axes[0,0].set_title(f'1 · Bild aus V1 (Nr. {nr})\nLabel: {d.klassen[d.y[i]]}',fontsize=11)
+    axes[0,1].bar(np.arange(1,len(x)+1),x,width=1,color='#30628c')
+    quelle='MobileNet · fest' if d.modus=='EIGENE_DATEN' else 'Übungsdaten · feste Merkmale'
+    axes[0,1].set(title=f'2 · {len(x)} Eingaben ({quelle})',xlabel='Merkmal Nr.',ylabel='Wert (normiert)')
+    axes[1,0].bar(np.arange(1,len(aktiv)+1),aktiv,color='#176c63')
+    axes[1,0].set(title=f'3 · Kleines Netz: {len(aktiv)} Neuronen',xlabel='Neuron Nr.',ylabel='Aktivierung (ReLU)')
+    axes[1,0].set_xticks([1,4,8,12,16] if len(aktiv)==16 else np.arange(1,len(aktiv)+1))
+    axes[1,1].barh(d.klassen,probs*100,color=['#176c63' if j==guess else '#c9d3d6' for j in range(len(d.klassen))])
+    axes[1,1].set(xlim=(0,100),xlabel='Modellwert (%)',title='4 · Ausgabe: Klassenwerte')
+    for j,v in enumerate(probs*100):
+        axes[1,1].text(min(float(v)+2,94),j,f'{v:.0f} %',va='center',fontsize=9)
+    fig.suptitle(f'Variante {variante} · Ein Bild durch das trainierte Netz',weight='bold')
     plt.tight_layout();plt.show()
-    print(f'Bild {nr} aus V1 · Label (tatsächliche Klasse): {d.klassen[d.y[i]]} · Netz: {d.klassen[guess]} ({probs[guess]:.0%}) · '+('richtig' if ok else 'Fehler'))
-    print('Der Modellwert zeigt die Sicherheit des Netzes, nicht die Wahrscheinlichkeit, richtig zu liegen.')
+    print(f'Label: {d.klassen[d.y[i]]} · Vorhersage: {d.klassen[guess]} ({probs[guess]:.0%}) · '+('richtig' if ok else 'Fehler'))
+    print('Erste acht Eingabewerte:',np.round(x[:8],4))
+    print('Beim binären Modell entstehen die zwei Klassenwerte aus einer Sigmoid-Ausgabe. Der Modellwert ist keine Garantie für eine richtige Vorhersage.')
+
+
+def training_zeigen(exp):
+    """Bereits aufgezeichnetes Training darstellen; kein neues Training und kein Testzugriff."""
+    import matplotlib.pyplot as plt
+    fig,axes=plt.subplots(1,2,figsize=(9,3.5))
+    seed=exp['einstellungen']['seeds'][0]
+    for name,color in [('A','#30628c'),('B','#176c63')]:
+        run=next((r for r in exp['laeufe'] if r['variante']==name and r['seed']==seed),None)
+        if run is None:
+            continue
+        h=np.asarray(run['verlauf'])
+        axes[0].plot(h[:,0],h[:,1],marker='o',markersize=3,color=color,label=name)
+        axes[1].plot(h[:,0],h[:,2]*100,marker='o',markersize=3,color=color,label=name)
+    axes[0].set(title='Lernfehler (Loss)',xlabel='Epoche',ylabel='Fehlerwert')
+    axes[1].set(title='Richtige Trainingsvorhersagen',xlabel='Epoche',ylabel='Trefferquote (%)',ylim=(0,105))
+    for ax in axes:
+        ax.grid(alpha=.2);ax.legend(title='Variante')
+    fig.suptitle(f'Wie das kleine Netz lernt · Startwert {seed}',weight='bold')
+    plt.tight_layout();plt.show()
+    print('Eine Epoche ist hier ein Durchgang über die Trainingsbilder. Gewichte und Bias werden angepasst; die 1280 Eingabewerte bleiben fest.')
+    print('Der Verlauf zeigt nur Training, nicht den unabhängigen Abschlusstest. Eine sinkende Fehlerfunktion bedeutet nicht automatisch gute Vorhersagen bei neuen Exemplaren.')
 
 
 def vorhersagen_zeigen(exp, variante='B'):
