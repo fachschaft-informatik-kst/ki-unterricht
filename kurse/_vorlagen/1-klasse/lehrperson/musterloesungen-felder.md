@@ -8,9 +8,9 @@ Die alten Antwortschlüssel bleiben zur Wiederherstellung früherer Lernjournale
 
 | Antwortfeld | Erwartungshorizont |
 |---|---|
-| `basis-projekt-frage` | Beispiel: Wir nutzen vorbereitete Kreis-/Dreieck-Daten und vermuten, dass abwechslungsreichere Trainingsbilder zu besseren Vorhersagen auf unbekannten Beispielen führen. Kein Beleg für reale Fotos. |
+| `basis-projekt-frage` | B könnte auf V1 besser abschneiden, weil die Trainingsbilder aus T1 und T2 stammen. Bei den automatisch gebildeten Referenzgruppen ist die Exemplaridentität nicht geprüft; ein Unterschied beweist keinen Effekt der Exemplarvielfalt. |
 | `basis-projekt-datenplan` | T1/T2 dienen Training, V1 zur begründeten Modellwahl, P1/P2 nur dem unabhängigen Abschlusstest; identische Exemplare nie zwischen Training und Test aufteilen. |
-| `basis-projekt-fazit` | Ergebnisse nur aus dem tatsächlich ausgeführten Notebook übernehmen. Erklärt, ob die Frage auf den untersuchten Bildern beantwortet wurde, benennt Grenzen (synthetische Daten, wenig Exemplare, Zufall) und nennt einen überprüfbaren nächsten Versuch. |
+| `basis-projekt-fazit` | B war auf V1 besser, im Abschlusstest lag B aber bei 50 %. Das Referenzbeispiel zeigt Überanpassung bzw. mangelnde Übertragbarkeit, nicht den kausalen Effekt von Exemplarvielfalt. |
 | `basis-abschluss-a` | Unbenoteter Fremdcheck: Bildklassen, getrennte Gruppen, V1-Werte A/B, Modellwahl vor P1/P2, einmaliger Test, ein konkreter Beleg und eine faire Rückfrage. Nachlauf der ursprünglichen Variante, Erwartung und vier Tabellenwerte des Fremdtests, zwei Bildbeispiele und plausible Ursache; fehlenden Nachlauf offen kennzeichnen. |
 | `basis-abschluss-b` | Unterschied erklären: Neue Exemplare der bekannten zwei Klassen sind ein echter Test; vollkommen andere Klassen können nicht als korrekt erkannte Zielklassen bewertet werden. Persönliche Grenze und nächster Test. |
 
@@ -102,10 +102,10 @@ Die alten Antwortschlüssel bleiben zur Wiederherstellung früherer Lernjournale
 | `basis-daten-b` | Training passt Gewichte an, V1 wählt die Variante, P1/P2 prüfen die gewählte Variante einmal. Fotos desselben Apfels in Training und Test wären ein Datenleck. Notebookwerte müssen aus dem eigenen Versuch stammen. |
 | `basis-plan-a` | Die erste Merkmalschicht bleibt erhalten und eingefroren. Der neue A/B-Ausgabekopf lernt aus beschrifteten Buchstabenbildern. Neue Testbilder zeigen, ob die Buchstaben auch ausserhalb des Trainings funktionieren. |
 | `basis-plan-b` | Beispiel: Auf neuen A/B-Bildern ist die Vorhersage besser als das unveränderte Ziffernnetz (keine direkt vergleichbaren Genauigkeiten). Neue unbekannte Gegenstände sind damit noch nicht gelernt. |
-| `basis-training-a` | Ersatzweg: synthetische Klassen Kreis und Dreieck. Beispiel V1: A 12/16, B 14/16, Wahl B vor Test; diese Zahlen sind keine echten Notebookwerte. Angestrebt sind eigene Gegenstandsfotos mit dokumentierten Klassen/Quellen. |
-| `basis-training-b` | Beispiel: A 12/16=75 %, B 14/16=87,5 % auf denselben V1-Bildern; B vor dem Test gewählt. Eine andere Erklärung für den Unterschied sind zufällige Startbedingungen oder leichterer Bildhintergrund. Synthetische Übungsdaten belegen keine zuverlässige Erkennung echter Fotos. |
-| `basis-training-test` | Beispiel: Nach dokumentierter Entscheidung für B und Freigabe durch die Lehrperson P1/P2 26/32=81,25 %. Ein unbekanntes Dreieck könnte falsch als Kreis ausgegeben werden. Nach dem Test nicht neu optimieren; echte Werte aus dem Notebook eintragen. |
-| `basis-abschluss-a` | Wir fragten, ob mehr verschiedene Trainingsbeispiele helfen. Beide Varianten hatten gleich viele Trainingsbilder; auf V1 im Beispiel A 12/16, B 14/16. B wurde vorher gewählt; der unabhängige Test ergab beispielhaft 26/32. Das gilt nur für unsere kleinen bzw. synthetischen Daten. |
+| `basis-training-a` | Gemessener Referenzlauf vom 13.12.2026, Startwert 11: A 8/16 (50 %), B 10/16 (62,5 %) auf V1; beide Training 100 %. Gleiche Bildzahl, Netz, Epochen, Startwert und V1. Der Abstand zwischen Training und V1 zeigt, dass gute Trainingswerte keine guten Vorhersagen auf neuen Bildern garantieren. |
+| `basis-training-b` | B vor der Testeinsicht gewählt: 10 statt 8 V1-Bilder richtig. Zwei Bilder Unterschied sind kein belastbarer Nachweis; die nicht geprüfte Exemplaridentität und mögliche Einflüsse von Licht oder Hintergrund bleiben Grenzen. |
+| `basis-training-test` | Gemessener Referenzlauf: B 16/32 = 50 % auf P1/P2. Gegenüber V1 (62,5 %) 12,5 Prozentpunkte weniger. Erst nach der Wahl testen, danach nicht optimieren. Die Datenaufteilung ist getrennt, die Identität der Tiere aber nicht geprüft. |
+| `basis-abschluss-a` | Wir fragten, ob mehr verschiedene Trainingsbeispiele helfen. Beide Varianten hatten gleich viele Trainingsbilder; auf V1 im Beispiel A 12/16, B 14/16. B wurde vorher gewählt; der unabhängige Test ergab beispielhaft 26/32. Das gilt nur für unsere kleinen Referenzdaten. |
 | `basis-abschluss-b` | Ich habe gelernt, wie wichtig neue Testdaten sind. Offen bleibt, wie gut das Modell mit anderen Kameras und neuen echten Gegenständen funktioniert. |
 
 ## DL 4–6 · Datenlernen, eigenes Tandemjournal und Fremdprüfung
@@ -116,29 +116,29 @@ Die alten Antwortschlüssel bleiben zur Wiederherstellung früherer Lernjournale
 | `datenleck_versuch` | Beispiel: mit Kopien 96 %, mit neuen Bildern 84 %. Kopien sind kein unabhängiger Test. |
 | `basis-journal-namen` | Beispiel: Mia Muster · Luca Beispiel (fiktive Namen). |
 | `basis-journal-klasse` | Beispiel: 1a · Apfel oder Birne? |
-| `purpose` | Wir unterscheiden Äpfel und Birnen auf Fotos (unsere zwei Labels: «Apfel» und «Birne»). Nützlich etwa als Demonstration einer Sortierhilfe; bei ungewöhnlichen Sorten kann sie irren. |
-| `hypothesis` | B könnte besser abschneiden, weil es zwei Exemplare jeder Klasse kennenlernt. |
-| `groups` | T1 A1/B1, T2 A2/B2, V1 A3/B3, P1 A4/B4, P2 A5/B5; je acht eigene Fotos pro Klasse und Gruppe, 80 insgesamt; kein Exemplar doppelt. |
-| `data_limits` | Nur fünf Exemplare je Klasse, möglicherweise ähnlicher Hintergrund oder ähnliche Sorten. Das Netz kann Farbe oder Beleuchtung statt Fruchtform nutzen. |
-| `comparison` | Fiktiv: A 11/16, B 14/16 auf V1; gleich bleiben Bildzahl, Netz, Startwert, Epochen und V1. |
-| `selection` | Wir wählen B vor Testeinsicht, weil es drei V1-Bilder mehr richtig erkennt. Das ist kein allgemeiner Beweis. |
-| `test` | Erst nach dokumentierter Wahl TEST_FREIGEBEN = True; REINES ZAHLENBEISPIEL: B 26 von 32 Testbildern richtig = 81,25 % (P1 und P2 zusammen). P1/P2 erst jetzt, weil ein Test, der die Auswahl beeinflusst hätte, kein unabhängiger Test mehr wäre. Keine Änderung am Modell nach dem Test. |
-| `examples` | Fiktiv: P1 Apfel → Apfel (richtig), P1 Birne → Apfel (falsch). Farbe oder Licht könnten die Vorhersage beeinflussen. |
-| `conclusion` | B war im Beispiel besser, aber wenige Exemplare erlauben keine allgemeine Aussage. |
-| `contribution` | Beim nächsten Versuch mehr unabhängige Exemplare bei vergleichbaren Bedingungen prüfen. |
-| `ki_nutzung` | Kursnotebook und Glossar als Nachschlagehilfe; eine KI nur, um zwei Sätze der Zusammenfassung sprachlich zu glätten. Alle Zahlen, Beobachtungen und Deutungen stammen aus unserem Versuch; keine generierten Messergebnisse übernommen. |
-| `reproduktion` | Fiktiv: Gabel/Löffel, je Gruppe andere Exemplare; V1 A 11/16, B 13/16, Wahl B, P1/P2 25/32. Kein Testexemplar im Training. |
+| `purpose` | Referenz-Probelauf: Leopard und Jaguar unterscheiden. Ein solches Netz könnte beim Vorsortieren von Wildtieraufnahmen helfen, müsste aber mit weiteren unabhängigen Daten geprüft werden. |
+| `hypothesis` | B könnte auf V1 besser abschneiden, weil die Trainingsbilder aus T1 und T2 stammen. Bei den automatisch gebildeten Referenzgruppen ist die Exemplaridentität nicht geprüft; ein Unterschied beweist keinen Effekt der Exemplarvielfalt. |
+| `groups` | Commons-Referenz: 40 Leopard- und 40 Jaguar-Fotos, je 8 pro Klasse und Gruppe T1, T2, V1, P1, P2. 32 Trainingspool, 16 Validierung, 32 Abschlusstest. Bilddateien getrennt; Identität einzelner Tiere nicht geprüft. |
+| `data_limits` | Ähnliche Fellzeichnungen, Perspektiven, Licht und Hintergrund könnten die Unterscheidung erschweren. Die Referenzgruppen wurden automatisch gebildet; ob Tiere in mehreren Gruppen vorkommen, ist nicht gesichert. |
+| `comparison` | Gemessener Referenzlauf vom 13.12.2026, Startwert 11: A 8/16 (50 %), B 10/16 (62,5 %) auf V1; beide Training 100 %. Gleiche Bildzahl, Netz, Epochen, Startwert und V1. Der Abstand zwischen Training und V1 zeigt, dass gute Trainingswerte keine guten Vorhersagen auf neuen Bildern garantieren. |
+| `selection` | B vor der Testeinsicht gewählt: 10 statt 8 V1-Bilder richtig. Zwei Bilder Unterschied sind kein belastbarer Nachweis; die nicht geprüfte Exemplaridentität und mögliche Einflüsse von Licht oder Hintergrund bleiben Grenzen. |
+| `test` | Gemessener Referenzlauf: B 16/32 = 50 % auf P1/P2. Gegenüber V1 (62,5 %) 12,5 Prozentpunkte weniger. Erst nach der Wahl testen, danach nicht optimieren. Die Datenaufteilung ist getrennt, die Identität der Tiere aber nicht geprüft. |
+| `examples` | Im Referenz-Nachlauf mit scikit-learn 1.8.0: Testbild 0, P2, Leopard → Jaguar (82 %); Testbild 3, P2, Jaguar → Jaguar (79 %); Testbild 13, P2, Leopard → Jaguar (95 %). Hohe Modellwerte garantieren keine richtige Vorhersage. Fell, Licht oder Hintergrund sind mögliche Erklärungen, keine nachgewiesenen Ursachen. Bei eigenen Projekten tatsächliche Bildnummern und Werte einsetzen. |
+| `conclusion` | B war auf V1 besser, im Abschlusstest lag B aber bei 50 %. Das Referenzbeispiel zeigt Überanpassung bzw. mangelnde Übertragbarkeit, nicht den kausalen Effekt von Exemplarvielfalt. |
+| `contribution` | Nächster Versuch: fünf sicher verschiedene Tiere je Klasse mit je acht Bildern sammeln, vergleichbare Aufnahmebedingungen und unabhängige Gruppen sicherstellen. Dieselbe Bildzahl und dieselben Netzeinstellungen beibehalten. |
+| `ki_nutzung` | Beispiel für die Dokumentation: Kursnotebook und Glossar verwendet; nur eigene Beobachtungen und tatsächliche Messwerte übernommen. |
+| `reproduktion` | Instrumente-Referenzlauf (13.12.2026): Violine/Bratsche, 80 Fotos, 8 pro Klasse und Gruppe; Exemplaridentität nicht geprüft. V1 A 7/16, B 8/16, B vor Test gewählt, P1/P2 B 14/32. Mit Startwert 11 und Originalbegründung reproduzieren; Abweichungen offen dokumentieren. |
 | `fremd_erwartung` | «Es rät nur» oder «teilweise» – Vermutung vor dem Versuch; jede begründete Erwartung zulässig. |
-| `fremd_c_1` | 23 (eigene Apfel-Fotos vom fremden Modell als Gabel klassifiziert, Beispiel). |
-| `fremd_c_2` | 17 (eigene Apfel-Fotos als Löffel, Beispiel). |
-| `fremd_d_1` | 19 (eigene Birnen-Fotos als Gabel, Beispiel). |
-| `fremd_d_2` | 21 (eigene Birnen-Fotos als Löffel, Beispiel). |
-| `fremd_warum` | Ein heller Apfel wird als Löffel ausgegeben; vielleicht spielt Licht oder Hintergrund eine Rolle. |
-| `fremd_grenze` | P1/P2 prüft neue Gabeln/Löffel. Bei Äpfeln/Birnen fehlt die richtige Klasse unter den möglichen Ausgaben. |
+| `fremd_c_1` | 2 |
+| `fremd_c_2` | 38 |
+| `fremd_d_1` | 0 |
+| `fremd_d_2` | 40 |
+| `fremd_warum` | Referenzlauf: 38 von 40 Leoparden und alle 40 Jaguare werden als Bratsche ausgegeben. Ein möglicher Einfluss ist der Hintergrund; das müsste mit kontrollierten neuen Bildern überprüft werden. |
+| `fremd_grenze` | Das Instrumentemodell kennt nur Violine/Bratsche. Bei Leopard/Jaguar fehlt das richtige Label unter den möglichen Ausgaben. Die Trennschärfe von 52,5 % ist keine Trefferquote für Wildtiere. |
 | `fremd_name_1` | Mia Muster (fiktiv). |
-| `fremd_reflexion_1_grenzen` | Ein Apfel wurde als Löffel ausgegeben. Das Modell kann nur Gabel oder Löffel vorhersagen. |
+| `fremd_reflexion_1_grenzen` | Neue Violinen und Bratschen können innerhalb der gelernten Klassen getestet werden. Wildtiere haben kein passendes Ausgabelabel. Hohe Modellwerte zeigen keine zuverlässige Erkennung. |
 | `fremd_name_2` | Luca Beispiel (fiktiv). |
-| `fremd_reflexion_2_grenzen` | Auch Birnen wurden als Gabel oder Löffel ausgegeben. Die Klassen Apfel/Birne wurden nie gelernt. |
+| `fremd_reflexion_2_grenzen` | Das Modell gibt selbst bei Leoparden und Jaguaren Instrumenteklassen aus. Ein weiterer Versuch mit neuen unabhängigen Bildern und kontrolliertem Hintergrund könnte mögliche Abkürzungen prüfen. |
 
 
 ## DL 9 · Sprachmodelle
