@@ -243,7 +243,13 @@ def build(out: Path, courses: list[dict] | None = None) -> None:
                     continue
                 if file.parent == target / "eliza":
                     continue  # ELIZA-Chat bleibt unverändert (eigenes Aussehen, KI-Hinweis im Footer)
-                content = add_path_depth(file.read_text(encoding="utf-8"))
+                content = file.read_text(encoding="utf-8")
+                # The standalone project checklist links to its own course
+                # index, not to a resource outside the course. Both the
+                # checklist and its index move together when a slug gains a
+                # directory segment, so its relative links must not change.
+                if file != target / "materialien/downloads/ki_projektauftrag.html":
+                    content = add_path_depth(content)
                 if file.suffix == ".html":
                     if file.parent == target / "studio":
                         content = content.replace("<body>", '<body class="studio-page">', 1)
