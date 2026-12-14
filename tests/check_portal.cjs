@@ -175,6 +175,8 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     assert.equal(await p.locator('#journal #studio-frame').count(),0,'Do not duplicate photo studio on the journal page');
     assert.equal(await p.locator('#journal #start-studio').count(),0,'Journal is for the model experiment, not photo preparation');
     assert.equal(await p.locator('#journal #projekt-reflexionen .journal-step').count(),5,'All five saved reflections remain available');
+    assert.equal(await p.locator('#projekt-reflexionen [data-journal]:not([data-optional])').count(),10,'Two required fields per reflection');
+    assert.equal(await p.locator('#projekt-reflexionen [data-journal][data-optional]').count(),3,'Optional legacy fields remain available');
 
 
 

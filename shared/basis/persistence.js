@@ -251,8 +251,15 @@ function reflectionHTML(rows,{foreign=false}={}){
  const names=document.querySelector('[data-basis-answer="basis-journal-namen"]')?.value?.trim()||'';
  const schoolClass=document.querySelector('[data-basis-answer="basis-journal-klasse"]')?.value?.trim()||'';
  const meta=foreign?'': '<p><strong>Namen:</strong> '+esc(names||'Noch offen')+' · <strong>Klasse:</strong> '+esc(schoolClass||'Noch offen')+'</p>';
+ const protocol=foreign?null:saved['ki_tandemprojekt.ipynb']?.metadata?.ki_project_protocol;
+ const e=protocol?.einstellungen,choice=protocol?.abschlusstest;
+ const pct=v=>typeof v==='number'&&Number.isFinite(v)?(v*100).toFixed(1)+' %':'–';
+ const measured=e?.auswahl_startwert===11&&Array.isArray(protocol?.laeufe)
+   ?'<section><h2>Automatisch aus dem Versuchsprotokoll</h2><p>Neuronenzahl: '+esc(String(e.varianten?.[0]?.neuronen??'–'))+' · Lernrate: '+esc(String(e.lernrate??'–'))+' · Startwert: '+esc(String(e.seeds?.[0]??'–'))+'</p>'
+   +protocol.laeufe.map(r=>'<p>Variante '+esc(String(r.variante))+' · Training '+pct(r.train)+' · V1 '+pct(r.val)+'</p>').join('')
+   +(choice?'<p><strong>Modellwahl:</strong> '+esc(String(choice.variante))+'<br>'+esc(String(choice.begruendung??''))+'<br>Abschlusstest: '+pct(choice.mittelwert)+'</p>':'<p>Abschlusstest noch nicht freigegeben.</p>')+'</section>':'';
  const sections=rows.map(e=>'<section><h2>'+esc(e.chapter)+'</h2><h3>'+esc(e.question)+'</h3><p>'+esc(e.answer).replace(/\n/g,'<br>')+'</p></section>').join('');
- return '<!doctype html><html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KI-Lernjournal · 1. Klasse</title><style>body{max-width:850px;margin:40px auto;padding:0 24px;color:#182b31;font:16px/1.6 system-ui}h2{font-size:19px;margin-bottom:4px}h3{font-size:16px;margin:0 0 8px}section{border-bottom:1px solid #ddd;margin:22px 0;padding-bottom:14px;break-inside:avoid}p{white-space:normal}</style><h1>KI-Lernjournal · 1. Klasse</h1>'+meta+'<p>Antworten aus dem gesicherten Kursstand (auch Auswahlaufgaben). Notebook-Ergebnisse befinden sich separat im ZIP.</p>'+(sections||'<p>Noch keine Antworten eingetragen.</p>')+'</html>';
+ return '<!doctype html><html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KI-Lernjournal · 1. Klasse</title><style>body{max-width:850px;margin:40px auto;padding:0 24px;color:#182b31;font:16px/1.6 system-ui}h2{font-size:19px;margin-bottom:4px}h3{font-size:16px;margin:0 0 8px}section{border-bottom:1px solid #ddd;margin:22px 0;padding-bottom:14px;break-inside:avoid}p{white-space:normal}</style><h1>KI-Lernjournal · 1. Klasse</h1>'+meta+'<p>Antworten aus dem gesicherten Kursstand (auch Auswahlaufgaben). Weitere Notebook-Ergebnisse befinden sich separat im ZIP.</p>'+measured+(sections||'<p>Noch keine Antworten eingetragen.</p>')+'</html>';
 }
 backup.addEventListener('click',async()=>{backup.disabled=true;try{await loaded;await snapshot();const data={schema:SCHEMA,answers:answers(),notebooks:notebookNames.filter(n=>saved[n]),archived:notebookNames.filter(n=>legacyNotebooks[n]),uploads:[]};
 const rows=readableAnswers();

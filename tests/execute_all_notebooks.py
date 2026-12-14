@@ -79,7 +79,23 @@ def check_project_parameters():
     assert e['test'] is None and not d.test_verwendet
     assert ki.protokoll(e,export=False)['einstellungen']['seeds'] == [22]
     assert len(ki.protokoll(e,export=False)['startwertvergleich']) == 6
+    try:
+        foto.beispiele(e,variante='B',test=True,nummern=[0])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('Testbild vor Testfreigabe zugänglich')
     foto.projekt_test(e,'B','Wir verwenden die vor dem Test festgelegten Einstellungen und Variante B.',True)
+    before=ki.protokoll(e,export=False)
+    foto.beispiele(e,variante='B',test=True,nummern=[0,31])
+    assert ki.protokoll(e,export=False)==before, 'Bildansicht darf Modellwahl und Protokoll nicht verändern'
+    for numbers in ([-1],[32],[0,0],[]):
+        try:
+            foto.beispiele(e,variante='B',test=True,nummern=numbers)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('Ungültige Bildnummer akzeptiert')
     try:
         foto.startwerte_pruefen(e)
     except ValueError:
