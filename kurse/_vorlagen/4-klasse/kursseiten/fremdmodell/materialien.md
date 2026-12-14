@@ -27,7 +27,7 @@ Notieren Sie ursprüngliche Klassen und Forschungsfrage des fremden Projekts. Di
 
 **Tandem · 5 Min.**
 
-Stellen Sie das fremde Projekt im privaten Fenster wieder her und finden Sie das Notebook (Schritte 4–5 der [Etappe 1](index.html#dl8-vorbereiten)). Lesen Sie die Anleitung auf den Seiten [Daten &amp; Ergebnisse](index.html#reproduktion) und [Eigene Bilder testen](index.html#fremdtest). Sie benötigen **fremde und eigene Fotostudio-JSON getrennt**, nicht zwei gleichzeitig wiederhergestellte Projektstände. Läuft nach 10 Minuten nichts: [Notfallkarte](index.html#dl8-notfall).
+Stellen Sie das fremde Projekt im privaten Fenster wieder her und öffnen Sie das separate Fremdmodell-Notebook (Schritte 4–5 der [Etappe 1](index.html#dl8-vorbereiten)). Lesen Sie die Anleitung auf den Seiten [Daten &amp; Ergebnisse](index.html#reproduktion) und [Eigene Bilder testen](index.html#fremdtest). Sie benötigen **fremde und eigene Fotostudio-JSON getrennt**, nicht zwei gleichzeitig wiederhergestellte Projektstände. Läuft nach 10 Minuten nichts: [Notfallkarte](index.html#dl8-notfall).
 
 | Datei / Information | Verwendung |
 |---|---|
@@ -50,11 +50,11 @@ Stellen Sie das fremde Projekt im privaten Fenster wieder her und finden Sie das
 | A/B-Werte auf V1 und begründete Modellwahl | ____________________ | ____________________ |
 | Originaltest auf P1/P2 | ____________________ | ____________________ |
 
-Lassen Sie das fremde Notebook mit **Startwert 11 und Originaldaten einmal nachlaufen**. Vergleichen Sie einen V1-Wert und das Testresultat mit den gespeicherten Werten. Protokollieren Sie Abweichungen offen. [Etappe 2: Nachlauf und Originalprüfung](index.html#reproduktion).
+Stellen Sie das Modell im separaten Fremdmodell-Notebook mit **Startwert 11 und Originaldaten einmal wieder her**. Vergleichen Sie einen V1-Wert und das Testresultat mit den gespeicherten Werten. Protokollieren Sie Abweichungen offen. [Etappe 2: Nachlauf und Originalprüfung](index.html#reproduktion).
 
 #### Versuch · Eigene andere Klassen
 
-Verwenden Sie Notebook-Abschnitt 6 ([Etappe 3: Eigene Bilder testen](index.html#fremdtest)). Lassen Sie das nachtrainierte fremde Modell Bilder Ihrer anderen Klassen zuordnen. Untersuchen Sie die Vorhersagetabelle, die dort angegebene Trennschärfe und mindestens ein Beispiel je Klasse.
+Verwenden Sie Abschnitt 3 des separaten Fremdmodell-Notebooks ([Etappe 3: Eigene Bilder testen](index.html#fremdtest)). Lassen Sie das nachtrainierte fremde Modell Bilder Ihrer anderen Klassen zuordnen. Untersuchen Sie die Vorhersagetabelle, die dort angegebene Trennschärfe und mindestens ein Beispiel je Klasse.
 
 | Tatsächliche eigene Klasse / Bild | Ausgabe in einer der fremden Klassen | Was zeigt das? Was nicht? |
 |---|---|---|
