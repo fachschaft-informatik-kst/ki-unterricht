@@ -14,7 +14,7 @@ Eingaben und Zielwerte unterscheiden. Überwachtes Lernen wiederholen.
 ### Verarbeiten · 50 Min.
 **10 Min. Tandem:** Aufgabe 3: AND und OR für alle vier Fälle von Hand berechnen.
 **10 Min. Tandem:** Aufgabe 4, Experiment 2: AND, OR und NAND einstellen; Wirkung von Bias und Gewichten auf die Entscheidungsgrenze erklären.
-**10 Min. Lehrperson:** [Kapitel 4](index.html#perzeptron-4) – zuerst die falsche Ausgabe zeigen und Vermutungen sammeln, dann Auflösung öffnen und eine Korrektur gemeinsam rechnen. Beispiel: Eingabe (0,1), Ziel 1, Ausgabe 0, Lernrate 0,2. w₁ = 0,2 bleibt, w₂ steigt von 0,2 auf 0,4, Bias steigt von −0,5 auf −0,3.
+**10 Min. Lehrperson:** [Kapitel 4](index.html#perzeptron-4) – die falsche Ausgabe und die Korrektur anhand der Grafik erklären; die Lernregel gemeinsam anwenden. Beispiel: Eingabe (0,1), Ziel 1, Ausgabe 0, Lernrate 0,2. w₁ = 0,2 bleibt, w₂ steigt von 0,2 auf 0,4, Bias steigt von −0,5 auf −0,3.
 **15 Min. Tandem:** Experiment 3 mit OR, Lernrate 0,2, zurücksetzen; erster Klick (0,0) ohne Korrektur, zweiter Klick (0,1) mit Korrektur. Aufgabe 5: zweiten Fall von Hand berechnen, mit Vorher/Nachher im Labor vergleichen; auch beim Nachholen am Anfang von DL 3.
 **5 Min. Puffer:** Aufgabe 6 als Vertiefung bei Zeit. Bei Zeitmangel die offenen Lernschritte zu Beginn von DL 3 abschliessen. Dort sind 30 Minuten dafür eingeplant.
 
