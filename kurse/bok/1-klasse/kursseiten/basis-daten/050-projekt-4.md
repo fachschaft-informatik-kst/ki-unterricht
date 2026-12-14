@@ -29,12 +29,23 @@ Beide: gleich viele Trainingsbilder, dasselbe Netz und dieselben Einstellungen (
 <!-- MD:END -->
     </article>
     <p class="project-workplace"><strong>Durchgeführt wird der Versuch im Journal:</strong> <a href="#projekt-werkbank">Notebook «Unser Versuch» öffnen</a> · <a href="#projekt-reflexionen">Reflexion 3 festhalten</a></p>
-    <details class="project-background" open>
-      <summary>Hintergrund: Was wird trainiert – und wer weiss was?</summary>
+    <div class="card project-background">
       <div class="detail-body">
         <!-- Klarer Überblick vor dem ersten Training: nur das zweite Netz lernt. -->
         <div class="project-train-overview" aria-labelledby="projekt-training-titel">
-          <h2 id="projekt-training-titel">Was wird hier eigentlich trainiert?</h2>
+          <h2 id="projekt-training-titel">Vom Foto zur Vorhersage</h2>
+          <figure class="concept-figure">
+            <img src="grafiken/mobilenet_bruecke.svg" alt="Foto, festes MobileNet, 1280 Merkmale als Eingaben, lernendes kleines Netz und Vorhersage; beim Training wird die Ausgabe mit dem Label verglichen." loading="lazy"/>
+            <figcaption>Die Merkmale sind Zahlen. Nur das kleine Netz lernt.</figcaption>
+          </figure>
+          <div class="project-training-visual" aria-label="Aufbau des kleinen Netzes">
+            <div><strong>Eingaben</strong><span>1280 Merkmale</span><small>fest pro Bild</small></div>
+            <div><strong>Zwischenschicht</strong><span>16 Neuronen</span><small>Gewichte und Bias lernen</small></div>
+            <div><strong>Ausgabe</strong><span>2 Klassenwerte</span><small>Vorhersage</small></div>
+          </div>
+          <!-- MD:START -->
+Beim A/B-Versuch im Journal sehen Sie nach dem Training den Lernfehler über 60 Epochen sowie ein Bild aus V1 mit seinen echten Eingabewerten, den 16 Aktivierungen im kleinen Netz und den Klassenwerten. Eine Epoche ist ein Durchgang über die Trainingsbilder.
+<!-- MD:END -->
           <ol class="project-train-flow">
             <li><strong>1 · Unsere Bilder</strong><span>80 Bilder aus zwei Klassen, z. B. Apfel und Birne. Jedes Bild hat sein Label: seine Klasse.</span></li>
             <li class="model-fixed"><strong>2 · MobileNet</strong><span>Erkennt Merkmale wie Formen, Farben und Muster.</span><em>Vortrainiert · bleibt unverändert</em></li>
@@ -60,7 +71,7 @@ Beide: gleich viele Trainingsbilder, dasselbe Netz und dieselben Einstellungen (
           <p class="project-train-note"><strong>Darum zählt der Test mit neuen Exemplaren:</strong> Ob das Netz Ihre Klassen oder nur Hintergrund und Licht unterscheidet, zeigt sich erst bei Bildern, die es nie gesehen hat.</p>
         </div>
       </div>
-    </details>
+    </div>
     <div class="ki-notebook-block" data-notebook="content/ki_projekt/ki_lernlabor.ipynb" data-title="Projekt-Lernlabor">
       <!-- MD:START -->
 ### Projekt-Lernlabor · Demonstration
