@@ -386,9 +386,11 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
    if(process.env.CHECK_TRAINING){
     const cells=p.frameLocator('#project-frame').locator('.jp-NotebookPanel:not(.lm-mod-hidden) .jp-CodeCell');
     assert.equal(await cells.nth(3).locator('.jp-InputPrompt').innerText(),'[ ]:');
-    for(let i=0;i<=5;i++){
+    const testCellIndex=(await cells.allInnerTexts()).findIndex(t=>t.includes('AUSGEWAEHLT ='));
+    assert(testCellIndex>=0,'Final test cell exists');
+    for(let i=0;i<=testCellIndex;i++){
      const editor=cells.nth(i).locator('.cm-content');await editor.click();
-     if(i===5)await editor.fill("AUSGEWAEHLT = 'B'\nBEGRUENDUNG = 'Wir wählen B anhand der Validierung; bei Gleichstand bevorzugen wir die vielfältigere Trainingsauswahl.'\nTEST_FREIGEBEN = True\ntest = foto.projekt_test(experiment, AUSGEWAEHLT, BEGRUENDUNG, TEST_FREIGEBEN)");
+     if(i===testCellIndex)await editor.fill("AUSGEWAEHLT = 'B'\nBEGRUENDUNG = 'Wir wählen B anhand der Validierung; bei Gleichstand bevorzugen wir die vielfältigere Trainingsauswahl.'\nTEST_FREIGEBEN = True\ntest = foto.projekt_test(experiment, AUSGEWAEHLT, BEGRUENDUNG, TEST_FREIGEBEN)");
      await p.keyboard.press('Shift+Enter');
      await p.waitForFunction(i=>{const text=document.querySelector('#project-frame').contentDocument.querySelectorAll('.jp-CodeCell')[i].querySelector('.jp-InputPrompt').textContent;return /\[\d+\]/.test(text);},i,{timeout:180000});
      assert.equal(await cells.nth(i).locator('.jp-OutputArea-error').count(),0,await cells.nth(i).innerText());
@@ -497,7 +499,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     await p.waitForFunction(()=>document.querySelector('#project-frame').dataset.ready==='yes'&&document.querySelector('#project-frame').dataset.path==='portal/bok/4-klasse/ki_tandemprojekt.ipynb',null,{timeout:180000});
     assert.equal(await p.locator('#project-frame').getAttribute('data-kernel-id'),kernelBefore,'A/B course page reopens the same project kernel');
     await dismissNotebook();await p.locator('.sidebar-bottom a[href="#journal"]').click();await p.waitForFunction(()=>document.querySelector('#project-frame').dataset.ready==='yes'&&document.querySelector('#project-frame').dataset.path==='portal/bok/4-klasse/ki_tandemprojekt.ipynb',null,{timeout:180000});assert.equal(await p.locator('#project-frame').count(),1);
-    assert((await cells.nth(5).innerText()).includes('Abschlusstest'));
+    assert((await cells.nth(testCellIndex).innerText()).includes('Abschlusstest'));
     assert.equal(await p.locator('#project-frame').getAttribute('data-kernel-id'),kernelBefore,
       'Returning to the trained project must reuse its original Python kernel');
     await dismissNotebook();await p.locator('a[href="#sicherung"]').first().click();downloaded=p.waitForEvent('download');await p.locator('#download-backup').click();await(await downloaded).saveAs('/tmp/ki-portal-after-switch.zip');

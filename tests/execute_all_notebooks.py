@@ -49,6 +49,47 @@ def run_notebook(path):
     assert executed == sum(c.cell_type == "code" for c in nb.cells)
     print(f"PASS {path}: executed all {executed} code cells (including optional sections)")
 
+def check_project_parameters():
+    import numpy as np
+    import ki_foto_tools as foto
+    import ki_projekt_tools as ki
+    d = foto.projekt_laden('UEBUNG', ['Leopard','Jaguar'])
+    e = foto.vergleichen(d, neuronen=8, lernrate=.01, startwert=22, feste_auswahl=True)
+    assert e['einstellungen']['varianten'][0]['neuronen'] == e['einstellungen']['varianten'][1]['neuronen'] == 8
+    assert e['einstellungen']['lernrate'] == .01 and e['einstellungen']['seeds'] == [22]
+    assert e['einstellungen']['auswahl_startwert'] == 11
+    assert e['test'] is None and not d.test_verwendet
+    repeated = foto.startwerte_pruefen(e)
+    for r in e['laeufe']:
+        for other in repeated['laeufe']:
+            if r['variante'] == other['variante']:
+                assert np.array_equal(r['ids'],other['ids']), 'Startwert darf die Bildauswahl nicht verändern'
+    assert len(e['startwertvergleich']) == 6
+    replay = foto.vergleichen(d, neuronen=8, lernrate=.01, startwert=22, feste_auswahl=True)
+    for first, second in zip(e['laeufe'], replay['laeufe']):
+        assert np.array_equal(first['ids'],second['ids'])
+        assert np.allclose(first['netz'].coefs_[0],second['netz'].coefs_[0])
+    for args in [(3,.003,11),(33,.003,11),(16,.1,11),(16,.003,12)]:
+        try:
+            foto.parameter_pruefen(*args)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('Ungültige Parameter akzeptiert')
+    assert e['test'] is None and not d.test_verwendet
+    assert ki.protokoll(e,export=False)['einstellungen']['seeds'] == [22]
+    assert len(ki.protokoll(e,export=False)['startwertvergleich']) == 6
+    foto.projekt_test(e,'B','Wir verwenden die vor dem Test festgelegten Einstellungen und Variante B.',True)
+    try:
+        foto.startwerte_pruefen(e)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('Erneutes Training nach Testeinsicht erlaubt')
+    print('PASS project parameters, fixed image selection, replay and test lock')
+
+
 if __name__ == "__main__":
     for name in PATHS:
         run_notebook(name)
+    check_project_parameters()

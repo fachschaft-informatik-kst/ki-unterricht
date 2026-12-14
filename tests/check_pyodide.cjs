@@ -82,7 +82,15 @@ def fresh(paths,cwd):
   try{
    for(const c of read(name).cells){
     cell++;
-    if(c.cell_type==='code')await py.runPythonAsync(Array.isArray(c.source)?c.source.join(''):c.source,{globals:ns});
+    if(c.cell_type==='code'){
+     let source=Array.isArray(c.source)?c.source.join(''):c.source;
+     if(name.endsWith('ki_fremdmodell.ipynb')){
+      if(c.id==='fremd-upload')source=source.replace("FREMD_MODUS = 'EIGENE_DATEN'","FREMD_MODUS = 'REFERENZ'").replace("['Klasse 1', 'Klasse 2']","['Violine', 'Bratsche']");
+      if(c.id==='fremd-training')source=source.replace("FREMD_VARIANTE = ''","FREMD_VARIANTE = 'B'").replace("ORIGINAL_BEGRUENDUNG = ''","ORIGINAL_BEGRUENDUNG = 'Referenzlauf: ursprüngliche Modellwahl B vor Testeinsicht übernommen.'");
+      if(c.id==='eigene-upload')source=source.replace("EIGEN_MODUS = 'EIGENE_DATEN'","EIGEN_MODUS = 'REFERENZ'").replace("['C', 'D']","['Leopard', 'Jaguar']");
+     }
+     await py.runPythonAsync(source,{globals:ns});
+    }
    }
    console.log('PASS Pyodide notebook:',name);
   }catch(e){
