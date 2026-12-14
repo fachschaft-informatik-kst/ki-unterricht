@@ -9,7 +9,7 @@
 3. **DL 5:** Nur die gewählte Variante einmal auf P1/P2 testen und danach nicht optimieren; zwei konkrete Beispiele, Unsicherheit und Fazit mit Grenzen festhalten; als ZIP einreichen.
 4. **DL 6:** Jede Person erklärt das ganze Projekt im Einzelgespräch. Parallel wird ein fremdes Projekt anhand der Daten und Ergebnisse kritisch geprüft (unbenotet).
 
-**Datenwege:** Angestrebt sind 80 selbst aufgenommene, personenfreie Gegenstandsfotos mit unabhängigen Exemplaren. Die vorbereiteten synthetischen Übungsdaten (Kreis/Dreieck) sind nach Absprache ein gleichwertiger Ersatz. Die Datenquelle gibt **keinen** Notenbonus. Ergebnisse aus Übungsdaten belegen keine Zuverlässigkeit bei neuen echten Fotos.
+**Datenwege:** Angestrebt sind 80 selbst aufgenommene, personenfreie Gegenstandsfotos mit unabhängigen Exemplaren. Die vorbereiteten Commons-Referenzfotos (Leopard/Jaguar) sind nach Absprache ein gleichwertiger Ersatz. Die Datenquelle gibt **keinen** Notenbonus. Die nicht geprüfte Exemplaridentität muss benannt werden; die Referenz erlaubt keinen Nachweis des Effekts von Exemplarvielfalt.
 
 ## Bewertung: maximal 30 Punkte
 
