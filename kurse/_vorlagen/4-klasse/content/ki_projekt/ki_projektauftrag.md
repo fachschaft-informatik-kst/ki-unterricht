@@ -10,9 +10,11 @@ Wählen Sie eine Anwendung aus dem Ideenpool und genau zwei Klassen, die kein an
 
 Das vortrainierte Bildmodell liefert feste Merkmale. Sie trainieren darauf ein eigenes kleines neuronales Netz, überwacht mit Ihren zwei Klassen als Labels. Sie untersuchen Daten und Ergebnisse; Sie müssen den Hilfscode nicht selbst programmieren.
 
+Wählen Sie vor dem eigenen Versuch eine gemeinsame Konfiguration (4–32 Neuronen, Lernrate 0.001–0.03, Startwert 11/22/33). Untersuchen Sie vorher mindestens eine Parameteränderung mit Leopard/Jaguar. Begründung und Beobachtungen im Journal festhalten.
+
 | Variante A | Variante B | Gleich bleibt |
 |---|---|---|
-| Ein Exemplar je Klasse, acht Fotos aus T1 | Zwei Exemplare je Klasse, je vier Fotos aus T1 und T2 | Acht Bilder je Klasse, 16 Neuronen, 60 Epochen, Startwert 11, Validierungsbilder |
+| Ein Exemplar je Klasse, acht Fotos aus T1 | Zwei Exemplare je Klasse, je vier Fotos aus T1 und T2 | Acht Bilder je Klasse, gewählte Neuronenzahl (4–32), Lernrate (0.001–0.03), Startwert (11/22/33), 60 Epochen, Validierungsbilder |
 
 V1 dient der Auswahl. Erst nach der begründeten Wahl wird auf P1/P2 getestet. Danach nichts mehr optimieren. Die technische Sperre unterstützt diese Arbeitsregel; sie ist kein Zugriffsschutz.
 
@@ -24,7 +26,7 @@ V1 dient der Auswahl. Erst nach der begründeten Wahl wird auf P1/P2 getestet. D
 4. **Was passiert mit neuen Bildern?** Testergebnis und drei konkrete Vorhersagen beschreiben; Nutzen und Grenzen nennen. Auch richtige Beispiele sind interessant – keine Fehler erfinden.
 5. **Was haben wir gelernt?** Fazit, nächster Versuch, Arbeitsteilung und verwendete Hilfen (einschliesslich KI).
 
-Ein einziger Lauf und wenige Exemplare sind eine begrenzte Untersuchung. Eine hohe Trefferquote oder eine bestätigte Vermutung ist keine Voraussetzung für eine gute Note. Darum wiederholen Sie den Vergleich vor der Auswahl mit den drei festgelegten Startwerten 11, 22 und 33; alle Ergebnisse berichten.
+Ein einziger Lauf und wenige Exemplare sind eine begrenzte Untersuchung. Eine hohe Trefferquote oder eine bestätigte Vermutung ist keine Voraussetzung für eine gute Note. Darum wiederholen Sie den Vergleich vor der Auswahl mit den drei festgelegten Startwerten 11, 22 und 33 bei gleicher Bildauswahl; alle Ergebnisse berichten. Der vorab gewählte Startwert gilt für den Abschlusstest.
 
 ## Etappen-Check: Bereit für den nächsten Schritt?
 
@@ -46,7 +48,7 @@ Die fünf Checks helfen Ihnen, den eigenen Fortschritt einzuschätzen. Sie sind 
 **Weiter, wenn:** Der Datenimport funktioniert und wir erklären können, weshalb Trainings- und Prüfbilder getrennt sind.
 
 ### 3. Modelle A und B vergleichen
-- [ ] Wir haben A und B mit den vorgegebenen gleichen Einstellungen trainiert.
+- [ ] Wir haben A und B mit unseren begründet gewählten, für A und B identischen Einstellungen trainiert.
 - [ ] Wir kennen den Unterschied zwischen den Trainingsbildern von A und B.
 - [ ] Wir haben die Resultate auf V1 und mindestens eine konkrete Vorhersage angesehen.
 - [ ] Wir haben **vor Einsicht in P1/P2** in Reflexion 3 begründet, welches Modell wir auswählen.
@@ -101,7 +103,7 @@ Die **20 Einzelgespräche** finden mit **einer Lehrperson** direkt ab Beginn der
 Arbeiten Sie im Tandem selbstständig und pausieren Sie jeweils nur für Ihr persönliches Einzelgespräch; die andere Person kann weiterarbeiten. Die gemeinsame Fremdauswertung ist **unbenotet (K11)**; nur die persönliche Reflexion K12 zählt 3 Punkte; die bewertete eigene Abgabe bleibt unverändert.
 
 1. **Dateien vorbereiten, ca. 10 Minuten:** Öffnen Sie das zugeteilte fremde Projekt im **privaten Browserfenster**. Die Lehrperson teilt Ihnen ein Projekt mit anderen Klassen als Ihren zu. Legen Sie Ihre eigene Fotostudio-JSON separat bereit; stellen Sie das eigene ZIP dort nicht wieder her. Datenrechte und Bildfreigaben beachten. Läuft nichts, hilft die Notfallkarte auf der Seite «Dateien vorbereiten» (Referenzpaket der Lehrperson).
-2. **Daten und Ergebnisse untersuchen, ca. 20 Minuten:** Vergleichen Sie T1/T2 (Training), V1 (Validierung) und P1/P2 (unabhängiger Abschlusstest) im fremden Projekt. Prüfen Sie mindestens ein konkretes Trainings- und Testexemplar und lesen Sie Originalwerte A/B sowie das Testergebnis. Stellen Sie das fremde Modell im separaten Fremdmodell-Notebook einmal mit Startwert 11 wieder her und vergleichen Sie einen Wert.
+2. **Daten und Ergebnisse untersuchen, ca. 20 Minuten:** Vergleichen Sie T1/T2 (Training), V1 (Validierung) und P1/P2 (unabhängiger Abschlusstest) im fremden Projekt. Prüfen Sie mindestens ein konkretes Trainings- und Testexemplar und lesen Sie Originalwerte A/B sowie das Testergebnis. Stellen Sie das fremde Modell im separaten Fremdmodell-Notebook einmal mit den ursprünglichen Netzparametern wieder her und vergleichen Sie einen Wert.
 3. **Versuch mit den eigenen Klassen, ca. 15 Minuten:** Lassen Sie dasselbe Modell eigene Bilder aus Ihren **zwei anderen Klassen** vorhersagen. Protokollieren Sie die Vorhersagen und untersuchen Sie Beispiele. Die Vorhersagen sind **keine Trefferquote für diese Klassen**: Das fremde Modell kennt nur seine ursprünglichen zwei Klassen. Seine P1/P2-Bilder sind dagegen neue Exemplare **derselben** Klassen und gehören gerade nicht ins Training.
 4. **Erst danach reflektieren:** Gemeinsam zwei Sätze als Rückmeldung für das geprüfte Tandem formulieren (die Lehrperson gibt sie in Doppellektion 9 aus); jede Person beantwortet **zwei kurze Fragen** zu Originalergebnissen, Experiment, Datenrollen, Grenzen und nächstem Test. Separates ZIP herunterladen und einreichen, danach fremdes ZIP und entpackten Ordner löschen; das private Fenster erst nach dem Download schliessen.
 

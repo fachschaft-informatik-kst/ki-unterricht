@@ -55,7 +55,7 @@ Fünf unabhängige Gruppen, zwei Klassen, je acht Fotos; jedes Foto bekommt sein
       <div class="roadmap-body">
         <div class="roadmap-head"><strong>A und B trainieren</strong><span class="roadmap-meta">Richtwert DL 6</span></div>
         <!-- MD:START -->
-Erst den Ablauf mit Übungsdaten starten, dann eigene Daten importieren. A lernt aus einem Exemplar je Klasse, B aus zwei. Beide erhalten acht Bilder je Klasse. Das Netz lernt überwacht: Es vergleicht seine Vorhersage mit dem Label (der Klasse) jedes Trainingsbildes. Der Vergleich läuft zuerst mit dem festen Startwert 11; danach wiederholen Sie ihn mit den Startwerten 11, 22 und 33.
+Erst den Ablauf mit Übungsdaten starten, dann eigene Daten importieren. A lernt aus einem Exemplar je Klasse, B aus zwei. Beide erhalten acht Bilder je Klasse. Das Netz lernt überwacht: Es vergleicht seine Vorhersage mit dem Label (der Klasse) jedes Trainingsbildes. Sie erkunden zuerst eine Netzparameteränderung mit Leopard/Jaguar und wählen Neuronenzahl, Lernrate und Startwert für A und B gemeinsam. Vor der Modellwahl vergleichen Sie die drei Startwerte 11, 22 und 33 bei gleicher Bildauswahl.
 <!-- MD:END -->
         <label class="check"><input data-check="phase-3" type="checkbox"/><span>Unser A/B-Vergleich läuft; wir verstehen die beiden Varianten.</span></label>
       </div>

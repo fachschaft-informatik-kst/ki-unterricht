@@ -8,9 +8,11 @@
 
 Wählen Sie aus den zwölf Projektideen zwei Klassen, die kein anderes Tandem verwendet. Die Lehrperson führt in die Datenregeln ein und nimmt Ihre Exemplarliste ab. Sammeln Sie danach 80 Fotos: fünf unabhängige Gruppen, je acht Fotos pro Klasse und Gruppe. Gleiche Aufnahmebedingungen für beide Klassen; Personen nur mit Einverständnis. Details: `ki_fotodaten.md`.
 
+Wählen Sie vor dem eigenen Versuch eine gemeinsame Konfiguration (4–32 Neuronen, Lernrate 0.001–0.03, Startwert 11/22/33). Die Lehrperson kann eine Parameteränderung mit Leopard/Jaguar demonstrieren. Begründung und Beobachtungen im Journal festhalten.
+
 | Variante A | Variante B | Gleich bleibt |
 |---|---|---|
-| 8 Fotos aus T1 je Klasse (ein Exemplar) | je 4 Fotos aus T1 und T2 je Klasse (zwei Exemplare) | Bildzahl, Netz, Einstellungen, Startwert 11, V1 |
+| 8 Fotos aus T1 je Klasse (ein Exemplar) | je 4 Fotos aus T1 und T2 je Klasse (zwei Exemplare) | Bildzahl, gewählte Neuronenzahl (4–32), Lernrate (0.001–0.03), Startwert (11/22/33), 60 Epochen, V1 |
 
 MobileNet liefert feste Merkmale; nur das kleine Netz lernt mit Ihren Labels. Führen Sie den A/B-Vergleich einmal aus. Wählen Sie anhand von V1 eine Variante und begründen Sie sie **vor** dem Abschlusstest. Die Lehrperson kontrolliert die Wahl. Danach nur die gewählte Variante einmal auf P1/P2 testen, nicht mehr optimieren. Kleine Unterschiede sind kein sicherer Beweis; eine hohe Trefferquote ist keine Voraussetzung für eine gute Note.
 
@@ -41,7 +43,7 @@ Fehlen Fotos, früh mit der Lehrperson eine Lösung vereinbaren. Ersatzdaten off
 Jede Person erklärt das Modell, den fairen Vergleich, die Datenrollen, ein eigenes Ergebnis und eine Grenze. Während der Gespräche arbeitet das Tandem am fremden Projekt in einem privaten Fenster:
 
 1. Fremdes ZIP wiederherstellen, eigene JSON separat bereithalten.
-2. Datengruppen und Originalergebnisse prüfen; ursprüngliches Modell mit Startwert 11 und ursprünglicher Variante wiederherstellen.
+2. Datengruppen und Originalergebnisse prüfen; ursprüngliches Modell mit den protokollierten Netzparametern und ursprünglicher Variante wiederherstellen.
 3. Eigene andere Klassen ohne neues Training testen; Vorhersagetabelle und zwei Beispiele betrachten.
 4. Je eine kurze persönliche Antwort zur Beobachtung und zur Grenze schreiben. Separates ZIP einreichen, fremde Dateien löschen und privates Fenster schliessen.
 
