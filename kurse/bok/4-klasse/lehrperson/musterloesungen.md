@@ -187,9 +187,11 @@ Insgesamt **80 Bilder**, davon **32 im Trainingspool**, **16 in der Validierung*
 
 ### Konkreter Referenz-Probelauf · Leopard/Jaguar
 
+Netzparameter: 16 Neuronen, Lernrate 0.003, Startwert 11 sind die gemessenen Standardwerte des Referenzlaufs; eigene gewählte Werte und Begründung eintragen. Beim Parametervergleich nur einen Wert ändern, Trainingsbilder und V1 konstant halten, Lernfehler und V1 der beiden Läufe tatsächlich ablesen. Der historische Referenzlauf mit drei Startwerten verwendete noch startwertabhängige Bildauswahlen; die neuen Stabilitätswerte dürfen deshalb abweichen.
+
 Gemessener Referenzlauf vom 13.12.2026, Startwert 11: A 8/16 (50 %), B 10/16 (62,5 %) auf V1; beide Training 100 %. Gleiche Bildzahl, Netz, Epochen, Startwert und V1. Der Abstand zwischen Training und V1 zeigt, dass gute Trainingswerte keine guten Vorhersagen auf neuen Bildern garantieren. Im lokalen Nachlauf (scikit-learn 1.8.0) Lernfehler A ca. 0,736 → 0,138, B 0,736 → 0,076. V1-Bild 0 (Leopard): Merkmal 1 ca. 0,0053, Merkmal 2 ca. 0,0059; Aktivierung Neuron 1 ca. 0,422, Neuron 8 ca. 1,297; B: Leopard 41 %, Jaguar 59 %. Feste normierte Eingaben, Aktivierungen aus gewichteter Summe und ReLU, Klassenwerte aus dem trainierten Kopf. Bei V1-Bild 4 (Jaguar) sagt A Leopard, B Jaguar. Fallzahlen können je Laufzeitversion abweichen.
 
-B vor der Testeinsicht gewählt: 10 statt 8 V1-Bilder richtig. Zwei Bilder Unterschied sind kein belastbarer Nachweis; die nicht geprüfte Exemplaridentität und mögliche Einflüsse von Licht oder Hintergrund bleiben Grenzen. Die protokollierten V1-Werte für weitere Startwerte sind 22: A 9/16, B 12/16; 33: A 9/16, B 13/16. B war in diesem Referenzlauf stets vorne.
+B vor der Testeinsicht gewählt: 10 statt 8 V1-Bilder richtig. Zwei Bilder Unterschied sind kein belastbarer Nachweis; die nicht geprüfte Exemplaridentität und mögliche Einflüsse von Licht oder Hintergrund bleiben Grenzen. Für neue Projekte die Startwerte bei gleicher Bildauswahl aus den tatsächlichen Ausgaben ablesen.
 
 Gemessener Referenzlauf: B 16/32 = 50 % auf P1/P2. Gegenüber V1 (62,5 %) 12,5 Prozentpunkte weniger. Erst nach der Wahl testen, danach nicht optimieren. Die Datenaufteilung ist getrennt, die Identität der Tiere aber nicht geprüft.
 

@@ -89,6 +89,8 @@ Reflexion 2: Commons-Referenz: 40 Leopard- und 40 Jaguar-Fotos, je 8 pro Klasse 
 
 ### DL 5 · A/B, Test und Fazit
 
+Beispiel für eine Parameterwahl: 16 Neuronen als überschaubare Netzgrösse, Lernrate 0.003 als vorsichtiger Ausgangspunkt, Startwert 11 vorab gewählt. Eigene Werte und Begründung eintragen. Der historische Referenzlauf mit drei Startwerten verwendete noch startwertabhängige Bildauswahlen; die neuen Stabilitätswerte dürfen deshalb abweichen.
+
 MobileNet bleibt unverändert und liefert Merkmale; nur das kleine Netz lernt anhand der Labels. Beide Varianten erhalten gleich viele Bilder, dieselben Einstellungen und dieselbe Validierung. Nur die Vielfalt der Exemplare unterscheidet sich.
 
 Reflexion 3: Gemessener Referenzlauf vom 13.12.2026, Startwert 11: A 8/16 (50 %), B 10/16 (62,5 %) auf V1; beide Training 100 %. Gleiche Bildzahl, Netz, Epochen, Startwert und V1. Der Abstand zwischen Training und V1 zeigt, dass gute Trainingswerte keine guten Vorhersagen auf neuen Bildern garantieren. B vor der Testeinsicht gewählt: 10 statt 8 V1-Bilder richtig. Zwei Bilder Unterschied sind kein belastbarer Nachweis; die nicht geprüfte Exemplaridentität und mögliche Einflüsse von Licht oder Hintergrund bleiben Grenzen.
