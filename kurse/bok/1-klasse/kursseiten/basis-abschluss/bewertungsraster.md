@@ -13,18 +13,26 @@
 
 ## Bewertung: maximal 30 Punkte
 
-| Kompetenz | Punkte | Nachweis |
-|---|---:|---|
-| Forschungsfrage, Vermutung und Datenplan (inkl. Datentrennung) | 0–4 | Gemeinsame Projektabgabe |
-| Fairer A/B-Vergleich, Auswahl auf V1 und unabhängiger Test auf P1/P2 | 0–4 | Gemeinsame Projektabgabe |
-| Konkrete Vorhersagen, Fazit, Grenzen und nachvollziehbare Dokumentation | 0–4 | Gemeinsame Projektabgabe |
-| Bildmodell erklären: Eingaben, feste Merkmale, lernender Kopf, Gewichte und Labels | 0–6 | Individuelles Fachgespräch |
-| Den veränderten Faktor, konstante Bedingungen, V1 und P1/P2 begründen | 0–6 | Individuelles Fachgespräch |
-| Eigene Ergebnisse kritisch interpretieren, Grenzfall und nächsten Test erklären | 0–6 | Individuelles Fachgespräch |
+| Bereich | Punkte | Bewertung |
+|:---|---:|:---|
+| Gemeinsames Projekt | 12 | Tandem |
+| Individuelles Fachgespräch | 18 | Pro Person |
+| Fremdmodellprüfung | 0 | Unbenotet, separate Abgabe |
+| **Total** | **30** | **Eigene Note pro Person** |
 
-Die **gemeinsame Projektleistung zählt 12 Punkte**, das **individuelle Fachgespräch 18 Punkte**. Die Fremdmodellprüfung ist **unbenotet**; sie unterstützt die kritische Reflexion und zählt nicht zur Projektnote; sie wird separat eingereicht. Eine hohe Trefferquote allein bringt keine Zusatzpunkte.
+### Gemeinsames Projekt · 12 Punkte
 
-**Leistungsstufen:** Bei 4-Punkte-Kriterien bedeutet 0 fehlend, 1 ansatzweise, 2 teilweise, 3 vollständig und 4 differenziert mit Belegen. Bei 6-Punkte-Kriterien bedeuten 0–2 stark lückenhaft, 3–4 überwiegend korrekt, 5 korrekt und begründet, 6 präzise und eigenständig mit Transfer.
+<div class="table-scroll assessment-table" role="region" aria-label="3 Kriterien mit je 0–4 Punkten" tabindex="0"><table class="rubric project-rubric"><caption>3 Kriterien mit je 0–4 Punkten</caption><thead><tr><th scope="col">Kriterium</th><th scope="col">0 Punkte</th><th scope="col">1 Punkt</th><th scope="col">2 Punkte</th><th scope="col">3 Punkte</th><th scope="col">4 Punkte</th></tr></thead><tbody><tr><th scope="row">Forschungsfrage, Vermutung und Datenplan</th><td>Nachweis fehlt.</td><td>Einzelne Angaben vorhanden.</td><td>Frage oder Datenplan teilweise nachvollziehbar.</td><td>Frage, Vermutung, Quelle und unabhängige Datengruppen vollständig dokumentiert.</td><td>Zusätzlich Datentrennung und mögliche Datenprobleme differenziert mit Belegen erklärt.</td></tr>
+<tr><th scope="row">Fairer A/B-Vergleich, Modellwahl und Test</th><td>Nachweis fehlt.</td><td>Einzelne Versuchsschritte vorhanden.</td><td>Vergleich oder Auswahl-/Testreihenfolge teilweise nachvollziehbar.</td><td>Gleiche Bedingungen, Auswahl auf V1 und einmaliger unabhängiger Test auf P1/P2 vollständig belegt.</td><td>Zusätzlich Wahl, faire Bedingungen und Testunabhängigkeit differenziert mit konkreten Belegen begründet.</td></tr>
+<tr><th scope="row">Vorhersagen, Fazit, Grenzen und Dokumentation</th><td>Nachweis fehlt.</td><td>Einzelne Ergebnisse genannt.</td><td>Ergebnisse oder Fazit teilweise nachvollziehbar.</td><td>Zwei Beispiele, Fazit, Grenzen und Dokumentation vollständig nachvollziehbar.</td><td>Zusätzlich Aussagekraft und Grenzen differenziert anhand eigener Belege eingeordnet.</td></tr></tbody></table></div>
+
+### Individuelles Fachgespräch · 18 Punkte
+
+<div class="table-scroll assessment-table" role="region" aria-label="3 Kriterien mit je 0–6 Punkten" tabindex="0"><table class="rubric project-rubric"><caption>3 Kriterien mit je 0–6 Punkten</caption><thead><tr><th scope="col">Kriterium</th><th scope="col">0–2 Punkte</th><th scope="col">3–4 Punkte</th><th scope="col">5 Punkte</th><th scope="col">6 Punkte</th></tr></thead><tbody><tr><th scope="row">Bildmodell erklären</th><td>Eingaben, Merkmale, lernender Kopf oder Labels stark lückenhaft erklärt.</td><td>Ablauf überwiegend korrekt erklärt.</td><td>Eingaben, feste Merkmale, lernender Kopf, Gewichte und Labels korrekt und begründet erklärt.</td><td>Präzise, eigenständig erklärt und auf eine neue Anwendung übertragen.</td></tr>
+<tr><th scope="row">Versuchsentscheidungen begründen</th><td>Veränderter Faktor oder Datenrollen stark lückenhaft erklärt.</td><td>Versuch und Datenrollen überwiegend korrekt erklärt.</td><td>Veränderten Faktor, konstante Bedingungen, V1 und P1/P2 korrekt begründet.</td><td>Präzise und eigenständig begründet; Folgen einer Änderung auf einen neuen Versuch übertragen.</td></tr>
+<tr><th scope="row">Ergebnisse kritisch interpretieren</th><td>Ergebnisse, Grenzen oder Folgetest stark lückenhaft erklärt.</td><td>Ergebnisse und Grenzen überwiegend korrekt eingeordnet.</td><td>Eigene Ergebnisse, Grenzfall und nächsten Test korrekt und begründet erklärt.</td><td>Präzise, eigenständig mit Transfer auf einen anderen Grenzfall oder Folgetest erklärt.</td></tr></tbody></table></div>
+
+Die Punktestufen entsprechen den bisherigen Leistungsstufen; bei den Bereichen 0–2 und 3–4 richtet sich die genaue Punktzahl nach dem Umfang und der Qualität der Erklärung. Eine hohe Trefferquote allein gibt keine Zusatzpunkte. Die Fremdmodellprüfung unterstützt die kritische Reflexion und bleibt unbenotet.
 
 **Notenvorschlag:** Note = 1 + 5 × erreichte Punkte / 30, auf Viertelnoten gerundet; kantonale und schulische Vorgaben sind verbindlich.
 

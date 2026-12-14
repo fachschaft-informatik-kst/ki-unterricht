@@ -632,3 +632,6 @@ dialog.ki-notebook-runtime.ki-notebook-dialog::backdrop{background:rgba(16,29,37
 
 /* Brief highlight for a student field reached through a #feld-<name> link. */
 .field-jump{outline:3px solid #ba552e;outline-offset:4px;border-radius:6px}
+
+/* Project assessment: separate, compact tables with readable performance descriptors. */
+.assessment-table{margin:12px 0 28px;overflow-x:auto}.assessment-table .project-rubric{min-width:760px;width:100%;font-size:13px;line-height:1.45;table-layout:auto}.assessment-table .project-rubric th,.assessment-table .project-rubric td{padding:10px 9px;vertical-align:top;white-space:normal;overflow-wrap:break-word}.assessment-table .project-rubric thead th:not(:first-child){text-align:center;min-width:90px}.assessment-table .project-rubric tbody th{min-width:140px;width:19%;background:var(--soft)}.assessment-table .project-rubric tbody tr:nth-child(even) td{background:#f7f9fb}.assessment-table .project-rubric caption{padding:10px;font-weight:650}.assessment-table .project-rubric select{min-width:50px}#basis-bewertung .assessment-table{max-width:100%}@media print{.assessment-table .project-rubric{min-width:0;font-size:9px}.assessment-table .project-rubric th,.assessment-table .project-rubric td{padding:5px;min-width:0!important}.assessment-table{overflow:visible}}

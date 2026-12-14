@@ -106,7 +106,7 @@ Halten Sie Fazit, Grenzen und den nächsten Versuch fest. Sichern Sie Journal, F
 **DL 5:** Daten prüfen, A/B vergleichen, Modellwahl mit der Lehrperson kontrollieren, Abschlusstest und Journal fertigstellen.
 <!-- MD:END -->
   <p><strong>Verbindlich:</strong> Fünf unabhängige Datengruppen, fairer A/B-Vergleich, fünf Reflexionen und eine begründete Modellwahl <strong>vor</strong> dem Abschlusstest. Danach keine Optimierung. <strong>Abgabe vor Beginn der Doppellektion 6.</strong></p>
-  <p>Weitere <a href="materialien/downloads/ki_projektauftrag.md">Etappen-Checks im Projektauftrag</a> dienen der Orientierung.</p>
+  <p class="actions"><a class="btn" href="materialien/downloads/ki_projektauftrag.html">Projekt-Checkliste öffnen →</a> <a class="btn" href="#basis-bewertung">Bewertungsraster →</a></p>
 </div>
 <div class="facts">
   <div class="fact">

@@ -186,7 +186,7 @@ Aktualisieren Sie den Etappenplan im Journal. **Peer-Tausch (ca. 4 Min.):** Taus
 <!-- lesson:07 -->
 ## Doppellektion 07
 
-**Arbeitsplatz:** [Journal](index.html#journal) · [Raster](index.html#bewertung) · [Projektauftrag](materialien/downloads/ki_projektauftrag.md) · [ZIP-Sicherung](index.html#sicherung). Kein zusätzlicher Bericht und keine vorbereitete Präsentation.
+**Arbeitsplatz:** [Journal](index.html#journal) · [Raster](index.html#bewertung) · [Projektauftrag](materialien/downloads/ki_projektauftrag.html) · [ZIP-Sicherung](index.html#sicherung). Kein zusätzlicher Bericht und keine vorbereitete Präsentation.
 
 ### Ankommen · 5 Min. · Eigene Abschlussliste
 
