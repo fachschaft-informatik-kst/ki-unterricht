@@ -118,16 +118,16 @@
           "minutes": 10,
           "schritte": [
             {
-              "art": "Input",
-              "wer": "Lehrperson",
-              "min": 5,
-              "text": "Bildprojekt-Brücke: MobileNet bleibt fest, kleines Netz lernt aus Klassenlabels. Themenwahl und Exemplare gemäss DL 4 vorbereiten."
-            },
-            {
               "art": "Auftrag",
               "wer": "Einzeln",
               "min": 5,
-              "text": "Journal DL 3: Warum helfen mehrere Neuronen und was lernt im Bildprojekt? Selbstkontrolle danach."
+              "text": "Festhalten: Leitfrage zu DL 3 im Journal beantworten. Grenzen eines einzelnen Neurons und Nutzen mehrerer Neuronen anhand des Schwimmbad-Beispiels erklären."
+            },
+            {
+              "art": "Input",
+              "wer": "Lehrperson",
+              "min": 5,
+              "text": "Kapitel 4: kurzer Ausblick auf das Bildprojekt. MobileNet bleibt fest; das kleine Netz lernt aus den bekannten Klassen. Themenwahl und Exemplare gemäss DL 4 vorbereiten."
             },
             {
               "art": "Ergebnis",
