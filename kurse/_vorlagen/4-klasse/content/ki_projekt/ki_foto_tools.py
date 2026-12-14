@@ -37,12 +37,25 @@ def fotostudio():
     ki.download(page, 'fotostudio.html', 'text/html')
 
 
-def daten_laden(modus='UEBUNG', klassen=('Kreis', 'Dreieck'),
-                train=('G01', 'G02', 'G03', 'G04'), val=('G05', 'G06'),
-                test=('G07', 'G08'), dateien=(), upload=None, profil='vertiefung'):
+def daten_laden(modus='UEBUNG', klassen=None, train=None, val=None,
+                test=None, dateien=(), upload=None, profil='basis'):
+    # The old geometric fixture is available only to internal technical tests.
+    legacy = profil == 'vertiefung'
+    if klassen is None:
+        klassen = ('Kreis', 'Dreieck') if legacy else ('Leopard', 'Jaguar')
+    if train is None: train = ('G01','G02','G03','G04') if legacy else ('T1','T2')
+    if val is None: val = ('G05','G06') if legacy else ('V1',)
+    if test is None: test = ('G07','G08') if legacy else ('P1','P2')
     ki.pruefe(modus in ('UEBUNG', 'EIGENE_DATEN', 'ERSATZ'), 'Modus: UEBUNG, EIGENE_DATEN oder ERSATZ.')
     if modus in ('UEBUNG', 'ERSATZ'):
-        dateien = [Path(__file__).with_name('foto_uebungsdaten.json')]
+        if legacy:
+            name = 'foto_uebungsdaten.json'
+        else:
+            pairs = {frozenset(('Leopard','Jaguar')):'wildtiere', frozenset(('Violine','Bratsche')):'instrumente'}
+            pair = pairs.get(frozenset(klassen))
+            ki.pruefe(pair is not None, 'Übungsdaten: Leopard/Jaguar; Instrumente nur als Fremdmodellreferenz.')
+            name = f'referenz_{pair}.json'
+        dateien = [Path(__file__).with_name(name)]
         upload = None
     docs = [json.loads(Path(p).read_text(encoding='utf-8')) for p in dateien]
     if upload is not None:
@@ -50,14 +63,6 @@ def daten_laden(modus='UEBUNG', klassen=('Kreis', 'Dreieck'),
         docs += [json.loads(bytes(f['content']).decode('utf-8')) for f in values]
     ki.pruefe(bool(docs), 'JSON-Dateien aus dem Fotostudio auswählen.')
     ki.pruefe(profil in ('basis', 'vertiefung'), 'Profil: basis oder vertiefung.')
-    if profil == 'basis' and modus in ('UEBUNG', 'ERSATZ'):
-        mapping = dict(G01='T1', G02='T2', G05='V1', G07='P1', G08='P2')
-        chosen=[]
-        for g, new in mapping.items():
-            for label in ('Kreis', 'Dreieck'):
-                rows=sorted([r for r in docs[0]['records'] if r['group']==g and r['label']==label],key=lambda r:r['id'])[:8]
-                chosen += [dict(r, group=new) for r in rows]
-        docs=[dict(docs[0], records=chosen)]
     if profil == 'basis':
         ki.pruefe(len(klassen)==2, 'Im Projekt genau zwei Klassen wählen.')
     by_id = {}
@@ -112,13 +117,14 @@ def daten_laden(modus='UEBUNG', klassen=('Kreis', 'Dreieck'),
                      tfjs='4.22.0',mobilenet='2.1.1',
                      bilder=[{k:r[k] for k in ['id','group','label','source','filename']} for r in records])
     print(f'{modus}: {len(X)} Bilder, {len(klassen)} Klassen (die Labels), 1280 feste Merkmale pro Bild.')
-    if modus != 'EIGENE_DATEN':print('Synthetische geometrische Formen; keine Aussage über echte Fotoanwendungen.')
+    if modus != 'EIGENE_DATEN':
+        print('Interne synthetische Testdaten.' if legacy else 'Commons-Referenzfotos: Exemplaridentität der Gruppen nicht geprüft; technische Lern- und Auswertungsdemo, kein Nachweis des Effekts von Exemplarvielfalt.')
     print('Gruppe | '+' | '.join(klassen))
     for g in list(train)+list(val):print(g,'|',' | '.join(str(int(np.sum((gruppen==g)&(y==c)))) for c in range(len(klassen))))
     return d
 
 
-def projekt_laden(modus='UEBUNG', klassen=('Kreis','Dreieck'), dateien=(), upload=None):
+def projekt_laden(modus='UEBUNG', klassen=('Leopard','Jaguar'), dateien=(), upload=None):
     """80 Fotos: zwei Klassen, fünf unabhängige Gruppen, acht Bilder je Klasse/Gruppe."""
     return daten_laden(modus,klassen,train=('T1','T2'),val=('V1',),test=('P1','P2'),
                        dateien=dateien,upload=upload,profil='basis')
@@ -135,9 +141,9 @@ def gruppen_zeigen(daten, je=3):
             for k,i in enumerate(ids):
                 ax=axes[c][g*je+k];ki._bild_zeigen(ax,daten,i);ax.axis('off')
                 ax.set_title(f'{label}\n{gruppe}',fontsize=9)
-    fig.suptitle('Jede Gruppe zeigt ein anderes Exemplar: Training T1/T2, Validierung V1')
+    fig.suptitle('Training T1/T2, Validierung V1 · '+('eigene Fotos' if daten.modus=='EIGENE_DATEN' else 'Referenzfotos'))
     plt.tight_layout();plt.show()
-    print('Gleiche Gruppe = dasselbe Exemplar in verschiedenen Fotos. Andere Gruppe = anderes Exemplar.')
+    print('Bei eigenen Fotos: gleiche Gruppe = dasselbe Exemplar, andere Gruppe = anderes Exemplar. Bei Referenzfotos ist die Exemplaridentität nicht geprüft.')
     print('P1/P2 bleiben bis zum Abschlusstest ungezeigt.')
 
 
@@ -156,7 +162,7 @@ def bild_durchs_netz(exp, variante='B', nr=0):
     ki._bild_zeigen(axes[0,0],d,i);axes[0,0].axis('off')
     axes[0,0].set_title(f'1 · Bild aus V1 (Nr. {nr})\nLabel: {d.klassen[d.y[i]]}',fontsize=11)
     axes[0,1].bar(np.arange(1,len(x)+1),x,width=1,color='#30628c')
-    quelle='MobileNet · fest' if d.modus=='EIGENE_DATEN' else 'Übungsdaten · feste Merkmale'
+    quelle='MobileNet · fest'
     axes[0,1].set(title=f'2 · {len(x)} Eingaben ({quelle})',xlabel='Merkmal Nr.',ylabel='Wert (normiert)')
     axes[1,0].bar(np.arange(1,len(aktiv)+1),aktiv,color='#176c63')
     axes[1,0].set(title=f'3 · Kleines Netz: {len(aktiv)} Neuronen',xlabel='Neuron Nr.',ylabel='Aktivierung (ReLU)')
@@ -246,6 +252,7 @@ def vergleich_zeigen(exp):
     print('Gestrichelt: Training. Diese Bilder kennt das Netz; V1 zeigt neue Exemplare. Ein grosser Abstand heisst: Das Netz erkennt Gesehenes besser als Neues (Überanpassung).')
     print('Beide Varianten: 8 Trainingsbilder pro Klasse, dasselbe Netz und dieselben Einstellungen.')
     print('A: 8 Fotos aus T1. B: je 4 aus T1 und T2. Validierung: nur V1.')
+    if exp['daten'].modus != 'EIGENE_DATEN':print('Referenzgruppen: keine gesicherte Exemplaridentität. Keine kausale Aussage über Exemplarvielfalt.')
     print('Ein Lauf und eine Validierungsgruppe: eine Beobachtung, kein Beweis allgemeiner Überlegenheit.')
 
 
