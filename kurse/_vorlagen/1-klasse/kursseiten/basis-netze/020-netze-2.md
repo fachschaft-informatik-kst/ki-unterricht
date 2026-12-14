@@ -27,5 +27,8 @@ Damit bleiben genau die Fälle übrig, in denen entweder die Sonne scheint oder 
 
 Die Gewichte bestimmen, wie stark die Verbindungen wirken. Beim Training werden die Gewichte und Bias-Werte anhand der bekannten Ziele angepasst.
 <!-- MD:END -->
+    <div class="ki-notebook-block" data-notebook="content/mehrschichtige_netze.ipynb" data-title="Neuronale Netze">
+      <button type="button" class="ki-notebook-launch" data-lab="mehrschichtige_netze.ipynb">Notebook «Neuronale Netze» öffnen</button>
+    </div>
   </div>
 </details>
