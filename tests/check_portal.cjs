@@ -489,14 +489,13 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     await digitFrame.getByRole('button',{name:/Vorhersage berechnen/}).first().waitFor({state:'visible',timeout:60000});
     assert.equal(await digitFrame.locator('.jp-OutputArea-error').count(),0,'Optional digit notebook must start with controls, not model errors');
 
-    await dismissNotebook();await p.locator('.nav a[href="#projekt"]').click();await p.locator('#projekt-etappe-3 a.roadmap-go[href="#projekt-4"]').click();await p.locator('#projekt-4 [data-lab="ki_lernlabor.ipynb"]').click();
-    await p.waitForFunction(()=>document.querySelector('#project-frame').dataset.ready==='yes'&&document.querySelector('#project-frame').dataset.path==='portal/bok/4-klasse/ki_lernlabor.ipynb',null,{timeout:180000});
-    const labCells=p.frameLocator('#project-frame').locator('.jp-CodeCell');
-    assert((await p.frameLocator('#project-frame').locator('.ki-autostart-status').innerText()).includes('Bereit'),
-      'The lightweight trusted setup must complete before the notebook reports ready');
-    assert(!/\[\d+\]/.test(await labCells.nth(2).locator('.jp-InputPrompt').innerText()),
-      'The learning-lab training must wait until the student executes its cell');
-
+    await dismissNotebook();await p.locator('.nav a[href="#projekt"]').click();await p.locator('#projekt-etappe-3 a.roadmap-go[href="#projekt-4"]').click();
+    assert.equal(await p.locator('#projekt-4 [data-lab="ki_lernlabor.ipynb"]').count(),0);
+    await p.locator('#projekt-4 .ab-actions a[href="#projekt-werkbank"]').click();
+    await p.locator('#start-project').waitFor({state:'visible'});
+    if(!await p.locator('#project-lab').isVisible())await p.locator('#start-project').click();
+    await p.waitForFunction(()=>document.querySelector('#project-frame').dataset.ready==='yes'&&document.querySelector('#project-frame').dataset.path==='portal/bok/4-klasse/ki_tandemprojekt.ipynb',null,{timeout:180000});
+    assert.equal(await p.locator('#project-frame').getAttribute('data-kernel-id'),kernelBefore,'A/B course page reopens the same project kernel');
     await dismissNotebook();await p.locator('.sidebar-bottom a[href="#journal"]').click();await p.waitForFunction(()=>document.querySelector('#project-frame').dataset.ready==='yes'&&document.querySelector('#project-frame').dataset.path==='portal/bok/4-klasse/ki_tandemprojekt.ipynb',null,{timeout:180000});assert.equal(await p.locator('#project-frame').count(),1);
     assert((await cells.nth(5).innerText()).includes('Abschlusstest'));
     assert.equal(await p.locator('#project-frame').getAttribute('data-kernel-id'),kernelBefore,

@@ -293,7 +293,8 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     assert(await page.locator('#basis-netze .ki-notebook-block[data-notebook="content/mehrschichtige_netze.ipynb"]').count(),'Network notebook must be reachable');
     assert.equal(await page.locator('#basis-daten .ki-notebook-block[data-notebook="content/basis_bildmodell.ipynb"]').count(),1);
     assert.equal(await page.locator('#basis-daten .ki-notebook-block[data-notebook="content/daten_training.ipynb"]').count(),1);
-    assert.equal(await page.locator('#basis-daten .ki-notebook-block[data-notebook="content/ki_projekt/ki_lernlabor.ipynb"]').count(),1);
+    assert.equal(await page.locator('#basis-daten .ki-notebook-block[data-notebook="content/ki_projekt/ki_lernlabor.ipynb"]').count(),0);
+    assert.equal(await page.locator('#projekt-4 .ab-actions a[href="#projekt-werkbank"]').count(),1);
     assert.equal(await page.locator('#basis-journal .ki-notebook-block[data-notebook="content/ki_projekt/ki_tandemprojekt.ipynb"]').count(),1);
     // Project chapter navigation and progress must work with the first-year storage.
     await page.locator('.nav > a[href="#basis-daten"]').click();

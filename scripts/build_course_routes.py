@@ -209,6 +209,8 @@ def copy_course_assets(course: dict, target: Path) -> None:
     for name, relative in FILES.items():
         shutil.copy2(base / relative, downloads / name)
     for entry in entries:
+        if entry.get("legacy"):
+            continue  # Retain old notebook IDs for restoring saved work, not as a second teaching path.
         shutil.copy2(base / "content" / entry["source"], downloads / Path(entry["source"]).name)
 
 

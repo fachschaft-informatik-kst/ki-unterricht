@@ -37,7 +37,8 @@
   },
   {
     "source": "ki_projekt/ki_lernlabor.ipynb",
-    "title": "Projekt-Lernlabor"
+    "title": "Archiv · früheres Lernlabor",
+    "legacy": true
   },
   {
     "source": "ki_projekt/ki_tandemprojekt.ipynb",

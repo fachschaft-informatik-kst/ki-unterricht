@@ -19,6 +19,9 @@ for course in courses:
                      and "__pycache__" not in path.parts)
     assert modules, course["slug"]
     for file in modules:
+        if file.name == 'foto_uebungsdaten.json' and (sources / 'ki_projekt/referenz_wildtiere.json').is_file():
+            assert not (target / file.relative_to(sources)).exists(), file
+            continue
         assert (target / file.relative_to(sources)).read_bytes() == file.read_bytes(), file
     notebooks = sorted(sources.rglob("*.ipynb"))
     assert notebooks, course["slug"]
