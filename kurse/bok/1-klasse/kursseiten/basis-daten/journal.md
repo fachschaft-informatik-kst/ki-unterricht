@@ -29,7 +29,7 @@ Die Python-Zellen hier öffnen, bearbeiten und mit Shift + Enter ausführen.
   <!-- MD:START -->
 ## 2 · Ergebnisse im Journal festhalten
 <!-- MD:END -->
-  <p>Füllen Sie die fünf Reflexionen passend zu Ihren Projektetappen aus. Das Lernlabor mit Leopard und Jaguar zeigt, wie sich Training und Validierung unterscheiden können. Übertragen Sie diese Art der Analyse auf die tatsächlichen Ergebnisse Ihrer eigenen zwei Klassen. Bei einem vereinbarten Referenz-Ersatz geben Sie die Datenquelle und die nicht geprüfte Exemplaridentität ausdrücklich an. Das Journal ist Teil des <a href="#basis-sicherung">Abgabepakets</a>; ein zusätzliches Lerntagebuch ist nicht nötig.</p>
+  <p>Füllen Sie die fünf Reflexionen passend zu Ihren Projektetappen aus. Der Probelauf mit Leopard und Jaguar im Notebook «Unser Versuch» zeigt, wie sich Training und Validierung unterscheiden können. Übertragen Sie diese Art der Analyse auf die tatsächlichen Ergebnisse Ihrer eigenen zwei Klassen. Bei einem vereinbarten Referenz-Ersatz geben Sie die Datenquelle und die nicht geprüfte Exemplaridentität ausdrücklich an. Das Journal ist Teil des <a href="#basis-sicherung">Abgabepakets</a>; ein zusätzliches Lerntagebuch ist nicht nötig.</p>
   <details class="journal-step" open="">
     <summary>1 · Anwendung &amp; Vermutung<span class="completion" data-completion="0"></span></summary>
     <div class="detail-body">

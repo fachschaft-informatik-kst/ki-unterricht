@@ -114,7 +114,7 @@ Unsere zwei Klassen: ____________________ / ____________________.
 - Ist die Exemplarliste abgenommen? Welche Fotos fehlen noch bis Mitte DL 6?
 - Haben wir Datenplan und Reflexionen korrigiert, den Stand als ZIP gesichert und einen nächsten Schritt notiert?
 
-**Weiterarbeiten:** [Projekt-Notebook](materialien/downloads/ki_tandemprojekt.ipynb) · [Lernlabor als Hilfe](materialien/downloads/ki_lernlabor.ipynb). Tandems müssen nicht denselben Stand erreichen.
+**Weiterarbeiten:** [Projekt-Notebook](materialien/downloads/ki_tandemprojekt.ipynb). Tandems müssen nicht denselben Stand erreichen.
 
 <!-- lesson:06 -->
 ## Doppellektion 06
