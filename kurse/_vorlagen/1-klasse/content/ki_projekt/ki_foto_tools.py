@@ -312,7 +312,7 @@ def vergleich_zeigen(exp):
     print('Ein Lauf und eine Validierungsgruppe: eine Beobachtung, kein Beweis allgemeiner Überlegenheit.')
 
 
-def beispiele(exp, variante='B', test=False):
+def beispiele(exp, variante='B', test=False, nummern=None):
     """Maximal drei Fehler, ansonsten richtige Beispiele ausdrücklich als solche."""
     import matplotlib.pyplot as plt
     d=exp['daten']
@@ -324,20 +324,28 @@ def beispiele(exp, variante='B', test=False):
     ids=d.test if test else d.val
     probs=runs[0]['netz'].predict_proba(d.X[ids]);pred=probs.argmax(axis=1)
     wrong=np.flatnonzero(pred!=d.y[ids]);right=np.flatnonzero(pred==d.y[ids])
-    chosen=np.r_[wrong[:3],right[:max(0,3-len(wrong))]]
+    if nummern is None:
+        chosen=np.r_[wrong[:3],right[:max(0,3-len(wrong))]]
+    else:
+        ki.pruefe(isinstance(nummern,(list,tuple)) and 1 <= len(nummern) <= 3
+                  and all(isinstance(j,int) and not isinstance(j,bool) and 0 <= j < len(ids) for j in nummern)
+                  and len(set(nummern)) == len(nummern), f'Wählen Sie 1 bis 3 verschiedene Bildnummern von 0 bis {len(ids)-1}.')
+        chosen=nummern
     fig,axes=plt.subplots(1,len(chosen),figsize=(max(3,3*len(chosen)),3.5),squeeze=False)
     for ax,j in zip(axes[0],chosen):
         ki._bild_zeigen(ax,d,ids[j]);ax.axis('off')
         ax.set_title(f'{"✗ Fehler" if pred[j]!=d.y[ids[j]] else "✓ Richtig"}\n{d.personen[ids[j]]} · Bild Nr. {j}\nLabel: {d.klassen[d.y[ids[j]]]}\nNetz: {d.klassen[pred[j]]} ({probs[j,pred[j]]:.0%})',fontsize=10)
     fig.suptitle(('Abschlusstest' if test else 'Validierung')+f' · Variante {variante} · erster festgelegter Lauf')
     plt.tight_layout();plt.show()
-    print(f'{len(wrong)} Fehlvorhersagen von {len(ids)} Bildern. Gezeigt: zuerst Fehler, sonst richtige Beispiele.')
+    print(f'{len(wrong)} Fehlvorhersagen von {len(ids)} Bildern. '+('Gezeigt: zuerst Fehler, sonst richtige Beispiele.' if nummern is None else 'Gezeigt: ausgewählte Bildnummern.'))
     print('Falls keine Fehler auftreten: Grenzen benennen, keine Fehler erfinden.')
 
 
 def projekt_test(exp, variante='B', begruendung='', freigabe=False):
     result=ki.abschlusstest(exp,variante,begruendung,freigabe)
-    if result is not None:beispiele(exp,variante,test=True)
+    if result is not None:
+        print(f"Modellwahl: {result['variante']} · Begründung: {result['begruendung']}")
+        beispiele(exp,variante,test=True)
     return result
 
 

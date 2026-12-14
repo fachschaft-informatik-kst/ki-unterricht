@@ -106,7 +106,7 @@ function missing(){
  if(!state.journal.names?.trim())items.push('Namen');
  if(!state.journal.class?.trim())items.push('Klasse / Projekttitel');
  const required=['purpose','hypothesis','groups','sources','data_limits','comparison','selection','test','examples','limits','conclusion','contribution'];
- const absent=required.filter(k=>!state.journal[k]?.trim()).length;if(absent)items.push(absent+' Journalfelder');
+ const absent=required.filter(k=>!journalFields.some(e=>e.dataset.journal===k&&e.hasAttribute('data-optional'))&&!state.journal[k]?.trim()).length;if(absent)items.push(absent+' Journalfelder');
  if(!notebook)items.push('Versuchsnotebook');
  if(!protocol?.abschlusstest)items.push('Protokoll mit Abschlusstest');
  if(!state.files.some(f=>/\.json$/i.test(f.name)))items.push('Fotostudio-JSON');
@@ -115,7 +115,7 @@ function missing(){
  return items;
 }
 function updateChecks(){
- all('.journal-step').forEach(d=>{const inputs=[...d.querySelectorAll('[data-journal]')];d.querySelector('.completion').textContent=inputs.filter(e=>e.value.trim()).length+' / '+inputs.length;});
+ all('.journal-step').forEach(d=>{const inputs=[...d.querySelectorAll('[data-journal]:not([data-optional])')];d.querySelector('.completion').textContent=inputs.filter(e=>e.value.trim()).length+' / '+inputs.length;});
  const absent=missing(),check=$('submission-check');
  check.classList.toggle('complete',absent.length===0);
  check.replaceChildren();
