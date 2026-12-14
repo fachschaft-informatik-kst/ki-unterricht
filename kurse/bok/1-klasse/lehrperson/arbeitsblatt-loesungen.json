@@ -282,34 +282,52 @@
     }
   ],
   "04": [
-    "Die neue Regel verlangt 0, 1, 1, 0. Beispielsweise trennt die OR-Gerade drei Fälle richtig, aber (1,1) falsch. Eine zweite parallele Gerade kann (1,1) ausschliessen, lässt jedoch (0,0) auf der Ja-Seite. Die Ja- und Nein-Punkte liegen diagonal gegenüber; ihre Verbindungsstrecken schneiden sich. Keine einzelne Gerade trennt beide Gruppen vollständig. Zwei parallele Geraden können die Ja-Punkte in einem Streifen einschliessen.",
+    "Ein Trennversuch kann (1,1) falsch als Ja einordnen, ein anderer (0,0). Die Ja- und Nein-Punkte liegen diagonal gegenüber; ihre Verbindungsstrecken schneiden sich. Keine einzelne Gerade trennt beide Gruppen vollständig. Eine mögliche eigene Idee: Zwei parallele Geraden schliessen die Ja-Punkte in einem Streifen ein.",
     {
-      "text": "Für (0,0) ergeben OR, NAND und AND die Werte 0, 1, 0; für (0,1) die Werte 1, 1, 1; für (1,1) die Werte 1, 0, 0. OR allein würde (1,1) fälschlich zulassen, NAND allein (0,0). AND lässt nur die Fälle zu, die beide Teilneuronen erlauben. Links ist die Eingabeschicht, in der Mitte die Zwischenschicht, rechts die Ausgabeschicht.",
+      "text": "a) Links Eingabeschicht, Mitte Zwischenschicht, rechts Ausgabeschicht; Weg F → B → Y. b) A berechnet OR, B NAND, Y kombiniert a und b mit AND. Das Gesamtnetz löst XOR. c) A allein lässt (1,1) fälschlich zu; B allein (0,0). Nur gemeinsam erlaubte Fälle werden zu Ja. Das entspricht dem gemeinsamen Ja-Gebiet zweier Geraden.",
       "tables": [
         [
           [
             "",
-            "0",
+            "0,5",
             "1",
-            "0"
-          ],
-          [
-            "",
+            "0,5",
             "1",
-            "1",
+            "0,5",
             "1"
           ],
           [
             "",
-            "1",
+            "−0,5",
             "0",
+            "1,5",
+            "1",
+            "−0,5",
+            "0"
+          ],
+          [
+            "",
+            "0,5",
+            "1",
+            "0,5",
+            "1",
+            "0,5",
+            "1"
+          ],
+          [
+            "",
+            "1,5",
+            "1",
+            "−0,5",
+            "0",
+            "−0,5",
             "0"
           ]
         ]
       ]
     },
     {
-      "text": "Ein möglicher Weg: Beim NAND-Zwischenneuron den Bias von 1,5 auf 2,5 erhöhen. Vermutung: Die braune Grenze verschiebt sich nach oben rechts und (1,1) kommt ins Ja-Gebiet. Vorher: 0, 1, 1, 0; nachher: 0, 1, 1, 1. NAND liefert dann bei allen vier Fällen 1, das AND-Ausgabeneuron folgt somit OR. (0,0) bleibt Nein, weil OR dort 0 liefert. Auch Bias 2,0 funktioniert, weil die Aktivierung ab Summe 0 erfolgt. Andere funktionierende Einzeländerungen sind möglich. Das Zurücksetzen stellt XOR wieder her.",
+      "text": "a) Beispiel B (NAND): Bias von 1,5 auf 2,5 erhöhen verschiebt die Grenze nach oben rechts; neu ist auch (1,1) erlaubt. Senken auf 0,5 verschiebt sie nach unten links; (0,1) und (1,0) werden ebenfalls zu Nein. b) B-Bias von 1,5 auf 2,5: B liefert dann überall 1, sodass Y der Ausgabe von A folgt. (0,0) bleibt Nein, weil A dort 0 liefert. Auch 2,0 funktioniert (Aktivierung ab Summe 0). Andere funktionierende Einzeländerungen sind möglich. Zurücksetzen stellt die Startausgaben wieder her.",
       "tables": [
         [
           [

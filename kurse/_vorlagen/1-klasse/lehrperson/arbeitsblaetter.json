@@ -516,7 +516,7 @@
   "04": [
     {
       "title": "Eine neue Regel fürs Schwimmbad",
-      "prompt": "Zeichnen Sie rechts eine Gerade ein, die möglichst viele Fälle richtig trennt. Markieren Sie die Ja-Seite. Versuchen Sie es mit einer anders gelegenen Geraden (zweite Farbe oder gestrichelt). Welche Fälle sind jeweils falsch? Wie könnten Sie mit zwei Geraden ein Ja-Gebiet bilden? Zeichnen und begründen Sie Ihre Idee.",
+      "prompt": "Zeichnen Sie rechts eine Gerade ein und markieren Sie ihre Ja-Seite. Notieren Sie die falsch eingeordneten Fälle. Zeichnen Sie einen zweiten, anders gelegenen Trennversuch gestrichelt ein und vergleichen Sie die Fehler. Weshalb ist es so schwierig, alle vier Fälle richtig zu trennen? Entwickeln Sie eine eigene Idee, wie man die Ja-Punkte trotzdem von den Nein-Punkten abgrenzen könnte. Skizzieren Sie Ihre Idee rechts und begründen Sie sie.",
       "context": {
         "title": "Reichen neue Gewichte und ein neuer Bias, damit das Schwimmbad-Neuron auch diese Regel lernt?",
         "text": "Sie haben ein Neuron so eingestellt, dass Sie schwimmen gehen, wenn die Sonne scheint oder Freund:innen mitkommen – auch wenn beides zutrifft. Jetzt gilt eine neue Regel: Sie gehen nur schwimmen, wenn genau eine der beiden Bedingungen zutrifft. Wenn beide oder keine zutreffen, bleiben Sie zu Hause.",
@@ -529,34 +529,61 @@
       "lines": 3
     },
     {
-      "title": "Bauen Sie aus Teilentscheidungen eine Lösung",
-      "prompt": "Füllen Sie die Tabelle für OR, NAND und AND aus. Prüfen Sie damit Ihre Idee aus Aufgabe 1. Welcher falsche Fall würde durchkommen, wenn nur OR bzw. nur NAND entscheiden dürfte? Beschriften Sie die drei Schichten der Grafik.",
+      "title": "Ein unbekanntes Netz untersuchen",
       "context": {
-        "title": "Zwei Teilentscheidungen",
-        "text": "OR erlaubt mindestens eine Bedingung. NAND erlaubt alle Fälle ausser dem mit beiden Bedingungen. AND erhält die beiden Teilergebnisse.",
-        "explanation": "AND gibt nur dann 1 aus, wenn beide Teilentscheidungen 1 sind. Vergleichen Sie die Grafik mit Ihrem eigenen Vorschlag.",
+        "title": "Was berechnet dieses Netz?",
+        "text": "S und F sind die Eingaben für Sonne und Freund:innen (je 0 oder 1). A und B sind zwei Neuronen; Y ist das letzte Neuron. Jedes Neuron gibt bei einer gewichteten Summe ab 0 eine 1 aus, sonst 0.",
+        "explanation": "Berechnen Sie für (0,1) zuerst die drei Summen und Ausgaben. Nutzen Sie dann dasselbe Verfahren für die übrigen Fälle.",
         "figure": {
           "file": "netz_zwei_grenzen_arbeitsblatt.svg",
-          "caption": "Zwei Grenzen und drei Schichten zum Beschriften."
+          "caption": "Netz mit drei Neuronen. Links stehen die gewichteten Summen; a und b sind die Ausgaben von A und B."
         }
       },
-      "lines": 2,
+      "prompt": "a) Schreiben Sie unter die drei Spalten die Fachbegriffe Eingabeschicht, Zwischenschicht und Ausgabeschicht. Zeichnen Sie einen Weg von F über B zu Y farbig nach. b) Füllen Sie die Tabelle aus. Vergleichen Sie die Ausgaben von A und B mit den aus DL 2 bekannten Regeln OR, AND und NAND. Welche Regel berechnet Y insgesamt? c) Welche Fälle wären falsch, wenn nur A oder nur B entscheiden würde? Erklären Sie mit Ihrer Skizze aus Aufgabe 1, weshalb das Netz mehr kann als ein einzelnes Neuron.",
+      "lines": 3,
       "table": {
         "head": [
-          "(Sonne, Freund:innen)",
-          "OR",
-          "NAND",
-          "AND der beiden"
+          "(S,F)",
+          "Summe A",
+          "a",
+          "Summe B",
+          "b",
+          "Summe Y",
+          "y"
+        ],
+        "widths": [
+          16,
+          18,
+          8,
+          18,
+          8,
+          22,
+          10
         ],
         "rows": [
           [
-            "(0,0)",
+            "(0,1)",
+            "",
+            "",
+            "",
             "",
             "",
             ""
           ],
           [
-            "(0,1)",
+            "(0,0)",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "(1,0)",
+            "",
+            "",
+            "",
             "",
             "",
             ""
@@ -565,20 +592,23 @@
             "(1,1)",
             "",
             "",
+            "",
+            "",
+            "",
             ""
           ]
         ]
       }
     },
     {
-      "title": "Forscherauftrag: Verändern Sie das Entscheidungsgebiet",
-      "prompt": "Experiment 1: Prüfen Sie die vier Fälle. Experiment 2: Das Netz soll neu auch bei (1,1) Ja sagen, ohne bei (0,0) Ja zu sagen oder die bisherigen Ja-Fälle zu verlieren. Wählen Sie ein Zwischenneuron und genau ein Gewicht oder den Bias. Vermuten Sie vorab, wie sich die Grenze verschiebt. Testen Sie, notieren Sie die vier Ausgaben und erklären Sie Ihre Lösung. Setzen Sie die Gewichte zurück.",
+      "title": "Forscherauftrag: Eine Grenze gezielt verändern",
       "context": {
-        "title": "Eine neue Herausforderung im Netz-Labor",
-        "text": "Die Startwerte lösen die Regel «genau eine Bedingung». Mit nur einer Parameteränderung soll das Netz wieder die alte Regel «mindestens eine» erfüllen.",
-        "explanation": "Notieren Sie Zwischenneuron, Parameter und alten/neuen Wert. Prüfen Sie, ob Ihre Vermutung mit der Grafik übereinstimmt. Bei einem Fehlversuch dürfen Sie denselben Parameter weiter verändern oder zurücksetzen."
+        "title": "Im Netz-Labor",
+        "text": "Öffnen Sie das Notebook «Neuronale Netze». Prüfen Sie in Experiment 1 Ihre berechneten Ausgaben. In Experiment 2 können Sie Gewichte und Bias verändern.",
+        "explanation": "Verändern Sie jeweils nur einen Parameter und lassen Sie alle anderen unverändert. Stellen Sie zwischen den Versuchen die Startwerte wieder her."
       },
-      "lines": 3,
+      "prompt": "a) Wählen Sie den Bias eines Zwischenneurons. Vermuten Sie, was beim Erhöhen und beim Senken passiert. Testen Sie beide Richtungen und beschreiben Sie, wie sich die Grenze und die Ausgaben verändern. b) Finden Sie danach eine einzige Parameteränderung, mit der das Netz auch bei (1,1) Ja sagt, ohne die anderen drei Ausgaben zu ändern. Halten Sie den Parameter und alten/neuen Wert fest. Prüfen Sie alle vier Fälle in der Tabelle und erklären Sie, warum Ihre Änderung funktioniert. Stellen Sie die Startwerte wieder her.",
+      "lines": 4,
       "table": {
         "head": [
           "Fall (Sonne, Freund:innen)",
