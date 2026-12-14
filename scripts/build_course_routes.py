@@ -197,7 +197,11 @@ def copy_course_assets(course: dict, target: Path) -> None:
         shutil.copy2(ROOT / "shared/eliza/index.html", target / "eliza/index.html")
     runtime = target / "runtime"
     runtime.mkdir(exist_ok=True)
-    for name in ("ki_foto_tools.py", "ki_projekt_tools.py", "foto_uebungsdaten.json"):
+    reference = any(Path(entry["source"]).name == "ki_fremdmodell.ipynb" for entry in entries)
+    data_files = (("referenz_wildtiere.json", "referenz_wildtiere_quellen.json",
+                   "referenz_instrumente.json", "referenz_instrumente_quellen.json")
+                  if reference else ("foto_uebungsdaten.json",))
+    for name in ("ki_foto_tools.py", "ki_projekt_tools.py", *data_files):
         shutil.copy2(base / "content/ki_projekt" / name, runtime / name)
     shutil.copy2(base / "content/unterricht_tools.py", runtime / "unterricht_tools.py")
     downloads = target / "materialien/downloads"

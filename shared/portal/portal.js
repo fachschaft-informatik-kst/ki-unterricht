@@ -394,7 +394,10 @@ async function pack(submission){
   for(const name of savedNames)entries.push({name:'notebooks/'+name,data:JSON.stringify(checkNotebook(others[name]),null,1)});
   for(const name of archivedNames)entries.push({name:'notebooks/archiv/'+name,data:JSON.stringify(checkNotebook(previousNetze[name]),null,1)});
   for(const f of state.files)entries.push({name:archiveName(f),data:files.get(f.id)});
-  if(nb||savedNames.length){for(const file of ['ki_foto_tools.py','ki_projekt_tools.py','foto_uebungsdaten.json','unterricht_tools.py']){
+  const referenceFiles=names['ki_fremdmodell.ipynb']
+    ? ['referenz_wildtiere.json','referenz_wildtiere_quellen.json',...(!submission&&savedNames.includes('ki_fremdmodell.ipynb')?['referenz_instrumente.json','referenz_instrumente_quellen.json']:[])]
+    : ['foto_uebungsdaten.json'];
+  if(nb||savedNames.length){for(const file of ['ki_foto_tools.py','ki_projekt_tools.py',...referenceFiles,'unterricht_tools.py']){
    const r=await fetch('runtime/'+file);if(!r.ok)throw Error('Hilfsdateien konnten nicht geladen werden. Internetverbindung prüfen.');
    const data=await r.blob(),name=file==='unterricht_tools.py'?file:'ki_projekt/'+file;
    entries.push({name,data});if(savedNames.length)entries.push({name:'notebooks/'+name,data});

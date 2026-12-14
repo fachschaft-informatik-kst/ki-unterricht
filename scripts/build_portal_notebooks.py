@@ -68,6 +68,10 @@ def build(courses: list[dict] | None = None):
             if (not asset.is_file() or asset.is_symlink() or asset.suffix == ".ipynb"
                     or any(part in {"__pycache__", ".ipynb_checkpoints"} for part in asset.parts)):
                 continue
+            # The old shape fixture stays available for technical tests, not in
+            # the teaching workspace of the new photo-reference courses.
+            if asset.name == "foto_uebungsdaten.json" and (root / "ki_projekt/referenz_wildtiere.json").is_file():
+                continue
             target = workspace / asset.relative_to(root)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(asset, target)

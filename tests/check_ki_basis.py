@@ -208,7 +208,9 @@ def main():
     rejects(lambda:foto.vergleichen(d))
     rejects(lambda:foto.beispiele(exp,variante='A',test=True))
     # Imported own-photo path using a schema fixture, not a claim these are real photos.
-    source=json.loads((content/'ki_projekt/foto_uebungsdaten.json').read_text())
+    reference=(content/'ki_projekt/referenz_wildtiere.json').is_file()
+    source=json.loads((content/'ki_projekt'/('referenz_wildtiere.json' if reference else 'foto_uebungsdaten.json')).read_text())
+    if reference: assert d.klassen==['Leopard','Jaguar']
     by_id={x['id']:x for x in source['records']}
     records=[dict(by_id[id],group=str(group)) for id,group in zip(d.ids,d.personen)]
     doc=dict(source,synthetic=False,records=records)
@@ -219,8 +221,14 @@ def main():
     bad=copy.deepcopy(doc);bad['records'][0]['group']='V1';rejects(lambda:load(bad))
     repeated=foto.vergleichen(own,wiederholen=True);assert len(repeated['laeufe'])==6
     # Fremdtest: Modell eines anderen Tandems beurteilt die eigenen Klassen C und D.
-    umbenannt=dict(doc,records=[dict(r,label={'Kreis':'Hund','Dreieck':'Katze'}[r['label']]) for r in records])
-    eigene=foto.projekt_laden('EIGENE_DATEN',['Hund','Katze'],upload=SimpleNamespace(value=({'content':json.dumps(umbenannt).encode()},)))
+    if reference:
+        eigene=foto.projekt_laden('UEBUNG',['Violine','Bratsche'])
+        assert eigene.klassen==['Violine','Bratsche']
+        assert set(d.ids).isdisjoint(eigene.ids)
+        foto.training_zeigen(exp)
+    else:
+        umbenannt=dict(doc,records=[dict(r,label={'Kreis':'Hund','Dreieck':'Katze'}[r['label']]) for r in records])
+        eigene=foto.projekt_laden('EIGENE_DATEN',['Hund','Katze'],upload=SimpleNamespace(value=({'content':json.dumps(umbenannt).encode()},)))
     ft=foto.fremdtest(exp,eigene);assert ft['matrix'].shape==(2,2) and ft['matrix'].sum()==80 and 0.5<=ft['trennschaerfe']<=1
     rejects(lambda:foto.fremdtest(exp,eigene,variante='Z'))
     # Ziffernbeispiele: trainierte Netze müssen auf neuen Bildern deutlich besser als Raten sein.
