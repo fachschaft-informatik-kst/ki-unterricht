@@ -28,6 +28,15 @@ def run_notebook(path):
         if cell.cell_type != "code":
             continue
         source = cell.source
+        # Use the published reference pair for the manual-upload workflow in CI.
+        # The learner notebook keeps its explicit choice and upload defaults.
+        if Path(path).name == "ki_fremdmodell.ipynb":
+            if cell.id == "fremd-upload":
+                source = source.replace("FREMD_MODUS = 'EIGENE_DATEN'", "FREMD_MODUS = 'REFERENZ'").replace("['Klasse 1', 'Klasse 2']", "['Violine', 'Bratsche']")
+            elif cell.id == "fremd-training":
+                source = source.replace("FREMD_VARIANTE = ''", "FREMD_VARIANTE = 'B'").replace("ORIGINAL_BEGRUENDUNG = ''", "ORIGINAL_BEGRUENDUNG = 'Referenzlauf: ursprüngliche Modellwahl B vor Testeinsicht übernommen.'")
+            elif cell.id == "eigene-upload":
+                source = source.replace("EIGEN_MODUS = 'EIGENE_DATEN'", "EIGEN_MODUS = 'REFERENZ'").replace("['C', 'D']", "['Leopard', 'Jaguar']")
         # Standalone-only cells also run; optional exercises must not be silently skipped.
         try:
             with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
