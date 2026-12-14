@@ -175,6 +175,7 @@ def bild_durchs_netz(exp, variante='B', nr=0):
     plt.tight_layout();plt.show()
     print(f'Label: {d.klassen[d.y[i]]} · Vorhersage: {d.klassen[guess]} ({probs[guess]:.0%}) · '+('richtig' if ok else 'Fehler'))
     print('Erste acht Eingabewerte:',np.round(x[:8],4))
+    print('Aktivierungen der Neuronen:',np.round(aktiv,4))
     print('Beim binären Modell entstehen die zwei Klassenwerte aus einer Sigmoid-Ausgabe. Der Modellwert ist keine Garantie für eine richtige Vorhersage.')
 
 
@@ -190,7 +191,7 @@ def training_zeigen(exp):
         h=np.asarray(run['verlauf'])
         axes[0].plot(h[:,0],h[:,1],marker='o',markersize=3,color=color,label=name)
         axes[1].plot(h[:,0],h[:,2]*100,marker='o',markersize=3,color=color,label=name)
-    axes[0].set(title='Lernfehler (Loss)',xlabel='Epoche',ylabel='Fehlerwert')
+    axes[0].set(title='Lernfehler',xlabel='Epoche',ylabel='Fehlerwert')
     axes[1].set(title='Richtige Trainingsvorhersagen',xlabel='Epoche',ylabel='Trefferquote (%)',ylim=(0,105))
     for ax in axes:
         ax.grid(alpha=.2);ax.legend(title='Variante')
@@ -222,12 +223,66 @@ def vorhersagen_zeigen(exp, variante='B'):
     print('Keine Fehler: nicht erfinden. Auch dann Grenzen der Daten benennen.')
 
 
-def vergleichen(daten, wiederholen=False):
-    """Gleiche Bildzahl: A ein Exemplar, B zwei Exemplare pro Klasse."""
+def parameter_pruefen(neuronen, lernrate, startwert):
+    ki.pruefe(isinstance(neuronen, (int, np.integer)) and not isinstance(neuronen, bool) and 4 <= neuronen <= 32,
+               'Neuronenzahl: eine ganze Zahl von 4 bis 32.')
+    ki.pruefe(isinstance(lernrate, (int, float)) and .001 <= lernrate <= .03,
+               'Lernrate: Zahl von 0.001 bis 0.03 (Dezimalpunkt).')
+    ki.pruefe(startwert in (11,22,33) and isinstance(startwert, (int, np.integer)),
+               'Startwert 11, 22 oder 33 wählen.')
+
+
+def vergleichen(daten, wiederholen=False, neuronen=16, lernrate=.003, startwert=11, feste_auswahl=False):
+    """Gleiche Bildzahl und identische Einstellungen für A und B.
+    Für neue Projekte feste_auswahl=True: Bildauswahl bleibt auch bei anderem Startwert gleich.
+    Standard ohne Option bleibt kompatibel mit älteren Referenzprotokollen.
+    """
     ki.pruefe(len(daten.klassen)==2, 'Vergleich mit genau zwei Klassen.')
+    parameter_pruefen(neuronen, lernrate, startwert)
     return ki.experiment_starten(daten,weg='vielfalt',bilder_pro_klasse=8,
-        wenige_personen=daten.train_personen[:1],neuronen=16,epochen=60,
-        seeds=(11,22,33) if wiederholen else (11,))
+        wenige_personen=daten.train_personen[:1],neuronen=neuronen,epochen=60,
+        lernrate=lernrate,seeds=(11,22,33) if wiederholen else (startwert,),
+        auswahl_startwert=11 if feste_auswahl else None)
+
+
+def parameter_erkunden(neuronen=8, lernrate=.003, startwert=11):
+    """Zwei Netze auf denselben Wildtier-Trainingsbildern; nur einen Parameter ändern."""
+    import matplotlib.pyplot as plt
+    parameter_pruefen(neuronen, lernrate, startwert)
+    basis=(16,.003,11)
+    wahl=(neuronen,lernrate,startwert)
+    ki.pruefe(sum(a!=b for a,b in zip(basis,wahl))==1,
+               'Ändern Sie gegenüber 16 / 0.003 / 11 genau eine Einstellung.')
+    d=projekt_laden('UEBUNG', ['Leopard','Jaguar'])
+    ids=ki._auswahl(d,d.train_personen,8,2037)
+    fig,axes=plt.subplots(1,2,figsize=(9,3.6))
+    for titel,werte,farbe in [('Ausgang',basis,'#30628c'),('Änderung',wahl,'#176c63')]:
+        h,lr,seed=werte
+        netz,verlauf=ki._trainieren(d,ids,h,60,lr,seed)
+        axes[0].plot(verlauf[:,0],verlauf[:,1],marker='o',markersize=3,label=titel,color=farbe)
+        axes[1].plot(verlauf[:,0],verlauf[:,2]*100,ls='--',label=titel+' Training',color=farbe)
+        axes[1].plot(verlauf[:,0],verlauf[:,3]*100,label=titel+' V1',color=farbe)
+        print(f'{titel}: {h} Neuronen · Lernrate {lr:g} · Startwert {seed} | Lernfehler {verlauf[0,1]:.3f} → {verlauf[-1,1]:.3f} | Training {netz.score(d.X[ids],d.y[ids]):.1%} · V1 {netz.score(d.X[d.val],d.y[d.val]):.1%}')
+    axes[0].set(title='Lernfehler',xlabel='Epoche')
+    axes[1].set(title='Training und Validierung',xlabel='Epoche',ylabel='Richtig (%)',ylim=(0,105))
+    for ax in axes:ax.grid(alpha=.2);ax.legend(fontsize=8)
+    plt.tight_layout();plt.show()
+    print('Gleiche 16 Trainingsbilder (Variante B), gleiche V1-Bilder, 60 Epochen. Nur eine Einstellung verändert. P1/P2 bleiben unbenutzt.')
+
+
+def startwerte_pruefen(exp):
+    """Nur V1: Wiederholung mit gleicher Konfiguration und derselben Bildauswahl."""
+    e=exp['einstellungen']
+    ki.pruefe(not exp['daten'].test_verwendet, 'Nach dem Abschlusstest nicht weiter trainieren.')
+    wiederholung=vergleichen(exp['daten'],wiederholen=True,
+        neuronen=e['varianten'][0]['neuronen'],lernrate=e['lernrate'],
+        startwert=e['seeds'][0],feste_auswahl=True)
+    exp['startwertvergleich']=[dict(variante=r['variante'],seed=r['seed'],train=r['train'],val=r['val']) for r in wiederholung['laeufe']]
+    vergleich_zeigen(wiederholung)
+    for r in exp['startwertvergleich']:
+        print(f"Startwert {r['seed']} · {r['variante']}: V1 {r['val']:.1%}")
+    print(f"Für den Abschlusstest bleibt der vorher festgelegte Startwert {e['seeds'][0]} massgebend.")
+    return wiederholung
 
 
 def vergleich_zeigen(exp):
@@ -250,7 +305,8 @@ def vergleich_zeigen(exp):
     plt.tight_layout();plt.show()
     for name,train,val in zeilen:print(f'{name}: Training {train:.0f} % · Validierung {val:.0f} % · Abstand {train-val:+.0f} Prozentpunkte')
     print('Gestrichelt: Training. Diese Bilder kennt das Netz; V1 zeigt neue Exemplare. Ein grosser Abstand heisst: Das Netz erkennt Gesehenes besser als Neues (Überanpassung).')
-    print('Beide Varianten: 8 Trainingsbilder pro Klasse, dasselbe Netz und dieselben Einstellungen.')
+    e=exp['einstellungen']
+    print(f"Beide Varianten: 8 Trainingsbilder pro Klasse · {e['varianten'][0]['neuronen']} Neuronen · Lernrate {e['lernrate']:g} · {e['epochen']} Epochen · Startwert(e) {e['seeds']}.")
     print('A: 8 Fotos aus T1. B: je 4 aus T1 und T2. Validierung: nur V1.')
     if exp['daten'].modus != 'EIGENE_DATEN':print('Referenzgruppen: keine gesicherte Exemplaridentität. Keine kausale Aussage über Exemplarvielfalt.')
     print('Ein Lauf und eine Validierungsgruppe: eine Beobachtung, kein Beweis allgemeiner Überlegenheit.')
