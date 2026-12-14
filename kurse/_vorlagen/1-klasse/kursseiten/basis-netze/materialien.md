@@ -1,6 +1,6 @@
 ## Doppellektion 03 · Lernprozess abschliessen und neuronale Netze
 
-**Bereitlegen:** [DL 2: Lernprozess](index.html#perzeptron-4) · [Neuron-Labor](materialien/downloads/perzeptron_und_neuronale_netze.ipynb) · [Arbeitsblatt DL 3](arbeitsblatt-neuron-xor.html) · [Neuronale Netze](materialien/downloads/mehrschichtige_netze.ipynb).
+**Bereitlegen:** [DL 2: Lernprozess](index.html#perzeptron-4) · [Neuron-Labor](materialien/downloads/perzeptron_und_neuronale_netze.ipynb) · [Arbeitsblatt DL 3](arbeitsblatt-neuron-xor.html) · [Neuronale Netze · Notebook in Kapitel 2](index.html#netze-2) · [Notebook herunterladen](materialien/downloads/mehrschichtige_netze.ipynb).
 
 ### Ankommen · 5 Min.
 Eine bekannte Neuronenrechnung wiederholen; Neuron-Labor und Arbeitsblatt DL 2 bereitlegen.
