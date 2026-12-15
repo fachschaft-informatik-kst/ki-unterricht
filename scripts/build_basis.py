@@ -126,13 +126,22 @@ def assemble(manifest_path: str = "kurse/bok/1-klasse/kursseiten/manifest.json",
         template = re.sub(r'(<section class="section basis-utility-view" id="basis-journal" tabindex="-1">).*?(</section>)',
                           lambda m: m[1] + project_journal + m[2], template, count=1, flags=re.S)
         rubric = journal.parent.parent / "basis-abschluss" / "bewertungsraster.md"
-        # Keep the assessment accessible inside the existing project view,
-        # without adding a ninth double lesson or extra navigation item.
-        for i, piece in enumerate(pieces):
-            rubric_view = "basis-daten" if journal.parent.name == "basis-daten" else "basis-abschluss"
-            if f'id="{rubric_view}"' in piece:
-                pieces[i] = piece.removesuffix('</section>') + ( '<details class="card" id="basis-bewertung"><summary>Bewertungsraster</summary>' + MARKDOWN.render(rubric.read_text(encoding="utf-8")) + '</details></section>')
-                break
+        if (pages_root.parent / "content/ki_projekt/referenz_wildtiere.json").is_file():
+            # A standalone project child, like the fourth-year assessment.
+            # Keep the public hash stable for existing handouts and bookmarks.
+            pieces.append('<section class="section basis-project-parity" id="basis-bewertung" '
+                          'data-nav-parent="basis-daten" tabindex="-1">' +
+                          MARKDOWN.render(rubric.read_text(encoding="utf-8")) + '</section>')
+            template = template.replace('class="section basis-utility-view" id="basis-journal"',
+                                        'class="section basis-utility-view basis-project-parity" id="basis-journal"', 1)
+        else:
+            # Keep the assessment accessible inside the existing project view,
+            # without adding a ninth double lesson or extra navigation item.
+            for i, piece in enumerate(pieces):
+                rubric_view = "basis-daten" if journal.parent.name == "basis-daten" else "basis-abschluss"
+                if f'id="{rubric_view}"' in piece:
+                    pieces[i] = piece.removesuffix('</section>') + ( '<details class="card" id="basis-bewertung"><summary>Bewertungsraster</summary>' + MARKDOWN.render(rubric.read_text(encoding="utf-8")) + '</details></section>')
+                    break
     assert template.count("<!-- COURSE -->") == template.count("<!-- NAVIGATION -->") == 1
     return template.replace("<!-- COURSE -->", "".join(pieces)).replace("<!-- NAVIGATION -->", "".join(nav)), lessons
 

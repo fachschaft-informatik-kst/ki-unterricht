@@ -30,7 +30,7 @@ Untersuchen Sie zwei Beispiele und benennen Sie Grenzen; richtige Beispiele sind
         <!-- MD:START -->
 Halten Sie Fazit, Grenzen und den nächsten Versuch fest. Sichern Sie Journal mit Ausgaben, Fotos/JSON und Protokoll. Beide bereiten sich jeweils auf ihr vierminütiges Einzelgespräch vor: Erklären Sie das ganze Projekt, vom Foto mit seinem Label über das überwachte Training bis zur Vorhersage.
 <!-- MD:END -->
-        <p><a class="btn" href="#basis-sicherung">Abgabecheckliste →</a> <a class="btn" href="#basis-sicherung">Stand sichern →</a></p>
+        <p><a class="btn" href="#basis-abgabe">Abgabecheckliste →</a> <a class="btn" href="#basis-sicherung">Stand sichern →</a></p>
       </div>
     </div>
     <div class="callout" id="projekt-bruecke">

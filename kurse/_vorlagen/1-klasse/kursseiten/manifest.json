@@ -65,7 +65,7 @@
     },
     {
       "id": "basis-daten",
-      "class": "section",
+      "class": "hero",
       "navigation": {
         "order": 5,
         "label": "04–05",
@@ -80,7 +80,7 @@
     },
     {
       "id": "basis-abschluss",
-      "class": "section",
+      "class": "hero basis-project-parity",
       "navigation": {
         "order": 6,
         "label": "06",
