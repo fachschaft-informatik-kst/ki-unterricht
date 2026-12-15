@@ -4,7 +4,7 @@
 
 ## Aktuelle Pflichtfelder · geführte 8-DL-Fassung
 
-Die alten Antwortschlüssel bleiben zur Wiederherstellung früherer Lernjournale erhalten. **Verbindlich neu** sind DL 1 (Lernarten integriert), DL 2 Neuron, DL 3 Netze, DL 4 Datenplan, DL 5 A/B-Bildprojekt, DL 6 Fachgespräch/Fremdcheck, DL 7 Sprachmodelle und DL 8 Gesellschaft. Die fremde Projektprüfung ist **unbenotet**; insgesamt 30 Projektpunkte (12 gemeinsam, 18 individuell).
+Die alten Antwortschlüssel bleiben zur Wiederherstellung früherer Lernjournale erhalten. **Verbindlich neu** sind DL 1 (Lernarten integriert), DL 2 Neuron, DL 3 Netze, DL 4 Datenplan, DL 5 A/B-Bildprojekt, DL 6 Fachgespräch/Fremdcheck, DL 7 Sprachmodelle und DL 8 Gesellschaft. Die fremde Projektprüfung ist **unbenotet**; insgesamt 30 Projektpunkte (18 gemeinsam, 12 individuell).
 
 | Antwortfeld | Erwartungshorizont |
 |---|---|

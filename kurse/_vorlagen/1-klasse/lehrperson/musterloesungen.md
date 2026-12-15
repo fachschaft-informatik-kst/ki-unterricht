@@ -149,4 +149,4 @@ Nicht jede ungenaue KI erfüllt automatisch alle drei Kriterien.
 
 ## Erwartungshorizont statt Musterwortlaut
 
-Wichtiger als der genaue Wortlaut sind **Fachrichtigkeit, eigene Belege, alternative Erklärungen und ehrliche Grenzen**. Die 1. Klasse erhält maximal **30 Punkte** (12 gemeinsam, 18 individuell); die Fremdmodellprüfung ist unbenotet.
+Wichtiger als der genaue Wortlaut sind **Fachrichtigkeit, eigene Belege, alternative Erklärungen und ehrliche Grenzen**. Die 1. Klasse erhält maximal **30 Punkte** (18 gemeinsam, 12 individuell); die Fremdmodellprüfung ist unbenotet.
