@@ -1,17 +1,17 @@
 <span class="section-label">Projektbewertung</span>
 <h1>So entsteht Ihre Note.</h1>
-<p class="section-intro">Elf benotete Kriterien (K1–K10 und K12) zählen mit jeweils 0–3 Punkten. K11 ist der gemeinsame Fremdcheck: unbenotet, darum hat er keine Zeile im Raster.</p>
+<p class="section-intro">Elf benotete Kriterien (K1–K10 und K12) werden mit jeweils 0–3 Rohpunkten beurteilt. Die Gesprächspunkte werden mit 0,75 gewichtet. K11 ist der gemeinsame Fremdcheck: unbenotet, darum hat er keine Zeile im Raster.</p>
 <div class="lesson-steps">
   <article>
     <b>18 Punkte · Projekt</b>
     <!-- MD:START -->
-K1–K6: gemeinsames Journal, Daten und Versuch (54,5 %).
+K1–K6: gemeinsames Journal, Daten und Versuch (60 %).
 <!-- MD:END -->
   </article>
   <article>
-    <b>12 Punkte · Gespräch</b>
+    <b>9 Punkte · Gespräch</b>
     <!-- MD:START -->
-K7–K10: vierminütiges Einzelgespräch je Person (36,4 %).
+K7–K10: vierminütiges Einzelgespräch je Person (30 %).
 <!-- MD:END -->
   </article>
   <article>
@@ -21,14 +21,14 @@ K11: gemeinsamer Daten- und Ergebnischeck (unbenotet). K12: persönliche kritisc
 <!-- MD:END -->
   </article>
   <article>
-    <b>33 Punkte · insgesamt</b>
+    <b>30 Punkte · insgesamt</b>
     <!-- MD:START -->
-54,5 % eigenes Projekt + 9,1 % persönliche Fremdreflexion + 36,4 % Gespräch.
+60 % eigenes Projekt + 10 % persönliche Fremdreflexion + 30 % Gespräch.
 <!-- MD:END -->
   </article>
 </div>
 <p class="callout"><strong>Gemeinsamer Check K11 (unbenotet):</strong> Trainingsgruppen T1/T2, Validierung V1, Testgruppen P1/P2, ein nachgerechnetes Ergebnis und eine kurze Rückmeldung untersuchen. Diese Arbeit ist die Grundlage der persönlichen Reflexion, wird aber nicht mit zusätzlichen Punkten bewertet.</p>
-<p class="small"><strong>Stufe 2 ist die Sollstufe:</strong> Wer alle Anforderungen vollständig erfüllt, erreicht sie. Alle elf Kriterien auf Stufe 2 ergeben 22 Punkte und die Note 4,25. Für eine 5 sind vier Punkte mehr nötig, zum Beispiel Stufe 3 in vier Kriterien. Stufe 3 verlangt zusätzlich Begründung, Vertiefung oder Übertragung. Es gilt die höchste vollständig erfüllte Stufe. Eine hohe Trefferquote allein gibt keine zusätzlichen Punkte. Fehlerfreie Testdaten: richtige Beispiele untersuchen und Grenzen benennen, keine Fehler erfinden.</p>
+<p class="small"><strong>Stufe 2 ist die Sollstufe:</strong> Wer alle Anforderungen vollständig erfüllt, erreicht sie. Alle elf Kriterien auf Stufe 2 ergeben 20 gewichtete Punkte und die Note 4,25. Für eine 5 sind mindestens 23,25 gewichtete Punkte nötig (vor Rundung 4,875). Stufe 3 verlangt zusätzlich Begründung, Vertiefung oder Übertragung. Es gilt die höchste vollständig erfüllte Stufe. Eine hohe Trefferquote allein gibt keine zusätzlichen Punkte. Fehlerfreie Testdaten: richtige Beispiele untersuchen und Grenzen benennen, keine Fehler erfinden.</p>
 <h2>Gemeinsames Projekt · 18 Punkte</h2><p>Journal, Notebook-Ausgaben und Versuchsprotokoll bilden gemeinsam den Leistungsnachweis. Einstellungen, Messwerte und Modellwahl müssen nicht nochmals abgeschrieben werden. Entscheidend ist die begründete Interpretation; die Punkte bleiben unverändert.</p>
 <div class="table-scroll assessment-table" role="region" aria-label="Gemeinsames Projekt · 18 Punkte" tabindex="0">
 <table class="rubric project-rubric"><caption>K1–K6 · 6 Kriterien</caption><thead><tr><th scope="col">Kompetenz / Nachweis</th><th scope="col">0 Punkte</th><th scope="col">1 Punkt</th><th scope="col">2 Punkte</th><th scope="col">3 Punkte</th><th scope="col">Selbstcheck</th></tr></thead><tbody>
@@ -81,16 +81,16 @@ K11: gemeinsamer Daten- und Ergebnischeck (unbenotet). K12: persönliche kritisc
         <td><select aria-label="Punkte K6: Fazit &amp; Grenzen" data-score="k6"><option value="">–</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></td>
       </tr>
 </tbody></table></div>
-<h2>Individuelles Fachgespräch · 12 Punkte</h2>
-<div class="table-scroll assessment-table" role="region" aria-label="Individuelles Fachgespräch · 12 Punkte" tabindex="0">
-<table class="rubric project-rubric"><caption>K7–K10 · 4 Kriterien</caption><thead><tr><th scope="col">Kompetenz / Nachweis</th><th scope="col">0 Punkte</th><th scope="col">1 Punkt</th><th scope="col">2 Punkte</th><th scope="col">3 Punkte</th><th scope="col">Selbstcheck</th></tr></thead><tbody>
+<h2>Individuelles Fachgespräch · 9 gewichtete Punkte</h2>
+<div class="table-scroll assessment-table" role="region" aria-label="Individuelles Fachgespräch · 9 gewichtete Punkte" tabindex="0">
+<table class="rubric project-rubric"><caption>K7–K10 · 4 Kriterien à 0–3 Rohpunkte; Summe × 0,75</caption><thead><tr><th scope="col">Kompetenz / Nachweis</th><th scope="col">0 Punkte</th><th scope="col">1 Punkt</th><th scope="col">2 Punkte</th><th scope="col">3 Punkte</th><th scope="col">Selbstcheck</th></tr></thead><tbody>
 <tr>
         <th scope="row">K7 · Modell erklären<small>Gespräch</small></th>
         <td>Zentrale Modellschritte nicht erklärbar.</td>
         <td>Einzelne Begriffe richtig, Ablauf noch lückenhaft.</td>
         <td>Bildmatrix, feste Merkmale und selbst trainiertes Netz richtig erklärt.</td>
         <td>Zusätzlich Zusammenhang von Gewichten, Training und Vorhersage am Projekt erklärt.</td>
-        <td><select aria-label="Punkte K7: Modell erklären" data-score="k7"><option value="">–</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></td>
+        <td><select aria-label="Punkte K7: Modell erklären" data-score="k7" data-score-weight="0.75"><option value="">–</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></td>
       </tr>
 <tr>
         <th scope="row">K8 · Entscheidungen begründen<small>Gespräch</small></th>
@@ -98,7 +98,7 @@ K11: gemeinsamer Daten- und Ergebnischeck (unbenotet). K12: persönliche kritisc
         <td>Entscheidungen genannt, Begründungen bleiben unklar.</td>
         <td>Datenaufteilung, fairer Vergleich und Auswahl verständlich begründet.</td>
         <td>Zusätzlich Alternativen verglichen und deren Folgen richtig abgeschätzt.</td>
-        <td><select aria-label="Punkte K8: Entscheidungen begründen" data-score="k8"><option value="">–</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></td>
+        <td><select aria-label="Punkte K8: Entscheidungen begründen" data-score="k8" data-score-weight="0.75"><option value="">–</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></td>
       </tr>
 <tr>
         <th scope="row">K9 · Ergebnisse kritisch einordnen<small>Gespräch</small></th>
@@ -106,7 +106,7 @@ K11: gemeinsamer Daten- und Ergebnischeck (unbenotet). K12: persönliche kritisc
         <td>Ergebnisse beschrieben; Reichweite bleibt unklar.</td>
         <td>Erklärt in eigenen Worten, was die Zahlen aussagen und was nicht.</td>
         <td>Zusätzlich mögliche andere Erklärungen und nötige Belege diskutiert.</td>
-        <td><select aria-label="Punkte K9: Ergebnisse kritisch einordnen" data-score="k9"><option value="">–</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></td>
+        <td><select aria-label="Punkte K9: Ergebnisse kritisch einordnen" data-score="k9" data-score-weight="0.75"><option value="">–</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></td>
       </tr>
 <tr>
         <th scope="row">K10 · Individuelles Verständnis &amp; Transfer<small>Gespräch</small></th>
@@ -114,7 +114,7 @@ K11: gemeinsamer Daten- und Ergebnischeck (unbenotet). K12: persönliche kritisc
         <td>Nur einzelne Arbeitsteile erklärbar; viel Unterstützung nötig.</td>
         <td>Erklärt das gemeinsame Projekt selbstständig, auch Teile, die der Partner bearbeitet hat.</td>
         <td>Überträgt das Vorgehen selbstständig auf eine neue Anwendung und begründet notwendige Anpassungen.</td>
-        <td><select aria-label="Punkte K10: Individuelles Verständnis und Transfer" data-score="k10"><option value="">–</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></td>
+        <td><select aria-label="Punkte K10: Individuelles Verständnis und Transfer" data-score="k10" data-score-weight="0.75"><option value="">–</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></td>
       </tr>
 </tbody></table></div>
 <h2>Persönliche Fremdreflexion · 3 Punkte</h2>
@@ -133,12 +133,12 @@ K11: gemeinsamer Daten- und Ergebnischeck (unbenotet). K12: persönliche kritisc
   <!-- MD:START -->
 ## Punkte → Note
 <!-- MD:END -->
-  <p><strong>Note = 1 + 5 × (Punktesumme ÷ 33)</strong></p>
+  <p><strong>Note = 1 + 5 × (gewichtete Punktesumme ÷ 30)</strong></p>
   <!-- MD:START -->
-Die Endnote wird auf die nächste Viertelnote gerundet. 16 Punkte → 3,5 · 22 Punkte (Sollstufe: alle elf Kriterien auf Stufe 2) → 4,25 · 25 Punkte → 4,75 · 26 Punkte → 5,0 · 33 Punkte → 6,0.
+Die Endnote wird auf die nächste Viertelnote gerundet. 15 Punkte → 3,5 · 20 Punkte (alle Kriterien auf Stufe 2) → 4,25 · 22,5 Punkte → 4,75 · 24 Punkte → 5,0 · 30 Punkte → 6,0. Die Gesprächs-Rohpunkte werden erst nach der Summierung mit 0,75 multipliziert.
 <!-- MD:END -->
   <output aria-live="polite" id="grade-result">Wählen Sie für jede Kompetenz 0–3 Punkte.</output>
-  <p class="small">Der Rechner dient der persönlichen Selbsteinschätzung. Die gemeinsame Projektabgabe zählt für beide gleich (K1–K6, maximal 18 Punkte). Der gemeinsame Fremdcheck K11 ist unbenotet; nur die persönliche Reflexion K12 zählt mit 3 Punkten. Das vierminütige Einzelgespräch wird je Person separat bewertet (K7–K10, maximal 12 Punkte). Jede Person erhält daraus eine eigene Gesamtnote.</p>
+  <p class="small">Der Rechner dient der persönlichen Selbsteinschätzung. Die gemeinsame Projektabgabe zählt für beide gleich (K1–K6, maximal 18 Punkte). Der gemeinsame Fremdcheck K11 ist unbenotet; nur die persönliche Reflexion K12 zählt mit 3 Punkten. Das vierminütige Einzelgespräch wird je Person separat bewertet (K7–K10, maximal 12 Rohpunkte × 0,75 = 9 gewichtete Punkte). Jede Person erhält daraus eine eigene Gesamtnote.</p>
 </div>
 <a class="btn" href="#lernziele">Zu den Lernzielen →</a>
 <details>
@@ -163,7 +163,7 @@ Die Endnote wird auf die nächste Viertelnote gerundet. 16 Punkte → 3,5 · 22 
         <p class="small muted"><strong>KI-Regel:</strong> Erlaubt ist KI als Sprachhilfe (Formulieren, Korrigieren). Zahlen, Beobachtungen und Deutungen stammen von Ihnen. Geben Sie die Hilfen im Journal an (Reflexion 5).</p>
       </div>
       <div class="card">
-        <span class="tag orange">Individuell · 36,4 %</span>
+        <span class="tag orange">Individuell · 30 %</span>
         <!-- MD:START -->
 ### Das Fachgespräch
 <!-- MD:END -->

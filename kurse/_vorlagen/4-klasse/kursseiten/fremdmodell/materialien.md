@@ -84,4 +84,4 @@ Das Tandem ergänzt zwei kurze unbenotete Rückmeldesätze für das geprüfte Ta
 - Fremdes ZIP und entpackter Ordner gelöscht (Löschregel, Etappe 1)?
 - **Einzeln, 1 Min.:** Transferfrage für DL 10 notiert: «Wenn ein System immer antwortet, auch wenn keine Antwort passt, dann …»?
 
-**Bewertung:** K11 und gemeinsame Rückmeldung sind unbenotet. Nur die persönliche Reflexion K12 zählt hier mit maximal **3 von 33 Punkten je Person**; das individuelle Fachgespräch wird separat gemäss Raster geführt.
+**Bewertung:** K11 und gemeinsame Rückmeldung sind unbenotet. Nur die persönliche Reflexion K12 zählt hier mit maximal **3 von 30 Punkten je Person**; das individuelle Fachgespräch wird separat gemäss Raster geführt.
