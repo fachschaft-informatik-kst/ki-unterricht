@@ -20,8 +20,8 @@
               <p><b>4 aus T1 + 4 aus T2</b> · je Klasse</p>
             </div>
           </div>
-          <p class="ab-legend"><span><i class="ab-photo t1"></i> T1</span><span><i class="ab-photo t2"></i> T2</span><small>Jedes Kästchen steht für ein Foto; dargestellt ist eine der beiden Klassen.</small></p>
-          <div class="ab-constants"><strong>Bleibt gleich</strong><div><span>16 Trainingsbilder</span><span>Gewählte Neuronenzahl</span><span>Gewählte Lernrate</span><span>Gewählter Startwert</span><span>60 Epochen</span><span>V1: 16 Bilder</span></div></div>
+          <p class="ab-legend"><span><i class="ab-photo t1"></i> T1</span><span><i class="ab-photo t2"></i> T2</span><small>Blau = Training; T2 ist schraffiert. Jedes Kästchen steht für ein Foto; dargestellt ist eine der beiden Klassen.</small></p>
+          <div class="ab-constants"><strong>Bleibt gleich</strong><div><span>16 Trainingsbilder</span><span>Gewählte Neuronenzahl</span><span>Gewählte Lernrate</span><span>Gewählter Startwert</span><span>60 Epochen</span><span class="data-role-validation">V1: 16 Bilder</span></div></div>
         </article>
         <p class="ab-note">Bei eigenen Daten: vergleichbare Beleuchtung, Hintergründe und Perspektiven wählen. Unterschiede können trotzdem mehrere Ursachen haben.</p>
       </section>

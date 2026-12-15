@@ -18,7 +18,7 @@ Die Regeln für T1, T2, V1, P1 und P2 haben Sie im Lernpfad erarbeitet: [Datenre
       <!-- MD:START -->
 Pro Gruppe ein anderes Exemplar jeder Klasse, davon je acht Fotos. Bei Gesten: fünf verschiedene Personen, die beide Gesten zeigen.
 <!-- MD:END -->
-      <div class="groups">
+      <div class="groups role-palette">
         <div class="group-box train">
           <strong>T1</strong>Training
         </div>
@@ -36,7 +36,7 @@ Pro Gruppe ein anderes Exemplar jeder Klasse, davon je acht Fotos. Bei Gesten: f
         </div>
       </div>
       <div class="legend">
-        <span><i class="dot" style="background:#557567"></i>Training: Gewichte lernen</span><span><i class="dot" style="background:#526fa0"></i>Validierung: Varianten auswählen</span><span><i class="dot" style="background:#b84d27"></i>Test: Auswahl abschliessend prüfen</span>
+        <span><i class="dot" style="background:#30628c"></i>Training: Gewichte lernen</span><span><i class="dot" style="background:#a56a16"></i>Validierung: Varianten auswählen</span><span><i class="dot" style="background:#367548"></i>Test: Auswahl abschliessend prüfen</span>
       </div>
       <div class="js-only" style="margin-top:23px">
         <p id="image-total">2 Klassen × 5 Gruppen × 8 Fotos = <strong>80 Bilder</strong><br/>32 im Trainingspool · 16 zur Validierung · 32 zum Abschlusstest</p>
