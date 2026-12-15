@@ -327,6 +327,16 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     await page.locator('.nav > a[href="#basis-daten"]').click();
     await page.locator('#basis-daten #ablauf').waitFor({state:'visible'});
     await check.uncheck();
+    // The assessment is a standalone project child, as in the advanced course.
+    await page.locator('.nav > a[href="#basis-daten"]').click();
+    await page.locator('.nav-sub:not([hidden]) a[href="#basis-bewertung"]').click();
+    const assessment=page.locator('main > section#basis-bewertung');
+    await assessment.waitFor({state:'visible'});
+    assert.equal(await page.locator('#basis-daten').isVisible(),false);
+    assert.equal(await page.locator('.nav > a[href="#basis-daten"]').getAttribute('aria-expanded'),'true');
+    assert.equal(await page.locator('.nav-sub:not([hidden]) a[href="#basis-bewertung"]').getAttribute('aria-current'),'page');
+    await assessment.locator('a[href="#basis-sicherung"]').click();
+    await page.locator('#basis-sicherung').waitFor({state:'visible'});
     await page.locator('.nav > a[href="#basis-netze"]').click();
     assert.equal(await page.locator('#basis-abschluss [data-basis-answer="reproduktion"]').count(),1);
     const networkAnswer=page.locator('#basis-netze textarea[data-basis-answer="projekt_bereit_check"]');
