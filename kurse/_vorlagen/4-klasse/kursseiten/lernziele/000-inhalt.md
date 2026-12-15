@@ -107,7 +107,7 @@
     <a href="#gesellschaft">Zum Unterricht →</a>
   </article>
 </div>
-<p class="callout"><strong>Bewertung:</strong> <a href="#projekt">Eigenes Projekt (DL 5–7)</a>: K1–K6, 18 gemeinsame Punkte. <a href="#fremdmodell">DL 8</a>: vierminütiges Einzelgespräch K7–K10, 12 individuelle Punkte, sowie den unbenoteten gemeinsamen Fremdcheck K11 und die persönliche Reflexion K12 (3 Punkte). Insgesamt <strong>33 Punkte</strong> und eine eigene Gesamtnote pro Person. Sprachmodelle (DL 9) und gesellschaftliche Folgen (DL 10) zählen nicht nachträglich zur Projektnote; Neuron und Zwischenschicht (DL 3–4) werden im Fachgespräch mit einer kurzen Grundlagenfrage berücksichtigt (K7).</p>
+<p class="callout"><strong>Bewertung:</strong> <a href="#projekt">Eigenes Projekt (DL 5–7)</a>: K1–K6, 18 gemeinsame Punkte. <a href="#fremdmodell">DL 8</a>: vierminütiges Einzelgespräch K7–K10, 9 gewichtete individuelle Punkte (12 Rohpunkte × 0,75), sowie den unbenoteten gemeinsamen Fremdcheck K11 und die persönliche Reflexion K12 (3 Punkte). Insgesamt <strong>30 Punkte</strong> und eine eigene Gesamtnote pro Person. Sprachmodelle (DL 9) und gesellschaftliche Folgen (DL 10) zählen nicht nachträglich zur Projektnote; Neuron und Zwischenschicht (DL 3–4) werden im Fachgespräch mit einer kurzen Grundlagenfrage berücksichtigt (K7).</p>
 <a class="btn primary" href="#bewertung">Bewertungsraster öffnen →</a>
 <details>
   <summary>Lernziele zu DL 5–8: Selbsteinschätzung</summary>

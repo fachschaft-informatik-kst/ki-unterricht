@@ -1085,11 +1085,16 @@ def regler_logik():
         regel=widgets.Dropdown(options=['AND','OR','NAND','NOR','XOR'],description='Regel'))
 
 
+# Datenrollen (wie auf der Kursseite): Training blau, Validierung gold, Test grün.
+DATENFARBEN = {'Training': '#30628c', 'Validierung': '#a56a16', 'Test': '#367548'}
+DATENFARBEN_HELL = {'Training': '#eaf2fb', 'Validierung': '#fff4dc', 'Test': '#e8f2e9'}
+
+
 def datenplan(leck=False):
     fig,ax=plt.subplots(figsize=(9,3));ax.axis('off')
-    for x,title,gruppen,color in [(0,'TRAINING\nGewichte lernen','T1 + T2','#e7f1eb'),(1,'VALIDIERUNG\nVariante auswählen','V1','#e6edf9'),(2,'TEST\neinmal, am Ende','P1 + P2','#fff0e7')]:
+    for x,title,gruppen,color in [(0,'TRAINING\nGewichte lernen','T1 + T2',DATENFARBEN_HELL['Training']),(1,'VALIDIERUNG\nVariante auswählen','V1',DATENFARBEN_HELL['Validierung']),(2,'TEST\neinmal, am Ende','P1 + P2',DATENFARBEN_HELL['Test'])]:
         ax.text(x,.72,title,ha='center',fontsize=11,weight='bold')
-        ax.text(x,.4,gruppen,ha='center',fontsize=22,bbox=dict(boxstyle='round,pad=.6',fc=color))
+        ax.text(x,.4,gruppen,ha='center',fontsize=22,bbox=dict(boxstyle='round,pad=.6',fc=color,ec=list(DATENFARBEN.values())[x]))
     ax.set(xlim=(-.55,2.55),ylim=(0,1))
     if leck:ax.annotate('Dasselbe Objekt erneut fotografiert: Datenleck!',xy=(2,.25),xytext=(0,.05),arrowprops=dict(arrowstyle='->',color='#b84d27'),color='#b84d27')
     plt.tight_layout();plt.show()
@@ -1258,7 +1263,7 @@ def drei_rollen(trainingsbilder=100, neuronen=16):
     zeigen = np.r_[wrong[:4], right[:8 - min(4, len(wrong))]]
     fig = plt.figure(figsize=(12, 4.2)); gs = fig.add_gridspec(2, 6)
     ax = fig.add_subplot(gs[:, 0:2])
-    ax.bar(range(3), np.array(werte) * 100, color=['#9aa9ad', '#526fa0', '#176c63'], width=.6)
+    ax.bar(range(3), np.array(werte) * 100, color=list(DATENFARBEN.values()), width=.6)
     for k, w in enumerate(werte): ax.text(k, w * 100 + 2, f'{w:.0%}', ha='center')
     ax.set(xticks=range(3), xticklabels=['Training\n(bekannt)', 'Validierung\n(zum Wählen)', 'Test\n(einmal, am Ende)'],
            ylim=(0, 110), ylabel='Richtig (%)')
@@ -1288,13 +1293,14 @@ def datenleck_versuch(trainingsbilder=100, neuronen=16):
     X, y, t, kopien, test, werte = _leck_werte(trainingsbilder, neuronen)
     fig = plt.figure(figsize=(12, 4.2)); gs = fig.add_gridspec(2, 6)
     ax = fig.add_subplot(gs[:, 0:2])
-    ax.bar(range(3), np.array(werte) * 100, color=['#9aa9ad', '#b84d27', '#176c63'], width=.6)
+    bars = ax.bar(range(3), np.array(werte) * 100, color=[DATENFARBEN['Training'], DATENFARBEN['Training'], DATENFARBEN['Test']], width=.6)
+    bars[1].set_hatch('///'); bars[1].set_edgecolor('#b84d27')
     for k, w in enumerate(werte): ax.text(k, w * 100 + 2, f'{w:.0%}', ha='center')
     ax.set(xticks=range(3), xticklabels=['Training\n(bekannt)', '«Test» mit Kopien\n(Datenleck)', 'Test mit\nneuen Bildern'],
            ylim=(0, 110), ylabel='Richtig (%)')
     for k in range(4):
         a = fig.add_subplot(gs[0, 2 + k]); a.imshow(X[t[k]].reshape(8, 8), cmap='gray_r'); a.axis('off')
-        a.set_title(f'Training: Ziffer {y[t[k]]}', fontsize=9)
+        a.set_title(f'Training: Ziffer {y[t[k]]}', fontsize=9, color=DATENFARBEN['Training'])
         a = fig.add_subplot(gs[1, 2 + k]); a.imshow(kopien[k].reshape(8, 8), cmap='gray_r'); a.axis('off')
         a.set_title('«Test»: fast dasselbe Bild', fontsize=9, color='#b84d27')
     fig.suptitle(f'Training mit {trainingsbilder} Bildern · derselbe Test, einmal mit Kopien, einmal mit neuen Bildern')

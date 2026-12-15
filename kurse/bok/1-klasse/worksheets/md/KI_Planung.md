@@ -21,7 +21,7 @@
 
 Training mit Labels, Gruppen T1/T2 – V1 – P1/P2, Vergleich A/B mit gleicher Bildzahl, Modellwahl **vor** Testeinsicht und einmaliger Abschlusstest bleiben fachlich verbindlich. Es werden **fünf kurze Reflexionen** statt eines langen Berichts beantwortet: Frage, Daten, Vergleich, Test, Fazit. Für den Probelauf stehen Leopard/Jaguar-Referenzfotos bereit. Eigene Fotos sind der reguläre Projektweg; ein Ersatz ist nach Absprache gleichwertig. Die Exemplaridentität der Referenzgruppen ist nicht geprüft; daraus folgt kein Nachweis des Effekts von Exemplarvielfalt.
 
-**DL 4:** Ziffern-/Buchstabennotebook nur für die Grenze der Ausgabeklassen; danach Datenlektionen und Reflexionen 1–2. **DL 5:** Geführtes Notebook mit A/B, Reflexionen 3–5 und ZIP-Abgabe vor DL 6. **DL 6:** 30-Punkte-Raster (12 gemeinsam, 18 individuell), Fachgespräche im Vierminutentakt und fremde Ergebnisse unbenotet prüfen. Fremde Trainings- und Testbilder dürfen nicht beliebig weitergegeben werden.
+**DL 4:** Ziffern-/Buchstabennotebook nur für die Grenze der Ausgabeklassen; danach Datenlektionen und Reflexionen 1–2. **DL 5:** Geführtes Notebook mit A/B, Reflexionen 3–5 und ZIP-Abgabe vor DL 6. **DL 6:** 30-Punkte-Raster (21 gemeinsam, 9 individuell), Fachgespräche im Vierminutentakt und fremde Ergebnisse unbenotet prüfen. Fremde Trainings- und Testbilder dürfen nicht beliebig weitergegeben werden.
 
 **Technik:** Notebook beim Betreten der Seite vorbereiten, bei Reload benötigte Zellen neu ausführen; ZIP enthält den Projektstand und die schriftlichen Antworten. Im Unterricht ein Referenzpaket als Plan B vorsehen. Bei Ausfällen fehlende Nachläufe kennzeichnen statt Zahlen zu erfinden.
 
@@ -31,4 +31,4 @@ Training mit Labels, Gruppen T1/T2 – V1 – P1/P2, Vergleich A/B mit gleicher 
 
 ## Bewertung
 
-Das verbindliche [Raster](KI_Bewertungsraster.md) unterscheidet 12 gemeinsame und 18 persönliche Punkte (total 30). Eine hohe Trefferquote und eigene Fotos geben **keinen Bonus**. Das fremde Projekt ist eine unbenotete Lernaufgabe. Bei mehr als 20 Lernenden Gesprächsorganisation rechtzeitig anpassen.
+Das verbindliche [Raster](KI_Bewertungsraster.md) unterscheidet 21 gemeinsame und 9 persönliche Punkte (total 30). Eine hohe Trefferquote und eigene Fotos geben **keinen Bonus**. Das fremde Projekt ist eine unbenotete Lernaufgabe. Bei mehr als 20 Lernenden Gesprächsorganisation rechtzeitig anpassen.

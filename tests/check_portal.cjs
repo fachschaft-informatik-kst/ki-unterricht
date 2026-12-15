@@ -54,11 +54,17 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   assert.equal(await p.locator('#lernziele [data-skill="fremd_kritik"]').inputValue(),'hilfe');
   await p.locator('#lernziele a[href="#bewertung"]').click();const scoring=p.locator('[data-score]');assert.equal(await scoring.count(),11);
   assert((await p.locator('#grade-result').innerText()).includes('Noch keine Gesamtnote'));
-  for(let i=0;i<11;i++)await scoring.nth(i).selectOption(i<6?'3':'0');assert((await p.locator('#grade-result').innerText()).includes('18 / 33 Punkte → Note 3.75'));
-  for(let i=0;i<11;i++)await scoring.nth(i).selectOption('3');assert((await p.locator('#grade-result').innerText()).includes('33 / 33 Punkte → Note 6.00'));
-  for(let i=0;i<11;i++)await scoring.nth(i).selectOption('0');assert((await p.locator('#grade-result').innerText()).includes('0 / 33 Punkte → Note 1.00'));
-  for(let i=0;i<11;i++)await scoring.nth(i).selectOption('2');assert((await p.locator('#grade-result').innerText()).includes('22 / 33 Punkte → Note 4.25'));
-  await p.reload();assert((await p.locator('#grade-result').innerText()).includes('22 / 33 Punkte → Note 4.25'));await p.screenshot({path:'/tmp/ki-rubric.png',fullPage:true});
+  for(let i=0;i<11;i++)await scoring.nth(i).selectOption(i<6?'3':'0');assert((await p.locator('#grade-result').innerText()).includes('18 / 30 Punkte → Note 4.00'));
+  // The four conversation criteria still accept 0–3 raw points each.
+  for(const field of await scoring.all())await field.selectOption(/^k(?:7|8|9|10)$/.test(await field.getAttribute('data-score'))?'3':'0');
+  assert((await p.locator('#grade-result').innerText()).includes('9 / 30 Punkte → Note 2.50'));
+  await scoring.filter({has:p.locator('option[value="1"]')}).first().selectOption('1');
+  await p.locator('[data-score="k7"]').selectOption('2');
+  assert((await p.locator('#grade-result').innerText()).includes('9.25 / 30 Punkte → Note 2.50'));
+  for(let i=0;i<11;i++)await scoring.nth(i).selectOption('3');assert((await p.locator('#grade-result').innerText()).includes('30 / 30 Punkte → Note 6.00'));
+  for(let i=0;i<11;i++)await scoring.nth(i).selectOption('0');assert((await p.locator('#grade-result').innerText()).includes('0 / 30 Punkte → Note 1.00'));
+  for(let i=0;i<11;i++)await scoring.nth(i).selectOption('2');assert((await p.locator('#grade-result').innerText()).includes('20 / 30 Punkte → Note 4.25'));
+  await p.reload();assert((await p.locator('#grade-result').innerText()).includes('20 / 30 Punkte → Note 4.25'));await p.screenshot({path:'/tmp/ki-rubric.png',fullPage:true});
   // DL 8 is a separate, graded submission after the frozen own project. It uses the same roadmap-and-pages layout as the project.
   await p.locator('.nav a[href="#fremdmodell"]').click();
   assert.equal(await p.locator('#fremdmodell details.kapitel').count(),5,'DL 8 must have five pages');

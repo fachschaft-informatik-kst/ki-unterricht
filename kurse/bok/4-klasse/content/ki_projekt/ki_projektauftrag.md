@@ -113,9 +113,9 @@ Für Gespräch, Wiedereinstieg und Technik bleibt Reserve. Bei einem nicht lösb
 
 ## Bewertung
 
-Elf benotete Kriterien mit je **0–3 Punkten**, maximal **33 Punkte**. K1–K6: gemeinsame Projektabgabe (18); K7–K10: individuelles Fachgespräch (12); K12: persönliche Fremdreflexion (3). K11 ist der **unbenotete** Daten- und Ergebnischeck.
+Elf benotete Kriterien mit je **0–3 Rohpunkten**, maximal **30 gewichtete Punkte**. K1–K6: gemeinsame Projektabgabe (18); K7–K10: individuelles Fachgespräch (12 Rohpunkte × 0,75 = 9 gewichtete Punkte); K12: persönliche Fremdreflexion (3). K11 ist der **unbenotete** Daten- und Ergebnischeck.
 
-**Note = 1 + 5 × Punktesumme / 33**, auf Viertelnoten gerundet. 16 Punkte → 3,5; 22 (Sollstufe: alle Anforderungen vollständig erfüllt, alle elf Kriterien auf Stufe 2) → 4,25; 25 → 4,75; 26 → 5,0; 33 → 6,0. Für eine 5 sind vier Punkte mehr nötig, zum Beispiel Stufe 3 in vier Kriterien. K1–K6 gelten gemeinsam, K7–K10 und K12 individuell.
+**Note = 1 + 5 × gewichtete Punktesumme / 30**, auf Viertelnoten gerundet. 15 → 3,5; 20 (alle Kriterien auf Stufe 2) → 4,25; 22,5 → 4,75; 24 → 5,0; 30 → 6,0. K1–K6 gelten gemeinsam, K7–K10 und K12 individuell. Projekt 60 %, Fachgespräch 30 %, Fremdreflexion 10 %.
 
 ## Hilfsmittel und KI
 

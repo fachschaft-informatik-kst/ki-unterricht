@@ -77,7 +77,8 @@ for(const section of sections){
  if(section.id==='basis-daten'&&section.querySelector('#projekt-4')){
    const journal=document.getElementById('basis-journal');
    if(journal){journal.dataset.navParent=section.id;const a=document.createElement('a');a.href='#basis-journal';a.textContent='Journal & Notebook';submenu.append(a);}
-   if(section.querySelector('#basis-bewertung')){const a=document.createElement('a');a.href='#basis-bewertung';a.textContent='Bewertung';submenu.append(a);}
+   const rubric=document.getElementById('basis-bewertung');
+   if(rubric&&(section.contains(rubric)||rubric.dataset.navParent===section.id)){const a=document.createElement('a');a.href='#basis-bewertung';a.textContent=rubric.dataset.navParent?'Bewertungsraster':'Bewertung';submenu.append(a);}
  }
  link.after(submenu);
  submenus.set(section.id,submenu);

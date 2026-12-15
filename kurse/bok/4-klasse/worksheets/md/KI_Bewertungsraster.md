@@ -1,8 +1,8 @@
 # Bewertungsraster KI-Tandemprojekt
 
-**33 Punkte gesamt · 11 benotete Kriterien.** K1–K6: gemeinsames Projekt (18 Punkte); K7–K10: vierminütiges Einzelgespräch (12 persönliche Punkte); K12: persönliche kritische Fremdreflexion (3 Punkte). **K11: gemeinsamer Check von fremden Trainings-/Testdaten, Ergebnissen und Versuch mit den eigenen Klassen (unbenotet).** Alle benoteten Kriterien haben 0–3 Punkte; keine zusätzliche Gewichtung.
+**30 gewichtete Punkte gesamt · 11 benotete Kriterien.** K1–K6: gemeinsames Projekt (18 Punkte); K7–K10: vierminütiges Einzelgespräch (12 Rohpunkte × 0,75 = 9 gewichtete persönliche Punkte); K12: persönliche kritische Fremdreflexion (3 Punkte). **K11: gemeinsamer Check von fremden Trainings-/Testdaten, Ergebnissen und Versuch mit den eigenen Klassen (unbenotet).** Alle benoteten Kriterien haben 0–3 Rohpunkte. K7–K10 werden mit 0,75 gewichtet; die übrigen Kriterien unverändert.
 
-**Note = 1 + 5 × (Punkte / 33)**, auf die nächste Viertelnote gerundet. **Stufe 2 ist die Sollstufe** («alle Anforderungen vollständig erfüllt»): alle elf Kriterien auf Stufe 2 ergeben 22 Punkte und die Note 4,25. Für eine 5 sind vier Punkte mehr nötig, zum Beispiel Stufe 3 in vier Kriterien. Beispielsweise 16 → 3,5; 22 → 4,25; 25 → 4,75; 26 → 5,0; 33 → 6,0. K1–K6 gelten gemeinsam, K7–K10 und K12 individuell.
+**Note = 1 + 5 × (gewichtete Punkte / 30)**, auf die nächste Viertelnote gerundet. **Stufe 2 ist die Sollstufe:** alle Kriterien auf Stufe 2 ergeben 20 gewichtete Punkte und die Note 4,25. Beispielsweise 15 → 3,5; 20 → 4,25; 22,5 → 4,75; 24 → 5,0; 30 → 6,0. K1–K6 gelten gemeinsam, K7–K10 und K12 individuell. Projekt 60 %, Gespräch 30 %, Fremdreflexion 10 %.
 
 | Kompetenz / Nachweis | 0 Punkte | 1 Punkt | 2 Punkte | 3 Punkte |
 |---|---|---|---|---|

@@ -50,6 +50,12 @@ details p{font-size:13px;margin:10px 0 0;color:var(--muted)}
 .info{padding:14px 16px;background:var(--soft);border-left:3px solid var(--accent);border-radius:8px;font-size:13px}
 .studio-footer{padding:12px 2px}
 @media(max-width:620px){.studio-shell{padding:14px 12px 28px}.studio-card{padding:16px}.studio-steps,.fields,#counts{grid-template-columns:1fr}button{width:100%}.actions{align-items:stretch}}
+/* Keep group roles independent of the theme. */
+.role-key{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.role-key span,#counts li[data-role]{border-radius:7px;border:1px solid;padding:5px 9px}
+.role-key [data-role="training"],#counts li[data-role="training"],#group option[value="T1"],#group option[value="T2"]{background:#eaf2fb;border-color:#30628c;color:#30628c}
+.role-key [data-role="validation"],#counts li[data-role="validation"],#group option[value="V1"]{background:#fff4dc;border-color:#a56a16;color:#80520f}
+.role-key [data-role="test"],#counts li[data-role="test"],#group option[value="P1"],#group option[value="P2"]{background:#e8f2e9;border-color:#367548;color:#367548}
 </style>
 </head>
 <body>
@@ -67,6 +73,7 @@ details p{font-size:13px;margin:10px 0 0;color:var(--muted)}
     <li><strong>3 · Sammlung sichern</strong>Alle 80 Bilder erfassen und die JSON-Datei herunterladen. Originalbilder separat aufbewahren.</li>
   </ol>
   <p class="footnote" style="margin-top:14px">Jeder reale Gegenstand und jede Person darf nur in einer Datengruppe vorkommen. T1/T2: Training · V1: Auswahl · P1/P2: unabhängiger Abschlusstest.</p>
+  <div class="role-key" aria-label="Farben der Datenrollen"><span data-role="training">T1 / T2 · Training</span><span data-role="validation">V1 · Validierung</span><span data-role="test">P1 / P2 · Test</span></div>
 </section>
 <section class="studio-card" aria-labelledby="studio-capture-title">
   <h2 id="studio-capture-title">1 · Bilder erfassen</h2>
@@ -124,6 +131,8 @@ function counts(){
  records.forEach(r=>{const k=JSON.stringify([r.group,r.label]);c.set(k,(c.get(k)||0)+1);});
  el('counts').replaceChildren(...[...c].map(([k,v])=>{
   const [group,label]=JSON.parse(k),li=document.createElement('li'),text=document.createElement('span'),del=document.createElement('button');
+  const role={T1:'training',T2:'training',V1:'validation',P1:'test',P2:'test'}[group];
+  if(role)li.dataset.role=role;
   text.textContent=group+' / '+label+': '+v;
   del.type='button';del.className='danger';del.textContent='Löschen';
   del.setAttribute('aria-label','Gruppe '+group+' / '+label+' mit '+v+' Bildern löschen');

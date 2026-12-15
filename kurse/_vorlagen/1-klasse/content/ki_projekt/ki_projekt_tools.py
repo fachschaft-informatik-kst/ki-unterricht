@@ -121,6 +121,11 @@ def daten_laden(modus='DEMO', klassen=('Pfeil', 'Herz', 'Stern'),
     return d
 
 
+# Datenrollen (wie auf der Kursseite): Training blau, Validierung gold, Test grün.
+DATENFARBEN = {'Training': '#30628c', 'Validierung': '#a56a16', 'Test': '#367548'}
+DATENFARBEN_HELL = {'Training': '#eaf2fb', 'Validierung': '#fff4dc', 'Test': '#e8f2e9'}
+
+
 def daten_ansehen(d):
     fig, axes = plt.subplots(len(d.klassen), 5, figsize=(9, 2*len(d.klassen)), squeeze=False)
     for c, label in enumerate(d.klassen):
@@ -130,7 +135,7 @@ def daten_ansehen(d):
             ax.axis('off')
         for ax, i in zip(axes[c], ids):
             _bild_zeigen(ax, d, i)
-            ax.set_title(f'{label} · {d.personen[i]}', fontsize=9)
+            ax.set_title(f'{label} · {d.personen[i]}', fontsize=9, color=DATENFARBEN['Training'], bbox=dict(facecolor=DATENFARBEN_HELL['Training'], edgecolor='none', pad=3))
     fig.suptitle('Trainingsdaten' + (' · künstliche DEMO' if d.modus == 'DEMO' else ''))
     plt.tight_layout(); plt.show()
 
@@ -233,14 +238,14 @@ def ergebnisse_zeigen(exp):
         print(f'{r["variante"]} | {r["seed"]} | {len(r["ids"])} | {r["train"]:.1%} | {r["val"]:.1%}')
     fig,axes=plt.subplots(1,2,figsize=(11,4))
     for pos,name in enumerate(names):
-        color=['#2563a6','#bd5e20'][pos]
+        marker=['o','s'][pos % 2]
         selected=[r for r in runs if r['variante']==name]
         v=selected[0]['verlauf']
-        axes[0].plot(v[:,0],v[:,2]*100,'--',color=color,label=f'{name} Training')
-        axes[0].plot(v[:,0],v[:,3]*100,'-',color=color,label=f'{name} Validierung')
+        axes[0].plot(v[:,0],v[:,2]*100,'--',color=DATENFARBEN['Training'],marker=marker,markersize=3,label=f'{name} Training')
+        axes[0].plot(v[:,0],v[:,3]*100,'-',color=DATENFARBEN['Validierung'],marker=marker,markersize=3,label=f'{name} Validierung')
         vals=np.array([r['val'] for r in selected])*100
-        axes[1].bar(pos, vals.mean(),width=.5,color=color,alpha=.55)
-        axes[1].scatter(pos+np.linspace(-.1,.1,len(vals)),vals,color=color,edgecolor='black',zorder=3)
+        axes[1].bar(pos, vals.mean(),width=.5,color=DATENFARBEN['Validierung'],alpha=.65)
+        axes[1].scatter(pos+np.linspace(-.1,.1,len(vals)),vals,color=DATENFARBEN['Validierung'],marker=marker,edgecolor='black',zorder=3)
         axes[1].text(pos,vals.mean()+3,f'{vals.mean():.1f} %',ha='center')
     axes[0].set(xlabel='Epoche',ylabel='Richtige Vorhersagen (%)',ylim=(0,110),title='Lernverlauf · erster festgelegter Lauf')
     axes[0].legend(fontsize=9)
@@ -261,7 +266,7 @@ def fehler_zeigen(exp, variante='A'):
     pruefe(bool(runs), 'Variante A oder B wählen.')
     model=runs[0]['netz'];pred=model.predict(d.X[d.val])
     fig,ax=plt.subplots(figsize=(6,5))
-    ConfusionMatrixDisplay(confusion_matrix(d.y[d.val],pred,labels=np.arange(len(d.klassen))),display_labels=d.klassen).plot(ax=ax,cmap='Blues',colorbar=False)
+    ConfusionMatrixDisplay(confusion_matrix(d.y[d.val],pred,labels=np.arange(len(d.klassen))),display_labels=d.klassen).plot(ax=ax,cmap=__import__('matplotlib.colors', fromlist=['LinearSegmentedColormap']).LinearSegmentedColormap.from_list('validierung', ['white', DATENFARBEN['Validierung']]),colorbar=False)
     ax.set(xlabel='Vorhergesagt',ylabel='Tatsächlich',title=f'Validierung · {variante} · erster Lauf')
     plt.tight_layout();plt.show()
     wrong=d.val[pred!=d.y[d.val]][:6]
@@ -301,7 +306,7 @@ def abschlusstest(exp, variante='B', begruendung='', freigabe=False):
         print('Ein festgelegter Lauf; keine Aussage über die Schwankung zwischen Startwerten.')
     fig,ax=plt.subplots(figsize=(6,5))
     pred=runs[0]['netz'].predict(d.X[d.test])
-    ConfusionMatrixDisplay(confusion_matrix(d.y[d.test],pred,labels=np.arange(len(d.klassen))),display_labels=d.klassen).plot(ax=ax,cmap='Blues',colorbar=False)
+    ConfusionMatrixDisplay(confusion_matrix(d.y[d.test],pred,labels=np.arange(len(d.klassen))),display_labels=d.klassen).plot(ax=ax,cmap=__import__('matplotlib.colors', fromlist=['LinearSegmentedColormap']).LinearSegmentedColormap.from_list('test', ['white', DATENFARBEN['Test']]),colorbar=False)
     ax.set(xlabel='Vorhergesagt',ylabel='Tatsächlich',title='Abschlusstest · erster festgelegter Lauf')
     plt.tight_layout();plt.show()
     return result
