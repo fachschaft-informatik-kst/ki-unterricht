@@ -32,7 +32,7 @@ Antworten Sie kurz und mit eigenen Belegen. Kein zusätzlicher Bericht oder Zeit
 
 | Zeitpunkt | Verbindlicher Stand |
 |---|---|
-| DL 4 | Ziffern-/Buchstabentest, Datenregeln, Thema, Datenplan, Reflexionen 1–2, Exemplarliste von der Lehrperson abgenommen |
+| DL 4 | Datenregeln, Thema, Datenplan, Reflexionen 1–2, Exemplarliste von der Lehrperson abgenommen |
 | Zwischen DL 4 und DL 5 | Fotos aufnehmen, Fotostudio-JSON vorbereiten |
 | DL 5 | Daten prüfen, A/B einmal vergleichen, begründete Wahl kontrollieren lassen, P1/P2 einmal testen, Journal und Protokoll sichern |
 | Vor DL 6 | Eigenes ZIP eingereicht |

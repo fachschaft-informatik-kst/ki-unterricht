@@ -642,16 +642,6 @@
   ],
   "b05": [
     {
-      "title": "Ziffern und Buchstaben untersuchen",
-      "prompt": "Vermuten Sie zuerst die Ausgabe für A und B. Probieren Sie zwei Ziffern und die beiden Buchstaben im Versuch der Kursseite aus. Weshalb ist die Ziffernvorhersage für einen Buchstaben keine Buchstabenerkennung?",
-      "lines": 3,
-      "context": {
-        "title": "Bilder als Eingaben",
-        "text": "Das trainierte Ziffernnetz erhält Bilder mit 8 × 8 Bildpunkten. Es kennt nur die zehn Ausgabeklassen 0 bis 9. Ein Buchstabe kann deshalb nicht als Buchstabe ausgegeben werden.",
-        "explanation": "Eine Eingabe wird immer einer der bekannten Klassen zugeordnet. Das Netz kann bei einem Buchstaben eine ähnliche Ziffer vermuten. Das bedeutet nicht, dass es die Buchstabenklasse gelernt hat."
-      }
-    },
-    {
       "title": "Daten fair aufteilen",
       "prompt": "Führen Sie den interaktiven Datenversuch durch. Warum sind Kopien eines Trainingsbilds kein guter Abschlusstest? Wofür dienen Training, Validierung und Test?",
       "lines": 3,
