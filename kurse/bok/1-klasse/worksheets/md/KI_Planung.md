@@ -9,7 +9,7 @@
 | 1 | KI und Lernarten | Regeln/Daten, KI-Begriffe, überwachtes Lernen mit Labels |
 | 2 | Ein Neuron | Schwimmbad, Gewichte, Bias, AND/OR, ein Lernschritt |
 | 3 | Neuronale Netze | XOR, Zwischenschicht, OR/NAND, Entscheidungsgrenze |
-| 4 | Projektstart | Ziffern/Buchstaben ca. 20 Min., Datentrennung, Datenleck, Projektplan |
+| 4 | Projektstart | Datentrennung, Datenleck, Projektplan |
 | 5 | Geführtes Bildprojekt | MobileNet-Merkmale, A/B-Vergleich, V1-Auswahl, P1/P2-Test, ZIP |
 | 6 | Fachgespräch und Fremdmodell | Individuelles Verständnis und vereinfachter unbenoteter Fremdcheck |
 | 7 | Sprachmodelle | Kontext, Vorhersage, Faktenprüfung |
@@ -21,7 +21,7 @@
 
 Training mit Labels, Gruppen T1/T2 – V1 – P1/P2, Vergleich A/B mit gleicher Bildzahl, Modellwahl **vor** Testeinsicht und einmaliger Abschlusstest bleiben fachlich verbindlich. Es werden **fünf kurze Reflexionen** statt eines langen Berichts beantwortet: Frage, Daten, Vergleich, Test, Fazit. Für den Probelauf stehen Leopard/Jaguar-Referenzfotos bereit. Eigene Fotos sind der reguläre Projektweg; ein Ersatz ist nach Absprache gleichwertig. Die Exemplaridentität der Referenzgruppen ist nicht geprüft; daraus folgt kein Nachweis des Effekts von Exemplarvielfalt.
 
-**DL 4:** Ziffern-/Buchstabennotebook nur für die Grenze der Ausgabeklassen; danach Datenlektionen und Reflexionen 1–2. **DL 5:** Geführtes Notebook mit A/B, Reflexionen 3–5 und ZIP-Abgabe vor DL 6. **DL 6:** 30-Punkte-Raster (21 gemeinsam, 9 individuell), Fachgespräche im Vierminutentakt und fremde Ergebnisse unbenotet prüfen. Fremde Trainings- und Testbilder dürfen nicht beliebig weitergegeben werden.
+**DL 4:** Datenlektionen und Reflexionen 1–2. **DL 5:** Geführtes Notebook mit A/B, Reflexionen 3–5 und ZIP-Abgabe vor DL 6. **DL 6:** 30-Punkte-Raster (21 gemeinsam, 9 individuell), Fachgespräche im Vierminutentakt und fremde Ergebnisse unbenotet prüfen. Fremde Trainings- und Testbilder dürfen nicht beliebig weitergegeben werden.
 
 **Technik:** Notebook beim Betreten der Seite vorbereiten, bei Reload benötigte Zellen neu ausführen; ZIP enthält den Projektstand und die schriftlichen Antworten. Im Unterricht ein Referenzpaket als Plan B vorsehen. Bei Ausfällen fehlende Nachläufe kennzeichnen statt Zahlen zu erfinden.
 
