@@ -3,25 +3,25 @@
     {
       "id": "b05",
       "view": "basis-daten",
-      "title": "Bildprojekt starten: Ziffern, Buchstaben und faire Daten",
+      "title": "Bildprojekt starten: faire Daten",
       "rueckblick": "Ergebnisse der vorherigen Doppellektion wieder aufgreifen.",
-      "goal": "Ein vortrainiertes Ziffernnetz an unbekannten Buchstaben prüfen und einen eigenen Bildversuch mit getrennten Trainings-, Validierungs- und Testgruppen vorbereiten.",
+      "goal": "Einen eigenen Bildversuch mit getrennten Trainings-, Validierungs- und Testgruppen vorbereiten.",
       "question": "Wie prüfen wir, ob ein Bildmodell wirklich neue Beispiele erkennt?",
       "motivation": "Ein hoher Wert auf bekannten Bildern genügt nicht; das lernen wir vor dem eigenen Versuch.",
-      "product": "Ziffern-/Buchstaben-Beobachtung, Datenleck-Erklärung und nachvollziehbarer T1/T2/V1/P1/P2-Datenplan.",
-      "zeit": "90 Minuten: Ziffern-/Buchstabentest, Datenregeln, Themenwahl und Gruppenplan. Eigene Fotos bis Beginn DL 5 vorbereiten.",
+      "product": "Datenleck-Erklärung und nachvollziehbarer T1/T2/V1/P1/P2-Datenplan.",
+      "zeit": "90 Minuten: Datenregeln, Themenwahl und Gruppenplan. Eigene Fotos bis Beginn DL 5 vorbereiten.",
       "order": 50,
       "phases": [
         {
           "phase": "Ankommen",
-          "titel": "Vermutung zum Ziffernnetz",
+          "titel": "Einstieg ins Bildprojekt",
           "minutes": 5,
           "schritte": [
             {
               "art": "Auftrag",
               "wer": "Tandem",
               "min": 5,
-              "text": "Zwei Ziffern und A/B vermuten."
+              "text": "Überlegen, woran ein Bildmodell zwei Objektklassen unterscheiden könnte."
             },
             {
               "art": "Ergebnis",
@@ -50,14 +50,14 @@
         },
         {
           "phase": "Informieren",
-          "titel": "Ziffernnetz und Datenregeln",
-          "minutes": 30,
+          "titel": "Datenregeln",
+          "minutes": 20,
           "schritte": [
             {
               "art": "Input",
               "wer": "Lehrperson",
-              "min": 30,
-              "text": "10 Min Ziffern-/Buchstabentest, 20 Min Datenrollen, Apfelbeispiel und fünf Gruppen gemeinsam erarbeiten."
+              "min": 20,
+              "text": "Datenrollen, Apfelbeispiel und fünf Gruppen gemeinsam erarbeiten."
             },
             {
               "art": "Ergebnis",
@@ -69,13 +69,13 @@
         {
           "phase": "Verarbeiten",
           "titel": "Datencheck, Thema und Plan",
-          "minutes": 35,
+          "minutes": 45,
           "schritte": [
             {
               "art": "Auftrag",
               "wer": "Tandem",
-              "min": 35,
-              "text": "10 Min Daten-Notebook (ein Durchlauf) und Selbstcheck; 25 Min Thema, Klassenliste, Datenplan und Reflexionen 1–2."
+              "min": 45,
+              "text": "10 Min Daten-Notebook (ein Durchlauf) und Selbstcheck; 35 Min Thema, Klassenliste, Datenplan und Reflexionen 1–2."
             },
             {
               "art": "Ergebnis",

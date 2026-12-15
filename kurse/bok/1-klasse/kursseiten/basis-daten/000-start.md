@@ -23,7 +23,7 @@ Die Häkchen werden nur in diesem Browser gespeichert. Sie sind keine Abgabe an 
       <div class="roadmap-body">
         <div class="roadmap-head"><strong>Start: Datenregeln lernen</strong><span class="roadmap-meta">DL 4 · 20–30 Min.</span></div>
         <!-- MD:START -->
-Lernpfad zur fairen Datenaufteilung mit Fallbeispiel, Selbstcheck und Übungsnotebook. Hilfreich vorab: der [kurze Ziffern-/Buchstabentest](#basis-daten-experiment).
+Lernpfad zur fairen Datenaufteilung mit Fallbeispiel, Selbstcheck und Übungsnotebook.
 <!-- MD:END -->
       </div>
       <a class="btn primary roadmap-go" href="#projekt-regeln">Lernpfad öffnen →</a>
