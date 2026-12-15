@@ -140,7 +140,8 @@ def gruppen_zeigen(daten, je=3):
             ids=np.flatnonzero((daten.y==c)&(daten.personen==gruppe))[:je]
             for k,i in enumerate(ids):
                 ax=axes[c][g*je+k];ki._bild_zeigen(ax,daten,i);ax.axis('off')
-                ax.set_title(f'{label}\n{gruppe}',fontsize=9)
+                rolle='Training' if gruppe in daten.train_personen else 'Validierung'
+                ax.set_title(f'{label}\n{gruppe}',fontsize=9,color=ki.DATENFARBEN[rolle],bbox=dict(facecolor=ki.DATENFARBEN_HELL[rolle],edgecolor='none',pad=3))
     fig.suptitle('Training T1/T2, Validierung V1 · '+('eigene Fotos' if daten.modus=='EIGENE_DATEN' else 'Referenzfotos'))
     plt.tight_layout();plt.show()
     print('Bei eigenen Fotos: gleiche Gruppe = dasselbe Exemplar, andere Gruppe = anderes Exemplar. Bei Referenzfotos ist die Exemplaridentität nicht geprüft.')
@@ -184,13 +185,13 @@ def training_zeigen(exp):
     import matplotlib.pyplot as plt
     fig,axes=plt.subplots(1,2,figsize=(9,3.5))
     seed=exp['einstellungen']['seeds'][0]
-    for name,color in [('A','#30628c'),('B','#176c63')]:
+    for name,marker in [('A','o'),('B','s')]:
         run=next((r for r in exp['laeufe'] if r['variante']==name and r['seed']==seed),None)
         if run is None:
             continue
         h=np.asarray(run['verlauf'])
-        axes[0].plot(h[:,0],h[:,1],marker='o',markersize=3,color=color,label=name)
-        axes[1].plot(h[:,0],h[:,2]*100,marker='o',markersize=3,color=color,label=name)
+        axes[0].plot(h[:,0],h[:,1],marker=marker,markersize=3,color=ki.DATENFARBEN['Training'],label=name)
+        axes[1].plot(h[:,0],h[:,2]*100,marker=marker,markersize=3,color=ki.DATENFARBEN['Training'],label=name)
     axes[0].set(title='Lernfehler',xlabel='Epoche',ylabel='Fehlerwert')
     axes[1].set(title='Richtige Trainingsvorhersagen',xlabel='Epoche',ylabel='Trefferquote (%)',ylim=(0,105))
     for ax in axes:
@@ -214,7 +215,7 @@ def vorhersagen_zeigen(exp, variante='B'):
     for ax,j,i in zip(axes.ravel(),range(len(d.val)),d.val):
         ki._bild_zeigen(ax,d,i)
         ok=pred[j]==d.y[i]
-        ax.set_title(f"Nr. {j} · {'✓' if ok else '✗'} {d.klassen[d.y[i]]}\nNetz: {d.klassen[pred[j]]} ({sure[j]:.0%})",fontsize=9,color='#176c63' if ok else '#b84d27')
+        ax.set_title(f"Nr. {j} · {'✓' if ok else '✗'} {d.klassen[d.y[i]]}\nNetz: {d.klassen[pred[j]]} ({sure[j]:.0%})",fontsize=9,color=ki.DATENFARBEN['Validierung'],bbox=dict(facecolor=ki.DATENFARBEN_HELL['Validierung'],edgecolor='none',pad=3))
     fig.suptitle(f'Alle {len(d.val)} Validierungsbilder · Variante {variante} · ✓ richtig, ✗ Fehler')
     plt.tight_layout();plt.show()
     unsicher=int(np.argmin(sure))
@@ -256,12 +257,12 @@ def parameter_erkunden(neuronen=8, lernrate=.003, startwert=11):
     d=projekt_laden('UEBUNG', ['Leopard','Jaguar'])
     ids=ki._auswahl(d,d.train_personen,8,2037)
     fig,axes=plt.subplots(1,2,figsize=(9,3.6))
-    for titel,werte,farbe in [('Ausgang',basis,'#30628c'),('Änderung',wahl,'#176c63')]:
+    for titel,werte,marker in [('Ausgang',basis,'o'),('Änderung',wahl,'s')]:
         h,lr,seed=werte
         netz,verlauf=ki._trainieren(d,ids,h,60,lr,seed)
-        axes[0].plot(verlauf[:,0],verlauf[:,1],marker='o',markersize=3,label=titel,color=farbe)
-        axes[1].plot(verlauf[:,0],verlauf[:,2]*100,ls='--',label=titel+' Training',color=farbe)
-        axes[1].plot(verlauf[:,0],verlauf[:,3]*100,label=titel+' V1',color=farbe)
+        axes[0].plot(verlauf[:,0],verlauf[:,1],marker=marker,markersize=3,label=titel,color=ki.DATENFARBEN['Training'])
+        axes[1].plot(verlauf[:,0],verlauf[:,2]*100,ls='--',marker=marker,markersize=3,label=titel+' Training',color=ki.DATENFARBEN['Training'])
+        axes[1].plot(verlauf[:,0],verlauf[:,3]*100,marker=marker,markersize=3,label=titel+' V1',color=ki.DATENFARBEN['Validierung'])
         print(f'{titel}: {h} Neuronen · Lernrate {lr:g} · Startwert {seed} | Lernfehler {verlauf[0,1]:.3f} → {verlauf[-1,1]:.3f} | Training {netz.score(d.X[ids],d.y[ids]):.1%} · V1 {netz.score(d.X[d.val],d.y[d.val]):.1%}')
     axes[0].set(title='Lernfehler',xlabel='Epoche')
     axes[1].set(title='Training und Validierung',xlabel='Epoche',ylabel='Richtig (%)',ylim=(0,105))
@@ -293,9 +294,9 @@ def vergleich_zeigen(exp):
     for i,name in enumerate(('A','B')):
         vals=[r['val']*100 for r in runs if r['variante']==name]
         train=float(np.mean([r['train']*100 for r in runs if r['variante']==name]))
-        ax.bar(i,np.mean(vals),color=('#176c63','#be572b')[i],width=.55)
+        ax.bar(i,np.mean(vals),color=ki.DATENFARBEN['Validierung'],width=.55)
         if n>1:ax.scatter(np.full(n,i),vals,c='black',zorder=3)
-        ax.hlines(train,i-.35,i+.35,colors='#263b43',linestyles='--',zorder=4)
+        ax.hlines(train,i-.35,i+.35,colors=ki.DATENFARBEN['Training'],linestyles='--',zorder=4)
         ax.text(i+.37,train,f'Training\n{train:.0f} %',va='center',fontsize=9)
         ax.text(i,np.mean(vals)+3,f'{np.mean(vals):.1f} %',ha='center',bbox=dict(fc='white',ec='none',pad=1),zorder=5)
         zeilen.append((name,train,float(np.mean(vals))))
@@ -304,7 +305,7 @@ def vergleich_zeigen(exp):
     ax.axhline(50,ls=':',c='#52656a');ax.text(.5,52,'Immer dieselbe Klasse: 50 %',ha='center',fontsize=9)
     plt.tight_layout();plt.show()
     for name,train,val in zeilen:print(f'{name}: Training {train:.0f} % · Validierung {val:.0f} % · Abstand {train-val:+.0f} Prozentpunkte')
-    print('Gestrichelt: Training. Diese Bilder kennt das Netz; V1 zeigt neue Exemplare. Ein grosser Abstand heisst: Das Netz erkennt Gesehenes besser als Neues (Überanpassung).')
+    print('Blau, gestrichelt: Training. Gold: Validierung. Diese Bilder kennt das Netz; V1 zeigt neue Exemplare. Ein grosser Abstand heisst: Das Netz erkennt Gesehenes besser als Neues (Überanpassung).')
     e=exp['einstellungen']
     print(f"Beide Varianten: 8 Trainingsbilder pro Klasse · {e['varianten'][0]['neuronen']} Neuronen · Lernrate {e['lernrate']:g} · {e['epochen']} Epochen · Startwert(e) {e['seeds']}.")
     print('A: 8 Fotos aus T1. B: je 4 aus T1 und T2. Validierung: nur V1.')
@@ -334,7 +335,7 @@ def beispiele(exp, variante='B', test=False, nummern=None):
     fig,axes=plt.subplots(1,len(chosen),figsize=(max(3,3*len(chosen)),3.5),squeeze=False)
     for ax,j in zip(axes[0],chosen):
         ki._bild_zeigen(ax,d,ids[j]);ax.axis('off')
-        ax.set_title(f'{"✗ Fehler" if pred[j]!=d.y[ids[j]] else "✓ Richtig"}\n{d.personen[ids[j]]} · Bild Nr. {j}\nLabel: {d.klassen[d.y[ids[j]]]}\nNetz: {d.klassen[pred[j]]} ({probs[j,pred[j]]:.0%})',fontsize=10)
+        ax.set_title(f'{"✗ Fehler" if pred[j]!=d.y[ids[j]] else "✓ Richtig"}\n{d.personen[ids[j]]} · Bild Nr. {j}\nLabel: {d.klassen[d.y[ids[j]]]}\nNetz: {d.klassen[pred[j]]} ({probs[j,pred[j]]:.0%})',fontsize=10,color=ki.DATENFARBEN['Test' if test else 'Validierung'],bbox=dict(facecolor=ki.DATENFARBEN_HELL['Test' if test else 'Validierung'],edgecolor='none',pad=3))
     fig.suptitle(('Abschlusstest' if test else 'Validierung')+f' · Variante {variante} · erster festgelegter Lauf')
     plt.tight_layout();plt.show()
     print(f'{len(wrong)} Fehlvorhersagen von {len(ids)} Bildern. '+('Gezeigt: zuerst Fehler, sonst richtige Beispiele.' if nummern is None else 'Gezeigt: ausgewählte Bildnummern.'))
