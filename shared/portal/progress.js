@@ -36,11 +36,14 @@ const projectChecks=checks.filter(x=>!x.dataset.check.startsWith('dl8-'));
 function progress(){const n=projectChecks.filter(x=>x.checked).length;$('progress').value=n;$('progress-text').textContent=n+' von '+projectChecks.length+' Schritten';roadmap();const safe=skills.filter(x=>x.value==='sicher').length;const summary=$('skill-summary');if(summary)summary.textContent=safe+' von '+skills.length+' Kompetenzen: «Sicher erklären». Eigene Einschätzung, keine Note.';}
 function grade(){
  const answered=scores.filter(x=>x.value!=='');
- const points=answered.reduce((sum,x)=>sum+Number(x.value),0);
+ const weight=x=>Number(x.dataset.scoreWeight||1);
+ const points=answered.reduce((sum,x)=>sum+Number(x.value)*weight(x),0);
+ const maximum=scores.reduce((sum,x)=>sum+Math.max(...Array.from(x.options,o=>Number(o.value)))*weight(x),0);
  const result=$('grade-result');
+ if(!result||!maximum)return;
  if(answered.length!==scores.length){result.textContent=points+' Punkte bisher · '+answered.length+' / '+scores.length+' Kompetenzen eingeschätzt. Noch keine Gesamtnote.';return;}
- const raw=1+5*points/33,rounded=Math.round(raw*4)/4;
- result.textContent=points+' / 33 Punkte → Note '+rounded.toLocaleString('de-CH',{minimumFractionDigits:2,maximumFractionDigits:2})+' (ungerundet: '+raw.toLocaleString('de-CH',{maximumFractionDigits:3})+').';
+ const raw=1+5*points/maximum,rounded=Math.round(raw*4)/4;
+ result.textContent=points+' / '+maximum+' Punkte → Note '+rounded.toLocaleString('de-CH',{minimumFractionDigits:2,maximumFractionDigits:2})+' (ungerundet: '+raw.toLocaleString('de-CH',{maximumFractionDigits:3})+').';
 }
 function choose(){topics.forEach(t=>{const on=state.topic===t.dataset.topic;t.classList.toggle('is-chosen',on);const b=t.querySelector('[data-choose]');b.setAttribute('aria-pressed',String(on));b.textContent=on?'Vorgemerkt ✓':'Als Thema vormerken';});}
 function render(){checks.forEach(x=>x.checked=state.checks[x.dataset.check]===true);skills.forEach(x=>x.value=state.skills[x.dataset.skill]||'offen');notes.forEach(x=>x.value=state.notes[x.dataset.note]||'');scores.forEach(x=>x.value=state.scores?.[x.dataset.score]??'');choose();progress();grade();}
