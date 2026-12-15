@@ -51,7 +51,7 @@ Jede Person erklärt das Modell, den fairen Vergleich, die Datenrollen, ein eige
 
 ## Bewertung und Abgabe
 
-Maximal 30 Punkte: gemeinsames Projekt (18; 60 %), individuelles Fachgespräch (12; 40 %). Fremdprüfung unbenotet. Das Bewertungsraster der 1. Klasse bleibt verbindlich.
+Maximal 30 Punkte: gemeinsames Projekt (21; 70 %), individuelles Fachgespräch (9; 30 %). Fremdprüfung unbenotet. Das Bewertungsraster der 1. Klasse bleibt verbindlich.
 
 Das eigene ZIP enthält Journal, Notebook mit Ausgaben, Fotostudio-JSON und Versuchsprotokoll. Originalfotos separat aufbewahren. Vor der Einreichung Journal.html kontrollieren. Das Fremd-ZIP enthält nur die Fremdauswertung, keine fremden Fotos. Download allein ist keine Abgabe.
 

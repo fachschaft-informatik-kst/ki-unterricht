@@ -15,16 +15,16 @@
 
 | Kompetenz | Punkte | Nachweis |
 |---|---:|---|
-| Forschungsfrage, Vermutung und Datenplan (inkl. Datentrennung) | 0–6 | Gemeinsame Projektabgabe |
-| Fairer A/B-Vergleich, Auswahl auf V1 und unabhängiger Test auf P1/P2 | 0–6 | Gemeinsame Projektabgabe |
-| Konkrete Vorhersagen, Fazit, Grenzen und nachvollziehbare Dokumentation | 0–6 | Gemeinsame Projektabgabe |
-| Bildmodell erklären: Eingaben, feste Merkmale, lernender Kopf, Gewichte und Labels | 0–4 | Individuelles Fachgespräch |
-| Den veränderten Faktor, konstante Bedingungen, V1 und P1/P2 begründen | 0–4 | Individuelles Fachgespräch |
-| Eigene Ergebnisse kritisch interpretieren, Grenzfall und nächsten Test erklären | 0–4 | Individuelles Fachgespräch |
+| Forschungsfrage, Vermutung und Datenplan (inkl. Datentrennung) | 0–7 | Gemeinsame Projektabgabe |
+| Fairer A/B-Vergleich, Auswahl auf V1 und unabhängiger Test auf P1/P2 | 0–7 | Gemeinsame Projektabgabe |
+| Konkrete Vorhersagen, Fazit, Grenzen und nachvollziehbare Dokumentation | 0–7 | Gemeinsame Projektabgabe |
+| Bildmodell erklären: Eingaben, feste Merkmale, lernender Kopf, Gewichte und Labels | 0–3 | Individuelles Fachgespräch |
+| Den veränderten Faktor, konstante Bedingungen, V1 und P1/P2 begründen | 0–3 | Individuelles Fachgespräch |
+| Eigene Ergebnisse kritisch interpretieren, Grenzfall und nächsten Test erklären | 0–3 | Individuelles Fachgespräch |
 
-Die **gemeinsame Projektleistung zählt 18 Punkte (60 %)**, das **individuelle Fachgespräch 12 Punkte (40 %)**. Die Fremdmodellprüfung ist **unbenotet**; sie unterstützt die kritische Reflexion und zählt nicht zur Projektnote; sie wird separat eingereicht. Eine hohe Trefferquote allein bringt keine Zusatzpunkte.
+Die **gemeinsame Projektleistung zählt 21 Punkte (70 %)**, das **individuelle Fachgespräch 9 Punkte (30 %)**. Die Fremdmodellprüfung ist **unbenotet**; sie unterstützt die kritische Reflexion und zählt nicht zur Projektnote; sie wird separat eingereicht. Eine hohe Trefferquote allein bringt keine Zusatzpunkte.
 
-**Leistungsstufen:** Projekt (je 6 Punkte): 0 fehlend, 1–2 ansatzweise, 3–4 teilweise, 5 vollständig, 6 differenziert mit Belegen. Fachgespräch (je 4 Punkte): 0–1 stark lückenhaft, 2 überwiegend korrekt, 3 korrekt und begründet, 4 präzise und eigenständig mit Transfer. Innerhalb der Punktespannen entscheidet die Qualität des Nachweises.
+**Leistungsstufen:** Projekt (je 7 Punkte): 0 fehlend, 1–2 ansatzweise, 3–4 teilweise, 5–6 vollständig, 7 differenziert mit Belegen. Fachgespräch (je 3 Punkte): 0 stark lückenhaft, 1 überwiegend korrekt, 2 korrekt und begründet, 3 präzise und eigenständig mit Transfer. Innerhalb der Punktespannen entscheidet die Qualität des Nachweises.
 
 **Notenvorschlag:** Note = 1 + 5 × erreichte Punkte / 30, auf Viertelnoten gerundet; kantonale und schulische Vorgaben sind verbindlich.
 
