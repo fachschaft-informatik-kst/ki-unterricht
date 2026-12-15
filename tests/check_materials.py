@@ -50,7 +50,7 @@ for lesson in lessons:
 assert "dl01_intelligenz_regeln.pdf" not in fragments["01"]
 assert "Fünf Wenn-dann-Regeln" in fragments["01"]
 assert "Roboter A" in fragments["01"]
-assert "3 von 33 Punkten je Person" in fragments["08"]
+assert "3 von 30 Punkten je Person" in fragments["08"]
 
 irn = ROOT / "kurse/irn/4-klasse"
 irn_lessons = load_course(irn)["lessons"]
