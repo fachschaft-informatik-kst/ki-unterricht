@@ -11,12 +11,12 @@
     "groups": "Wikimedia Commons, Quellen und Lizenzen stehen in den Referenzdateien. Licht, Perspektive und Hintergrund variieren. Die Dateien sind in Trainings-, Validierungs- und Testgruppen getrennt; die Identität der Tiere ist nicht gesichert. Bei eigenen Fotos konkrete Exemplare und Herkunft nennen. Nur eine unabhängige Aufteilung erlaubt eine aussagekräftige Prüfung der Übertragbarkeit.",
     "hypothesis": "B könnte auf V1 besser abschneiden, weil die Trainingsbilder aus T1 und T2 stammen. Bei den automatisch gebildeten Referenzgruppen ist die Exemplaridentität nicht geprüft; ein Unterschied beweist keinen Effekt der Exemplarvielfalt.",
     "ki_nutzung": "Beispiel für die Dokumentation: Kursnotebook und Glossar verwendet; nur eigene Beobachtungen und tatsächliche Messwerte übernommen.",
-    "limits": "Freiwillige Ergänzung: Eine sichere Artbestimmung würde weitere unabhängige Tests erfordern.",
+    "limits": "Eine sichere Artbestimmung würde weitere unabhängige Tests erfordern.",
     "names": "Beispiel: Mia Muster · Luca Beispiel (fiktive Namen).",
     "purpose": "Referenz-Probelauf: Leopard und Jaguar unterscheiden. Ein solches Netz könnte beim Vorsortieren von Wildtieraufnahmen helfen, müsste aber mit weiteren unabhängigen Daten geprüft werden.",
     "reproduktion": "Instrumente-Referenzlauf (13.12.2026): Violine/Bratsche, 80 Fotos, 8 pro Klasse und Gruppe; Exemplaridentität nicht geprüft. V1 A 7/16, B 8/16, B vor Test gewählt, P1/P2 B 14/32. Mit Startwert 11 und Originalbegründung reproduzieren; Abweichungen offen dokumentieren.",
     "selection": "Die drei Startwerte mit identischer Trainingsbildauswahl aus dem eigenen Notebook vergleichen: Bleibt der Vorteil bestehen oder ändert sich die Reihenfolge? Ein wechselnder Vorteil spricht gegen eine robuste Aussage. Die Trainingsbildauswahl muss gleich bleiben, damit Unterschiede nicht zugleich durch andere Bilder entstehen. Auch ähnliche Hintergründe oder Beleuchtung können V1 beeinflussen. Die historische Messung verwendete bei weiteren Startwerten andere Bildauswahlen; daraus keine neuen Stabilitätswerte ableiten. Die konkrete Modellwahl und Begründung stehen im Notebook.",
-    "sources": "Freiwillige Ergänzung: einzelne Quellen-URLs und Lizenznachweise aus der Referenzdatei.",
+    "sources": "einzelne Quellen-URLs und Lizenznachweise aus der Referenzdatei.",
     "test": "Im historischen Referenzlauf fällt B von 62,5 % auf V1 auf 50 % im Test. Das spricht gegen eine zuverlässige Übertragbarkeit. P1/P2 bleiben bis zur Wahl unbenutzt, damit sie nicht indirekt die Einstellung oder Auswahl bestimmen. Nach der Testeinsicht würde weiteres Optimieren diesen unabhängigen Nachweis entwerten."
   },
   "answers": {
