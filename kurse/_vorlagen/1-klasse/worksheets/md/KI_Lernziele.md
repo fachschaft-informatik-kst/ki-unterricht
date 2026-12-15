@@ -7,7 +7,7 @@ Ich kann …
 - erklären, wofür ein künstliches Neuron da ist, und Eingaben, Gewichte, Bias und Ausgabe eines Perzeptrons erklären.
 - sagen, was beim Lernen gelernt wird (Gewichte und Bias), und einen Lernschritt nachvollziehen.
 - begründen, warum ein einzelnes Neuron XOR nicht löst (Tabelle, Punkte, vier Bedingungen), und den Nutzen einer versteckten Schicht erklären.
-- am Beispiel der Ziffernerkennung den Aufbau eines Netzes beschreiben (Eingabe, versteckte Schicht, Ausgabe).
+- den Aufbau eines Netzes beschreiben (Eingabe, versteckte Schicht, Ausgabe).
 - Training qualitativ als wiederholte Fehlerkorrektur beschreiben.
 - feste Bildmerkmale von unserem selbst trainierten Netz unterscheiden.
 - Daten nach unabhängigen Gegenständen/Personen in Training, Validierung und Test trennen.

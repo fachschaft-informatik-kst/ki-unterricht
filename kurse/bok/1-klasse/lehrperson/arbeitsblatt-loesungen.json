@@ -355,7 +355,6 @@
     }
   ],
   "b05": [
-    "Das Ziffernnetz kennt nur die Klassen 0 bis 9. Es erhält 64 Bildpunkte; A oder B werden trotzdem einer Ziffer zugeordnet. Das ist keine Buchstabenerkennung. Eigene Vorhersagen einsetzen.",
     {
       "text": "T1/T2: Gewichte lernen. V1: Varianten vergleichen und auswählen. P1/P2: einmaliger unabhängiger Abschlusstest. Kopien desselben Trainingsbilds sind keine unabhängigen Testdaten.",
       "tables": [

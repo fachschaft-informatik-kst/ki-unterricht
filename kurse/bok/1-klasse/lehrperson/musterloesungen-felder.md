@@ -98,7 +98,6 @@ Die alten Antwortschlüssel bleiben zur Wiederherstellung früherer Lernjournale
 
 | Antwortfeld | Mögliche Musterantwort |
 |---|---|
-| `basis-daten-a` | Vermutung: Das Ziffernnetz gibt für A und B ebenfalls Ziffern 0–9 aus, weil es keine Buchstabenklasse kennt. Beobachtung: Beispiel A → 4 und B → 8 (reine Beispielwerte); das ist keine korrekte Buchstabenerkennung. Bei Tassen/Büchern wäre der Hintergrund eine Datenfalle. |
 | `basis-daten-b` | Training passt Gewichte an, V1 wählt die Variante, P1/P2 prüfen die gewählte Variante einmal. Fotos desselben Apfels in Training und Test wären ein Datenleck. Notebookwerte müssen aus dem eigenen Versuch stammen. |
 | `basis-plan-a` | Die erste Merkmalschicht bleibt erhalten und eingefroren. Der neue A/B-Ausgabekopf lernt aus beschrifteten Buchstabenbildern. Neue Testbilder zeigen, ob die Buchstaben auch ausserhalb des Trainings funktionieren. |
 | `basis-plan-b` | Beispiel: Auf neuen A/B-Bildern ist die Vorhersage besser als das unveränderte Ziffernnetz (keine direkt vergleichbaren Genauigkeiten). Neue unbekannte Gegenstände sind damit noch nicht gelernt. |

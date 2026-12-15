@@ -304,12 +304,21 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     assert.equal(await activeSubmenus.locator('a').count(),await page.locator('#basis-netze details.kapitel').count(),'Chapter navigation reflects the current lesson');
     await assertCompactFigure('#netze-1 .neuron-detail-separation',690);
     assert(await page.locator('#basis-netze .ki-notebook-block[data-notebook="content/mehrschichtige_netze.ipynb"]').count(),'Network notebook must be reachable');
-    assert.equal(await page.locator('#basis-daten .ki-notebook-block[data-notebook="content/basis_bildmodell.ipynb"]').count(),1);
     assert.equal(await page.locator('#basis-daten .ki-notebook-block[data-notebook="content/daten_training.ipynb"]').count(),1);
     assert.equal(await page.locator('#basis-daten .ki-notebook-block[data-notebook="content/ki_projekt/ki_lernlabor.ipynb"]').count(),0);
     assert.equal(await page.locator('#projekt-4 .ab-actions a[href="#projekt-werkbank"]').count(),1);
     assert.equal(await page.locator('#basis-journal .ki-notebook-block[data-notebook="content/ki_projekt/ki_tandemprojekt.ipynb"]').count(),1);
-    assert.equal(await page.locator('#projekt-reflexionen [data-basis-answer]:not([data-optional])').count(),10,'Two required fields per reflection');
+    // Journal questions are editable content; validate the storage contract rather
+    // than a fixed number of answer fields.
+    const journalSteps=page.locator('#projekt-reflexionen details.journal-step');
+    assert(await journalSteps.count()>0,'Project journal must render reflection sections');
+    const journalKeys=await journalSteps.locator('[data-basis-answer]').evaluateAll(fields=>fields.map(field=>field.dataset.basisAnswer));
+    assert(journalKeys.length>0&&journalKeys.every(key=>key&&key.trim()),'Journal fields need nonempty storage keys');
+    assert.equal(new Set(journalKeys).size,journalKeys.length,'Journal storage keys must be unique');
+    for(const step of await journalSteps.all()){
+      assert(await step.locator('[data-basis-answer]').count()>0,'Each reflection must contain an answer field');
+      assert.equal(await step.locator('[data-completion]').count(),1,'Each reflection needs a completion indicator');
+    }
     // Project chapter navigation and progress must work with the first-year storage.
     await page.locator('.nav > a[href="#basis-daten"]').click();
     const check=page.locator('#basis-daten [data-check="phase-1"]');

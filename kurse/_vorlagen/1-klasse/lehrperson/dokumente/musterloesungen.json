@@ -1,7 +1,6 @@
 {
   "schema": "kst-ki-basis-v1",
   "answers": {
-    "basis-daten-a": "Vermutung: Das Ziffernnetz gibt für A und B ebenfalls Ziffern 0–9 aus, weil es keine Buchstabenklasse kennt. Beobachtung: Beispiel A → 4 und B → 8 (reine Beispielwerte); das ist keine korrekte Buchstabenerkennung. Bei Tassen/Büchern wäre der Hintergrund eine Datenfalle.",
     "basis-gesellschaft-reflexion": "Ich sehe Chancen bei klar begrenzter Nutzung, aber nach der Debatte ist mir die Einspruchsmöglichkeit wichtiger geworden.",
     "basis-journal-klasse": "Referenz-Probelauf · Leopard/Jaguar",
     "basis-journal-namen": "Beispiel: Mia Muster · Luca Beispiel (fiktive Namen).",
