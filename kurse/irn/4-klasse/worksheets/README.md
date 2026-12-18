@@ -1,7 +1,3 @@
 # Arbeitsblätter
 
-Der Kurs verwendet die gekürzten Blätter zu **Perzeptron** und **mehrschichtigen Netzen**, jeweils mit Lösung. Das Memory zu den drei Lernarten findet ausschliesslich auf der Kursseite statt. Die zehn AVIVA-Abläufe mit Zeiten und Lernprodukten sowie die Lernziele stehen in `md/KI_Planung.md` und `md/KI_Lernziele.md`.
-
-Regression und die älteren Prüfungsentwürfe liegen gekennzeichnet in `archiv/`. Sie gehören nicht zum aktuellen Kurs. Der Leistungsnachweis ist das Tandemprojekt mit gemeinsamem Fachgespräch.
-
-Markdown-Dateien liegen in `md/`. `bash scripts/generate_worksheet_pdfs.sh --course irn/4-klasse` erzeugt daraus PDFs; `--no-solutions` lässt Lösungsblätter aus. Benötigt werden Pandoc und eine LaTeX-Installation. In diesem Änderungsstand wurden die Markdown-Quellen überarbeitet; PDFs werden nicht eingecheckt.
+Die 4. Klasse (IRN) enthält derzeit nur die Theorieseiten «Was ist KI?», «Wie lernt KI?» und «Sprachmodelle». Das Arbeitsblatt 03 «Sprachmodelle» wird ausserhalb der Plattform geführt; seine Musterlösungen stehen in `lehrperson/musterloesungen.md`. Die verbleibenden Dateien in `md/` und `archiv/` sind technische Grundlage des Materialbereichs und werden auf der Kursseite nicht verlinkt.

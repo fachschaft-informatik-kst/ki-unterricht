@@ -1,1 +1,1 @@
-<a class="btn" href="#perzeptron">Weiter: Ein Neuron →</a>
+<a class="btn" href="#sprachmodelle">Weiter: Sprachmodelle →</a>

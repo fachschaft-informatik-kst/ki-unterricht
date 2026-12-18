@@ -33,7 +33,7 @@ function roadmap(){
 }
 // Die Anzeige «x von y Schritten» gehört zum Projekt; Häkchen mit Präfix «dl8-» stehen im Fahrplan von DL 8.
 const projectChecks=checks.filter(x=>!x.dataset.check.startsWith('dl8-'));
-function progress(){const n=projectChecks.filter(x=>x.checked).length;$('progress').value=n;$('progress-text').textContent=n+' von '+projectChecks.length+' Schritten';roadmap();const safe=skills.filter(x=>x.value==='sicher').length;const summary=$('skill-summary');if(summary)summary.textContent=safe+' von '+skills.length+' Kompetenzen: «Sicher erklären». Eigene Einschätzung, keine Note.';}
+function progress(){const n=projectChecks.filter(x=>x.checked).length;if($('progress')){$('progress').value=n;$('progress-text').textContent=n+' von '+projectChecks.length+' Schritten';}roadmap();const safe=skills.filter(x=>x.value==='sicher').length;const summary=$('skill-summary');if(summary)summary.textContent=safe+' von '+skills.length+' Kompetenzen: «Sicher erklären». Eigene Einschätzung, keine Note.';}
 function grade(){
  const answered=scores.filter(x=>x.value!=='');
  const weight=x=>Number(x.dataset.scoreWeight||1);
@@ -52,13 +52,13 @@ skills.forEach(x=>x.addEventListener('change',()=>{state.skills[x.dataset.skill]
 scores.forEach(x=>x.addEventListener('change',()=>{state.scores[x.dataset.score]=x.value;grade();save();}));
 notes.forEach(x=>{x.maxLength=20000;x.addEventListener('input',()=>{state.notes[x.dataset.note]=x.value;save();});});
 all('[data-choose]').forEach(b=>b.addEventListener('click',()=>{state.topic=state.topic===b.dataset.choose?'':b.dataset.choose;choose();save();}));
-function filter(){const q=$('topic-search').value.trim().toLocaleLowerCase('de'),kind=$('topic-filter').value;let n=0;topics.forEach(t=>{const visible=t.textContent.toLocaleLowerCase('de').includes(q)&&(kind==='all'||kind===t.dataset.kind);t.hidden=!visible;if(visible)n++;});$('topic-count').textContent=n+' von 12 Themen';$('topic-empty').hidden=n!==0;}
-$('topic-search').addEventListener('input',filter);$('topic-filter').addEventListener('change',filter);
+function filter(){if(!$('topic-search'))return;const q=$('topic-search').value.trim().toLocaleLowerCase('de'),kind=$('topic-filter').value;let n=0;topics.forEach(t=>{const visible=t.textContent.toLocaleLowerCase('de').includes(q)&&(kind==='all'||kind===t.dataset.kind);t.hidden=!visible;if(visible)n++;});$('topic-count').textContent=n+' von 12 Themen';$('topic-empty').hidden=n!==0;}
+$('topic-search')?.addEventListener('input',filter);$('topic-filter')?.addEventListener('change',filter);
 function experiment(name){all('[data-experiment]').forEach(x=>x.hidden=x.dataset.experiment!==name);all('[data-exp]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.exp===name)));}
 all('[data-exp]').forEach(b=>b.addEventListener('click',()=>experiment(b.dataset.exp)));
-$('export-state').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='ki-projekt-seitenstand.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-$('import-state').addEventListener('change',async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>250000)throw Error('Die Datei ist zu gross für einen Seitenstand.');const next=valid(JSON.parse(await f.text()));if(!confirm('Den aktuellen Seitenstand durch die importierte Datei ersetzen?'))return;state=next;render();save();}catch(err){$('save-status').textContent='Import fehlgeschlagen: '+err.message;}finally{e.target.value='';}});
-$('reset-state').addEventListener('click',()=>{if(confirm('Häkchen, Notizen, Themenwahl und Selbsteinschätzung auf diesem Gerät zurücksetzen? Notebook und Fotos bleiben erhalten.')){state=blank();render();save();}});
+$('export-state')?.addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='ki-projekt-seitenstand.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('import-state')?.addEventListener('change',async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>250000)throw Error('Die Datei ist zu gross für einen Seitenstand.');const next=valid(JSON.parse(await f.text()));if(!confirm('Den aktuellen Seitenstand durch die importierte Datei ersetzen?'))return;state=next;render();save();}catch(err){$('save-status').textContent='Import fehlgeschlagen: '+err.message;}finally{e.target.value='';}});
+$('reset-state')?.addEventListener('click',()=>{if(confirm('Häkchen, Notizen, Themenwahl und Selbsteinschätzung auf diesem Gerät zurücksetzen? Notebook und Fotos bleiben erhalten.')){state=blank();render();save();}});
 let beforePrint=[];window.addEventListener('beforeprint',()=>{beforePrint=all('details').map(d=>[d,d.open]);all('details').forEach(d=>d.open=true);});window.addEventListener('afterprint',()=>beforePrint.forEach(([d,open])=>d.open=open));$('print-page').addEventListener('click',()=>window.print());
 const links=all('.nav a'),views=all('main > section');
 let chapterObserver=null;

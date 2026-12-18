@@ -1,5 +1,3 @@
 # Materialkoffer · IRN 4. Klasse
 
-Direkt einsetzbare Aufträge, Fallkarten, Rechenhilfen und Protokollvorlagen für die Doppellektionen 3 bis 10. Die fünf AVIVA-Phasen, Zeiten und Sozialformen folgen dem Unterrichtsplan. Vorlagen können projiziert oder über «Drucken / PDF» ausgegeben werden; persönliche Antworten und Projektreflexionen bleiben auf Papier beziehungsweise im bestehenden Kursjournal.
-
-Hinweise in abgesetzten Kästen sind für die Lehrperson oder die anschliessende Selbstkontrolle gedacht. Die SOL-Lektionen DL5–7 erhalten keine zusätzlichen Abgaben oder gemeinsamen Fachvorträge.
+Die 4. Klasse (IRN) enthält derzeit nur die Theorieseiten «Was ist KI?», «Wie lernt KI?» und «Sprachmodelle». Dazu gibt es auf der Plattform keine AVIVA-Pläne und keine Vorlagen. Das Trigramm-Sprachmodell für das Arbeitsblatt 03 öffnet sich im Kapitel «Sprachmodelle» als eigenes Fenster.

@@ -949,7 +949,8 @@ def build(course: str) -> Path:
     profile = course_profile(course)
     label, accent = profile["label"], profile["accent"]
     lessons = lessons_of(base)
-    if profile["grade"] == 1:
+    if profile["grade"] == 1 or not lessons:
+        # Ohne AVIVA-Pläne (nur Theorieseiten) entstehen keine Dokumente.
         phases = phases_from_plan(base, lessons, profile["links"])
     else:
         source = apply_edits(material_sources(base, lessons), course, {l["view"] for l in lessons})

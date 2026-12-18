@@ -49,9 +49,8 @@ const embedded=`<!doctype html><html><meta charset="utf-8"><body><script>
   browser=await chromium.launch({headless:true});
   for(const [route,selector,frameSelector,loaderSelector] of [
     ['bok/1-klasse/','.ki-notebook-block .ki-notebook-launch','#basis-lab-frame','#basis-lab-loading'],
-    ['bok/4-klasse/','#start-project','#project-frame','#project-lab-loading'],
-    // IRN 1 has no notebooks on its course page (only «Was ist KI?»).
-    ['irn/4-klasse/','#start-project','#project-frame','#project-lab-loading']
+    ['bok/4-klasse/','#start-project','#project-frame','#project-lab-loading']
+    // IRN 1 and IRN 4 have no notebooks on their course pages (theory pages only).
   ]){
    const page=await browser.newPage();
    try{

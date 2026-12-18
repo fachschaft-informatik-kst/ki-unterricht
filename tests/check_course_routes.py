@@ -46,11 +46,9 @@ for slug in ("irn/1-klasse", "irn/4-klasse"):
     page = (dist / slug / "index.html").read_text(encoding="utf-8")
     assert "in Vorbereitung" not in page
     assert "data-course-theme" in page
-    if slug.endswith("/4-klasse"):
-        # IRN 1 has only the theory page «Was ist KI?» (no plans, no notebooks on the page).
-        assert "Jupyter" in page
-        assert "lesson-plan" in page
-        assert "portal/" + slug + "/" in page, "IRN notebooks need separate paths"
+    # Both IRN courses consist of theory pages only (no AVIVA plans, no notebooks on the page).
+    assert '<details class="lesson-plan"' not in page
+    assert 'data-notebook=' not in page
     for private in ("unterrichtsplan.html", "materialien.html", "kurs.json",
                     "musterloesungen/index.html"):
         assert not (dist / slug / private).exists(), "Public teacher-only file: "+slug+"/"+private
@@ -96,6 +94,10 @@ for course in manifest["courses"]:
 assert len(irn_pages) >= 4
 for page in irn_pages:
     html = page.read_text(encoding="utf-8")
+    if page.parent.name == "trigramm":
+        # Eigenständiges Trigramm-Werkzeug: Der eigene Footer nennt die KI-Erstellung.
+        assert "mit Hilfe von KI erstellter Nachbau" in html, page
+        continue
     assert html.count(KI_HINWEIS) == 1, f"KI-Hinweis fehlt oder doppelt: {page}"
     tail = html[html.index(KI_HINWEIS):].lower()
     assert "</body>" in tail and "<main" not in tail and "<footer" not in tail, f"KI-Hinweis nicht ganz unten: {page}"
@@ -127,3 +129,15 @@ for course in manifest["courses"]:
     assert '<a href="eliza/" target="_blank" data-popup-window="eliza">' in page, course["slug"]
 assert "a[data-popup-window]" in (ROOT / "shared/portal/glossar.js").read_text(encoding="utf-8")
 print("PASS IRN-ELIZA-Chat als eigenständige Seite mit Pop-up-Link")
+
+# IRN 4: standalone trigram language model (worksheet 03), opened as a pop-up from «Sprachmodelle».
+for course in manifest["courses"]:
+    tool = dist / course["slug"] / "trigramm/index.html"
+    if course["slug"] != "irn/4-klasse":
+        assert not tool.exists(), course["slug"]
+        continue
+    html = tool.read_text(encoding="utf-8")
+    assert "function baueModell(" in html and "data-course-theme" not in html
+    page = (dist / course["slug"] / "index.html").read_text(encoding="utf-8")
+    assert '<a href="trigramm/" target="_blank" data-popup-window="trigramm"' in page
+print("PASS IRN-4-Trigramm-Sprachmodell als eigenständige Seite mit Pop-up-Link")
