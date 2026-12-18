@@ -53,6 +53,8 @@ function show(){
     const lessonLink=links.find(a=>a.hash==='#'+lessonId);
     if(lessonLink)lessonLink.setAttribute('aria-expanded',String(expanded));
   }
+  // IRN (data-collapse-chapters): Beim Navigieren bleibt nur das Ziel-Unterkapitel offen.
+  if(document.body.hasAttribute('data-collapse-chapters'))for(const k of document.querySelectorAll('details.kapitel'))if(!k.contains(chapter))k.open=false;
   for(let p=chapter;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
   if(id.startsWith('feld-')&&chapter)requestAnimationFrame(()=>jumpToField(chapter));
   else if(id!==active.id&&chapter)requestAnimationFrame(()=>chapter.scrollIntoView({block:'start'}));

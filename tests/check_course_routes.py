@@ -115,6 +115,13 @@ for course in manifest["courses"]:
     page = (dist / course["slug"] / "index.html").read_text(encoding="utf-8")
     chapters = re.findall(r'<details class="kapitel"[^>]*>', page)
     assert chapters and not any(re.search(r"\sopen[\s>]", tag) for tag in chapters), course["slug"]
+    assert "<body data-collapse-chapters" in page, course["slug"]
+for course in manifest["courses"]:
+    if course["teacher"] != "IRN":
+        page = (dist / course["slug"] / "index.html").read_text(encoding="utf-8")
+        assert "data-collapse-chapters" not in page, course["slug"]
+for script in ("shared/basis/basis.js", "shared/portal/progress.js"):
+    assert "hasAttribute('data-collapse-chapters')" in (ROOT / script).read_text(encoding="utf-8"), script
 print("PASS IRN-Unterkapitel standardmässig eingeklappt")
 
 # IRN: standalone ELIZA chat, opened as a pop-up from the Eliza milestone.
