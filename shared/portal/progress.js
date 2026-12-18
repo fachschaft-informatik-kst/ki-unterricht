@@ -144,6 +144,8 @@ function route(){
   view.classList.toggle('has-page',Boolean(page));
   view.querySelectorAll(':scope > details.kapitel').forEach(k=>k.classList.toggle('is-page',k===page));
  }
+ // IRN (data-collapse-chapters): Beim Navigieren bleibt nur das Unterkapitel mit dem Sprungziel offen.
+ if(document.body.hasAttribute('data-collapse-chapters'))all('details.kapitel').forEach(k=>{if(!(target&&k.contains(target)))k.open=false;});
  if(target&&target!==view){let p=target;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement;}}
  currentView=view;currentPage=page;renderChapters(view,page);
  view.tabIndex=-1;
