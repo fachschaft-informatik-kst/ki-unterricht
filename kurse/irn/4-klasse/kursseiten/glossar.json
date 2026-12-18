@@ -3,10 +3,7 @@
   "gruppen": [
     "Grundlagen",
     "Lernarten",
-    "Künstliche neuronale Netze",
-    "Bildprojekt",
-    "Sprachmodelle",
-    "Gesellschaft"
+    "Sprachmodelle"
   ],
   "begriffe": [
     {
@@ -75,9 +72,9 @@
       "begriff": "Überwachtes Lernen",
       "basis": "Das Modell übt mit Beispielen, bei denen die richtige Antwort (das Label) bekannt ist, und vergleicht seine Antwort damit.",
       "vertieft": "Lernen anhand gelabelter Eingabe-Ziel-Paare durch Minimierung eines Vorhersagefehlers.",
-      "beispiel": "Das AND-Neuron lernt mit dem Ziel 0 oder 1, das Ziffernnetz mit der richtigen Ziffer und Ihr Bildprojekt mit Ihrer Klasse als Label.",
-      "frage": "Welche Information braucht das Modell zusätzlich zum Foto?",
-      "antwort": "Das richtige Label, also die gesuchte Klasse."
+      "beispiel": "Ein Spamfilter lernt aus E-Mails, die schon als «Spam» oder «kein Spam» markiert sind.",
+      "frage": "Welche Information braucht das Modell zusätzlich zur E-Mail?",
+      "antwort": "Das richtige Label, also «Spam» oder «kein Spam»."
     },
     {
       "id": "unueberwachtes-lernen",
@@ -103,151 +100,71 @@
       "id": "label",
       "gruppe": "Lernarten",
       "begriff": "Label / Ziel / Klasse",
-      "basis": "Ein Label ist die richtige Antwort zu einem Beispiel: bei Fotos die Klasse, beim Neuron das Ziel 0 oder 1, bei Ziffern die richtige Ziffer.",
+      "basis": "Ein Label ist die richtige Antwort zu einem Beispiel, zum Beispiel die Klasse eines Fotos oder «Spam» bei einer E-Mail.",
       "vertieft": "Eine Zielkennzeichnung; bei der Klassifikation ist sie die zugehörige diskrete Klasse.",
       "beispiel": "Ein Foto hat das Label «Tasse».",
       "frage": "Was passiert bei falschen Labels?",
       "antwort": "Das Modell lernt falsche Zuordnungen und macht eher Fehler."
     },
     {
-      "id": "neuron",
-      "gruppe": "Künstliche neuronale Netze",
-      "begriff": "Künstliches Neuron",
-      "basis": "Ein kleiner Rechenbaustein: Er bewertet Eingaben und berechnet daraus eine Ausgabe.",
-      "vertieft": "Es bildet typischerweise eine gewichtete Summe mit Bias und wendet darauf eine Aktivierungsfunktion an.",
-      "beispiel": "Das Schwimmbad-Neuron berücksichtigt Sonne und Begleitung.",
-      "frage": "Ist ein künstliches Neuron eine Kopie einer Nervenzelle?",
-      "antwort": "Nein. Es ist ein stark vereinfachtes mathematisches Modell."
+      "id": "erfahrungsschatz",
+      "gruppe": "Lernarten",
+      "begriff": "Erfahrungsschatz",
+      "basis": "Das, was ein System aus Beispielen gelernt und behalten hat.",
+      "vertieft": "Die gespeicherten Ergebnisse des Lernens, bei einem Entscheidungsbaum zum Beispiel die gelernten Verzweigungen mit ihren Fragen. Er ist nicht dasselbe wie die Trainingsdaten, aus denen er entstanden ist.",
+      "beispiel": "Ein Spamfilter mit Entscheidungsbaum lernt aus markierten E-Mails die neue Verzweigung «Enthält die E-Mail das Wort ‹Gewinn›? Ja → Spam». Diese Verzweigung gehört nun zu seinem Erfahrungsschatz.",
+      "frage": "Ist der Erfahrungsschatz dasselbe wie die Trainingsdaten?",
+      "antwort": "Nein. Die Trainingsdaten sind die Erfahrungen. Der Erfahrungsschatz ist das, was das System daraus behalten hat, zum Beispiel die Verzweigungen eines Entscheidungsbaums."
     },
     {
-      "id": "gewicht",
-      "gruppe": "Künstliche neuronale Netze",
-      "begriff": "Gewicht",
-      "basis": "Eine Zahl, die bestimmt, wie stark eine Eingabe die Ausgabe beeinflusst.",
-      "vertieft": "Ein trainierbarer Parameter, der den Beitrag einer Eingabe zur gewichteten Summe skaliert.",
-      "beispiel": "Sonnenschein kann das Schwimmbad-Neuron stark beeinflussen.",
-      "frage": "Was bewirkt ein negatives Gewicht?",
-      "antwort": "Es kann den Einfluss einer Eingabe abschwächen oder der Entscheidung entgegenwirken."
+      "id": "sprachmodell",
+      "gruppe": "Sprachmodelle",
+      "begriff": "Sprachmodell",
+      "basis": "Ein Programm, das Texte erzeugt, indem es immer wieder das wahrscheinlichste oder ein passendes nächstes Wort wählt.",
+      "vertieft": "Ein Modell, das aus Trainingstexten Wahrscheinlichkeiten für das nächste Wort (oder Token) ableitet und damit Texte fortsetzt. Es versteht den Inhalt nicht und prüft nicht, ob eine Aussage stimmt.",
+      "beispiel": "Das Trigramm-Sprachmodell ergänzt «Ein Pferd» Wort für Wort zu einem Satz.",
+      "frage": "Versteht ein Sprachmodell, was es schreibt?",
+      "antwort": "Nein. Es setzt Wörter nach Häufigkeiten und Wahrscheinlichkeiten fort, ohne ihre Bedeutung zu kennen."
     },
     {
-      "id": "bias-neuron",
-      "gruppe": "Künstliche neuronale Netze",
-      "begriff": "Bias (Neuron)",
-      "basis": "Die Grundeinstellung eines Neurons: Sie verschiebt, wann es «Ja» sagt.",
-      "vertieft": "Ein additiver Parameter b in f(w₁x₁ + … + wₙxₙ + b), der die Entscheidungsschwelle verschiebt.",
-      "beispiel": "Auch ohne Sonne kann ein positiver Bias eine Entscheidung begünstigen.",
-      "frage": "Worin unterscheidet sich der Bias von einem Gewicht?",
-      "antwort": "Gewichte steuern einzelne Eingaben; der Bias verschiebt die Grundeinstellung."
+      "id": "trainingstext",
+      "gruppe": "Sprachmodelle",
+      "begriff": "Trainingstext",
+      "basis": "Der Text, aus dem ein Sprachmodell in der Trainingsphase lernt.",
+      "vertieft": "Die Daten eines Sprachmodells. Alles, was das Modell schreiben kann, stammt aus seinen Trainingstexten; Fehler im Trainingstext können in den Antworten wieder auftauchen.",
+      "beispiel": "Ein kurzer Text über Pferde, aus dem das Trigramm-Sprachmodell seine Tabelle erstellt.",
+      "frage": "Führt ein sachlich korrekter Trainingstext immer zu sinnvollen Antworten?",
+      "antwort": "Nein. Auch aus richtigen Sätzen kann das Modell falsche Aussagen zusammensetzen."
     },
     {
-      "id": "aktivierungsfunktion",
-      "gruppe": "Künstliche neuronale Netze",
-      "begriff": "Aktivierungsfunktion",
-      "basis": "Eine Rechenregel, die aus der Summe eines Neurons seine Ausgabe macht.",
-      "vertieft": "Eine Funktion f, häufig nichtlinear, die auf die gewichtete Summe mit Bias angewendet wird.",
-      "beispiel": "Eine Schwellenfunktion gibt bei genügend grosser Summe 1 aus.",
-      "frage": "Warum reicht eine reine Summe oft nicht?",
-      "antwort": "Nichtlineare Aktivierungen ermöglichen Muster, die eine reine Summe nicht darstellen kann."
+      "id": "n-gramm",
+      "gruppe": "Sprachmodelle",
+      "begriff": "N-Gramm / Trigramm",
+      "basis": "Eine Folge von N aufeinanderfolgenden Wörtern. Ein Trigramm besteht aus drei Wörtern.",
+      "vertieft": "Ein N-Gramm-Sprachmodell nutzt die letzten N − 1 Wörter, um das nächste Wort vorherzusagen. Je grösser N, desto verständlicher, aber auch desto näher am Trainingstext werden die Texte.",
+      "beispiel": "«ein pferd kann» ist ein Trigramm aus dem Pferdetext.",
+      "frage": "Auf wie viele Wörter schaut ein Trigramm-Sprachmodell zurück?",
+      "antwort": "Auf zwei Wörter: das Präfix des Trigramms."
     },
     {
-      "id": "schicht",
-      "gruppe": "Künstliche neuronale Netze",
-      "begriff": "Schicht / versteckte Schicht",
-      "basis": "Mehrere Neuronen, die gemeinsam Werte berechnen; versteckte Schichten liegen zwischen Ein- und Ausgabe.",
-      "vertieft": "Eine Ebene der Netzwerkarchitektur; Zwischenschichten ermöglichen durch Nichtlinearitäten komplexe Abbildungen.",
-      "beispiel": "Ein Netz kann zuerst einfache, dann kombinierte Muster erkennen.",
-      "frage": "Was ermöglicht eine Zwischenschicht zusätzlich?",
-      "antwort": "Sie kombiniert einfache Merkmale zu schwierigeren Mustern."
+      "id": "praefix-suffix",
+      "gruppe": "Sprachmodelle",
+      "begriff": "Präfix und Suffix",
+      "basis": "Im Trigramm heissen die ersten beiden Wörter Präfix und das dritte Wort Suffix.",
+      "vertieft": "Das Trigramm-Sprachmodell speichert zu jedem Präfix alle Suffixe, die im Trainingstext darauf folgen, samt ihrer Häufigkeit.",
+      "beispiel": "Zum Präfix «ein pferd» gehören die Suffixe «ist» (1×) und «kann» (2×).",
+      "frage": "Mit welcher Wahrscheinlichkeit folgt «kann» auf «ein pferd», wenn Häufigkeiten zählen?",
+      "antwort": "Mit 2/3, weil «kann» zwei der drei Fälle ausmacht."
     },
     {
-      "id": "xor",
-      "gruppe": "Künstliche neuronale Netze",
-      "begriff": "XOR",
-      "basis": "Eine Entweder-oder-Regel: Das Ergebnis ist 1, wenn genau eine von zwei Eingaben 1 ist.",
-      "vertieft": "Eine boolesche Funktion, die mit einer einzigen linearen Trennlinie nicht separierbar ist.",
-      "beispiel": "Beim XOR ist 1 XOR 0 wahr, 1 XOR 1 falsch.",
-      "frage": "Warum braucht XOR eine nichtlineare Trennung?",
-      "antwort": "Keine einzelne Gerade kann die beiden XOR-Klassen voneinander trennen."
-    },
-    {
-      "id": "training",
-      "gruppe": "Bildprojekt",
-      "begriff": "Training",
-      "basis": "Das Modell passt beim Üben seine Werte anhand von Trainingsbeispielen an.",
-      "vertieft": "Optimierung von Modellparametern anhand einer Trainingsmenge, üblicherweise mit einer Verlustfunktion.",
-      "beispiel": "Aus Fotos von Tassen und Büchern lernt das Modell Klassen.",
-      "frage": "Warum sind Trainingsfehler allein kein guter Leistungsnachweis?",
-      "antwort": "Das Modell könnte Trainingsbeispiele auswendig kennen, aber bei neuen Bildern scheitern."
-    },
-    {
-      "id": "validierung",
-      "gruppe": "Bildprojekt",
-      "begriff": "Validierung (V1)",
-      "basis": "Mit eigenen Prüfbeispielen vergleicht ihr Varianten und entscheidet, welche besser geeignet ist.",
-      "vertieft": "Ein vom Training getrennter Datensatz zur Modellauswahl und Abstimmung; seine Nutzung beeinflusst indirekt die Modellwahl.",
-      "beispiel": "Im Fotoprojekt vergleicht ihr Modell A und B auf denselben V1-Bildern.",
-      "frage": "Warum darf die Schlussbewertung nicht nur auf V1 beruhen?",
-      "antwort": "V1 wurde schon zur Modellwahl genutzt. Für die Schlussbewertung braucht es neue Testdaten."
-    },
-    {
-      "id": "testdaten",
-      "gruppe": "Bildprojekt",
-      "begriff": "Unabhängige Testdaten (P1/P2)",
-      "basis": "Neue Beispiele, die bis zur endgültigen Modellwahl unangetastet bleiben.",
-      "vertieft": "Zur möglichst unverzerrten Schätzung der Leistung nach Abschluss der Modellauswahl; nach Einsicht nicht erneut zur Optimierung nutzen.",
-      "beispiel": "Nur die ausgewählte Variante wird einmal mit P1/P2 geprüft.",
-      "frage": "Was geht verloren, wenn man das Modell danach noch anpasst?",
-      "antwort": "Die Testdaten sind dann nicht mehr unabhängig; das Ergebnis wird zu optimistisch."
-    },
-    {
-      "id": "datenleck",
-      "gruppe": "Bildprojekt",
-      "begriff": "Datenleck",
-      "basis": "Beim Training oder bei der Auswahl gelangt unabsichtlich Wissen aus den Testbildern ins Modell.",
-      "vertieft": "Unzulässige Informationsübertragung zwischen Training, Validierung und unabhängigem Test, die die Leistungsbewertung verzerrt.",
-      "beispiel": "Dasselbe Foto taucht im Training und im Abschlusstest auf.",
-      "frage": "Weshalb sieht die Genauigkeit dadurch möglicherweise besser aus?",
-      "antwort": "Das Modell kennt Prüfbeispiele bereits und erkennt sie darum leichter."
-    },
-    {
-      "id": "ueberanpassung",
-      "gruppe": "Bildprojekt",
-      "begriff": "Überanpassung (Overfitting)",
-      "basis": "Das Modell merkt sich Trainingsbeispiele zu stark und erkennt neue Beispiele schlechter.",
-      "vertieft": "Zu starke Anpassung an Besonderheiten oder Rauschen der Trainingsdaten, verbunden mit schwacher Generalisierung.",
-      "beispiel": "Ein Bildmodell lernt den Hintergrund statt den Gegenstand.",
-      "frage": "Wie hilft ein unabhängiger Test, das Problem zu erkennen?",
-      "antwort": "Er zeigt, ob das Modell auch bisher unbekannte Beispiele richtig erkennt."
-    },
-    {
-      "id": "transfer-learning",
-      "gruppe": "Bildprojekt",
-      "begriff": "Transfer Learning",
-      "basis": "Ein schon trainiertes Netz hilft bei einer neuen Aufgabe; oft wird nur der neue Klassifikationskopf trainiert.",
-      "vertieft": "Übertragung vortrainierter Merkmale auf eine neue Aufgabe, hier mit eingefrorenem Basisnetz und trainierbarem Klassifikationskopf.",
-      "beispiel": "MobileNet liefert Bildmerkmale, ein neues Netz lernt Tasse gegen Buch.",
-      "frage": "Welcher Teil des Netzes wird im Fotoprojekt neu trainiert?",
-      "antwort": "Nur der neue Klassifikationskopf; das vortrainierte Basisnetz bleibt unverändert."
-    },
-    {
-      "id": "mobilenet",
-      "gruppe": "Bildprojekt",
-      "begriff": "MobileNet",
-      "basis": "Ein vortrainiertes Bildnetz, das aus echten Fotos nützliche Merkmale berechnet.",
-      "vertieft": "Effiziente Familie von Faltungsnetzen für Bildmerkmale und Bildklassifikation; im Projekt wird MobileNet V2 als Merkmalsextraktor eingesetzt. Sein Ausgang mit 1000 ImageNet-Klassen wird nicht verwendet.",
-      "beispiel": "Aus einem Foto entstehen Merkmalswerte für euren eigenen Klassifikator.",
-      "frage": "Wieso genügt nicht die direkte Betrachtung einzelner Pixel?",
-      "antwort": "Einzelne Pixel erklären wenig; MobileNet verbindet sie zu nützlichen Bildmerkmalen."
-    },
-    {
-      "id": "genauigkeit",
-      "gruppe": "Bildprojekt",
-      "begriff": "Genauigkeit / Trefferquote",
-      "basis": "Wie viele der geprüften Beispiele hat das Modell richtig erkannt?",
-      "vertieft": "Anteil korrekter Klassifikationen an allen betrachteten Beispielen; bei ungleichen Klassenverteilungen allein oft unzureichend.",
-      "beispiel": "8 richtige Vorhersagen von 10 entsprechen 80 Prozent.",
-      "frage": "Warum sollte man auch die Treffer pro Klasse anschauen?",
-      "antwort": "Die Gesamtquote kann verdecken, dass eine Klasse oft falsch erkannt wird."
+      "id": "temperatur",
+      "gruppe": "Sprachmodelle",
+      "begriff": "Temperatur",
+      "basis": "Eine Einstellung, die festlegt, wie zufällig ein Sprachmodell das nächste Wort wählt.",
+      "vertieft": "Bei hoher Temperatur werden auch seltene Wörter oft gewählt, der Text wird zufälliger. Bei tiefer Temperatur gewinnt fast immer das häufigste Wort, der Text bleibt nahe am Trainingstext.",
+      "beispiel": "In SoekiaGPT ergibt die Temperatur 0 Sätze, die genau mit dem Trainingstext übereinstimmen.",
+      "frage": "Was passiert, wenn man die Temperatur erhöht?",
+      "antwort": "Der Text wird zufälliger und schwerer verständlich."
     },
     {
       "id": "token",
@@ -278,116 +195,6 @@
       "beispiel": "Ein Chatbot erfindet eine Literaturquelle.",
       "frage": "Wie kann man wichtige Aussagen verifizieren?",
       "antwort": "Wichtige Behauptungen mit unabhängigen, verlässlichen Quellen vergleichen."
-    },
-    {
-      "id": "fairness",
-      "gruppe": "Gesellschaft",
-      "begriff": "Fairness",
-      "basis": "Ein KI-System soll Menschen nicht ungerecht benachteiligen.",
-      "vertieft": "Bewertung von Entscheidungen und Ergebnissen anhand transparenter Gerechtigkeitskriterien, deren Ziele in Konflikt stehen können.",
-      "beispiel": "Ein Bewerbungsfilter bevorzugt Bewerbungen aus bestimmten Schulen.",
-      "frage": "Wessen Sicht muss man bei einer Fairnessprüfung berücksichtigen?",
-      "antwort": "Vor allem Betroffene und unterschiedliche Gruppen, nicht nur die Entwickelnden."
-    },
-    {
-      "id": "bias-daten",
-      "gruppe": "Gesellschaft",
-      "begriff": "Bias in Daten / Verzerrung",
-      "basis": "Wenn Beispiele einseitig oder ungerecht verteilt sind, kann das Modell Benachteiligungen übernehmen.",
-      "vertieft": "Systematische Verzerrung in Erhebung, Labels, Stichprobe oder Zielsetzung, die Modellentscheidungen beeinflusst; nicht mit dem Neuron-Bias gleichsetzen.",
-      "beispiel": "Ein Bewerbungsmodell lernt aus früheren einseitigen Einstellungen.",
-      "frage": "Warum reicht eine hohe Genauigkeit nicht als Fairnessnachweis?",
-      "antwort": "Ein Modell kann insgesamt genau sein und trotzdem bestimmte Gruppen benachteiligen."
-    },
-    {
-      "id": "erfahrungsschatz",
-      "gruppe": "Lernarten",
-      "begriff": "Erfahrungsschatz",
-      "basis": "Das, was ein System aus Beispielen gelernt und behalten hat.",
-      "vertieft": "Die gespeicherten Ergebnisse des Lernens, bei einem Entscheidungsbaum zum Beispiel die gelernten Verzweigungen mit ihren Fragen. Er ist nicht dasselbe wie die Trainingsdaten, aus denen er entstanden ist.",
-      "beispiel": "Ein Spamfilter mit Entscheidungsbaum lernt aus markierten E-Mails die neue Verzweigung «Enthält die E-Mail das Wort ‹Gewinn›? Ja → Spam». Diese Verzweigung gehört nun zu seinem Erfahrungsschatz.",
-      "frage": "Ist der Erfahrungsschatz dasselbe wie die Trainingsdaten?",
-      "antwort": "Nein. Die Trainingsdaten sind die Erfahrungen. Der Erfahrungsschatz ist das, was das System daraus behalten hat, zum Beispiel die Verzweigungen eines Entscheidungsbaums."
-    },
-    {
-      "id": "lernrate",
-      "gruppe": "Künstliche neuronale Netze",
-      "begriff": "Lernrate",
-      "basis": "Sie bestimmt, wie stark sich die Gewichte bei einem Lernschritt ändern.",
-      "vertieft": "Faktor in der Lernregel (Änderung = Lernrate × (Ziel − Ausgabe) × Eingang). Sie legt die Schrittweite fest, nicht die Grenze dessen, was das Neuron darstellen kann.",
-      "beispiel": "Bei Lernrate 0.2 und Eingaben 0 oder 1 ändert sich ein Gewicht pro Lernschritt um höchstens 0.2.",
-      "frage": "Löst eine grössere Lernrate das XOR-Problem?",
-      "antwort": "Nein. Sie ändert nur die Schritte. Ein einzelnes Neuron kann XOR grundsätzlich nicht darstellen."
-    },
-    {
-      "id": "epoche",
-      "gruppe": "Künstliche neuronale Netze",
-      "begriff": "Epoche",
-      "basis": "Ein Durchgang, bei dem das Netz alle Trainingsbeispiele einmal gesehen hat.",
-      "vertieft": "Ein vollständiger Durchlauf durch die Trainingsmenge. Nach jedem Schritt werden die Gewichte angepasst; mehr Epochen verbessern die Trainingswerte meist, nicht immer die Werte auf neuen Bildern.",
-      "beispiel": "Bei 60 Epochen sieht das Netz jedes Trainingsbild 60-mal.",
-      "frage": "Wird ein Modell mit mehr Epochen immer besser?",
-      "antwort": "Nein. Auf den Trainingsbildern meist schon, auf neuen Bildern kann es nach einer Weile schlechter werden."
-    },
-    {
-      "id": "startwert",
-      "gruppe": "Bildprojekt",
-      "begriff": "Startwert",
-      "basis": "Eine Zahl, die festlegt, mit welchen Zufallswerten das Netz zu lernen beginnt.",
-      "vertieft": "Der Startwert (Seed) des Zufallszahlengenerators für die Anfangsgewichte. Gleiche Daten und gleicher Startwert ergeben gleiche Ergebnisse, andere Startwerte können leicht abweichen.",
-      "beispiel": "Mit Startwert 11 gibt der Vergleich bei gleichen Daten jedes Mal dasselbe Ergebnis; Startwert 22 kann etwas anders ausfallen.",
-      "frage": "Warum vergleicht man mehrere Startwerte?",
-      "antwort": "Ein einzelner Lauf kann Zufall sein. Mehrere Startwerte zeigen, wie stark das Ergebnis schwankt."
-    },
-    {
-      "id": "modellwert",
-      "gruppe": "Bildprojekt",
-      "begriff": "Modellwert",
-      "basis": "Ein Prozentwert, der zeigt, wie stark das Modell eine Klasse bevorzugt.",
-      "vertieft": "Ausgabewert des Modells für eine Klasse (zwischen 0 und 1, oft in Prozent). Er ist nicht die Wahrscheinlichkeit, dass die Vorhersage richtig ist, und kann auch bei unbekannten Bildern hoch sein.",
-      "beispiel": "«Tasse: 93 %» heisst nicht, dass das Modell in 93 % solcher Fälle richtig liegt.",
-      "frage": "Beweist ein hoher Modellwert, dass die Vorhersage stimmt?",
-      "antwort": "Nein. Das Modell wählt immer eine seiner Klassen, auch wenn keine passt, und der Wert kann trotzdem hoch sein."
-    },
-    {
-      "id": "trennschaerfe",
-      "gruppe": "Bildprojekt",
-      "begriff": "Trennschärfe",
-      "basis": "Sie zeigt, wie sauber ein fremdes Modell Ihre zwei Klassen auf seine zwei Klassen verteilt.",
-      "vertieft": "Anteil der eigenen Bilder, die bei der besseren der beiden möglichen Zuordnungen passen. Sie liegt nie unter 50 %; reines Raten ergibt im Mittel etwas mehr (bei 40 Bildern etwa 56 %). Sie ist keine Trefferquote.",
-      "beispiel": "Von 40 Bildern passen 34 zur besseren Zuordnung: Trennschärfe 85 %.",
-      "frage": "Heisst eine hohe Trennschärfe, dass das fremde Modell Ihre Klassen gelernt hat?",
-      "antwort": "Nein. Es kennt nur seine eigenen Klassen. Die Merkmale können Ihre Bilder trennen, etwa wegen Form, Farbe, Hintergrund oder Licht."
-    },
-    {
-      "id": "einbettung",
-      "gruppe": "Sprachmodelle",
-      "begriff": "Einbettung (Embedding)",
-      "basis": "Ein Wort wird als Liste von Zahlen dargestellt, damit ähnliche Wörter ähnliche Zahlen haben.",
-      "vertieft": "Gelernte Zahlenliste (Vektor) für ein Token. Tokens mit ähnlicher Verwendung erhalten ähnliche Vektoren, mit denen das künstliche neuronale Netz rechnet.",
-      "beispiel": "«Katze» und «Kätzchen» haben ähnliche Zahlenlisten, «Katze» und «Steuer» nicht.",
-      "frage": "Warum braucht ein Sprachmodell Zahlen für Wörter?",
-      "antwort": "Ein künstliches neuronales Netz rechnet nur mit Zahlen. Die Einbettung macht aus Wörtern Zahlen und bewahrt dabei Ähnlichkeiten."
-    },
-    {
-      "id": "rueckkopplung",
-      "gruppe": "Gesellschaft",
-      "begriff": "Rückkopplung (Feedback Loop)",
-      "basis": "Entscheidungen eines Modells verändern die Wirklichkeit, und die neuen Daten bestätigen das Modell.",
-      "vertieft": "Schleife, in der die Entscheidungen eines Systems die Daten beeinflussen, mit denen es später beurteilt oder neu trainiert wird. So können Verzerrungen verstärkt werden.",
-      "beispiel": "Gedankenexperiment: Ein Quartier erhält weniger Kredite, neue Daten zeigen dort mehr Zahlungsprobleme, und das Modell sieht sich bestätigt.",
-      "frage": "Warum merkt das Modell den Fehler nicht?",
-      "antwort": "Es sieht nur die Folgen seiner eigenen Entscheidungen und erfährt nie, was aus den abgelehnten Fällen geworden wäre."
-    },
-    {
-      "id": "wmd",
-      "gruppe": "Gesellschaft",
-      "begriff": "WMD: Opacity, Scale, Damage",
-      "basis": "Ein Modell, das undurchsichtig ist, viele Menschen betrifft und ihnen schaden kann (nach Cathy O’Neil).",
-      "vertieft": "O’Neil prüft drei Merkmale: Opacity (kaum nachvollziehbar), Scale (grosse Reichweite) und Damage (Schaden für Betroffene). Das Etikett «WMD» ist eine Einschätzung, kein Beweis.",
-      "beispiel": "Ein geheimer Bewerbungsfilter, der tausende Bewerbungen aussortiert und den Betroffenen keinen Einspruch lässt.",
-      "frage": "Welche drei Fragen gehören zur WMD-Prüfung?",
-      "antwort": "Wer versteht und prüft die Entscheidung (Opacity)? Wie viele sind betroffen (Scale)? Welcher Schaden entsteht, für wen (Damage)?"
     }
   ]
 }

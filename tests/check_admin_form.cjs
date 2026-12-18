@@ -192,16 +192,11 @@ const server=http.createServer((req,res)=>{
     await page.locator("#section").selectOption("basis-ki");
     await page.locator("#chapters button").first().click();
     await page.waitForFunction(()=>document.querySelector("#path")?.textContent?.startsWith("kurse/irn/1-klasse/kursseiten/basis-ki/"));
-    // The copied IRN 4 course supports chapters, structured AVIVA, material cases and its glossary.
+    // IRN 4 keeps the theory pages 01–03; their chapters and the glossary stay editable.
     await page.locator("#courseSelect").selectOption("irn4");
-    await page.locator("#section").selectOption("perzeptron");
+    await page.locator("#section").selectOption("sprachmodelle");
     await page.locator("#chapters button").first().click();
-    await page.waitForFunction(()=>document.querySelector("#path")?.textContent?.startsWith("kurse/irn/4-klasse/kursseiten/perzeptron/"));
-    await page.locator("#editPlan").click();
-    await page.waitForFunction(()=>document.querySelector("#path")?.textContent==="kurse/irn/4-klasse/kursseiten/perzeptron/planung.json");
-    assert.equal(await page.locator("#formEditor").isVisible(),true);
-    await page.locator("#editMaterials").click();
-    await page.waitForFunction(()=>document.querySelector("#path")?.textContent==="kurse/irn/4-klasse/kursseiten/perzeptron/materialien.md");
+    await page.waitForFunction(()=>document.querySelector("#path")?.textContent?.startsWith("kurse/irn/4-klasse/kursseiten/sprachmodelle/"));
     await page.locator("#editGlossary").click();
     await page.waitForFunction(()=>document.querySelector("#path")?.textContent==="kurse/irn/4-klasse/kursseiten/glossar.json");
     await page.locator("#courseSelect").selectOption("irn1");

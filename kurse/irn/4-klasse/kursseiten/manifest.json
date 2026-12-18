@@ -12,42 +12,6 @@
       }
     },
     {
-      "id": "projekt",
-      "class": "hero",
-      "navParent": "projekt",
-      "pages": "Fahrplan",
-      "navigation": {
-        "order": 6,
-        "label": "05–07",
-        "title": "Eigenes Bildprojekt"
-      },
-      "teaching": true,
-      "overview": {
-        "title": "Unser Bildprojekt",
-        "summary": "Zu zweit forschen · Journal führen"
-      }
-    },
-    {
-      "id": "fremdmodell",
-      "class": "hero",
-      "pages": "Fahrplan",
-      "navigation": {
-        "order": 7,
-        "label": "08",
-        "title": "Fremdmodell prüfen"
-      },
-      "teaching": true,
-      "overview": {
-        "title": "Fremdmodell auf dem Prüfstand",
-        "summary": "Unabhängig prüfen · Grenzen beurteilen"
-      }
-    },
-    {
-      "id": "bewertung",
-      "class": "section",
-      "navParent": "projekt"
-    },
-    {
       "id": "einstieg",
       "class": "section",
       "navigation": {
@@ -80,74 +44,20 @@
       }
     },
     {
-      "id": "perzeptron",
+      "id": "sprachmodelle",
       "class": "section",
       "navigation": {
         "order": 4,
         "label": "03",
-        "title": "Ein Neuron"
-      },
-      "teaching": true,
-      "overview": {
-        "title": "Ein Neuron",
-        "summary": "Gewichte · Bias · Grenzen"
-      }
-    },
-    {
-      "id": "netze",
-      "class": "section",
-      "navigation": {
-        "order": 5,
-        "label": "04",
-        "title": "Künstliche neuronale Netze"
-      },
-      "teaching": true,
-      "overview": {
-        "title": "Künstliche neuronale Netze",
-        "summary": "Zwischenschichten · Daten aufteilen"
-      }
-    },
-    {
-      "id": "journal",
-      "class": "section",
-      "navParent": "projekt",
-      "navChild": {
-        "label": "✎",
-        "title": "Journal & Notebook"
-      }
-    },
-    {
-      "id": "sprache",
-      "class": "section",
-      "navigation": {
-        "order": 7,
-        "label": "09",
         "title": "Sprachmodelle"
       },
-      "teaching": true,
       "overview": {
         "title": "Sprachmodelle",
-        "summary": "Texte vorhersagen · Grenzen erkennen"
-      }
-    },
-    {
-      "id": "gesellschaft",
-      "class": "section",
-      "navigation": {
-        "order": 8,
-        "label": "10",
-        "title": "KI & Gesellschaft"
+        "summary": "Trigramme · Wahrscheinlichkeiten · Grenzen"
       },
-      "teaching": true,
-      "overview": {
-        "title": "KI & Gesellschaft",
-        "summary": "Folgen beurteilen · Lösungen abwägen"
+      "lessonWithoutPlan": {
+        "number": 3
       }
-    },
-    {
-      "id": "sicherung",
-      "class": "section project-transfer",
-      "navParent": "projekt"
     },
     {
       "id": "glossar",

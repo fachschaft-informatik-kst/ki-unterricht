@@ -98,8 +98,9 @@
 document.addEventListener('click',event=>{
   const link=event.target.closest?.('a[data-popup-window]');
   if(!link || event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+  const width=Number(link.dataset.popupWidth)||820,height=Number(link.dataset.popupHeight)||650;
   const popup=window.open(link.href,link.dataset.popupWindow,
-    'width=820,height=650,menubar=no,toolbar=no,location=no,status=no,scrollbars=yes,resizable=yes');
+    `width=${width},height=${height},menubar=no,toolbar=no,location=no,status=no,scrollbars=yes,resizable=yes`);
   if(!popup)return;
   event.preventDefault();
   popup.focus();

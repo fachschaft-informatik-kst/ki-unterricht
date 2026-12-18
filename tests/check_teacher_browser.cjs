@@ -8,11 +8,15 @@ const ROOT=path.resolve(__dirname,"..");
 (async()=>{
   const {teacherShell,teacherThemeStylesheet,normalizeTeacherCourses,DEFAULT_COURSES,documentUrl}=
     await import("../admin-worker/src/teacher.mjs");
-  const documentDir=path.join(ROOT,"kurse/irn/4-klasse/lehrperson/dokumente");
+  // IRN 4 now has theory pages only. A frozen fixture of its former AVIVA plans,
+  // material kits and Word index keeps the per-phase Word document view covered.
+  const IRN_FIXTURE=path.join(ROOT,"tests/fixtures/irn4-teacher");
+  const documentDir=path.join(IRN_FIXTURE,"lehrperson/dokumente");
   const documentIndex=JSON.parse(fs.readFileSync(path.join(documentDir,"dokumente.json"),"utf8"));
   const irnDocuments=documentIndex.documents.map(d=>({...d,url:documentUrl("irn/4-klasse",d.file)}));
   const irnZip={...documentIndex.zip,url:documentUrl("irn/4-klasse",documentIndex.zip.file)};
-  const documentsOf=course=>JSON.parse(fs.readFileSync(path.join(ROOT,"kurse",course,
+  const courseRoot=course=>course==="irn/4-klasse"?IRN_FIXTURE:path.join(ROOT,"kurse",course);
+  const documentsOf=course=>JSON.parse(fs.readFileSync(path.join(courseRoot(course),
     "lehrperson/dokumente/dokumente.json"),"utf8")).documents.map(d=>({...d,url:documentUrl(course,d.file)}));
   const teacherCourses=normalizeTeacherCourses({version:1,courses:DEFAULT_COURSES});
   const irnTheme=DEFAULT_COURSES.find(course=>course.slug==="irn/4-klasse").theme.accent;
@@ -22,9 +26,9 @@ const ROOT=path.resolve(__dirname,"..");
     .flatMap(file=>JSON.parse(fs.readFileSync(file,"utf8")).lessons)
     .sort((a,b)=>a.order-b.order);
   // IRN 4 führt «Was ist KI?» als Theorieseite ohne Plan; die Doppellektionen 2–10 behalten ihre Nummern.
-  const irnManifest=JSON.parse(fs.readFileSync(path.join(ROOT,"kurse/irn/4-klasse/kursseiten/manifest.json"),"utf8"));
+  const irnManifest=JSON.parse(fs.readFileSync(path.join(IRN_FIXTURE,"kursseiten/manifest.json"),"utf8"));
   const irnLessons=irnManifest.sections.filter(s=>s.teaching)
-    .flatMap(s=>JSON.parse(fs.readFileSync(path.join(ROOT,"kurse/irn/4-klasse/kursseiten",s.id,"planung.json"),"utf8")).lessons)
+    .flatMap(s=>JSON.parse(fs.readFileSync(path.join(IRN_FIXTURE,"kursseiten",s.id,"planung.json"),"utf8")).lessons)
     .sort((a,b)=>a.order-b.order);
   // First double lesson with a plan (DL 01 is reserved for the theory page without plan).
   const reservedIrn=new Set(irnManifest.sections.filter(s=>s.lessonWithoutPlan).map(s=>s.lessonWithoutPlan.number));
@@ -33,7 +37,7 @@ const ROOT=path.resolve(__dirname,"..");
   const wordLinkRequests=[];
   const materialFor=(number,course="bok/4-klasse")=>{
     const lesson=course==="irn/4-klasse"?irnLessons[number-irnStart]:materialLessons[number-1];
-    const source=fs.readFileSync(path.join(ROOT,"kurse",course,"kursseiten",lesson.view,"materialien.md"),"utf8");
+    const source=fs.readFileSync(path.join(courseRoot(course),"kursseiten",lesson.view,"materialien.md"),"utf8");
     const marker="<!-- lesson:"+lesson.id+" -->";
     return source.includes(marker)?source.split(marker)[1].split("<!-- lesson:")[0]:source;
   };
@@ -57,7 +61,7 @@ const ROOT=path.resolve(__dirname,"..");
     if(studentDocument&&url.searchParams.get("course")==="irn/4-klasse"){
       res.writeHead(200,{"Content-Type":"application/octet-stream",
         "Content-Disposition":'attachment; filename="'+studentDocument[1]+'"'});
-      fs.createReadStream(path.join(documentDir,studentDocument[1])).pipe(res);return;
+      res.end("DOCUMENT-BYTES");return;
     }
     if(route){
       const html=teacherShell({course:route[1]+"/"+route[2]+"-klasse",kind:route[3]});

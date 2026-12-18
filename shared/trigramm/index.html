@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trigramm-Sprachmodell</title>
+<style>
+  :root {
+    --bg: #f3f5fa;
+    --karte: #ffffff;
+    --text: #1f2937;
+    --leise: #6b7280;
+    --linie: #e3e7ef;
+    --akzent: #2563eb;
+    --akzent-hell: #e8efff;
+    --gruen: #16a34a;
+    --gelb: #fccb00;
+    --gelb-hell: #fff6cc;
+    --rot: #b82929;
+    --radius: 16px;
+    --schatten: 0 1px 2px rgba(16,24,40,.06), 0 4px 16px rgba(16,24,40,.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px; line-height: 1.5;
+  }
+  .seite { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+
+  /* Kopf */
+  header.kopf {
+    display: flex; align-items: center; gap: 1rem;
+    background: linear-gradient(120deg, #1e3a8a, #2563eb 60%, #3b82f6);
+    color: #fff; border-radius: var(--radius); padding: 1.1rem 1.4rem; box-shadow: var(--schatten);
+    margin-bottom: 1.25rem;
+  }
+    header.kopf .etikett { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; opacity: .85; font-weight: 600; }
+  header.kopf h1 { margin: .1rem 0 0; font-size: 1.6rem; line-height: 1.2; }
+
+  /* Raster */
+  .raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+  .spalte { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+  @media (max-width: 860px) { .raster { grid-template-columns: 1fr; } }
+
+  .karte { background: var(--karte); border-radius: var(--radius); box-shadow: var(--schatten); padding: 1.1rem 1.2rem 1.2rem; min-width: 0; }
+  .karte-kopf { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .7rem; flex-wrap: wrap; }
+  .karte h2 { margin: 0; font-size: 1.05rem; display: flex; align-items: center; gap: .5rem; }
+  .karte h2 .icon { width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; background: var(--akzent-hell); color: var(--akzent); flex: none; }
+  .chips { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .chip { font-size: .78rem; background: #f1f3f8; color: var(--leise); border-radius: 999px; padding: .15rem .6rem; font-weight: 600; white-space: nowrap; }
+
+  textarea {
+    width: 100%; resize: vertical; border: 1.5px solid var(--linie); border-radius: 12px; padding: .7rem .8rem;
+    font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace; font-size: .92rem; line-height: 1.5;
+    color: var(--text); background: #fbfcfe; transition: border-color .15s, box-shadow .15s;
+  }
+  textarea:focus, input[type=text]:focus { outline: none; border-color: var(--akzent); box-shadow: 0 0 0 3px rgba(37,99,235,.15); background: #fff; }
+  textarea.prompt { font-size: 1.05rem; }
+
+  .textknopf { background: none; border: none; color: var(--akzent); font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; padding: .2rem .4rem; border-radius: 6px; }
+  .textknopf:hover { background: var(--akzent-hell); }
+
+  /* Schritte */
+  .schritte { display: flex; align-items: stretch; gap: .4rem; margin-top: .9rem; flex-wrap: wrap; }
+  .pfeil { display: flex; align-items: center; color: #b6bfcf; font-size: 1.2rem; }
+  .schritt {
+    flex: 1 1 0; min-width: 8.5rem; display: flex; align-items: center; gap: .55rem;
+    border: 2px solid var(--akzent); background: var(--akzent); color: #fff; border-radius: 12px;
+    padding: .55rem .7rem; font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; text-align: left;
+    transition: transform .1s, background .15s, opacity .15s; box-shadow: 0 2px 8px rgba(37,99,235,.25);
+  }
+  .schritt .nr { width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.25); display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; flex: none; }
+  .schritt:hover:not(:disabled) { transform: translateY(-1px); background: #1d4ed8; }
+  .schritt:active:not(:disabled) { transform: translateY(1px); }
+  .schritt:disabled { background: #fff; color: #a5adbd; border-color: var(--linie); box-shadow: none; cursor: default; }
+  .schritt:disabled .nr { background: #eef1f6; }
+  .schritt:focus-visible { outline: 3px solid rgba(37,99,235,.35); outline-offset: 2px; }
+
+  @media (max-width: 560px) {
+    .schritte { display: grid; grid-template-columns: 1fr; gap: .45rem; }
+    .pfeil { display: none; }
+    .schritt { min-width: 0; }
+  }
+  .auto { display: flex; align-items: center; gap: .7rem; margin-top: .7rem; flex-wrap: wrap; }
+  .auto .knopf { padding: .6rem 1.1rem; font-size: .95rem; }
+  .auto .info { font-size: .85rem; color: var(--leise); }
+  .anzahl { color: var(--leise); font-weight: 500; }
+  .highlight .anzahl { color: inherit; }
+  .hinweis { margin-top: .8rem; padding: .6rem .8rem; border-radius: 10px; border: 1px solid rgba(184,41,41,.35); background: #fdecec; color: var(--rot); font-weight: 700; text-align: center; }
+
+  /* Schalter */
+  .schalter { display: inline-flex; align-items: center; gap: .55rem; cursor: pointer; font-size: .88rem; color: var(--leise); font-weight: 600; user-select: none; }
+  .schalter input { display: none; }
+  .schalter .bahn { width: 38px; height: 22px; border-radius: 999px; background: #cfd5e1; position: relative; transition: background .2s; flex: none; }
+  .schalter .bahn::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  .schalter input:checked + .bahn { background: var(--akzent); }
+  .schalter input:checked + .bahn::after { transform: translateX(16px); }
+
+  /* Tabelle */
+  .tabellenbox { border: 1.5px solid var(--linie); border-radius: 12px; overflow: auto; position: relative; background: #fff; scrollbar-width: thin; }
+  .tabellenbox.hoch { max-height: 520px; }
+  .tabellenbox.mittel { max-height: 380px; }
+  table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+  thead th { position: sticky; top: 0; z-index: 1; background: #f6f8fc; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--leise); padding: .55rem .4rem; border-bottom: 1.5px solid var(--linie); }
+  thead th small { display: block; text-transform: none; letter-spacing: 0; font-weight: 500; font-size: .75rem; }
+  th.praefix { width: 64%; }
+  td { text-align: center; vertical-align: top; padding: .32rem .3rem; word-wrap: break-word; font-size: .95rem; }
+  td p { margin: 0; padding: .05rem .35rem; border-radius: 6px; display: inline-block; transition: background-color .5s; }
+  tbody tr { border-bottom: 1px dashed var(--linie); }
+  tbody tr:last-child { border-bottom: none; }
+  td.trenn, th.trenn { border-left: 1.5px dashed #c9d0dc; }
+  td.suffix p { display: block; width: fit-content; margin: 0 auto; }
+  tr.treffer { background: #fffbea; }
+  .highlight { background-color: var(--gelb); }
+  .leerzeile td { color: var(--leise); font-style: italic; padding: 1rem; }
+
+  @keyframes einblenden { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .einblenden { animation: einblenden .35s ease-out; }
+
+  /* Textdateien */
+  .dateien { margin-top: 1.25rem; }
+  .dateien-raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; }
+  @media (max-width: 860px) { .dateien-raster { grid-template-columns: 1fr; } }
+  .feld { display: flex; flex-direction: column; gap: .3rem; margin-bottom: .7rem; }
+  .feld label { font-size: .85rem; font-weight: 700; color: var(--leise); }
+  .namezeile { display: flex; align-items: center; border: 1.5px solid var(--linie); border-radius: 12px; background: #fbfcfe; overflow: hidden; }
+  .namezeile:focus-within { border-color: var(--akzent); box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+  .namezeile input { flex: 1; min-width: 0; border: none; background: transparent; padding: .55rem .8rem; font: inherit; }
+  .namezeile input:focus { box-shadow: none; }
+  .namezeile span { padding: 0 .8rem; color: var(--leise); font-weight: 600; background: #f1f3f8; align-self: stretch; display: flex; align-items: center; }
+  .knopfzeile { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .knopf { font: inherit; font-weight: 700; font-size: .92rem; border-radius: 10px; padding: .5rem .9rem; cursor: pointer; border: 1.5px solid var(--akzent); background: var(--akzent); color: #fff; }
+  .knopf:hover { background: #1d4ed8; }
+  .knopf.zweit { background: #fff; color: var(--akzent); }
+  .knopf.zweit:hover { background: var(--akzent-hell); }
+  .dateiliste { border: 1.5px dashed #cfd5e1; border-radius: 12px; min-height: 9.5rem; padding: .6rem; display: flex; flex-wrap: wrap; gap: .4rem; align-content: flex-start; background: #fbfcfe; }
+  .leer { margin: auto; color: var(--leise); font-size: .9rem; text-align: center; }
+  .datei { position: relative; width: 6.6rem; padding: .55rem .25rem .45rem; border-radius: 10px; text-align: center; cursor: pointer; user-select: none; border: 1.5px solid transparent; transition: background .15s; }
+  .datei:hover { background: #eef2fb; }
+  .datei.aktiv { background: var(--gelb-hell); border-color: var(--gelb); }
+  .datei:focus-visible { outline: 3px solid rgba(37,99,235,.35); }
+  .datei svg { width: 38px; height: 46px; display: block; margin: 0 auto .25rem; }
+  .datei .dname { font-size: .78rem; word-break: break-word; line-height: 1.2; font-weight: 600; }
+  .datei .aktionen { position: absolute; top: 2px; right: 2px; display: none; gap: 2px; }
+  .datei:hover .aktionen, .datei.aktiv .aktionen { display: flex; }
+  .datei .aktionen button { border: none; background: #fff; cursor: pointer; font-size: .75rem; width: 22px; height: 22px; border-radius: 6px; color: #4b5563; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+  .datei .aktionen button:hover { background: #e5e9f2; }
+  .tipp { font-size: .82rem; color: var(--leise); margin-top: .45rem; display: flex; gap: .35rem; align-items: center; }
+
+  /* Dialog */
+  .overlay { position: fixed; inset: 0; background: rgba(15,23,42,.45); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 1rem; animation: einblenden .2s ease-out; }
+  .dialog { background: #fff; border-radius: 18px; padding: 1.3rem 1.4rem 1.1rem; max-width: 28rem; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+  .dialog .frage { font-weight: 700; font-size: 1.05rem; margin-bottom: .8rem; }
+  .dialog .warnung { display: flex; gap: .6rem; align-items: flex-start; padding: .65rem .8rem; border-radius: 10px; background: #fff7e0; border: 1px solid #f5c842; color: #7a5a00; margin-bottom: 1.1rem; font-size: .93rem; }
+  .dialog .knoepfe { display: flex; justify-content: flex-end; gap: .5rem; }
+
+  footer.fuss { margin-top: 2rem; text-align: center; font-size: .82rem; color: var(--leise); }
+  footer.fuss a { color: inherit; }
+  /* Auswahl der Aufgabe */
+  nav.aufgaben { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-bottom: 1rem; }
+  nav.aufgaben button {
+    font: inherit; cursor: pointer; text-align: left; border-radius: 14px; padding: .65rem .9rem;
+    border: 2px solid var(--linie); background: var(--karte); color: var(--text); box-shadow: var(--schatten);
+    display: flex; flex-direction: column; gap: .05rem; transition: border-color .15s, background .15s;
+  }
+  nav.aufgaben button b { font-size: 1.05rem; }
+  nav.aufgaben button small { color: var(--leise); font-size: .82rem; }
+  nav.aufgaben button:hover { border-color: #b8c6e6; }
+  nav.aufgaben button[aria-selected="true"] { border-color: var(--akzent); background: var(--akzent-hell); }
+  nav.aufgaben button[aria-selected="true"] b { color: var(--akzent); }
+  nav.aufgaben button:focus-visible { outline: 3px solid rgba(37,99,235,.35); outline-offset: 2px; }
+  @media (max-width: 560px) { nav.aufgaben button small { display: none; } }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="seite">
+
+  <nav class="aufgaben" role="tablist" aria-label="Aufgabe wählen">
+    <button type="button" role="tab" data-aufgabe="3"><b>Aufgabe 3</b><small>Aufbau des Sprachmodells</small></button>
+    <button type="button" role="tab" data-aufgabe="4"><b>Aufgabe 4</b><small>Texte erzeugen</small></button>
+    <button type="button" role="tab" data-aufgabe="5"><b>Aufgabe 5</b><small>zwei Verbesserungen</small></button>
+  </nav>
+
+  <header class="kopf">
+    <div>
+      <div class="etikett" id="etikett"></div>
+      <h1 id="titel"></h1>
+    </div>
+  </header>
+
+  <div class="raster">
+    <div class="spalte">
+      <section class="karte" id="k-training">
+        <div class="karte-kopf">
+          <h2><span class="icon">✎</span>Trainingstext</h2>
+          <div class="chips"><span class="chip" id="c-woerter"></span>
+            <button class="textknopf" id="tt-toggle" type="button">einblenden</button>
+          </div>
+        </div>
+        <textarea id="t-text" rows="8" spellcheck="false" placeholder="Trainingstext eingeben – oder unten bei «Eigene Trainingstexte» eine Textdatei mit Doppelklick übernehmen."></textarea>
+      </section>
+      <section class="karte" id="k-eingabe">
+        <div class="karte-kopf">
+          <h2><span class="icon">💬</span>Ein- und Ausgabe</h2>
+          <button class="textknopf" id="p-leeren" type="button">leeren</button>
+        </div>
+        <textarea class="prompt" id="p-text" rows="5" spellcheck="false"></textarea>
+        <div class="schritte">
+          <button class="schritt" id="btn-praefix" type="button"><span class="nr">1</span>Präfix finden</button>
+          <span class="pfeil">→</span>
+          <button class="schritt" id="btn-suffix" type="button" disabled><span class="nr">2</span>Suffix auswählen</button>
+          <span class="pfeil">→</span>
+          <button class="schritt" id="btn-wort" type="button" disabled><span class="nr">3</span>Wort ergänzen</button>
+        </div>
+        <div class="auto" id="auto-zeile">
+          <button class="knopf" id="btn-auto" type="button">▶ Text generieren</button>
+          <span class="info">erzeugt automatisch zwei Sätze</span>
+        </div>
+        <div class="hinweis" id="hinweis" hidden></div>
+      </section>
+    </div>
+
+    <div class="spalte">
+      <section class="karte">
+        <div class="karte-kopf">
+          <h2><span class="icon">▦</span><span id="tab-titel">Trigramm-Sprachmodell</span></h2>
+          <div class="chips" id="chips-modell"><span class="chip" id="c-trigramme"></span></div>
+          <label class="schalter" id="schalter-label"><input type="checkbox" id="schalter" checked><span class="bahn"></span>komplettes Trigramm-Sprachmodell anzeigen</label>
+        </div>
+        <div class="tabellenbox mittel" id="tabellenbox">
+          <table>
+            <thead><tr>
+              <th colspan="2" class="praefix">Präfix<small>2 Wörter</small></th>
+              <th class="trenn">Suffix<small>nächstes Wort</small></th>
+            </tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="karte dateien">
+    <div class="karte-kopf">
+      <h2><span class="icon">🗂</span>Eigene Trainingstexte</h2>
+    </div>
+    <div class="dateien-raster">
+      <div>
+        <div class="feld">
+          <label for="d-name">Dateiname</label>
+          <div class="namezeile"><input type="text" id="d-name" placeholder="z. B. maerchen"><span>.txt</span></div>
+        </div>
+        <div class="feld">
+          <label for="d-text">Text</label>
+          <textarea id="d-text" rows="5" placeholder="Text hier hineinkopieren …"></textarea>
+        </div>
+        <div class="knopfzeile">
+          <button class="knopf" id="d-speichern" type="button">Als .txt-Datei speichern</button>
+          <button class="knopf zweit" id="d-import" type="button">Datei vom Computer hinzufügen …</button>
+          <input type="file" id="d-file" accept=".txt,text/plain" multiple hidden>
+        </div>
+      </div>
+      <div>
+        <div class="feld" style="margin-bottom:0">
+          <label>Gespeicherte Textdateien</label>
+          <div class="dateiliste" id="d-liste"></div>
+        </div>
+        <div class="tipp">👆 Doppelklick auf eine Datei: als neuen Trainingstext übernehmen</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="fuss">Diese Seite ist ein mit Hilfe von KI erstellter Nachbau eines Sprachmodells von <a id="quelle" href="https://inf-schule.de/ki/menueansicht/ki_erkunden/papagei/lernstrecke/textanalyse" target="_blank" rel="noopener">inf-schule.de</a>.</footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+  /* ===== Einstellungen der drei Aufgaben ===== */
+  var QUELLE = "https://inf-schule.de/ki/menueansicht/ki_erkunden/papagei/lernstrecke/";
+  var AUFGABEN = {
+    "3": { etikett: "Aufgabe 3", titel: "Aufbau eines Trigramm-Sprachmodells", erzeugung: false, haeufig: false, auto: false,
+           start: 0, ttAus: false, ttRows: 16, quelle: QUELLE + "textanalyse" },
+    "4": { etikett: "Aufgabe 4", titel: "Erzeugung von Texten mit dem Trigramm-Sprachmodell", erzeugung: true, haeufig: false, auto: false,
+           start: 0, ttAus: false, ttRows: 8, quelle: QUELLE + "texterzeugung",
+           platzhalter: ">> Mindestens zwei Wörter eingeben, dann auf den Button 'Präfix finden' klicken." },
+    "5": { etikett: "Aufgabe 5", titel: "Trigramm-Sprachmodell verbessern", erzeugung: true, haeufig: true, auto: true,
+           start: 1, ttAus: true, ttRows: 8, quelle: QUELLE + "komplexeres-beispiel",
+           platzhalter: ">> Mindestens zwei Wörter eingeben, dann auf 'Präfix finden' oder 'Text generieren' klicken." }
+  };
+  var aktiv = null, CFG = AUFGABEN["3"], zustand = {};
+  /* Vorgegebene Textdateien (immer vorhanden) */
+  var VORGABEN = [
+    { name: "pferd_kurz.txt", text: "Ein Pferd ist ein grosses Tier. Es ist ein Pflanzenfresser und frisst gerne Gras. Es ist gerne in einer Herde. Ein Pferd kann im Stehen schlafen. Ein Pferd kann schnell davonlaufen, denn es ist ein Fluchttier. Mit den Ohren und dem Schweif zeigen Pferde ihre Gefühle.", fest: true },
+    { name: "pferd_lang.txt", text: "Ein Pferd ist ein hochentwickeltes, pflanzenfressendes Säugetier und gehört zur Familie der Pferde (Equidae), die auch andere Tiere wie Esel und Zebras umfasst. Die genaue Herkunft des Pferdes ist noch nicht vollständig geklärt, aber man geht davon aus, dass es ursprünglich aus Zentralasien stammt, wo es vor etwa 5.000 bis 6.000 Jahren domestiziert wurde.\r\nPferde haben einen kräftigen Körperbau, der für Geschwindigkeit und Ausdauer optimiert ist. Ein ausgewachsenes Pferd kann zwischen 1,40 m und 1,80 m groß werden, wobei die Größe stark von der Rasse abhängt. Der Körper ist in der Regel gut muskulös, mit einem langen, eleganten Hals und einem gut proportionierten Kopf. Der Schwanz ist lang und mit kräftigem Haar bedeckt. Die Hufe, die das Pferd auf seinem Weg durch die Welt stützen, sind ebenfalls bemerkenswert: Sie bestehen aus hornartigem Material, das sich immer wieder abnutzt und nachwächst.\r\nPferde sind Pflanzenfresser, die sich hauptsächlich von Gras und anderen pflanzlichen Materialien ernähren. Ihr Verdauungssystem ist an eine konstante Zufuhr von kleinen Mengen pflanzlicher Nahrung angepasst. Sie besitzen einen sehr langen Verdauungstrakt, der es ihnen ermöglicht, die Nährstoffe aus Gras und Heu effizient aufzunehmen. Der Verdauungsprozess findet hauptsächlich im Dickdarm statt, wobei Bakterien und andere Mikroorganismen bei der Zersetzung von Zellulose helfen.\r\nPferde sind unglaublich schnelle Tiere und können Geschwindigkeiten von bis zu 70 km/h erreichen. Ihre Fortbewegung ist auf Ausdauer und Schnelligkeit ausgelegt. Sie haben einen speziellen Gang, den sogenannten \"Passgang\", der es ihnen ermöglicht, effizient und schnell zu laufen. In freier Wildbahn können sie sich mit einer Kombination aus Galopp und Schritt fortbewegen, um sowohl schnell als auch ausdauernd unterwegs zu sein.\r\nPferde sind Herdentiere, die in der Wildnis in Gruppen leben. Diese sozialen Strukturen sind sehr wichtig für das Überleben, da sie dem Schutz vor Fressfeinden dienen. In einer Herde gibt es oft ein dominantes Pferd, das die Führung übernimmt. Innerhalb der Herde haben Pferde eine ausgeprägte Kommunikation durch Körpersprache: Sie können ihre Ohren, ihren Schweif und ihre Körperhaltung benutzen, um Emotionen und Absichten auszudrücken.\r\nPferde kommunizieren nicht nur über Körpersprache, sondern auch durch Laute. Sie wiehern, schnaufen und schnauben, um auf ihre Umgebung zu reagieren oder mit anderen Pferden zu kommunizieren. Ein wiehern wird oft verwendet, um auf Gefahr hinzuweisen oder den Kontakt zu anderen Pferden zu suchen.\r\nDie Domestizierung des Pferdes begann vermutlich mit der Nutzung für Transporte und als Arbeitstier. Im Laufe der Jahrhunderte wurden Pferde zunehmend für das Reiten, den landwirtschaftlichen Einsatz (z. B. zum Pflügen) und später für militärische Zwecke genutzt. Pferde waren und sind auch ein zentrales Element in vielen Kulturen als Transportmittel, Statussymbol und Sportgerät. Pferderennen, Reitwettbewerbe und verschiedene andere Sportarten haben sich zu bedeutenden Aktivitäten entwickelt.\r\nEs gibt eine Vielzahl von Pferderassen, die jeweils unterschiedliche Eigenschaften haben. Diese Rassen unterscheiden sich in Größe, Farbe, Temperament und speziellen Fähigkeiten. Zum Beispiel sind Araber-Pferde für ihre Ausdauer und Schnelligkeit bekannt, während Kaltblutpferde, wie das Shire-Pferd, für ihre enorme Kraft und Gelassenheit geschätzt werden.\r\nPferde können zwischen 25 und 30 Jahren alt werden, manche erreichen sogar ein Alter von über 40 Jahren, vor allem bei guter Pflege. Die Lebenserwartung variiert jedoch je nach Rasse, Pflege und Nutzung des Pferdes.\r\nZusammengefasst ist das Pferd ein faszinierendes Tier mit einer langen Geschichte der Domestizierung und einer Vielzahl von besonderen Anpassungen an seine Umwelt. Es spielt eine wichtige Rolle in vielen Kulturen und hat sich in den letzten Jahrhunderten in verschiedenen Bereichen wie Sport, Landwirtschaft und Freizeit etabliert.\r\n\r\nDie Lebensweise von Pferden ist faszinierend und komplex, da sie sowohl von ihren biologischen Bedürfnissen als auch von ihrer sozialen Struktur beeinflusst wird. Pferde sind äußerst soziale Tiere mit spezifischen Bedürfnissen in Bezug auf Bewegung, Nahrung, Sozialisation und Fortpflanzung. Hier ist eine detaillierte Beschreibung ihrer Lebensweise:\r\nPferde sind in der Wildnis von Natur aus Herdentiere. Die Herde bietet Schutz vor Fressfeinden und hilft dabei, die sozialen Bedürfnisse der Tiere zu erfüllen. Die Struktur einer Pferdeherde ist hierarchisch, wobei das *Führungs- oder Alpha-Pferd* eine wichtige Rolle spielt.\r\nIn einer Herde gibt es meistens ein dominantes Pferd, das die Gruppe anführt. In der Regel ist dies ein älteres und erfahreneres Pferd, häufig eine Stute, die die Leitung übernimmt. Die anderen Pferde folgen ihr, und die Rangordnung innerhalb der Gruppe bestimmt, wer wann frisst oder Zugang zu bestimmten Ressourcen hat. \r\nPferde kommunizieren miteinander über Körpersprache, Geräusche und sogar durch Duftmarken. Sie nutzen ihre Ohren, Mimik, Haltung und Bewegungen, um ihren Status innerhalb der Gruppe auszudrücken und ihre Gefühle zu zeigen. Ein erhobenes oder angelegte Ohr kann Interesse, Bedrohung oder Ruhe signalisieren, und ein Pferd kann mit einem Wiehern oder Schnauben Kontakt zu anderen Pferden aufnehmen.\r\nPferde haben eine ausgeprägte Fortpflanzungsstruktur, bei der die Fortpflanzung und Familienbildung eine zentrale Rolle spielen. \r\nPferde sind saisonal monogam, was bedeutet, dass sie sich in bestimmten Jahreszeiten paaren. Die Fortpflanzungsperiode eines Pferdes ist im Frühling und Sommer, wenn die Temperaturen wärmer sind. Während der Paarungssaison versucht ein Hengst, ein gutes Territorium und eine Stute zu erlangen, wobei er sich gegen andere Männchen behauptet. Bei der Paarung zeigt der Hengst eine Vielzahl von Verhaltensweisen wie das Wiehern, das Stampfen und das Heben des Kopfes, um die Stute anzulocken und seine Dominanz gegenüber anderen Hengsten zu zeigen.\r\nEine Pferdestute trägt ihr Fohlen in der Regel etwa 11 Monate lang (etwa 340 Tage). Fohlen werden in der Regel im Frühling oder Sommer geboren, wenn das Wetter besser ist und Nahrung in Hülle und Fülle vorhanden ist. Nach der Geburt bleibt das Fohlen in der Nähe der Mutter, die es zunächst intensiv umsorgt, insbesondere indem sie es mit ihrer Milch füttert. Innerhalb der ersten Stunden nach der Geburt kann das Fohlen stehen und laufen, was für seine Überlebenschancen entscheidend ist.\r\nFohlen bleiben in den ersten Monaten ihrer Leben bei der Mutter und in der Herde, um zu lernen, wie sie sich in der Gruppe bewegen und sozial verhalten. Sie beginnen bald mit dem Grasen und fressen schrittweise pflanzliche Nahrung. Fohlen entwickeln im ersten Jahr eine enge Bindung zur Mutter, aber auch die anderen Mitglieder der Herde spielen eine Rolle in der Sozialisation.\r\nPferde sind pflanzenfressende Tiere und benötigen eine spezielle Art der Nahrungsaufnahme, die ihre Verdauung und Gesundheit unterstützt.\r\nPferde verbringen einen Großteil des Tages mit dem Grasen. Ihr Verdauungssystem ist auf eine konstante Zufuhr von kleinen Mengen Nahrung ausgelegt. In der Wildnis fressen sie vor allem Gras, aber auch Kräuter, Sträucher und Rinde, wenn Gras knapp wird. Pferde können sehr selektiv in ihrer Nahrungswahl sein und bevorzugen bestimmte Pflanzenarten. Sie fressen in der Regel über 16 Stunden am Tag, da ihre Verdauung an eine kontinuierliche Nahrungsaufnahme angepasst ist.\r\nPferde haben einen sogenannten Monogastrischen Verdauungstrakt, was bedeutet, dass sie nur einen Magen besitzen. Der größte Teil der Verdauung findet im Dickdarm statt, wo Mikroorganismen und Bakterien helfen, die Zellulose aus Gras und anderen Pflanzen abzubauen. Pferde sind also auf ihre \"Mikroflora\" angewiesen, um Nährstoffe aus pflanzlichen Materialien zu gewinnen.\r\nPferde haben einen hohen Wasserbedarf und trinken oft mehrere Male am Tag. Der Wasserverbrauch kann je nach Temperatur, Aktivitätslevel und Futteraufnahme variieren. Ein Pferd benötigt durchschnittlich 20 bis 50 Liter Wasser pro Tag.\r\nPferde sind Tiere, die auf große Entfernungen angewiesen sind, um Nahrung zu suchen und ihre sozialen Bindungen zu pflegen. In freier Wildbahn wandern sie täglich viele Kilometer.\r\nPferde sind von Natur aus aktive Tiere. In freier Wildbahn bewegen sie sich häufig in großen Bereichen, um nach Nahrung zu suchen und Gefahr zu entkommen. Sie sind in der Lage, weite Strecken zu galoppieren und haben eine bemerkenswerte Ausdauer. Auch domestizierte Pferde brauchen regelmäßige Bewegung, um ihre körperliche und geistige Gesundheit zu erhalten. Bewegungsmangel kann zu Verhaltensproblemen oder gesundheitlichen Störungen führen.\r\nIn der Wildnis sind Pferde überwiegend tagsüber aktiv, mit Pausen zum Grasen und zur Ruhe. Nachts schlafen sie oft in stehender Position, da sie in der Lage sind, ihren Körper in einer Art \"Halb-Schlaf\" zu halten, um auf Gefahren aufmerksam zu bleiben. Sie sind in der Regel immer bereit, im Notfall zu fliehen.\r\nPferde haben ein interessantes Schlafmuster. Sie schlafen zwar in der Nacht, aber in kurzen Intervallen und nicht durchgehend. Im Gegensatz zu Menschen, die in einer langen Phase schlafen, ruhen Pferde in kurzen Nickerchen, die insgesamt etwa 2 bis 4 Stunden pro Tag ausmachen. \r\nPferde können in einer Art \"halben Schlaf\" stehen, was eine Anpassung an das Überleben in freier Wildbahn ist. Ihre Beine haben eine besondere Struktur, die es ihnen ermöglicht, sich im Stehen auszuruhen, ohne die Muskeln aktiv anspannen zu müssen. Tiefschlafphasen, in denen das Pferd sich hinlegt, sind weniger häufig und dauern meist nur kurz an.\r\nPferde sind robuste Tiere, benötigen jedoch regelmäßige Pflege, um gesund zu bleiben, besonders in einer domestizierten Umgebung.\r\nRegelmäßige Fellpflege, Hufpflege und Zahnuntersuchungen sind für ein Pferd von zentraler Bedeutung. Pferde benötigen auch regelmäßige Bewegung und sollten nicht zu lange in engen Ställen oder Boxen gehalten werden. Wenn Pferde über längere Zeiträume nicht ausreichend bewegt werden, können sie Verhaltensprobleme entwickeln oder gesundheitliche Störungen wie Hufrehe bekommen.\r\nPferde sind anfällig für bestimmte Krankheiten, insbesondere solche, die das Verdauungssystem betreffen, wie Koliken. Auch Infektionen, Parasiten und Verletzungen sind in der Pferdehaltung mögliche Risiken. Regelmäßige tierärztliche Untersuchungen und Impfungen sind entscheidend für die Gesundheit eines Pferdes.\r\nDie Lebensweise von Pferden ist stark von ihrer sozialen Struktur, ihren Bewegungsbedürfnissen und ihrer Ernährung geprägt. In freier Wildbahn leben sie in Herden, haben eine feste Rangordnung und bewegen sich täglich auf der Suche nach Nahrung und in der Flucht vor Gefahren. Auch domestizierte Pferde behalten viele dieser natürlichen Verhaltensweisen bei und benötigen ein artgerechtes Umfeld, das ihnen genügend Bewegung, Sozialisation und Pflege ermöglicht, um gesund und glücklich zu leben.\r\nDie Ernährung von Pferden ist ein wichtiger Bestandteil ihrer Gesundheit und ihres Wohlbefindens. Pferde sind *Pflanzenfresser* und ihr Verdauungssystem ist darauf ausgelegt, eine große Menge an faserreicher, pflanzlicher Nahrung über einen längeren Zeitraum zu verarbeiten. Da Pferde in freier Wildbahn kontinuierlich grasen und auf Grasflächen unterwegs sind, ist ihre Verdauung auf ständige Nahrungsaufnahme eingestellt.\r\nPferde haben eine selektive Futterwahl und bevorzugen meist frisches, junges Gras, das nährstoffreich ist. Sie fressen aber auch andere pflanzliche Materialien, wie Heu, Heuschrecken, Rinde, Kräuter, Sträucher und manchmal sogar Baumblätter, wenn Gras knapp ist.\r\n\r\n Gras ist die Hauptnahrungsquelle für Pferde in freier Wildbahn. Es enthält eine Kombination aus Kohlenhydraten (insbesondere Zellulose), Mineralstoffen und Vitaminen. Pferde fressen bevorzugt junges, frisches Gras, das besonders nährstoffreich ist.\r\nIn der Haltung von Pferden werden sie häufig mit Heu und/oder Silage gefüttert, besonders in den kälteren Monaten oder wenn frisches Gras nicht verfügbar ist. Heu ist getrocknetes Gras, das den Pferden als Ergänzung zur Ernährung dient. Es sollte gut getrocknet und frei von Schimmel und Staub sein, um gesundheitliche Probleme zu vermeiden.\r\nPferde erhalten auch Kraftfutter wie Hafer, Gerste, Mais oder spezielle Pellets, die als zusätzliche Energiequelle dienen. Dieses Futter wird jedoch nur in bestimmten Fällen, wie bei höheren Leistungsanforderungen oder zur Unterstützung in der Wachstumsphase, eingesetzt.\r\nPferde benötigen eine hohe Menge an Rohfaser in ihrer Ernährung, um ihre Verdauung richtig zu regulieren und ihre Zähne zu nutzen. Rohfaser ist hauptsächlich in Gras und Heu enthalten.\r\nPferde haben ein monogastrisches Verdauungssystem, was bedeutet, dass sie nur einen Magen besitzen. Ihr Verdauungssystem ist jedoch besonders auf die Zersetzung von faserreichen Pflanzenmaterialien ausgelegt. Die Verdauung besteht aus mehreren Phasen:\r\n Die Nahrungsaufnahme beginnt im Mund. Pferde haben Zähne, die speziell an ihre Ernährung angepasst sind. Sie haben Schneidezähne, mit denen sie Gras oder Heu abreißen, und Backenzähne (Molaren), die das Futter zermalmen. Pferde kauen ihre Nahrung gründlich, was wichtig für die richtige Verdauung ist. Während des Kauens wird Speichel produziert, der das Futter mit Enzymen anreichert, die den ersten Schritt der Verdauung erleichtern.\r\nNach dem Kauen gelangt das Futter in die Speiseröhre und wird durch Muskelkontraktionen (Peristaltik) in den Magen befördert. Pferde haben keine \"vomit reflex\" wie viele andere Tiere, das heißt, sie können nicht erbrechen. Daher ist es wichtig, dass sie ihre Nahrung langsam und in angemessenen Portionen zu sich nehmen.\r\nEin Pferd kann lange leben. Ein Pferd sollte viel essen. Ein Pferd kann auch viel trinken.\r\nDer Magen eines Pferdes ist relativ klein im Vergleich zu seiner Körpergröße und hat ein Volumen von etwa 10–15 Litern. Der Magen eines Pferdes ist darauf ausgerichtet, kleine Mengen an Futter zu verarbeiten. Pferde können also keine großen Mahlzeiten auf einmal essen. Sie haben jedoch eine kontinuierliche Magensäureproduktion, die die Verdauung fördert. Zu viel oder zu wenig Futter auf einmal kann zu Problemen wie Magengeschwüren führen.\r\nIm Dünndarm (ca. 20–25 m lang) findet die Hauptverdauung und Aufnahme von Nährstoffen statt. Hier werden die Kohlenhydrate (insbesondere Zucker und Stärke), Eiweiße, Fette und Mineralstoffe aus der Nahrung durch Enzyme in kleinere Moleküle zerlegt und in den Blutkreislauf aufgenommen.\r\nDer Dickdarm ist der wichtigste Abschnitt im Verdauungssystem von Pferden, wenn es um die Verdauung von Faserstoffen geht. Der Pferdedickdarm umfasst den Blinddarm und den Kolon. Die Zellulose in pflanzlichen Materialien, wie Gras und Heu, ist schwer zu verdauen, aber Bakterien und andere Mikroorganismen im Dickdarm helfen, die Zellulose zu zersetzen. Dieser Fermentationsprozess erzeugt flüchtige Fettsäuren und Gase, die vom Pferd aufgenommen werden, um Energie zu gewinnen. Eine gesunde Mikroflora im Dickdarm ist entscheidend für die Verdauung und das allgemeine Wohlbefinden des Pferdes.\r\n\r\nPferde benötigen verschiedene Nährstoffe in ihrer Ernährung, um gesund zu bleiben und ihre Lebensfunktionen aufrechtzuerhalten. Zu den wichtigsten Nährstoffen gehören:\r\nHauptsächlich in Form von Zellulose, die aus Gras und Heu stammen. Diese werden im Dickdarm fermentiert und in flüchtige Fettsäuren umgewandelt, die als Energiequelle dienen.\r\nPferde benötigen Proteine für den Zellaufbau, das Wachstum und die Reparatur von Gewebe. Proteinquellen sind in Heu, Gras und gegebenenfalls in Kraftfutter zu finden. Proteinmangel kann zu Wachstumsstörungen und schlechten Fellzuständen führen.\r\n Fett ist eine effiziente Energiequelle für Pferde, besonders für arbeitende Pferde oder solche, die hohe Mengen an Kalorien benötigen. Fette kommen in kleinen Mengen in Gras und Heu vor, aber auch in speziellen Futtermischungen oder Ölen wie Leinöl.\r\n Pferde benötigen Mineralien wie Kalzium, Phosphor, Magnesium und Natrium, die für starke Knochen, Muskelfunktion und den Elektrolythaushalt notwendig sind. Eine ausgewogene Mineralstoffversorgung ist besonders für Pferde wichtig, die intensiven Belastungen ausgesetzt sind oder auf spezielles Futter angewiesen sind.\r\n Vitamin A, D und E sind besonders wichtig für die Gesundheit des Immunsystems und den Stoffwechsel. Pferde, die hauptsächlich Heu oder Silage fressen, benötigen häufig Ergänzungen, da frisches Gras die Hauptquelle für viele Vitamine ist.\r\n\r\nWasser ist ein unverzichtbarer Bestandteil der Pferdeernährung. Ein ausgewachsenes Pferd kann täglich zwischen 20 und 50 Litern Wasser benötigen, je nach Aktivitätsniveau, Außentemperatur und Futterart. Pferde trinken mehr Wasser, wenn sie mehr Kraftfutter oder salziges Futter bekommen.\r\nPferde trinken in der Regel mehrere Male täglich, wobei sie größere Mengen auf einmal trinken können. Ein Mangel an Wasser kann zu Dehydrierung und damit verbundenen Gesundheitsproblemen führen, wie zum Beispiel Koliken (Bauchschmerzen) oder Nierenproblemen.\r\n\r\nDa Pferde ihren Verdauungstrakt für eine kontinuierliche Nahrungsaufnahme optimiert haben, sollten sie regelmäßig kleine Mengen Futter erhalten, um ihre Verdauung und den Stoffwechsel im Gleichgewicht zu halten. Es wird empfohlen, dass Pferde mindestens 15–18 Stunden pro Tag mit Futter (insbesondere Heu) versorgt werden. Eine regelmäßige Fütterung fördert die Gesundheit des Magen-Darm-Systems und verhindert Verdauungsstörungen.\r\n\r\nDie Ernährung von Pferden ist auf eine konstante Zufuhr von faserreichem Futter und eine kontinuierliche Nahrungsaufnahme ausgelegt. Sie sind besonders gut für die Verdauung von Gras und Heu angepasst, aber auch zusätzliche Nahrungsmittel wie Kraftfutter und Mineralstoffergänzungen sind wichtig, um ihre individuellen Bedürfnisse zu decken. Eine ausgewogene Ernährung ist entscheidend für die Gesundheit, Leistungsfähigkeit und das allgemeine Wohlbefinden von Pferden.\r\nDie Pflege eines Pferdes ist ein umfassender Prozess, der weit mehr umfasst als nur das tägliche Füttern. Pferde benötigen regelmäßige Pflege und Aufmerksamkeit, um gesund und glücklich zu bleiben. Die Pflege trägt nicht nur zur physischen Gesundheit bei, sondern auch zur emotionalen und sozialen Bindung zwischen Pferd und Halter. Hier ist eine detaillierte Beschreibung der wichtigsten Pflegeaspekte für Pferde:\r\n\r\nDie Fellpflege ist eine der grundlegenden Pflegeaufgaben und dient nicht nur der Hygiene des Pferdes, sondern auch der Stimulation der Blutzirkulation und der Schaffung einer engen Bindung zwischen Pferd und Halter.\r\nEin Pferd sollte täglich gebürstet werden, um Schmutz, Staub, lose Haare und Schweiß zu entfernen. Dazu benötigt man verschiedene Bürsten:\r\nMit dieser Bürste entfernt man groben Schmutz und das gröbere Fell. Sie sollte mit vorsichtigen, kreisenden Bewegungen angewendet werden.\r\nDiese Bürste wird für empfindlichere Bereiche wie den Kopf, Hals und den Bereich rund um die Beine verwendet.\r\nEin wichtiger Teil der Fellpflege ist das Reinigen der Hufe. Der Hufkratzer wird verwendet, um Schmutz, Steine und andere Ablagerungen aus den Hufen zu entfernen, um Infektionen zu vermeiden.\r\n  \r\n Neben dem täglichen Reinigen der Hufe sollte ein Pferd regelmäßig vom Hufschmied behandelt werden. Alle 6–8 Wochen sollten die Hufe überprüft und je nach Bedarf ausgeschnitten oder bearbeitet werden. Der Schmied sorgt dafür, dass die Hufe in der richtigen Form bleiben und das Pferd richtig läuft. Verhornungen oder Beschädigungen der Hufe können sonst zu Lahmheit oder anderen Problemen führen.\r\n Pferde haben einen Fellwechsel, der je nach Jahreszeit variiert. Im Frühling und Herbst verlieren sie ihr Winter- bzw. Sommerfell. Während dieser Zeit sollte das Pferd besonders gründlich gebürstet werden, um den Wechsel zu unterstützen und die Hautbelüftung zu fördern. Ein \"Winterfell\" kann dick und flauschig werden, was die Pflege intensiviert.\r\n\r\nDie Stallpflege ist ebenso wichtig wie die Fellpflege, um das Pferd vor Krankheiten, Infektionen und Unannehmlichkeiten zu schützen.\r\nDer Stall sollte sauber und trocken sein. Der Boden sollte regelmäßig von Kot und Urin befreit werden, um die Ansammlung von Bakterien und Keimen zu vermeiden. Der Stall sollte gut belüftet und in gutem Zustand sein. Die Einstreu (meistens Stroh oder Sägespäne) muss regelmäßig gewechselt werden, um ein hygienisches Umfeld zu gewährleisten.\r\n Wenn das Pferd auf der Weide gehalten wird, sollte der Bereich regelmäßig überprüft werden, um sicherzustellen, dass keine gefährlichen Pflanzen oder Abfälle im Bereich sind. Auch das Gras muss gepflegt werden, um eine gute und gesunde Nahrungsquelle für das Pferd zu bieten.\r\n\r\nNeben der regelmäßigen Fellpflege ist die Ernährung ein weiterer wichtiger Bestandteil der Pferdepflege.\r\nPferde sollten regelmäßig, aber in kleineren Portionen gefüttert werden, um ihre Verdauung zu fördern. Eine ausgewogene Ernährung, die aus Heu, Gras und je nach Bedarf Kraftfutter (wie Hafer, Pellets oder Mais) besteht, ist wichtig. Auch die Zugabe von Mineralstoffen und Vitaminen kann je nach Bedarf notwendig sein. Frisches Wasser muss jederzeit zugänglich sein, damit das Pferd ausreichend Flüssigkeit aufnehmen kann.\r\n Achten Sie darauf, wie Ihr Pferd frisst. Wenn das Pferd seine Nahrung nicht oder nur wenig frisst, kann dies auf gesundheitliche Probleme wie Koliken, Zahnerkrankungen oder andere Verdauungsprobleme hinweisen.\r\n\r\nPferde sind Tiere, die Bewegung und Auslauf brauchen, um gesund zu bleiben. Ohne regelmäßige Bewegung kann es zu gesundheitlichen Problemen kommen, einschließlich Muskelschwund, Gelenkproblemen und psychischen Belastungen.\r\n Regelmäßiges Reiten oder Training ist wichtig für die körperliche und geistige Gesundheit des Pferdes. Das Reiten sollte jedoch an die körperlichen Fähigkeiten und die Trainingslevel des Pferdes angepasst sein. Zu intensive Arbeit ohne ausreichende Pausen kann das Pferd überlasten und zu Verletzungen führen.\r\n Pferde brauchen ausreichend Zeit auf der Weide, um zu grasen und sich frei zu bewegen. Ein großer, sicher eingezäunter Bereich sollte dem Pferd zur Verfügung stehen, um sich zu dehnen und zu spielen. Auch wenn das Pferd nicht regelmäßig geritten wird, sollte es ausreichend Gelegenheit zur Bewegung haben.\r\n Pferde sind Herdentiere und profitieren von der Gesellschaft anderer Pferde. Ein einzelnes Pferd, das keine Möglichkeit hat, mit anderen Pferden zu interagieren, kann Verhaltensprobleme entwickeln, die durch soziale Isolation verursacht werden.\r\n\r\nPferde können im Laufe ihres Lebens Zahnprobleme entwickeln, insbesondere wenn sie älter werden. Eine regelmäßige Kontrolle und Pflege der Zähne ist wichtig, um Schmerzen und Verdauungsprobleme zu vermeiden.\r\n Im Allgemeinen haben Pferde Zahngesundheitsprobleme, wenn ihre Zähne ungleichmäßig abgenutzt werden, was zu scharfen Kanten oder Zahnfehlern führen kann. Der Tierarzt oder ein spezialisierter Pferdezahnarzt sollte mindestens einmal jährlich die Zähne überprüfen und gegebenenfalls eine \"Zahnrasur\" durchführen, um spitze Kanten zu glätten.\r\n Häufige Anzeichen für Zahnprobleme sind Schwierigkeiten beim Kauen, übermäßiger Speichelfluss, Gewichtsverlust oder Futterreste an den Zähnen.\r\n\r\nEine regelmäßige Gesundheitsüberwachung und tierärztliche Pflege ist unerlässlich, um Krankheiten oder Verletzungen frühzeitig zu erkennen.\r\nRegelmäßige Untersuchungen durch einen Tierarzt sind notwendig, um Krankheiten oder gesundheitliche Probleme zu erkennen, bevor sie ernst werden. Impfungen, Entwurmungen und jährliche Gesundheitschecks sind erforderlich, um das Pferd gesund zu erhalten.\r\nPferde benötigen Impfungen gegen gängige Pferdekrankheiten wie Tetanus, Influenza und Rhinopneumonitis. Ebenso ist eine regelmäßige Entwurmung notwendig, da Pferde anfällig für Wurminfektionen sind, die ihre Gesundheit beeinträchtigen können.\r\n Eine der häufigsten und ernstesten Erkrankungen bei Pferden ist die Kolik (Bauchschmerzen), die durch eine Vielzahl von Ursachen hervorgerufen werden kann. Die Symptome können Blähungen, Unruhe, Appetitverlust oder sogar das Liegen auf der Seite sein. Koliken erfordern sofortige tierärztliche Hilfe, da sie lebensbedrohlich sein können.\r\n\r\nAbhängig von der Aktivität des Pferdes (z. B. Reiten, Fahren oder Wettkämpfe) kann spezielle Ausrüstung erforderlich sein. \r\n Pferde benötigen Decken, um sie bei kaltem Wetter warm zu halten. Die Wahl der Decke hängt von der Außentemperatur und dem Fell des Pferdes ab. Eine Schutzhülle kann auch im Sommer verwendet werden, um das Pferd vor Insekten oder Mücken zu schützen.\r\n Für das Reiten oder Fahren ist entsprechendes Equipment wie Sattel, Trense und Zaumzeug erforderlich. Das Equipment muss regelmäßig überprüft werden, um sicherzustellen, dass es gut passt und das Pferd nicht verletzt oder scheuert.\r\n\r\nDie Pflege eines Pferdes ist eine komplexe und langfristige Verpflichtung, die viele Aspekte wie Hygiene, Ernährung, Bewegung und Gesundheitsvorsorge umfasst. Eine regelmäßige Fellpflege, Hufpflege, Zahnpflege und tierärztliche Betreuung sind ebenso wichtig wie die Bereitstellung eines gesunden und sicheren Lebensraums, in dem das Pferd ausreichend Bewegung und soziale Interaktionen genießen kann. Eine gute Pflege fördert nicht nur die körperliche Gesundheit des Pferdes, sondern auch seine emotionale und psychische Stabilität, was zu einer starken Bindung zwischen Pferd und Halter führt.\r\n\r\n\r\n", fest: true }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  /* ---------- Sprachmodell (wie inf-schule.de: Trigramme, alles klein, Satzzeichen bleiben am Wort) ---------- */
+  function baueModell(text) {
+    var m = new Map(), w = text.split(/\s+/);
+    for (var i = 0; i < w.length - 2; i++) {
+      var key = JSON.stringify([w[i].toLowerCase(), w[i + 1].toLowerCase()]);
+      var suf = w[i + 2].toLowerCase();
+      var l = m.get(key);
+      if (l) { var e = l.find(function (x) { return x[0] === suf; }); if (e) e[1] += 1; else l.push([suf, 1]); }
+      else m.set(key, [[suf, 1]]);
+    }
+    return m;
+  }
+
+  var tText = $("t-text");
+  var tbody = $("tbody");
+  var box = $("tabellenbox");
+  var modell;
+
+  function aktualisiereModell() {
+    modell = baueModell(tText.value);
+    var n = tText.value.trim() ? tText.value.trim().split(/\s+/).length : 0;
+    $("c-woerter").textContent = n + (n === 1 ? " Wort" : " Wörter");
+    if ($("c-trigramme")) $("c-trigramme").textContent = modell.size + (modell.size === 1 ? " Präfix" : " Präfixe");
+  }
+
+  function zeile(k0, k1, sufs, hlPraefix, hlSuffix, treffer) {
+    var tr = el("tr");
+    if (treffer) tr.className = "treffer";
+    var a = el("td"); a.appendChild(el("p", hlPraefix ? "highlight" : "", k0));
+    var b = el("td"); b.appendChild(el("p", hlPraefix ? "highlight" : "", k1));
+    var c = el("td", "suffix trenn");
+    sufs.forEach(function (s) {
+      var p = el("p", hlSuffix(s[0]) ? "highlight" : "", s[0]);
+      if (CFG.haeufig) p.appendChild(el("span", "anzahl", "(" + s[1] + ")"));
+      c.appendChild(p);
+    });
+    tr.appendChild(a); tr.appendChild(b); tr.appendChild(c);
+    return tr;
+  }
+  function leereTabelle(text) {
+    var tr = el("tr", "leerzeile"); var td = el("td", "", text); td.colSpan = 3; tr.appendChild(td); tbody.appendChild(tr);
+  }
+
+  var render;          // wird je Seite gesetzt
+  var nachNeuemText = function () {};
+
+
+  /* ===================== Seite: Erzeugung ===================== */
+  var prompt = $("p-text"), btnP = $("btn-praefix"), btnS = $("btn-suffix"), btnW = $("btn-wort");
+  var hinweis = $("hinweis"), schalter = $("schalter");
+  var praefixAktiv = false, gewaehlt = "";
+
+  function letzteZwei() {
+    var w = prompt.value.trim().split(" ");
+    if (w.length < 2) return null;
+    return [w[w.length - 2].toLowerCase(), w[w.length - 1].toLowerCase()];
+  }
+  function suffixe() { var z = letzteZwei(); return z ? (modell.get(JSON.stringify(z)) || null) : null; }
+  /* Zufallsauswahl, gewichtet mit den Häufigkeiten: kann(3) wird dreimal so oft gewählt wie hat(1) */
+  function gewichtet(l) {
+    var summe = l.reduce(function (a, s) { return a + s[1]; }, 0);
+    var r = Math.random() * summe;
+    for (var i = 0; i < l.length; i++) { r -= l[i][1]; if (r < 0) return l[i][0]; }
+    return l[l.length - 1][0];
+  }
+  function setzeHinweis(t) { hinweis.textContent = t; hinweis.hidden = t === ""; }
+  function zuruecksetzen() { praefixAktiv = false; gewaehlt = ""; btnP.disabled = false; btnS.disabled = true; btnW.disabled = true; }
+
+  /* Die volle Tabelle wird nur neu aufgebaut, wenn sich das Sprachmodell ändert.
+     Beim Tippen in der Ein- und Ausgabe wird nur die Markierung angepasst (sonst ruckelt es bei langen Texten). */
+  var gebautFuer = null, zeilen = new Map(), markiert = null;
+  function baueVolleTabelle() {
+    tbody.textContent = ""; zeilen = new Map(); markiert = null;
+    var frag = document.createDocumentFragment();
+    modell.forEach(function (sufs, key) {
+      var k = JSON.parse(key);
+      var tr = zeile(k[0], k[1], sufs, false, function () { return false; }, false);
+      var ps = tr.querySelectorAll("p"), sufP = new Map();
+      sufs.forEach(function (s, i) { sufP.set(s[0], ps[2 + i]); });
+      zeilen.set(key, { tr: tr, p1: ps[0], p2: ps[1], sufP: sufP });
+      frag.appendChild(tr);
+    });
+    tbody.appendChild(frag);
+    if (modell.size === 0) leereTabelle(tText.value.trim() === "" ? "Noch kein Trainingstext vorhanden." : "Der Trainingstext braucht mindestens drei Wörter.");
+    gebautFuer = modell;
+  }
+  function markiere(zKey) {
+    if (markiert) {
+      markiert.tr.classList.remove("treffer"); markiert.p1.classList.remove("highlight"); markiert.p2.classList.remove("highlight");
+      markiert.sufP.forEach(function (p) { p.classList.remove("highlight"); });
+    }
+    var z = zeilen.get(zKey) || null;
+    if (z && praefixAktiv) {
+      z.tr.classList.add("treffer"); z.p1.classList.add("highlight"); z.p2.classList.add("highlight");
+      if (gewaehlt && z.sufP.get(gewaehlt)) z.sufP.get(gewaehlt).classList.add("highlight");
+    }
+    markiert = z;
+  }
+
+  render = function () {
+    var z = letzteZwei() || ["", ""], zKey = JSON.stringify(z);
+    if (schalter.checked || !CFG.erzeugung) {
+      $("tab-titel").textContent = "Trigramm-Sprachmodell";
+      box.classList.toggle("mittel", CFG.erzeugung);
+      if (gebautFuer !== modell) baueVolleTabelle();
+      markiere(zKey);
+    } else {
+      gebautFuer = null;
+      tbody.textContent = "";
+      $("tab-titel").textContent = "Auszug Trigramm-Sprachmodell";
+      box.classList.remove("mittel");
+      tbody.appendChild(zeile(z[0], z[1], suffixe() || [], true, function (s) { return s === gewaehlt; }, false));
+    }
+  };
+
+  function scrolleZuTreffer() {
+    var tr = tbody.querySelector("tr.treffer");
+    if (!tr) return;
+    var kopf = box.querySelector("thead").offsetHeight;
+    var ziel = tr.offsetTop - kopf - (box.clientHeight - kopf) / 2 + tr.offsetHeight / 2;
+    box.scrollTo({ top: Math.max(0, ziel), behavior: "smooth" });
+  }
+
+  btnP.addEventListener("click", function () {
+    prompt.value = prompt.value.replace(/\s+/g, " ").trim();
+    if (suffixe() != null) {
+      btnP.disabled = true; praefixAktiv = true; setzeHinweis("");
+      render(); if (schalter.checked) scrolleZuTreffer();
+      btnS.disabled = false; btnS.focus();
+    } else {
+      render(); setzeHinweis("Kein passendes Präfix gefunden!");
+    }
+  });
+  btnS.addEventListener("click", function () {
+    btnS.disabled = true;
+    var l = suffixe();
+    if (!l) { zuruecksetzen(); render(); setzeHinweis("Kein passendes Präfix gefunden!"); return; }
+    gewaehlt = CFG.haeufig ? gewichtet(l)                         // Aufgabe 5: häufigere Suffixe sind wahrscheinlicher
+                           : l[Math.floor(Math.random() * l.length)][0];  // Aufgabe 4: alle gleich wahrscheinlich (wie im Original)
+    render(); btnW.disabled = false; btnW.focus();
+  });
+  btnW.addEventListener("click", function () {
+    btnW.disabled = true;
+    prompt.value = prompt.value + " " + gewaehlt;
+    gewaehlt = ""; praefixAktiv = false; btnP.disabled = false;
+    render(); prompt.scrollTop = prompt.scrollHeight; btnP.focus();
+  });
+
+  /* Automatische Texterzeugung: Wort für Wort, bis zwei Sätze fertig sind */
+  $("btn-auto").addEventListener("click", function () {
+    prompt.value = prompt.value.replace(/\s+/g, " ").trim();
+    zuruecksetzen(); setzeHinweis("");
+    if (!letzteZwei()) { render(); setzeHinweis("Bitte mindestens zwei Wörter eingeben."); return; }
+    var saetze = 0, woerter = 0;
+    while (saetze < 2 && woerter < 300) {
+      var l = suffixe();
+      if (!l) { if (woerter === 0) setzeHinweis("Kein passendes Präfix gefunden!"); break; }
+      var w = gewichtet(l);
+      prompt.value = prompt.value + " " + w;
+      woerter++;
+      if (/[.!?]["»«]?$/.test(w)) saetze++;
+    }
+    render(); prompt.scrollTop = prompt.scrollHeight;
+  });
+
+  prompt.addEventListener("focus", function () { if (prompt.value === "") prompt.value = ">> "; });
+  prompt.addEventListener("input", function () { setzeHinweis(""); render(); });
+  $("p-leeren").addEventListener("click", function () { prompt.value = ""; zuruecksetzen(); setzeHinweis(""); render(); prompt.focus(); });
+
+  schalter.addEventListener("change", function () {
+    render(); box.classList.remove("einblenden"); void box.offsetWidth; box.classList.add("einblenden");
+    if (schalter.checked && praefixAktiv) scrolleZuTreffer();
+  });
+
+  $("tt-toggle").addEventListener("click", function () {
+    var aus = !tText.hidden;
+    tText.hidden = aus;
+    this.textContent = aus ? "einblenden" : "ausblenden";
+    if (!aus) { tText.classList.remove("einblenden"); void tText.offsetWidth; tText.classList.add("einblenden"); }
+  });
+
+  nachNeuemText = function () { zuruecksetzen(); setzeHinweis(""); };
+
+  var ttTimer = null;   /* Modell erst neu berechnen, wenn kurz nicht mehr getippt wird */
+  tText.addEventListener("input", function () {
+    clearTimeout(ttTimer);
+    ttTimer = setTimeout(function () { nachNeuemText(); aktualisiereModell(); render(); }, 250);
+  });
+
+  /* ===================== Textdateien ===================== */
+  var SPEICHER = "papagei-textdateien";
+  var dateien = [];
+  try { dateien = JSON.parse(localStorage.getItem(SPEICHER) || "[]"); } catch (e) { dateien = []; }
+  function sichern() { try { localStorage.setItem(SPEICHER, JSON.stringify(dateien)); } catch (e) {} }
+  function neuLaden() { try { dateien = JSON.parse(localStorage.getItem(SPEICHER) || "[]"); } catch (e) {} }
+
+  var dName = $("d-name"), dText = $("d-text"), liste = $("d-liste");
+
+  function dateiname(roh) {
+    var n = roh.trim().replace(/\.txt$/i, "").replace(/[\\\/:*?"<>|]+/g, "_").trim();
+    return n ? n + ".txt" : "";
+  }
+  function herunterladen(name, text) {
+    var url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+    var a = el("a"); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function dialog(frage, warnung, okText, nurOk) {
+    return new Promise(function (resolve) {
+      var ov = el("div", "overlay"), d = el("div", "dialog");
+      d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
+      d.appendChild(el("div", "frage", frage));
+      if (warnung) { var w = el("div", "warnung"); w.appendChild(el("span", "", "⚠️")); w.appendChild(el("span", "", warnung)); d.appendChild(w); }
+      var kn = el("div", "knoepfe");
+      var ab = el("button", "knopf zweit", "Abbrechen"), ok = el("button", "knopf", okText);
+      if (!nurOk) kn.appendChild(ab);
+      kn.appendChild(ok); d.appendChild(kn); ov.appendChild(d); document.body.appendChild(ov);
+      ok.focus();
+      function ende(v) { document.removeEventListener("keydown", taste); ov.remove(); resolve(v); }
+      function taste(e) { if (e.key === "Escape") ende(false); }
+      document.addEventListener("keydown", taste);
+      ab.addEventListener("click", function () { ende(false); });
+      ok.addEventListener("click", function () { ende(true); });
+      ov.addEventListener("click", function (e) { if (e.target === ov) ende(false); });
+    });
+  }
+
+  var DATEI_SVG = '<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M5 3h20l10 10v32H5z" fill="#fff" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/><path d="M25 3v10h10" fill="#e8efff" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/><path d="M11 21h18M11 27h18M11 33h18M11 39h11" stroke="#9db6f5" stroke-width="2" stroke-linecap="round"/></svg>';
+
+  function renderListe() {
+    liste.textContent = "";
+    VORGABEN.concat(dateien).forEach(function (f) {
+      var d = el("div", "datei");
+      d.tabIndex = 0;
+      d.title = f.name;
+      d.insertAdjacentHTML("beforeend", DATEI_SVG);
+      d.appendChild(el("div", "dname", f.name));
+      var akt = el("div", "aktionen");
+      var dl = el("button", "", "⤓"); dl.title = "Herunterladen"; dl.type = "button";
+      var del = el("button", "", "✕"); del.title = "Löschen"; del.type = "button";
+      akt.appendChild(dl); if (!f.fest) akt.appendChild(del); d.appendChild(akt);
+      d.addEventListener("click", function () {
+        liste.querySelectorAll(".datei.aktiv").forEach(function (x) { x.classList.remove("aktiv"); });
+        d.classList.add("aktiv");
+      });
+      d.addEventListener("dblclick", function (e) { if (!e.target.closest("button")) uebernehmen(f); });
+      d.addEventListener("keydown", function (e) { if (e.key === "Enter") uebernehmen(f); });
+      dl.addEventListener("click", function (e) { e.stopPropagation(); herunterladen(f.name, f.text); });
+      del.addEventListener("click", function (e) {
+        e.stopPropagation();
+        dialog("Möchten Sie «" + f.name + "» löschen?", "", "Löschen").then(function (ja) {
+          if (ja) { neuLaden(); dateien.splice(dateien.findIndex(function (x) { return x.name === f.name; }), 1); sichern(); renderListe(); }
+        });
+      });
+      liste.appendChild(d);
+    });
+  }
+
+  function uebernehmen(f) {
+    dialog("Möchten Sie den Text aus «" + f.name + "» als neuen Trainingstext übernehmen?",
+      "Der aktuelle Trainingstext geht dabei verloren.", "Übernehmen")
+      .then(function (ja) {
+        if (!ja) return;
+        tText.value = f.text;
+        tText.hidden = false;
+        if ($("tt-toggle")) $("tt-toggle").textContent = "ausblenden";
+        nachNeuemText();
+        aktualisiereModell(); render();
+        box.scrollTop = 0;
+        var k = $("k-training"); k.classList.remove("einblenden"); void k.offsetWidth; k.classList.add("einblenden");
+        k.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+  }
+
+  function ablegen(name, text) {
+    neuLaden();
+    if (VORGABEN.some(function (v) { return v.name.toLowerCase() === name.toLowerCase(); })) {
+      return dialog("Den Namen «" + name + "» gibt es bereits als Vorlage. Bitte wählen Sie einen anderen Namen.", "", "OK", true).then(function () { return false; });
+    }
+    var i = dateien.findIndex(function (f) { return f.name.toLowerCase() === name.toLowerCase(); });
+    if (i >= 0) {
+      return dialog("Die Datei «" + name + "» gibt es schon. Möchten Sie sie ersetzen?", "", "Ersetzen").then(function (ja) {
+        if (ja) { dateien[i].text = text; sichern(); renderListe(); }
+        return ja;
+      });
+    }
+    dateien.push({ name: name, text: text }); sichern(); renderListe();
+    return Promise.resolve(true);
+  }
+
+  $("d-speichern").addEventListener("click", function () {
+    var name = dateiname(dName.value);
+    if (!name) { dialog("Bitte geben Sie einen Dateinamen ein.", "", "OK", true).then(function () { dName.focus(); }); return; }
+    if (dText.value.trim() === "") { dialog("Bitte fügen Sie zuerst einen Text ein.", "", "OK", true).then(function () { dText.focus(); }); return; }
+    var text = dText.value;
+    ablegen(name, text).then(function (ok) { if (ok) { herunterladen(name, text); dName.value = ""; dText.value = ""; } });
+  });
+
+  var fileInput = $("d-file");
+  $("d-import").addEventListener("click", function () { fileInput.click(); });
+  fileInput.addEventListener("change", function () {
+    var files = Array.prototype.slice.call(fileInput.files);
+    fileInput.value = "";
+    files.reduce(function (kette, file) {
+      return kette.then(function () { return file.text().then(function (t) { return ablegen(dateiname(file.name) || "text.txt", t); }); });
+    }, Promise.resolve());
+  });
+
+  /* Liste aktuell halten, wenn die andere Seite in einem zweiten Tab Dateien speichert */
+  window.addEventListener("storage", function (e) { if (e.key === SPEICHER) { neuLaden(); renderListe(); } });
+
+  /* ===== Aufgabe wechseln: jede Aufgabe behält ihren eigenen Trainingstext und ihre Eingabe ===== */
+  var tabs = document.querySelectorAll("nav.aufgaben button");
+  function waehleAufgabe(nr) {
+    if (!AUFGABEN[nr]) nr = "3";
+    if (aktiv) zustand[aktiv] = { text: tText.value, prompt: prompt.value, ttAus: tText.hidden, schalter: schalter.checked };
+    aktiv = nr; CFG = AUFGABEN[nr];
+    var z = zustand[nr] || { text: VORGABEN[CFG.start].text, prompt: "", ttAus: CFG.ttAus, schalter: true };
+    tabs.forEach(function (b) { b.setAttribute("aria-selected", b.dataset.aufgabe === nr ? "true" : "false"); });
+    $("etikett").textContent = CFG.etikett;
+    $("titel").textContent = CFG.titel;
+    document.title = CFG.etikett + " · " + CFG.titel;
+    $("quelle").href = CFG.quelle;
+    tText.rows = CFG.ttRows;
+    tText.value = z.text;
+    tText.hidden = CFG.erzeugung ? z.ttAus : false;
+    $("tt-toggle").hidden = !CFG.erzeugung;
+    $("tt-toggle").textContent = tText.hidden ? "einblenden" : "ausblenden";
+    $("k-eingabe").hidden = !CFG.erzeugung;
+    $("auto-zeile").hidden = !CFG.auto;
+    $("schalter-label").hidden = !CFG.erzeugung;
+    $("chips-modell").hidden = CFG.erzeugung;
+    prompt.value = z.prompt;
+    prompt.placeholder = CFG.platzhalter || "";
+    schalter.checked = z.schalter;
+    box.classList.toggle("hoch", !CFG.erzeugung);
+    clearTimeout(ttTimer);
+    zuruecksetzen(); setzeHinweis("");
+    aktualisiereModell();
+    gebautFuer = null;           // Tabelle neu aufbauen (mit oder ohne Häufigkeiten)
+    render();
+    box.scrollTop = 0;
+    try { history.replaceState(null, "", "#aufgabe" + nr); } catch (e) {}
+  }
+  tabs.forEach(function (b) { b.addEventListener("click", function () { if (b.dataset.aufgabe !== aktiv) waehleAufgabe(b.dataset.aufgabe); }); });
+
+  window.addEventListener("hashchange", function () {
+    var nr = (location.hash.match(/aufgabe([345])/) || [])[1];
+    if (nr && nr !== aktiv) waehleAufgabe(nr);
+  });
+  var start = (location.hash.match(/aufgabe([345])/) || [])[1] || "3";
+  waehleAufgabe(start);
+  renderListe();
+})();
+</script>
+</body>
+</html>

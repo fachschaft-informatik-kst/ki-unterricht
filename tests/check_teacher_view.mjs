@@ -119,11 +119,11 @@ assert.deepEqual((await loadTeacherCourses("token",courseMock,"example/repo")).m
   [true,true,true,true],"Course picker must use the source registry");
 
 // IRN courses are independent copies that the teacher reshaped on purpose:
-// IRN 4 dropped the learning objectives and keeps DL 01/02 as theory pages without plan;
+// IRN 4 keeps only «01 Was ist KI?», «02 Wie lernt KI?» and «03 Sprachmodelle» (theory pages without plan) plus the glossary;
 // IRN 1 keeps only «01 Was ist KI?» and «02 Wie lernt KI?» (theory pages without plan).
 const irnShape={
   1:{removedAllBut:["basis-start","basis-ki","basis-lernen"],withoutPlan:[1,2],lessons:2},
-  4:{removed:["lernziele"],withoutPlan:[1,2],lessons:10}
+  4:{removedAllBut:["start","einstieg","lernarten","sprachmodelle","glossar"],withoutPlan:[1,2,3],lessons:3}
 };
 for(const grade of [1,4]){
   const root="../kurse/irn/"+grade+"-klasse/kursseiten/";
@@ -196,7 +196,14 @@ for(const kind of ["planung","materialien","musterloesungen"])
   assert(teacherShell({course:"irn/4-klasse",kind},options).includes('href="/teacher/irn/4-klasse/dokumente"'),
     "Alle Dokumente must be reachable from "+kind);
 const irnProfile=options.find(c=>c.slug==="irn/4-klasse");
-const realIndex=readFileSync(new URL("../kurse/irn/4-klasse/lehrperson/dokumente/dokumente.json",import.meta.url));
+// IRN 4 now has theory pages only and therefore an empty document index;
+// a synthetic Word index (DL 03–10, five AVIVA phases each) keeps the listing covered.
+assert.equal(JSON.parse(readFileSync(new URL("../kurse/irn/4-klasse/lehrperson/dokumente/dokumente.json",import.meta.url))).documents.length,0);
+const phaseNames=["Ankommen","Vorwissen_aktivieren","Informieren","Verarbeiten","Auswerten"];
+const realIndex=Buffer.from(JSON.stringify({version:1,course:"irn/4-klasse",
+  zip:{file:"IRN_4-Klasse_Alle_Dokumente.zip",bytes:22},
+  documents:[3,4,5,6,7,8,9,10].flatMap(dl=>phaseNames.map((name,i)=>({dl,lesson:"DL "+dl,phase:i+1,
+    phaseName:name.replace("_"," "),minutes:5,title:"Test",file:`DL${String(dl).padStart(2,"0")}_${i+1}_${name}.docx`,bytes:10})))}));
 const docGithub=async(_t,p)=>{
   if(p.includes("/contents/kurse/irn/4-klasse/lehrperson/dokumente/dokumente.json"))
     return {encoding:"base64",content:realIndex.toString("base64")};

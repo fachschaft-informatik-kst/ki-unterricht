@@ -195,6 +195,10 @@ def copy_course_assets(course: dict, target: Path) -> None:
         # Eigenständige ELIZA-Chatseite; der Meilenstein Eliza öffnet sie als Pop-up.
         (target / "eliza").mkdir(exist_ok=True)
         shutil.copy2(ROOT / "shared/eliza/index.html", target / "eliza/index.html")
+    if course["slug"] == "irn/4-klasse":
+        # Eigenständiges Trigramm-Sprachmodell (Arbeitsblatt 03); Kapitel 03 öffnet es als Pop-up.
+        (target / "trigramm").mkdir(exist_ok=True)
+        shutil.copy2(ROOT / "shared/trigramm/index.html", target / "trigramm/index.html")
     runtime = target / "runtime"
     runtime.mkdir(exist_ok=True)
     reference = any(Path(entry["source"]).name == "ki_fremdmodell.ipynb" for entry in entries)
@@ -241,8 +245,8 @@ def build(out: Path, courses: list[dict] | None = None) -> None:
             for file in target.rglob("*"):
                 if not file.is_file() or file.suffix not in {".html", ".css", ".js"}:
                     continue
-                if file.parent == target / "eliza":
-                    continue  # ELIZA-Chat bleibt unverändert (eigenes Aussehen, KI-Hinweis im Footer)
+                if file.parent in {target / "eliza", target / "trigramm"}:
+                    continue  # Eigenständige Seiten bleiben unverändert (eigenes Aussehen, KI-Hinweis im Footer)
                 content = file.read_text(encoding="utf-8")
                 # The standalone project checklist links to its own course
                 # index, not to a resource outside the course. Both the

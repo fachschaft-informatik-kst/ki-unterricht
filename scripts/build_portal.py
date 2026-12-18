@@ -126,6 +126,15 @@ def assemble(pages: Path | None = None, manifest_path: str = "kurse/bok/4-klasse
         if page.count(marker) != 1:
             raise ValueError(f"Expected exactly one marker: {marker}")
         page = page.replace(marker, content)
+    # Kurse ohne Journal- oder Projektbereich (z. B. reine Theorieseiten) zeigen
+    # in der Seitenleiste keine Links ins Leere und laden keine Projektsteuerung.
+    ids = {s["id"] for s in sections}
+    for target in ("journal", "sicherung"):
+        if target not in ids:
+            page = re.sub(rf'<a href="#{target}">[^<]*</a>', "", page, count=1)
+    if "journal" not in ids:
+        # portal.js steuert nur Journal, Projekt-Notebooks und Abgabe.
+        page = page.replace('<script src="portal.js" type="module"></script>', "", 1)
     return page
 
 

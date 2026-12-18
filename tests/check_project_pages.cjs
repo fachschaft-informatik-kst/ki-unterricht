@@ -11,7 +11,7 @@ const PORT=process.env.PROJECT_PAGES_PORT||'8766';
   await new Promise(r=>setTimeout(r,600));
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,headless:true,args:JSON.parse(process.env.CHROMIUM_ARGS||'[]')});
   const errors=[];
-  for(const course of (process.env.PROJECT_PAGES_COURSES||'bok/4-klasse,irn/4-klasse').split(',')){
+  for(const course of (process.env.PROJECT_PAGES_COURSES||'bok/4-klasse').split(',')){
   const open=async(hash,context)=>{
    const p=await (context||browser).newPage({viewport:{width:1440,height:1000}});
    p.on('pageerror',e=>errors.push(e.message));

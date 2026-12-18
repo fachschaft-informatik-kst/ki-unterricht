@@ -1,0 +1,4 @@
+<span class="section-label">Theorie</span>
+<h1>Ein plappernder Papagei?</h1>
+<p class="section-intro">Chatbots schreiben Texte, die klingen, als hätte sie ein Mensch geschrieben. Versteht ein Sprachmodell, was es schreibt, oder plappert es nach, was es irgendwo aufgeschnappt hat? Diese Seite fasst zusammen, was Sie mit dem Arbeitsblatt «Sprachmodelle» und dem Trigramm-Sprachmodell untersucht haben. Sie dient zum Nachlesen und enthält keine Aufgaben.</p>
+<p class="glossary-related"><strong>Zum Nachschlagen:</strong> <a href="#glossar-sprachmodell">Sprachmodell</a> · <a href="#glossar-trainingstext">Trainingstext</a> · <a href="#glossar-n-gramm">N-Gramm / Trigramm</a> · <a href="#glossar-praefix-suffix">Präfix und Suffix</a> · <a href="#glossar-temperatur">Temperatur</a> · <a href="#glossar-halluzination">Halluzination</a></p>

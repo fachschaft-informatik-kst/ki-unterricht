@@ -31,7 +31,7 @@ Auf einer Konferenz in Dartmouth wird der Begriff «Artificial Intelligence» ge
           <details class="milestone-more">
             <summary>Kurz erklärt</summary>
             <!-- MD:START -->
-Frank Rosenblatt stellt das Perzeptron vor, ein einfaches lernendes Neuron. Es ist der Baustein aus Doppellektion 3.
+Frank Rosenblatt stellt das Perzeptron vor, ein einfaches lernendes Neuron. Es ist der Baustein der heutigen künstlichen neuronalen Netze.
 <!-- MD:END -->
           </details>
         </div></li>

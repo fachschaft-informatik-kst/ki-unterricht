@@ -303,7 +303,11 @@ try{
 
   // Word documents: session download, signed short-lived link for the local Word app.
   const docRoot=bySlug["irn/4-klasse"].courseRoot+"/lehrperson/dokumente/";
-  sources.set(docRoot+"dokumente.json",readFileSync(new URL("../"+docRoot+"dokumente.json",import.meta.url),"utf8"));
+  // IRN 4 has no AVIVA documents any more (theory pages only); a fixed index keeps the Word route covered.
+  sources.set(docRoot+"dokumente.json",JSON.stringify({version:1,course:"irn/4-klasse",
+    zip:{file:"IRN_4-Klasse_Alle_Dokumente.zip",bytes:22},
+    documents:["DL03_1_Ankommen.docx","DL03_2_Vorwissen_aktivieren.docx"].map((file,i)=>({dl:3,lesson:"Test",
+      phase:i+1,phaseName:i?"Vorwissen aktivieren":"Ankommen",minutes:5,title:"Test",file,bytes:10}))}));
   sources.set(docRoot+"DL03_1_Ankommen.docx","DOCX-BYTES");
   const docPath="/teacher/dokumente/DL03_1_Ankommen.docx?course=irn%2F4-klasse";
   assert.equal((await route(docPath)).status,302,"Documents require OAuth without a ticket");

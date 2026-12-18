@@ -54,21 +54,12 @@ assert "3 von 30 Punkten je Person" in fragments["08"]
 
 irn = ROOT / "kurse/irn/4-klasse"
 irn_lessons = load_course(irn)["lessons"]
-irn_fragments = build_materials.lesson_materials(irn, irn_lessons)
-# IRN führt «Was ist KI?» und «Wie lernt KI?» als Theorieseiten ohne Plan; DL 3–10 behalten ihre Nummern.
-assert len(irn_fragments) == 8
-assert irn_lessons[0]["number"] == 3
+# IRN 4 führt nur noch die Theorieseiten «Was ist KI?», «Wie lernt KI?» und «Sprachmodelle» ohne Plan.
+assert irn_lessons == []
+assert build_materials.lesson_materials(irn, irn_lessons) == {}
 assert load_course(irn)["placeholders"] == [{"number": 1, "title": "Was ist KI?", "view": "einstieg"},
-                                               {"number": 2, "title": "Wie lernt KI?", "view": "lernarten"}]
-for lesson in irn_lessons:
-    source = irn_fragments[lesson["id"]]
-    phases = re.findall(r"^### ([^·\n]+) · (\d+) Min\. · (.+)$", source, re.M)
-    assert [(name.strip(), int(minutes)) for name, minutes, _ in phases] == [
-        (phase["phase"], phase["minutes"]) for phase in lesson["phases"]
-    ], f"IRN4 material phases must match its own AVIVA: {lesson['id']}"
-    build_materials.material_fragment(source, lesson)
-    assert len(source.split()) >= 170
-    assert not re.search(r"kurse/bok|/bok/4-klasse", source), "IRN materials must be course-local"
+                                               {"number": 2, "title": "Wie lernt KI?", "view": "lernarten"},
+                                               {"number": 3, "title": "Sprachmodelle", "view": "sprachmodelle"}]
 
 with TemporaryDirectory() as temporary:
     root = Path(temporary)
