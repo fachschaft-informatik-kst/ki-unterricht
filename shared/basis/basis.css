@@ -209,3 +209,16 @@ body .lab-loading-spinner{border-color:#d1dffa;border-top-color:var(--accent)}
 @media(max-width:600px){.neuron-truth th,.neuron-truth td{padding:5px 8px;font-size:14px}.neuron-truth thead th{font-size:14px}}
 .formula-box .tex-block{margin:0}.formula-box .katex-display{margin:.45em 0}
 .neuron-truth tbody tr:last-child td,.truth-table tbody tr:last-child td{border-bottom:1px solid var(--line)}
+/* Einstellbare Werte mit Pfeilen (Schritte von 0.5) */
+.nv-spin{position:absolute;transform:translate(-50%,-50%);display:block}
+.nv-spin.nv-b{transform:translate(0,-50%)}
+.nv-spin input{width:8.5cqw;min-width:44px;padding:2px 0;text-align:center;font:inherit;font-weight:800;font-size:clamp(14px,2.6cqw,22px);border:1.5px solid #c9d3d6;border-radius:8px;background:#fff;color:#1f2a2e}
+.nv-spin.nv-x input{width:6cqw;min-width:34px;background:transparent;border-style:dashed;border-color:transparent}
+.nv-spin.nv-x input:hover{border-color:#9aa7ab}
+.nv-spin.nv-b input{width:8cqw;font-size:clamp(13px,2cqw,17px)}
+.nv-spin input:focus{outline:none;border-color:var(--accent);background:#fff}
+.nv-spin input.invalid{border-color:#c0572b;background:#fdf0ea}
+.nv-spin-btns{position:absolute;top:50%;left:calc(100% + 3px);transform:translateY(-50%);display:flex;flex-direction:column;gap:2px}
+.nv-spin.nv-x .nv-spin-btns{left:auto;right:calc(100% + 3px)}
+.nv-spin-btns button{width:22px;height:17px;padding:0;margin:0;min-height:0;font-size:10px;line-height:1;border:1px solid #c9d3d6;border-radius:4px;background:#fff;color:#263b43;cursor:pointer}
+.nv-spin-btns button:hover{background:#e3f1ec;border-color:var(--accent)}

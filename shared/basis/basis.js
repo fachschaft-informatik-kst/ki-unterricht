@@ -220,20 +220,28 @@ function neuronDiagram({n,labels=[],labelsAbove=false,edit={},onInput}){
  svg.append(el('text',{x:755,y:NY+66,class:'nv-small','text-anchor':'middle'},'Σ > 0 → 1, sonst 0'));
  const note=el('text',{x:IX-50,y:H-10,class:'nv-note','text-anchor':'start'},'Negatives Gewicht: Dieser Faktor spricht dagegen.');svg.append(note);
  const stage=document.createElement('div');stage.className='neuron-viz-stage';stage.append(svg);
- const place=(node,x,y,cls)=>{node.style.left=(x/W*100)+'%';node.style.top=(y/H*100)+'%';node.className='nv-field '+cls;stage.append(node);};
+ const place=(node,x,y,cls)=>{node.style.left=(x/W*100)+'%';node.style.top=(y/H*100)+'%';node.className=(node.input?'nv-spin ':'nv-field ')+cls;stage.append(node);};
  const field=(editable,label,kind,i)=>{
   if(!editable){const s=document.createElement('span');s.setAttribute('aria-label',label);return s;}
   const inp=document.createElement('input');inp.type='text';inp.inputMode='decimal';inp.setAttribute('aria-label',label);inp.autocomplete='off';
   inp.addEventListener('input',()=>{const v=nvNum(inp.value);inp.classList.toggle('invalid',v===null);if(v!==null)onInput?.(kind,i,v);});
   inp.addEventListener('blur',()=>{if(nvNum(inp.value)===null)inp.classList.remove('invalid');});
-  return inp;};
+  // Pfeile: zum nächsthöheren bzw. nächsttieferen Vielfachen von 0.5.
+  const stepTo=dir=>{const v=nvNum(inp.value)??0;const n=dir>0?(Math.floor(v*2+1e-9)+1)/2:(Math.ceil(v*2-1e-9)-1)/2;
+   inp.value=nvFmt(n);inp.classList.remove('invalid');onInput?.(kind,i,n);};
+  inp.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();stepTo(e.key==='ArrowUp'?1:-1);}});
+  const wrap=document.createElement('span');wrap.input=inp;
+  const btns=document.createElement('span');btns.className='nv-spin-btns';
+  for(const [dir,txt,lab] of [[1,'▲','um 0.5 erhöhen'],[-1,'▼','um 0.5 verringern']]){const b=document.createElement('button');b.type='button';b.textContent=txt;b.tabIndex=-1;
+   b.setAttribute('aria-label',label+' '+lab);b.addEventListener('click',()=>stepTo(dir));btns.append(b);}
+  wrap.append(inp,btns);return wrap;};
  const fx=[],fw=[];
  ys.forEach((y,i)=>{const name=labels[i]||('x'+(i+1));
   const a=field(edit.x,'Eingabe '+name,'x',i);place(a,IX,y,'nv-x'+(edit.x?'':' nv-static'));fx.push(a);
   const m=lines[i];const wy=m.y+(m.ty-m.y)*(250-IX-IR)/(x2-IX-IR)-40;
   const c=field(edit.w,'Gewicht w'+(i+1),'w',i);place(c,250,wy,'nv-w'+(edit.w?'':' nv-static'));fw.push(c);});
  const fb=field(edit.b,'Bias b','b',0);place(fb,NX,NY+NR+34,'nv-b'+(edit.b?'':' nv-static'));
- const show=(node,v)=>{if(node.tagName==='INPUT'){if(document.activeElement!==node){node.value=nvFmt(v);node.classList.remove('invalid');}}else node.textContent=nvFmt(v);};
+ const show=(n,v)=>{const node=n.input||n;if(node.tagName==='INPUT'){if(document.activeElement!==node){node.value=nvFmt(v);node.classList.remove('invalid');}}else node.textContent=nvFmt(v);};
  function set({x,w,b}){
   x.forEach((v,i)=>show(fx[i],v));w.forEach((v,i)=>show(fw[i],v));show(fb,b);
   const sum=nvSum(x,w,b),y=nvFire(sum);
