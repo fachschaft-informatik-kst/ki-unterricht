@@ -43,6 +43,22 @@
       "lessonWithoutPlan": {
         "number": 2
       }
+    },
+    {
+      "id": "basis-neuron",
+      "class": "section",
+      "navigation": {
+        "order": 4,
+        "label": "03",
+        "title": "Das künstliche Neuron"
+      },
+      "overview": {
+        "title": "Das künstliche Neuron",
+        "summary": "Ausgabewert berechnen · Logische Gatter · Lernen"
+      },
+      "lessonWithoutPlan": {
+        "number": 3
+      }
     }
   ]
 }

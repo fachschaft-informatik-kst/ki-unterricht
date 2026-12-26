@@ -149,3 +149,19 @@ body .lab-head{background:#e6edff;color:#284b8e}
 body .lab-loading:not([hidden]){background:#f7faff}
 body .lab-loading-spinner{border-color:#d1dffa;border-top-color:var(--accent)}
 @media(max-width:720px){body .concept-figure img{max-width:100%}}
+/* Interaktives Neuron (IRN 1, data-basis-neuron-calc) */
+.basis-neuron-calc{background:#fff;border:1px solid var(--line);padding:18px 20px;border-radius:12px;margin:20px 0}
+.neuron-calc-scroll{overflow-x:auto}
+.neuron-calc-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.neuron-calc-table th,.neuron-calc-table td{padding:7px 8px;text-align:center;border-bottom:1px solid var(--line)}
+.neuron-calc-table tbody th{text-align:left;white-space:nowrap}
+.neuron-calc-table input{width:100%;max-width:7.5em;padding:6px 8px;text-align:center;font:inherit;border:1px solid var(--line);border-radius:8px}
+.neuron-calc-bias th,.neuron-calc-bias td{background:var(--soft)}
+.neuron-calc-product{font-weight:650;white-space:nowrap}
+.neuron-calc-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.neuron-calc-result{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:14px 16px;background:var(--soft);border-radius:10px}
+.neuron-calc-result p{margin:0;overflow-wrap:anywhere}
+.neuron-calc-formula{font-variant-numeric:tabular-nums}
+.neuron-calc-y{grid-column:2;grid-row:1 / span 2;font-size:28px;font-weight:800;padding:6px 16px;border-radius:10px;background:#fff;color:var(--muted);border:2px solid var(--line)}
+.neuron-calc-y[data-on="1"]{color:var(--accent);border-color:var(--accent)}
+@media(max-width:560px){.neuron-calc-result{grid-template-columns:1fr}.neuron-calc-y{grid-column:1;grid-row:auto;justify-self:start}.neuron-calc-table input{max-width:5.5em}.neuron-calc-table th,.neuron-calc-table td{padding:6px 4px}}
