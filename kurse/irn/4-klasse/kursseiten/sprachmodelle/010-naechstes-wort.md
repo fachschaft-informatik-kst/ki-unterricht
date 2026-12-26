@@ -10,7 +10,7 @@
       <li>Mit <strong>4 sichtbaren Wörtern</strong> werden die Texte meist zusammenhängender, weil man mehr vom bisherigen Text kennt.</li>
     </ul>
     <div class="callout">
-      <p><strong>Merke:</strong> Ein Sprachmodell sagt das nächste Wort aus den vorangehenden Wörtern voraus. Je mehr vorangehende Wörter es berücksichtigt, desto verständlicher wird der Text. Ein Fachwort dafür ist <a href="#glossar-kontext">Kontext</a>.</p>
+      <p><strong>Merke:</strong> Ein Sprachmodell sagt das nächste Wort aus den vorangehenden Wörtern voraus. Je mehr vorangehende Wörter es berücksichtigt, desto verständlicher wird der Text. Ein Fachwort dafür ist Kontext.</p>
     </div>
   </div>
 </details>

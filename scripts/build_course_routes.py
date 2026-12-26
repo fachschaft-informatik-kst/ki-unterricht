@@ -273,6 +273,8 @@ def build(out: Path, courses: list[dict] | None = None) -> None:
                         if file == target / "index.html":
                             # Unterkapitel sind eingeklappt; beim Navigieren bleibt nur das Ziel offen.
                             content = re.sub(r"<body(?=[\s>])", "<body data-collapse-chapters", content, count=1)
+                            # Menü: umbrochene Kapitelnamen bündig unter dem ersten Wort (hängender Einzug).
+                            content = content.replace("</head>", '<style data-irn-nav>.nav a{display:flex;align-items:baseline}.nav a>span{flex:0 0 auto}</style></head>', 1)
                 file.write_text(content, encoding="utf-8")
         else:
             target.mkdir(parents=True, exist_ok=True)

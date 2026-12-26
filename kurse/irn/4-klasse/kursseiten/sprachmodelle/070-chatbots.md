@@ -27,7 +27,7 @@
           <tr>
             <th>Bausteine</th>
             <td>ganze Wörter</td>
-            <td><a href="#glossar-token">Tokens</a>, also Wörter oder Wortteile</td>
+            <td>Tokens, also Wörter oder Wortteile</td>
           </tr>
           <tr>
             <th>Erfahrungsschatz</th>

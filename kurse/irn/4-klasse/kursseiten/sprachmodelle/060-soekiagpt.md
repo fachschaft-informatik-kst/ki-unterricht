@@ -5,10 +5,10 @@
   <div class="kapitel-body">
     <p><a href="https://www.soekia.ch/GPT/" target="_blank" rel="noopener noreferrer">SoekiaGPT</a> der Pädagogischen Hochschule Schwyz ist ein Sprachmodell zum Ausprobieren. Es arbeitet nach demselben Prinzip wie das Trigramm-Sprachmodell, lässt sich aber genauer einstellen.</p>
     <h3>N-Gramme</h3>
-    <p>Ein <a href="#glossar-n-gramm">N-Gramm</a> ist eine Folge von N Wörtern; ein Trigramm ist ein N-Gramm mit N = 3. SoekiaGPT bezieht standardmässig alle N-Gramme bis N = 5 ein, also bis zu vier Wörter Rückblick. Deshalb sind seine Texte deutlich besser als die des Trigramm-Sprachmodells.</p>
+    <p>Ein N-Gramm ist eine Folge von N Wörtern; ein Trigramm ist ein N-Gramm mit N = 3. SoekiaGPT bezieht standardmässig alle N-Gramme bis N = 5 ein, also bis zu vier Wörter Rückblick. Deshalb sind seine Texte deutlich besser als die des Trigramm-Sprachmodells.</p>
     <p><strong>Je höher die Grenze für N, desto verständlicher werden die Texte.</strong> Gleichzeitig werden sie dem Trainingstext immer ähnlicher.</p>
     <h3>Temperatur</h3>
-    <p>Die <a href="#glossar-temperatur">Temperatur</a> legt fest, wie stark die Häufigkeiten bei der Auswahl des nächsten Wortes zählen:</p>
+    <p>Die Temperatur legt fest, wie stark die Häufigkeiten bei der Auswahl des nächsten Wortes zählen:</p>
     <ul>
       <li><strong>Hohe Temperatur:</strong> Auch seltene Wörter werden oft gewählt. Der Text wird zufälliger und schwerer verständlich.</li>
       <li><strong>Tiefe Temperatur:</strong> Fast immer wird das häufigste Wort gewählt. Der Text bleibt nahe am Wortlaut des Trainingstextes.</li>

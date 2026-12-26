@@ -5,8 +5,8 @@
   <div class="kapitel-body">
     <figure class="concept-figure neuron-figure">
       <img alt="Schematische Nervenzelle mit Dendriten, Synapsen, Zellkörper, Axonhügel und Axon. Jedem Teil ist der passende Baustein des künstlichen Neurons zugeordnet." loading="lazy" src="grafiken/neuron_biologisch.svg"/>
-      <figcaption>Das Vorbild: Eine Nervenzelle nimmt Reize auf, gewichtet sie an den Synapsen, summiert sie im Zellkörper und feuert ab einer Schwelle. Genau diese Bausteine baut das künstliche Neuron nach, als Rechenmodell und nicht als Nachbau.</figcaption>
+      <figcaption>Das Vorbild: Eine Nervenzelle nimmt Reize auf, gewichtet sie an den Synapsen, summiert sie im Zellkörper und feuert, wenn die Summe gross genug ist. Genau diese Bausteine baut das künstliche Neuron nach, als Rechenmodell und nicht als Nachbau.</figcaption>
     </figure>
-    <p><strong>Schwelle und Bias:</strong> Die Nervenzelle feuert erst, wenn die Summe der Reize eine Schwelle s erreicht. Beim künstlichen Neuron schreiben wir diese Schwelle als Bias b = −s in die Summe. Dann lautet die Regel immer gleich: Ab Σ ≥ 0 ist der Ausgabewert 1.</p>
+    <p><strong>Und der Bias?</strong> Die Nervenzelle feuert erst, wenn die Summe der Reize gross genug ist. Beim künstlichen Neuron übernimmt das der Bias b: Er wird zur Summe dazugezählt. Die Regel lautet dann immer gleich: Ab Σ ≥ 0 ist der Ausgabewert 1, sonst 0. Ein negativer Bias heisst: Es braucht starke Reize, bis das Neuron feuert.</p>
   </div>
 </details>

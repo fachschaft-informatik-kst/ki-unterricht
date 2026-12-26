@@ -144,7 +144,7 @@
       "gruppe": "Künstliche neuronale Netze",
       "begriff": "Bias (Neuron)",
       "basis": "Die Grundeinstellung eines Neurons: Sie verschiebt, wann es «Ja» sagt.",
-      "vertieft": "Ein additiver Parameter b in f(w₁x₁ + … + wₙxₙ + b), der die Entscheidungsschwelle verschiebt.",
+      "vertieft": "Ein additiver Parameter b in f(w₁x₁ + … + wₙxₙ + b), der verschiebt, ab welchen Eingaben das Neuron 1 ausgibt.",
       "beispiel": "Auch ohne Sonne kann ein positiver Bias eine Entscheidung begünstigen.",
       "frage": "Worin unterscheidet sich der Bias von einem Gewicht?",
       "antwort": "Gewichte steuern einzelne Eingaben; der Bias verschiebt die Grundeinstellung."
@@ -155,7 +155,7 @@
       "begriff": "Aktivierungsfunktion",
       "basis": "Eine Rechenregel, die aus der Summe eines Neurons seine Ausgabe macht.",
       "vertieft": "Eine Funktion f, häufig nichtlinear, die auf die gewichtete Summe mit Bias angewendet wird.",
-      "beispiel": "Eine Schwellenfunktion gibt bei genügend grosser Summe 1 aus.",
+      "beispiel": "Die Stufenfunktion gibt ab Σ ≥ 0 eine 1 aus, sonst 0.",
       "frage": "Warum reicht eine reine Summe oft nicht?",
       "antwort": "Nichtlineare Aktivierungen ermöglichen Muster, die eine reine Summe nicht darstellen kann."
     },

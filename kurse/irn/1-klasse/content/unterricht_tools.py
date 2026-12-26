@@ -59,7 +59,7 @@ def neuron_zeigen(x1=1, x2=1, w1=1., w2=1., bias=-1.5):
     ax.text(5, .35, f'Σ = {x1:g}·{w1:g} + {x2:g}·{w2:g} = {summe:g}   ·   {summe:g} + ({bias:g}) = {gesamt:g}   ·   '
             + (f'{gesamt:g} ≥ 0: das Neuron «feuert»' if feuert else f'{gesamt:g} < 0: das Neuron feuert nicht'), ha='center', fontsize=9.5)
     plt.tight_layout(); plt.show()
-    print(f'Schwelle s = −Bias = {-bias:g}: Das Neuron feuert, wenn die gewichtete Summe Σ = {summe:g} mindestens {-bias:g} erreicht.')
+    print(f'Stufenfunktion: Das Neuron feuert, wenn Σ + b = {gesamt:g} mindestens 0 ist.')
     return int(feuert)
 
 
@@ -97,10 +97,10 @@ def neuron_vergleich():
     ax.annotate('', xy=(8.6, 3), xytext=(5.4, 3), arrowprops=dict(arrowstyle='->', lw=2))
     ax.text(9.2, 3, 'y', fontsize=13, ha='center', va='center')
     ax.text(5.0, 6.0, 'Ausgabe 1 oder 0', ha='center', fontsize=8, color='#52656a')
-    ax.text(4.5, 1.0, 'Schwelle s\n(Bias b = −s)', ha='center', fontsize=8, color='#52656a')
+    ax.text(4.5, 1.0, 'Bias b\n(feuert ab Σ ≥ 0)', ha='center', fontsize=8, color='#52656a')
     ax.text(1.2, 6.0, 'Eingaben (Zahlen)', ha='center', fontsize=8, color='#52656a')
     for n, (x, y) in {1: (.5, 5.7), 2: (2.4, 4.5), 3: (4.5, 4.2), 4: (4.5, 1.7), 5: (7, 3.6)}.items(): marke(ax, x, y, n)
-    fig.text(.5, .02, '1 Reize aufnehmen · 2 Verbindungsstärke · 3 Summieren · 4 Schwelle · 5 Weiterleiten (ganz oder gar nicht)', ha='center', fontsize=9)
+    fig.text(.5, .02, '1 Reize aufnehmen · 2 Verbindungsstärke · 3 Summieren · 4 Feuern ab Σ ≥ 0 · 5 Weiterleiten (ganz oder gar nicht)', ha='center', fontsize=9)
     plt.tight_layout(rect=(0, .05, 1, 1)); plt.show()
     print('Gleiche Nummer = gleiche Aufgabe. Die Dicke der Verbindung in beiden Bildern steht für ihre Stärke (Gewicht).')
 
