@@ -193,6 +193,10 @@ const nvNum=s=>{const t=String(s).trim().replace(',','.').replace('−','-');con
 const nvList=v=>(v||'').split(',').filter(s=>s.trim()!=='').map(Number);
 const nvSum=(x,w,b)=>Math.round((x.reduce((s,xi,i)=>s+xi*w[i],0)+b)*1e9)/1e9;
 const nvFire=sum=>sum>0?1:0;
+const nvNumTex=v=>{const r=Math.round(v*1e6)/1e6;return String(Object.is(r,-0)?0:r);};
+// Zelle oder Element mit einer Zahl bzw. Formel in LaTeX füllen (Ersatztext ohne KaTeX).
+function nvMath(el,src,plain){const s=document.createElement('span');nvSetTex(s,src,plain??src);el.replaceChildren(s);return el;}
+const nvMathNum=(el,v)=>nvMath(el,nvNumTex(v),nvFmt(v));
 function nvSetTex(el,src,plain){el.dataset.tex=src;el.classList.add('tex');
  if(window.katex){try{window.katex.render(src,el,{throwOnError:false});return;}catch{}}
  el.textContent=plain??src;}
@@ -271,15 +275,21 @@ for(const lab of document.querySelectorAll('[data-basis-neuron-viz]')){
  const reset=nvButton('Zurücksetzen');reset.addEventListener('click',()=>{state=structuredClone(start);update(true);});
  lab.replaceChildren(...d.nodes,formula,reset);
  function update(){const {sum,y}=d.set(state);
-  formula.textContent='Σ = '+state.x.map((x,i)=>nvPar(x)+'·'+nvPar(state.w[i])).join(' + ')+' + '+nvPar(state.b)+' = '+nvFmt(sum)
-   +(y?'  →  Σ > 0, also ist die Ausgabe 1 (Ja).':'  →  Σ ist nicht grösser als 0, also ist die Ausgabe 0 (Nein).');}
+  const plain='Σ = '+state.x.map((x,i)=>nvPar(x)+'·'+nvPar(state.w[i])).join(' + ')+' + '+nvPar(state.b)+' = '+nvFmt(sum);
+  const src='\\Sigma = '+state.x.map((x,i)=>nvTex(x)+'\\cdot '+nvTex(state.w[i])).join(' + ')+' + '+nvTex(state.b)+' = '+(Math.round(sum*1e6)/1e6)
+   +(y?' > 0':' \\le 0');
+  const math=document.createElement('span');nvSetTex(math,src,plain+(y?' > 0':' ≤ 0'));
+  formula.replaceChildren(math,document.createTextNode(y?'  →  Die Ausgabe ist 1 (Ja).':'  →  Die Ausgabe ist 0 (Nein).'));}
  update();
 }
 
 // Kapitel 4: Neuron als logisches Gatter mit anklickbarer Wahrheitstabelle.
 const NV_ROWS=[[0,0],[0,1],[1,0],[1,1]];
 function nvTruthTable(cols){const t=document.createElement('table');t.className='neuron-truth';
- t.innerHTML='<thead><tr>'+cols.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody></tbody>';return t;}
+ t.innerHTML='<thead><tr>'+cols.map(()=>'<th scope="col"></th>').join('')+'</tr></thead><tbody></tbody>';
+ cols.forEach((c,i)=>{const th=t.tHead.rows[0].cells[i];if(typeof c==='string')th.textContent=c;else{nvMath(th,c.t,c.p);if(c.after)th.append(c.after);}});return t;}
+const NV_COL={x1:{t:'x_1',p:'x₁'},x2:{t:'x_2',p:'x₂'},sum:{t:'\\Sigma',p:'Σ'},y:{t:'y',p:'y'},soll:{t:'\\text{soll}',p:'soll'},
+ w1:{t:'w_1',p:'w₁'},w2:{t:'w_2',p:'w₂'},b:{t:'b',p:'b'}};
 function nvSelectable(tr,select){tr.tabIndex=0;tr.addEventListener('click',select);
  tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();}});}
 for(const lab of document.querySelectorAll('[data-basis-gate]')){
@@ -289,8 +299,9 @@ for(const lab of document.querySelectorAll('[data-basis-gate]')){
  const d=neuronDiagram({n:2,labelsAbove:true,labels:['x₁','x₂'],edit:{w:editable,b:editable},
   onInput:(k,i,v)=>{if(k==='b')state.b=v;else state.w[i]=v;update();}});
  const hint=nvP('neuron-truth-hint','👆 Klicken Sie auf eine Zeile der Wahrheitstabelle: Ihre Eingaben x₁ und x₂ werden ins Neuron übernommen.');
- const table=nvTruthTable(['x₁','x₂','Σ','y','soll ('+gate+')','']);const body=table.tBodies[0];
- const rows=NV_ROWS.map((r,j)=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+r[0]+'</td><td>'+r[1]+'</td><td></td><td></td><td>'+soll[j]+'</td><td></td>';
+ const table=nvTruthTable([NV_COL.x1,NV_COL.x2,NV_COL.sum,NV_COL.y,{...NV_COL.soll,after:' ('+gate+')'},'']);const body=table.tBodies[0];
+ const rows=NV_ROWS.map((r,j)=>{const tr=document.createElement('tr');tr.innerHTML='<td></td><td></td><td></td><td></td><td></td><td></td>';
+  nvMathNum(tr.cells[0],r[0]);nvMathNum(tr.cells[1],r[1]);nvMathNum(tr.cells[4],soll[j]);
   tr.setAttribute('aria-label','Eingaben x₁ = '+r[0]+', x₂ = '+r[1]+' ins Neuron übernehmen');
   nvSelectable(tr,()=>{selected=j;state.x=[...r];update();});body.append(tr);return tr;});
  const wrap=document.createElement('div');wrap.className='neuron-truth-wrap';wrap.append(table);
@@ -300,7 +311,7 @@ for(const lab of document.querySelectorAll('[data-basis-gate]')){
  lab.replaceChildren(...parts);
  function update(){d.set(state);let ok=0;
   rows.forEach((tr,j)=>{const sum=nvSum(NV_ROWS[j],state.w,state.b),y=nvFire(sum),good=y===soll[j];ok+=good;
-   tr.cells[2].textContent=nvFmt(sum);tr.cells[3].textContent=y;tr.cells[3].className=good?'ok':'bad';
+   nvMathNum(tr.cells[2],sum);nvMathNum(tr.cells[3],y);tr.cells[3].className=good?'ok':'bad';
    tr.cells[5].textContent=good?'✓':'✗';tr.cells[5].className=good?'ok':'bad';
    tr.classList.toggle('selected',j===selected);tr.setAttribute('aria-current',j===selected?'true':'false');});
   status.className='neuron-truth-status '+(ok===4?'ok':'');
@@ -323,20 +334,22 @@ for(const lab of document.querySelectorAll('[data-basis-learn]')){
  controls.append(stepBtn,epochBtn,resetBtn,rateLabel);
  const where=nvP('neuron-learn-where');
  const hint=nvP('neuron-truth-hint','👆 Klicken Sie auf eine Zeile, um den Trainingspunkt im Neuron anzuzeigen. Der Pfeil ➜ zeigt, mit welchem Punkt der nächste Lernschritt rechnet.');
- const table=nvTruthTable(['','x₁','x₂','Σ','y','soll','']);const body=table.tBodies[0];
- const rows=points.map((p,j)=>{const tr=document.createElement('tr');tr.innerHTML='<td class="arrow"></td><td>'+p[0]+'</td><td>'+p[1]+'</td><td></td><td></td><td>'+p[2]+'</td><td></td>';
+ const table=nvTruthTable(['',NV_COL.x1,NV_COL.x2,NV_COL.sum,NV_COL.y,NV_COL.soll,'']);const body=table.tBodies[0];
+ const rows=points.map((p,j)=>{const tr=document.createElement('tr');tr.innerHTML='<td class="arrow"></td><td></td><td></td><td></td><td></td><td></td><td></td>';
+  nvMathNum(tr.cells[1],p[0]);nvMathNum(tr.cells[2],p[1]);nvMathNum(tr.cells[5],p[2]);
   tr.setAttribute('aria-label','Trainingspunkt ('+p[0]+', '+p[1]+') im Neuron anzeigen');
   nvSelectable(tr,()=>{st.shown=j;update();});body.append(tr);return tr;});
  const wrap=document.createElement('div');wrap.className='neuron-truth-wrap';wrap.append(table);
  const log=document.createElement('div');log.className='neuron-learn-log';log.setAttribute('aria-live','polite');
  log.append(nvP('','Noch kein Lernschritt. Klicken Sie auf «Ein Lernschritt».'));
  const histWrap=document.createElement('div');histWrap.className='neuron-truth-wrap';
- const hist=nvTruthTable(['Epoche','Korrekturen','w₁','w₂','b']);hist.hidden=true;histWrap.append(hist);
+ const hist=nvTruthTable(['Epoche','Korrekturen',NV_COL.w1,NV_COL.w2,NV_COL.b]);hist.hidden=true;histWrap.append(hist);
  lab.replaceChildren(...d.nodes,controls,where,hint,wrap,log,histWrap);
  function texLine(src,plain){const p=document.createElement('p');const s=document.createElement('span');nvSetTex(s,src,plain);p.append(s);return p;}
  function step(){if(!points.length)return;
   const j=st.next,[a,b2,soll]=points[j],x=[a,b2],sum=nvSum(x,st.w,st.b),y=nvFire(sum),e=soll-y,old={w:[...st.w],b:st.b},r=st.rate;
-  const head=nvP('neuron-learn-head');head.textContent='Epoche '+st.epoch+', Lernschritt '+(j+1)+': Trainingspunkt ('+a+', '+b2+'), soll = '+soll;
+  const head=nvP('neuron-learn-head');head.append('Epoche '+st.epoch+', Lernschritt '+(j+1)+': Trainingspunkt ');
+  const pt=document.createElement('span');nvSetTex(pt,`(${a}, ${b2}),\\ \\text{soll} = ${soll}`,`(${a}, ${b2}), soll = ${soll}`);head.append(pt);
   const lines=[head,texLine(`\\Sigma = ${nvTex(old.w[0])}\\cdot ${a} + ${nvTex(old.w[1])}\\cdot ${b2} + ${nvTex(old.b)} = ${Math.round(sum*1e6)/1e6} \\;\\Rightarrow\\; y = ${y}`,
    `Σ = ${nvPar(old.w[0])}·${a} + ${nvPar(old.w[1])}·${b2} + ${nvPar(old.b)} = ${nvFmt(sum)} → y = ${y}`),
    texLine(`e = \\text{soll} - y = ${soll} - ${y} = ${e}`,`e = soll − y = ${soll} − ${y} = ${nvFmt(e)}`)];
@@ -359,13 +372,13 @@ for(const lab of document.querySelectorAll('[data-basis-learn]')){
  function update(){
   const p=points[st.shown]||[0,0,0];d.set({x:[p[0],p[1]],w:st.w,b:st.b});
   rows.forEach((tr,j)=>{const q=points[j],sum=nvSum([q[0],q[1]],st.w,st.b),y=nvFire(sum),good=y===q[2];
-   tr.cells[0].textContent=j===st.next?'➜':'';tr.cells[3].textContent=nvFmt(sum);tr.cells[4].textContent=y;tr.cells[4].className=good?'ok':'bad';
+   tr.cells[0].textContent=j===st.next?'➜':'';nvMathNum(tr.cells[3],sum);nvMathNum(tr.cells[4],y);tr.cells[4].className=good?'ok':'bad';
    tr.cells[6].textContent=good?'✓':'✗';tr.cells[6].className=good?'ok':'bad';
    tr.classList.toggle('selected',j===st.shown);tr.setAttribute('aria-current',j===st.shown?'true':'false');});
   where.textContent=st.done?'Training abgeschlossen. Mit «Zurücksetzen» beginnt es von vorne.':'Als Nächstes: Epoche '+st.epoch+', Lernschritt '+(st.next+1)+' von '+points.length+'.';
   hist.hidden=!st.history.length;
   hist.tBodies[0].replaceChildren(...st.history.map(h=>{const tr=document.createElement('tr');
-   tr.innerHTML=`<td>${h.epoch}</td><td>${h.corr}</td><td>${nvFmt(h.w[0])}</td><td>${nvFmt(h.w[1])}</td><td>${nvFmt(h.b)}</td>`;return tr;}));}
+   tr.innerHTML=`<td>${h.epoch}</td><td>${h.corr}</td><td></td><td></td><td></td>`;nvMathNum(tr.cells[2],h.w[0]);nvMathNum(tr.cells[3],h.w[1]);nvMathNum(tr.cells[4],h.b);return tr;}));}
  update();
 }
 

@@ -23,7 +23,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td>ein pferd</td><td>ist (1×), kann (2×)</td></tr>
+          <tr><td>ein pferd</td><td>ist (<span class="tex">1\times</span>), kann (<span class="tex">2\times</span>)</td></tr>
           <tr><td>pferd kann</td><td>im, schnell</td></tr>
           <tr><td>ist ein</td><td>grosses, pflanzenfresser, fluchttier.</td></tr>
           <tr><td>grosses tier.</td><td>es</td></tr>

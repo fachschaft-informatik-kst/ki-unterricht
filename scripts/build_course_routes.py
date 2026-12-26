@@ -195,8 +195,8 @@ def copy_course_assets(course: dict, target: Path) -> None:
         # Eigenständige ELIZA-Chatseite; der Meilenstein Eliza öffnet sie als Pop-up.
         (target / "eliza").mkdir(exist_ok=True)
         shutil.copy2(ROOT / "shared/eliza/index.html", target / "eliza/index.html")
-    if course["slug"] == "irn/1-klasse":
-        # KaTeX für die LaTeX-Formeln (Kapitel «Das lernende Neuron»); basis.js lädt es nur bei Bedarf.
+    if course["teacher"] == "IRN":
+        # KaTeX für die LaTeX-Formeln; basis.js bzw. progress.js laden es nur bei Bedarf.
         shutil.copytree(ROOT / "shared/katex", target / "katex", dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns("README.md", "LICENSE"))
         shutil.copy2(ROOT / "shared/katex/LICENSE", target / "katex/LICENSE.txt")

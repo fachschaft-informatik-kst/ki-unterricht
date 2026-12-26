@@ -208,3 +208,12 @@ render();filter();experiment('vielfalt');document.documentElement.classList.add(
  document.body.append(toggle);apply();}
 if(!storageOK)$('save-status').textContent='Gespeicherter Stand konnte nicht geladen werden. Sichern Sie Ihre Arbeit über den Download.';
 })();
+// Formeln in LaTeX (.tex, .tex-block) mit KaTeX setzen; KaTeX liegt nur in Kursen mit Formeln (katex/) und wird bei Bedarf geladen.
+(()=>{
+  if(!document.querySelector('.tex')||window.katex)return;
+  const css=document.createElement('link');css.rel='stylesheet';css.href='katex/katex.min.css';document.head.append(css);
+  const js=document.createElement('script');js.src='katex/katex.min.js';
+  js.addEventListener('load',()=>{for(const el of document.querySelectorAll('.tex')){const src=el.dataset.tex??el.textContent;el.dataset.tex=src;
+    try{window.katex.render(src,el,{throwOnError:false,displayMode:el.classList.contains('tex-block')});}catch{}}});
+  document.head.append(js);
+})();
