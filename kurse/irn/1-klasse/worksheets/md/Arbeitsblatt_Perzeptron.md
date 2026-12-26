@@ -10,8 +10,8 @@ lang: de-CH
 
 ## 1 · Eine Entscheidung rechnen
 Summe = Eingang 1 × Gewicht 1 + Eingang 2 × Gewicht 2 + Bias.
-Ausgabe 1 bei Summe ≥ 0, sonst 0.
-Der Bias wird zur gewichteten Summe dazugezählt. Das Neuron «feuert» (Ausgabe 1), wenn Σ = w₁·x₁ + w₂·x₂ + b mindestens 0 ist.
+Ausgabe 1 bei Summe > 0, sonst 0.
+Der Bias wird zur gewichteten Summe dazugezählt. Das Neuron «feuert» (Ausgabe 1), wenn Σ = w₁·x₁ + w₂·x₂ + b grösser als 0 ist.
 Gewichte: 1 und 1, Bias: −1.5.
 
 | Eingabe | Summe | Ausgabe |
@@ -36,7 +36,7 @@ XOR: (0,0) und (1,1) gehören zu Klasse 0, (0,1) und (1,0) zu Klasse 1.
 Zeichnen Sie die vier Punkte. Kann eine Gerade die Klassen trennen?
 
 Zusatz für Schnelle: Jede Zeile ist eine Bedingung an w₁, w₂ und b. Ausgabe 1 heisst
-Summe ≥ 0, Ausgabe 0 heisst Summe < 0. Schreiben Sie die vier Bedingungen auf. Welche
+Summe > 0, Ausgabe 0 heisst Summe ≤ 0. Schreiben Sie die vier Bedingungen auf. Welche
 drei widersprechen sich?
 
 Danach im Notebook die Gewichte und den Bias mit Reglern verändern.
