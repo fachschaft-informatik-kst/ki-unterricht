@@ -123,7 +123,7 @@ assert.deepEqual((await loadTeacherCourses("token",courseMock,"example/repo")).m
 // IRN 1 keeps only «01 Was ist KI?» and «02 Wie lernt KI?» (theory pages without plan).
 const irnShape={
   1:{removedAllBut:["basis-start","basis-ki","basis-lernen","basis-neuron"],withoutPlan:[1,2,3],lessons:3},
-  4:{removedAllBut:["start","einstieg","lernarten","sprachmodelle","glossar"],withoutPlan:[1,2,3],lessons:3}
+  4:{removedAllBut:["start","einstieg","lernarten","sprachmodelle"],withoutPlan:[1,2,3],lessons:3}
 };
 for(const grade of [1,4]){
   const root="../kurse/irn/"+grade+"-klasse/kursseiten/";

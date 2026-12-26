@@ -116,6 +116,7 @@ for course in manifest["courses"]:
     chapters = re.findall(r'<details class="kapitel"[^>]*>', page)
     assert chapters and not any(re.search(r"\sopen[\s>]", tag) for tag in chapters), course["slug"]
     assert "<body data-collapse-chapters" in page, course["slug"]
+    assert "<style data-irn-nav>" in page, course["slug"]
 for course in manifest["courses"]:
     if course["teacher"] != "IRN":
         page = (dist / course["slug"] / "index.html").read_text(encoding="utf-8")

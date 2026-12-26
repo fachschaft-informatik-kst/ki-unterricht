@@ -27,8 +27,8 @@
     <line x1="125" y1="260" x2="400" y2="192" stroke="#be572b" stroke-width="5"/>
   </g>
   <g font-weight="bold" font-size="17">
-    <text x="215" y="86" fill="#176c63">+2</text>
-    <text x="215" y="155" fill="#176c63">+2</text>
+    <text x="215" y="86" fill="#176c63">2</text>
+    <text x="215" y="155" fill="#176c63">2</text>
     <text x="215" y="262" fill="#be572b">−4</text>
   </g>
   <text x="215" y="306" fill="#52656a" font-size="13">Negatives Gewicht: Dieser Faktor spricht dagegen.</text>

@@ -86,13 +86,13 @@
 <circle cx="14" cy="14" r="14" fill="#176c63"/><text x="14" y="20" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">3</text>
 <text x="40" y="12" font-size="17" font-weight="700" fill="#182b31">Zellkörper</text>
 <text x="40" y="32" font-size="13.5" fill="#52656a">sammelt alle Reize</text>
-<text x="40" y="53" font-size="14" font-weight="650" fill="#076959">→ Summe Σ = x₁w₁ + x₂w₂ + …</text>
+<text x="40" y="53" font-size="14" font-weight="650" fill="#076959">→ Summe Σ = x₁w₁ + x₂w₂ + … + b</text>
 </g>
 <g transform="translate(20,440)">
 <circle cx="14" cy="14" r="14" fill="#8a6bb0"/><text x="14" y="20" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">4</text>
 <text x="40" y="12" font-size="17" font-weight="700" fill="#182b31">Axonhügel</text>
-<text x="40" y="32" font-size="13.5" fill="#52656a">ab einer Schwelle entsteht ein Impuls</text>
-<text x="40" y="53" font-size="14" font-weight="650" fill="#076959">→ Schwelle s (Bias b = −s)</text>
+<text x="40" y="32" font-size="13.5" fill="#52656a">ist die Summe gross genug, feuert die Zelle</text>
+<text x="40" y="53" font-size="14" font-weight="650" fill="#076959">→ Stufenfunktion: ab Σ ≥ 0 ist y = 1</text>
 </g>
 <g transform="translate(340,440)">
 <circle cx="14" cy="14" r="14" fill="#52656a"/><text x="14" y="20" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">5</text>

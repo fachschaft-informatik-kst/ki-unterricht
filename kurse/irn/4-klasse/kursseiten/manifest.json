@@ -58,15 +58,6 @@
       "lessonWithoutPlan": {
         "number": 3
       }
-    },
-    {
-      "id": "glossar",
-      "class": "section",
-      "navigation": {
-        "order": 9,
-        "label": "A–Z",
-        "title": "Glossar"
-      }
     }
   ]
 }

@@ -10,7 +10,7 @@
       <li><strong>Korrekte Trainingstexte garantieren keine sinnvollen Antworten.</strong> Auch aus richtigen Sätzen kann das Modell falsche Aussagen zusammensetzen.</li>
       <li><strong>Falsche Trainingstexte führen zu falschen Antworten.</strong> Das Modell gibt wieder, was in seinen Texten steht, und prüft nicht, ob es stimmt.</li>
     </ul>
-    <p>Ein Text kann also flüssig und <strong>plausibel</strong> klingen und trotzdem <strong>falsch</strong> sein. Erfindet eine KI überzeugend klingende, aber falsche Angaben, spricht man von einer <a href="#glossar-halluzination">Halluzination</a>.</p>
+    <p>Ein Text kann also flüssig und <strong>plausibel</strong> klingen und trotzdem <strong>falsch</strong> sein. Erfindet eine KI überzeugend klingende, aber falsche Angaben, spricht man von einer Halluzination.</p>
     <div class="callout">
       <p><strong>Merke:</strong> Gut formuliert heisst nicht wahr. Wichtige Aussagen einer KI prüfe ich mit einer zweiten, unabhängigen Quelle.</p>
     </div>
