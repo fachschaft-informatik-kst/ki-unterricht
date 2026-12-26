@@ -155,7 +155,7 @@
       "begriff": "Aktivierungsfunktion",
       "basis": "Eine Rechenregel, die aus der Summe eines Neurons seine Ausgabe macht.",
       "vertieft": "Eine Funktion f, häufig nichtlinear, die auf die gewichtete Summe mit Bias angewendet wird.",
-      "beispiel": "Die Stufenfunktion gibt ab Σ ≥ 0 eine 1 aus, sonst 0.",
+      "beispiel": "Die Stufenfunktion gibt bei Σ > 0 eine 1 aus, sonst 0.",
       "frage": "Warum reicht eine reine Summe oft nicht?",
       "antwort": "Nichtlineare Aktivierungen ermöglichen Muster, die eine reine Summe nicht darstellen kann."
     },

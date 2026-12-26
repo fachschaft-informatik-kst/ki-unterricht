@@ -1,44 +1,51 @@
-<details class="kapitel" id="gatter-mit-neuron" data-kurz="Mit passenden Gewichten und Bias verhält sich ein Neuron wie ein logisches Gatter. So prüfen und finden Sie die Werte.">
+<details class="kapitel" id="gatter-mit-neuron" data-kurz="Mit passenden Gewichten und Bias verhält sich ein Neuron wie ein logisches Gatter. Prüfen und selbst einstellen.">
   <summary><span class="kapitel-nr">4</span>
     <h2 class="kapitel-titel">Logische Gatter mit künstlichem Neuron</h2>
   </summary>
   <div class="kapitel-body">
-    <p>Ein Neuron mit zwei Eingaben gibt ebenfalls 0 oder 1 aus. Mit passenden Gewichten w₁, w₂ und passendem Bias b verhält es sich deshalb genau wie ein logisches Gatter. Die Rechnung bleibt immer dieselbe: <strong>Σ = w₁·x₁ + w₂·x₂ + b</strong>, und ab Σ ≥ 0 ist y = 1.</p>
+    <p>Ein Neuron mit zwei Eingaben gibt ebenfalls 0 oder 1 aus. Mit passenden Gewichten w₁, w₂ und passendem Bias b verhält es sich deshalb genau wie ein logisches Gatter. Die Rechnung bleibt immer dieselbe: <strong>Σ = w₁·x₁ + w₂·x₂ + b</strong>. Ist Σ grösser als 0, ist y = 1, sonst 0.</p>
     <!-- MD:START -->
 ### Prüfen: Realisiert ein Neuron ein Gatter?
 
-Ein Neuron **realisiert** ein Gatter, wenn es für **alle vier** Eingabekombinationen den Soll-Wert ausgibt. So gehen Sie vor:
+Ein Neuron **realisiert** ein Gatter, wenn es für **alle vier** Eingabekombinationen den Soll-Wert ausgibt. Schon **eine** falsche Zeile genügt für ein Nein.
 
-1. Rechnen Sie für jede der vier Zeilen der Wahrheitstabelle Σ und y aus.
-2. Vergleichen Sie jedes y mit dem Soll-Wert.
-3. Stimmen alle vier Zeilen, realisiert das Neuron das Gatter. Schon **eine** falsche Zeile genügt für ein Nein.
-
-**Beispiel NAND** mit w₁ = −1, w₂ = −1 und b = 1.5:
-
-| x₁ | x₂ | Rechnung | Σ | y | soll (NAND) | |
-|:--:|:--:|:---|:--:|:--:|:--:|:--:|
-| 0 | 0 | 0·(−1) + 0·(−1) + 1.5 | 1.5 | 1 | 1 | ✓ |
-| 0 | 1 | 0·(−1) + 1·(−1) + 1.5 | 0.5 | 1 | 1 | ✓ |
-| 1 | 0 | 1·(−1) + 0·(−1) + 1.5 | 0.5 | 1 | 1 | ✓ |
-| 1 | 1 | 1·(−1) + 1·(−1) + 1.5 | −0.5 | 0 | 0 | ✓ |
-
-Alle vier Zeilen stimmen: Dieses Neuron realisiert ein NAND-Gatter.
+**Beispiel AND** mit den festen Werten w₁ = 1, w₂ = 1 und b = −1.5. Klicken Sie nacheinander auf alle vier Zeilen der Wahrheitstabelle und beobachten Sie, was das Neuron ausgibt.
 <!-- MD:END -->
+    <div class="basis-neuron-viz" data-basis-gate data-gate="AND" data-soll="0,0,0,1" data-w="1,1" data-b="-1.5"><p class="small muted">Das interaktive Neuron braucht JavaScript.</p></div>
+    <p>Nur wenn beide Eingaben 1 sind, ist die Summe 1 + 1 − 1.5 = 0.5 grösser als 0. In allen anderen Zeilen bleibt sie bei 0 oder darunter. Alle vier Zeilen stimmen: Dieses Neuron realisiert ein AND-Gatter.</p>
     <!-- MD:START -->
-### Finden: Welche Werte passen?
+### Selbst einstellen: OR und NAND
 
-Weil die Eingaben nur 0 oder 1 sind, wird die Summe in jeder Zeile sehr einfach. Aus jeder Zeile der Wahrheitstabelle entsteht eine **Bedingung**:
+Jetzt sind Sie dran. Klicken Sie im Bild auf die Gewichte und den Bias und ändern Sie die Werte, bis in der Wahrheitstabelle **alle vier Zeilen** ein ✓ haben. Die Tabelle rechnet bei jeder Änderung alle Zeilen sofort neu. Es gibt viele richtige Lösungen.
 
-| x₁ | x₂ | Σ vereinfacht | NAND soll | Bedingung |
-|:--:|:--:|:---|:--:|:---|
-| 0 | 0 | b | 1 | b ≥ 0 |
-| 0 | 1 | w₂ + b | 1 | w₂ + b ≥ 0 |
-| 1 | 0 | w₁ + b | 1 | w₁ + b ≥ 0 |
-| 1 | 1 | w₁ + w₂ + b | 0 | w₁ + w₂ + b &lt; 0 |
-
-Jede Wahl von w₁, w₂ und b, die **alle vier Bedingungen** erfüllt, realisiert NAND. Es gibt also viele richtige Lösungen, zum Beispiel auch w₁ = −2, w₂ = −2, b = 3. Für AND und OR gehen Sie genau gleich vor: Soll-Werte aus der Wahrheitstabelle ablesen, Bedingungen aufstellen, passende Zahlen suchen und alle vier Zeilen kontrollieren. Mit dem interaktiven Neuron aus Kapitel 1 können Sie Ihre Werte überprüfen.
+#### Aufgabe 1: OR
 <!-- MD:END -->
-    <p><strong>Was bewirkt der Bias?</strong> Der Bias legt die Grundhaltung fest. Bei NAND ist er positiv: Ohne aktive Eingabe sagt das Neuron schon Ja. Die negativen Gewichte ziehen die Summe nach unten, aber erst beide zusammen genug, um unter 0 zu fallen.</p>
+    <div class="basis-neuron-viz" data-basis-gate data-edit="true" data-gate="OR" data-soll="0,1,1,1" data-w="0,0" data-b="0"><p class="small muted">Das interaktive Neuron braucht JavaScript.</p></div>
+    <!-- MD:START -->
+#### Aufgabe 2: NAND
+<!-- MD:END -->
+    <div class="basis-neuron-viz" data-basis-gate data-edit="true" data-gate="NAND" data-soll="1,1,1,0" data-w="0,0" data-b="0"><p class="small muted">Das interaktive Neuron braucht JavaScript.</p></div>
+    <details class="lernart-detail">
+      <summary>Tipp: Bedingungen aufstellen</summary>
+      <div class="lernart-detail-body">
+      <p>Weil die Eingaben nur 0 oder 1 sind, wird die Summe in jeder Zeile sehr einfach. Aus jeder Zeile der Wahrheitstabelle entsteht eine <strong>Bedingung</strong>, hier für NAND:</p>
+      <div class="table-scroll-plain">
+        <table class="truth-table">
+          <thead>
+            <tr><th>x₁</th><th>x₂</th><th>Σ vereinfacht</th><th>soll</th><th>Bedingung</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>b</td><td>1</td><td>b &gt; 0</td></tr>
+            <tr><td>0</td><td>1</td><td>w₂ + b</td><td>1</td><td>w₂ + b &gt; 0</td></tr>
+            <tr><td>1</td><td>0</td><td>w₁ + b</td><td>1</td><td>w₁ + b &gt; 0</td></tr>
+            <tr><td>1</td><td>1</td><td>w₁ + w₂ + b</td><td>0</td><td>w₁ + w₂ + b ≤ 0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Jede Wahl von w₁, w₂ und b, die alle vier Bedingungen erfüllt, realisiert das Gatter. Für OR gehen Sie genau gleich vor.</p>
+      </div>
+    </details>
+    <p><strong>Was bewirkt der Bias?</strong> Der Bias legt die Grundhaltung fest. Ist er positiv, sagt das Neuron schon ohne aktive Eingabe Ja. Ist er negativ, braucht es genügend starke Eingaben, bis die Summe über 0 steigt.</p>
     <p><strong>Eine Grenze:</strong> Nicht jedes Gatter lässt sich mit einem einzigen Neuron bauen. Für XOR («entweder oder», Ausgabe 1 bei genau einer aktiven Eingabe) gibt es keine passenden Gewichte. Dafür braucht es mehrere Neuronen, die zusammenarbeiten: ein künstliches neuronales Netz.</p>
   </div>
 </details>

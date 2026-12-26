@@ -170,7 +170,42 @@ body .lab-loading-spinner{border-color:#d1dffa;border-top-color:var(--accent)}
 .nv-field:hover{border-color:#9aa7ab}.nv-field:focus{outline:none;border-color:var(--accent);background:#fff}
 .nv-x{width:6.5cqw}
 .nv-w{background:#fff;border-color:#c9d3d6}
-.nv-b{width:7cqw;font-size:clamp(13px,2cqw,17px);text-align:left;padding-left:4px;background:#fff;border-color:#c9d3d6;transform:translate(0,-50%)}
+.nv-b{width:9.5cqw;font-size:clamp(13px,2cqw,17px);text-align:left;padding-left:4px;background:#fff;border-color:#c9d3d6;transform:translate(0,-50%)}
 .neuron-viz-formula{margin:12px 0 10px;padding:10px 14px;background:var(--soft);border-radius:10px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .neuron-viz-hint{display:none;margin:0 0 6px;font-size:13px;color:var(--muted)}
 @media(max-width:600px){.neuron-viz-hint{display:block}.basis-neuron-viz{padding:12px}}
+.nv-static{border-color:transparent;background:transparent;pointer-events:none;line-height:1.5}
+.nv-w.nv-static{background:#fff;border:1.5px solid #e1e7e9}
+.nv-b.nv-static{background:transparent;border-color:transparent}
+.nv-field.invalid{border-color:#c0572b;background:#fdf0ea}
+.nv-label-var{font-size:17px;font-weight:700;font-style:italic}
+/* Wahrheitstabelle zum Neuron (IRN 1, data-basis-gate / data-basis-learn) */
+.neuron-truth-hint{margin:14px 0 6px;font-size:14px;color:var(--muted)}
+.neuron-truth-wrap{overflow-x:auto}
+.neuron-truth{width:auto;border-collapse:collapse;margin:4px 0 10px;font-variant-numeric:tabular-nums;background:#fff}
+.neuron-truth th,.neuron-truth td{padding:6px 14px;border:1px solid var(--line);text-align:center;white-space:nowrap}
+.neuron-truth thead th{background:var(--soft);font-weight:700;font-size:15px;color:#1f2a2e;text-transform:none;letter-spacing:0}
+.neuron-truth tbody tr[tabindex]{cursor:pointer}
+.neuron-truth tbody tr[tabindex]:hover td{background:#f3f7f8}
+.neuron-truth tbody tr.selected td{background:#e3f1ec}
+.neuron-truth tbody tr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.neuron-truth td.ok{color:#176c63;font-weight:800}.neuron-truth td.bad{color:#b23b2a;font-weight:800}
+.neuron-truth td.arrow{color:#3653a3;font-weight:800;min-width:1.5em}
+.neuron-truth-status{margin:6px 0 12px;font-weight:650;color:#52656a}.neuron-truth-status.ok{color:#176c63}
+.neuron-learn-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}
+.neuron-learn-rate{margin-left:8px;font-size:15px}.neuron-learn-rate input{width:4.5em;text-align:center;font:inherit;padding:3px 4px;border:1px solid var(--line);border-radius:6px}
+.neuron-learn-rate input.invalid{border-color:#c0572b;background:#fdf0ea}
+.neuron-learn-where{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.neuron-learn-log{margin:8px 0 12px;padding:10px 14px;background:var(--soft);border-radius:10px}
+.neuron-learn-log p{margin:4px 0}.neuron-learn-head{font-weight:650}.neuron-learn-ok{color:#176c63;font-weight:650}
+.tex-block{display:block;margin:10px 0;overflow-x:auto;overflow-y:hidden}
+.formula-box{background:var(--soft);border-radius:12px;padding:6px 16px;margin:16px 0}
+/* Wahrheitstabelle Kapitel 3: nur so breit wie nötig */
+.truth-table{width:auto;border-collapse:collapse;margin:12px 0 16px;font-variant-numeric:tabular-nums;background:#fff}
+.truth-table th,.truth-table td{padding:6px 16px;border:1px solid var(--line);text-align:center}
+.truth-table thead th{background:var(--soft);font-size:15px;color:#1f2a2e;text-transform:none;letter-spacing:0}
+.gate-de{font-weight:400}
+.table-scroll-plain{overflow-x:auto}
+@media(max-width:600px){.neuron-truth th,.neuron-truth td{padding:5px 8px;font-size:14px}.neuron-truth thead th{font-size:14px}}
+.formula-box .tex-block{margin:0}.formula-box .katex-display{margin:.45em 0}
+.neuron-truth tbody tr:last-child td,.truth-table tbody tr:last-child td{border-bottom:1px solid var(--line)}

@@ -42,7 +42,7 @@
           <tr>
             <th>Ausgabe y</th>
             <td>Ja (1) oder Nein (0)</td>
-            <td>Ist Σ ≥ 0, lautet die Antwort 1, sonst 0</td>
+            <td>Ist Σ grösser als 0, lautet die Antwort 1, sonst 0</td>
           </tr>
         </tbody>
       </table>
@@ -52,10 +52,10 @@
 
 1. **Gewichten:** Multiplizieren Sie jede Eingabe mit ihrem Gewicht: x₁·w₁, x₂·w₂, …
 2. **Zusammenzählen:** Addieren Sie alle Produkte und zählen Sie den Bias dazu. Das Ergebnis heisst **Summe Σ**.
-3. **Entscheiden:** Ist **Σ ≥ 0**, ist der Ausgabewert **y = 1**. Ist **Σ &lt; 0**, ist **y = 0**.
+3. **Entscheiden:** Ist **Σ &gt; 0**, ist der Ausgabewert **y = 1**. Ist **Σ ≤ 0**, ist **y = 0**.
 <!-- MD:END -->
-    <p class="process"><span>Σ</span><b>=</b><span>w₁·x₁ + w₂·x₂ + … + b</span><b>→</b><span>Σ ≥ 0: <strong>y = 1</strong><br/>Σ &lt; 0: <strong>y = 0</strong></span></p>
-    <p>Diese Entscheidungsregel heisst <strong>Stufenfunktion</strong>: Unterhalb von 0 gibt sie 0 aus, ab 0 springt sie auf 1. Wichtig: Bei <strong>Σ = 0</strong> gibt das Neuron bereits <strong>1</strong> aus.</p>
+    <p class="process"><span>Σ</span><b>=</b><span>w₁·x₁ + w₂·x₂ + … + b</span><b>→</b><span>Σ &gt; 0: <strong>y = 1</strong><br/>Σ ≤ 0: <strong>y = 0</strong></span></p>
+    <p>Diese Entscheidungsregel heisst <strong>Stufenfunktion</strong>: Bis und mit 0 gibt sie 0 aus, oberhalb von 0 springt sie auf 1. Wichtig: Bei <strong>Σ = 0</strong> gibt das Neuron noch <strong>0</strong> aus. Es feuert erst, wenn die Summe grösser als 0 ist.</p>
     <!-- MD:START -->
 ### Ein Beispiel mit beliebigen Zahlen
 
@@ -65,7 +65,7 @@ Eingaben x₁ = 2 und x₂ = −1, Gewichte w₁ = 1.5 und w₂ = 2, Bias b = �
 |:---|:---|:---:|
 | 1 · Gewichten | 2 · 1.5 und (−1) · 2 | 3 und −2 |
 | 2 · Zusammenzählen | 3 + (−2) + (−0.5) | Σ = 0.5 |
-| 3 · Entscheiden | 0.5 ≥ 0 | **y = 1** |
+| 3 · Entscheiden | 0.5 &gt; 0 | **y = 1** |
 <!-- MD:END -->
     <!-- MD:START -->
 ### Ausprobieren: Werte verändern und Ausgabe beobachten
