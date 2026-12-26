@@ -271,8 +271,11 @@ for(const lab of document.querySelectorAll('[data-basis-neuron-viz]')){
  const reset=nvButton('Zurücksetzen');reset.addEventListener('click',()=>{state=structuredClone(start);update(true);});
  lab.replaceChildren(...d.nodes,formula,reset);
  function update(){const {sum,y}=d.set(state);
-  formula.textContent='Σ = '+state.x.map((x,i)=>nvPar(x)+'·'+nvPar(state.w[i])).join(' + ')+' + '+nvPar(state.b)+' = '+nvFmt(sum)
-   +(y?'  →  Σ > 0, also ist die Ausgabe 1 (Ja).':'  →  Σ ist nicht grösser als 0, also ist die Ausgabe 0 (Nein).');}
+  const plain='Σ = '+state.x.map((x,i)=>nvPar(x)+'·'+nvPar(state.w[i])).join(' + ')+' + '+nvPar(state.b)+' = '+nvFmt(sum);
+  const src='\\Sigma = '+state.x.map((x,i)=>nvTex(x)+'\\cdot '+nvTex(state.w[i])).join(' + ')+' + '+nvTex(state.b)+' = '+(Math.round(sum*1e6)/1e6)
+   +(y?' > 0':' \\le 0');
+  const math=document.createElement('span');nvSetTex(math,src,plain+(y?' > 0':' ≤ 0'));
+  formula.replaceChildren(math,document.createTextNode(y?'  →  Die Ausgabe ist 1 (Ja).':'  →  Die Ausgabe ist 0 (Nein).'));}
  update();
 }
 

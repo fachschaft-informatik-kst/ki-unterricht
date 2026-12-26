@@ -4,7 +4,7 @@
   </summary>
   <div class="kapitel-body">
     <p>Gewichte und Bias von Hand zu suchen, ist schon bei zwei Eingaben mühsam, bei Tausenden unmöglich. Darum lässt man das Neuron <strong>lernen</strong>: Es bekommt <strong>Trainingspunkte</strong>, also Beispiele, bei denen der richtige Ausgabewert, der <strong>Soll-Wert</strong>, bekannt ist. Diese Lernart kennen Sie aus dem Kapitel <a href="#basis-lernen">«Wie lernt KI?»</a>: <strong>überwachtes Lernen</strong>.</p>
-    <p><strong>Gelernt werden nur die Gewichte und der Bias.</strong> Die Rechnung «Summe bilden; ist sie grösser als 0, ist y = 1» ändert sich nie. Gewichte und Bias sind der <strong>Erfahrungsschatz</strong> des Neurons aus dem EVA-Modell: Alles, was es aus den Beispielen gelernt hat, steckt in diesen Zahlen.</p>
+    <p><strong>Gelernt werden nur die Gewichte und der Bias.</strong> Die Rechnung «Summe bilden; ist <span class="tex">\Sigma > 0</span>, ist <span class="tex">y = 1</span>» ändert sich nie. Gewichte und Bias sind der <strong>Erfahrungsschatz</strong> des Neurons aus dem EVA-Modell: Alles, was es aus den Beispielen gelernt hat, steckt in diesen Zahlen.</p>
     <!-- MD:START -->
 ### Die Lernregel
 
@@ -14,9 +14,9 @@ Für einen Trainingspunkt berechnet das Neuron zuerst wie gewohnt Σ und y. Dann
     <!-- MD:START -->
 | Fall | Fehler e | Was passiert? |
 |:---|:--:|:---|
-| y = soll | 0 | Die Antwort stimmt: Gewichte und Bias bleiben gleich. |
-| y = 0, soll = 1 | +1 | Das Neuron sagt zu Unrecht Nein: Gewichte und Bias werden so angepasst, dass Σ grösser wird. |
-| y = 1, soll = 0 | −1 | Das Neuron sagt zu Unrecht Ja: Gewichte und Bias werden so angepasst, dass Σ kleiner wird. |
+| <span class="tex">y = \text{soll}</span> | <span class="tex">e = 0</span> | Die Antwort stimmt: Gewichte und Bias bleiben gleich. |
+| <span class="tex">y = 0,\ \text{soll} = 1</span> | <span class="tex">e = 1 - 0 = 1</span> | Das Neuron sagt zu Unrecht Nein: Gewichte und Bias werden so angepasst, dass Σ grösser wird. |
+| <span class="tex">y = 1,\ \text{soll} = 0</span> | <span class="tex">e = 0 - 1 = -1</span> | Das Neuron sagt zu Unrecht Ja: Gewichte und Bias werden so angepasst, dass Σ kleiner wird. |
 
 Angepasst wird nach diesen beiden Formeln:
 <!-- MD:END -->
@@ -26,15 +26,15 @@ Angepasst wird nach diesen beiden Formeln:
     </div>
     <p>Das Gleichheitszeichen bedeutet hier: Rechts wird mit dem bisherigen Wert gerechnet, und das Ergebnis ersetzt ihn als neuer Wert.</p>
     <!-- MD:START -->
-- Die **Lernrate α** (Alpha) bestimmt, wie gross ein Korrekturschritt ist, zum Beispiel α = 0.5. Zu grosse Schritte würden das Neuron nur auf das zuletzt gesehene Beispiel zuschneiden.
-- Ein Gewicht ändert sich umso stärker, je grösser seine Eingabe x<sub>i</sub> ist. Ist eine Eingabe 0, bleibt ihr Gewicht gleich: Sie war an der Fehlentscheidung nicht beteiligt.
+- Die **Lernrate α** (Alpha) bestimmt, wie gross ein Korrekturschritt ist, zum Beispiel <span class="tex">\alpha = 0.5</span>. Zu grosse Schritte würden das Neuron nur auf das zuletzt gesehene Beispiel zuschneiden.
+- Ein Gewicht ändert sich umso stärker, je grösser seine Eingabe <span class="tex">x_i</span> ist. Ist eine Eingabe 0, bleibt ihr Gewicht gleich: Sie war an der Fehlentscheidung nicht beteiligt.
 - Der Bias wird wie ein Gewicht behandelt, dessen Eingabe immer 1 ist.
 - Einen Trainingspunkt verarbeiten und anpassen heisst **Lernschritt**. Einmal alle Trainingspunkte der Reihe nach verarbeiten heisst **Epoche**.
 <!-- MD:END -->
     <!-- MD:START -->
 ### Beispiel: die ersten zwei Lernschritte
 
-Ein Neuron soll vier Trainingspunkte richtig einordnen: (1, 2) mit soll = 0, (3, 1) mit soll = 1, (2, 3) mit soll = 0 und (3, 2) mit soll = 1. Die Anfangseinstellungen sind w₁ = 0, w₂ = 0, b = 0, die Lernrate ist α = 0.5.
+Ein Neuron soll vier Trainingspunkte richtig einordnen: (1, 2) mit <span class="tex">\text{soll} = 0</span>, (3, 1) mit <span class="tex">\text{soll} = 1</span>, (2, 3) mit <span class="tex">\text{soll} = 0</span> und (3, 2) mit <span class="tex">\text{soll} = 1</span>. Die Anfangseinstellungen sind <span class="tex">w_1 = 0</span>, <span class="tex">w_2 = 0</span>, <span class="tex">b = 0</span>, die Lernrate ist <span class="tex">\alpha = 0.5</span>.
 <!-- MD:END -->
     <p><strong>1. Lernschritt, Trainingspunkt (1, 2), soll = 0:</strong></p>
     <div class="formula-box">
@@ -62,7 +62,7 @@ Führen Sie mit «Ein Lernschritt» einzelne Lernschritte aus und vergleichen Si
 
 Das Training ist abgeschlossen, wenn das Neuron **während einer ganzen Epoche** alle Trainingspunkte richtig einordnet und sich darum nichts mehr ändert.
 <!-- MD:END -->
-    <p>Im Beispiel ist das nach der ersten Epoche noch nicht der Fall: Mit w₁ = 2, w₂ = 0 und b = 0.5 ergibt der Punkt (1, 2) die Summe <span class="tex">\Sigma = 2 \cdot 1 + 0 \cdot 2 + 0.5 = 2.5</span>, also y = 1 statt 0. Es braucht weitere Epochen:</p>
+    <p>Im Beispiel ist das nach der ersten Epoche noch nicht der Fall: Mit <span class="tex">w_1 = 2</span>, <span class="tex">w_2 = 0</span> und <span class="tex">b = 0.5</span> ergibt der Punkt (1, 2) die Summe <span class="tex">\Sigma = 2 \cdot 1 + 0 \cdot 2 + 0.5 = 2.5</span>, also <span class="tex">y = 1</span> statt 0. Es braucht weitere Epochen:</p>
     <!-- MD:START -->
 | Epoche | Korrekturen | Werte danach (w₁, w₂, b) |
 |:--:|:--:|:--:|
@@ -70,6 +70,6 @@ Das Training ist abgeschlossen, wenn das Neuron **während einer ganzen Epoche**
 | 2 | 1 | 1.5 / −1 / 0 |
 | 3 | 0 | 1.5 / −1 / 0 |
 <!-- MD:END -->
-    <p>In der dritten Epoche stimmen alle vier Punkte, es gibt keine Korrektur mehr: Das Training ist abgeschlossen. Beachten Sie den Punkt (2, 3): Seine Summe ist genau <span class="tex">\Sigma = 1.5 \cdot 2 + (-1) \cdot 3 + 0 = 0</span>. Weil das Neuron erst bei Σ &gt; 0 feuert, gibt es 0 aus, wie gewünscht. Das Neuron hat keine Wenn-dann-Regeln gelernt, sondern drei Zahlen gefunden, mit denen alle Beispiele stimmen.</p>
+    <p>In der dritten Epoche stimmen alle vier Punkte, es gibt keine Korrektur mehr: Das Training ist abgeschlossen. Beachten Sie den Punkt (2, 3): Seine Summe ist genau <span class="tex">\Sigma = 1.5 \cdot 2 + (-1) \cdot 3 + 0 = 0</span>. Weil das Neuron erst bei <span class="tex">\Sigma > 0</span> feuert, gibt es 0 aus, wie gewünscht. Das Neuron hat keine Wenn-dann-Regeln gelernt, sondern drei Zahlen gefunden, mit denen alle Beispiele stimmen.</p>
   </div>
 </details>

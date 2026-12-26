@@ -7,7 +7,7 @@
     <p><strong>Ein Beispiel aus dem Alltag: Gehe ich heute schwimmen?</strong> Drei Faktoren, je 1 (ja) oder 0 (nein): <strong>S</strong> Sonne scheint, <strong>F</strong> Freund:innen gehen mit, <strong>P</strong> Prüfung morgen. Sie wägen ab: Sonne und Freund:innen sprechen dafür, die Prüfung dagegen, und nicht alles ist gleich wichtig. Genau das macht ein Neuron mit Zahlen.</p>
     <figure class="concept-figure">
       <img alt="Ein Neuron als Entscheider: Die Eingaben Sonne 1, Freund:innen 0 und Prüfung 1 werden mit den Gewichten 2, 2 und minus 4 multipliziert, summiert und mit dem Bias minus 1 verrechnet. Das Ergebnis minus 3 liegt unter 0, die Ausgabe ist Nein." loading="lazy" src="grafiken/neuron_entscheider.svg"/>
-      <figcaption>Eine Situation durch das Neuron: 1·2 + 0·2 + 1·(−4) = −2, dazu der Bias −1 ergibt −3. Das ist kleiner als 0: Das Neuron sagt Nein, schwimmen fällt aus.</figcaption>
+      <figcaption>Eine Situation durch das Neuron: <span class="tex">1\cdot 2 + 0\cdot 2 + 1\cdot(-4) = -2</span>, dazu der Bias <span class="tex">-1</span>: <span class="tex">-2 + (-1) = -3</span>. Das ist kleiner als 0: Das Neuron sagt Nein, schwimmen fällt aus.</figcaption>
     </figure>
     <div class="table-scroll">
       <table class="typen">
@@ -36,13 +36,13 @@
           </tr>
           <tr>
             <th>Summe Σ</th>
-            <td>S·2 + F·2 + P·(−4) + (−1)</td>
+            <td><span class="tex">S\cdot 2 + F\cdot 2 + P\cdot(-4) + (-1)</span></td>
             <td>Alle Eingaben, gewichtet und zusammengezählt, dazu der Bias</td>
           </tr>
           <tr>
             <th>Ausgabe y</th>
             <td>Ja (1) oder Nein (0)</td>
-            <td>Ist Σ grösser als 0, lautet die Antwort 1, sonst 0</td>
+            <td>Ist <span class="tex">\Sigma > 0</span>, lautet die Antwort 1, sonst 0</td>
           </tr>
         </tbody>
       </table>
@@ -50,22 +50,22 @@
     <!-- MD:START -->
 ### So berechnen Sie den Ausgabewert
 
-1. **Gewichten:** Multiplizieren Sie jede Eingabe mit ihrem Gewicht: x₁·w₁, x₂·w₂, …
+1. **Gewichten:** Multiplizieren Sie jede Eingabe mit ihrem Gewicht: <span class="tex">x_1\cdot w_1,\ x_2\cdot w_2,\ \dots</span>
 2. **Zusammenzählen:** Addieren Sie alle Produkte und zählen Sie den Bias dazu. Das Ergebnis heisst **Summe Σ**.
-3. **Entscheiden:** Ist **Σ &gt; 0**, ist der Ausgabewert **y = 1**. Ist **Σ ≤ 0**, ist **y = 0**.
+3. **Entscheiden:** Ist <span class="tex">\Sigma > 0</span>, ist der Ausgabewert <span class="tex">y = 1</span>. Ist <span class="tex">\Sigma \le 0</span>, ist <span class="tex">y = 0</span>.
 <!-- MD:END -->
-    <p class="process"><span>Σ</span><b>=</b><span>w₁·x₁ + w₂·x₂ + … + b</span><b>→</b><span>Σ &gt; 0: <strong>y = 1</strong><br/>Σ ≤ 0: <strong>y = 0</strong></span></p>
-    <p>Diese Entscheidungsregel heisst <strong>Stufenfunktion</strong>: Bis und mit 0 gibt sie 0 aus, oberhalb von 0 springt sie auf 1. Wichtig: Bei <strong>Σ = 0</strong> gibt das Neuron noch <strong>0</strong> aus. Es feuert erst, wenn die Summe grösser als 0 ist.</p>
+    <div class="formula-box"><span class="tex tex-block">\Sigma = w_1\cdot x_1 + w_2\cdot x_2 + \dots + b \qquad y = \begin{cases} 1 &amp; \text{falls } \Sigma &gt; 0 \\ 0 &amp; \text{falls } \Sigma \le 0 \end{cases}</span></div>
+    <p>Diese Entscheidungsregel heisst <strong>Stufenfunktion</strong>: Bis und mit 0 gibt sie 0 aus, oberhalb von 0 springt sie auf 1. Wichtig: Bei <span class="tex">\Sigma = 0</span> gibt das Neuron noch <strong>0</strong> aus. Es feuert erst, wenn die Summe grösser als 0 ist.</p>
     <!-- MD:START -->
 ### Ein Beispiel mit beliebigen Zahlen
 
-Eingaben x₁ = 2 und x₂ = −1, Gewichte w₁ = 1.5 und w₂ = 2, Bias b = −0.5:
+Eingaben <span class="tex">x_1 = 2</span> und <span class="tex">x_2 = -1</span>, Gewichte <span class="tex">w_1 = 1.5</span> und <span class="tex">w_2 = 2</span>, Bias <span class="tex">b = -0.5</span>:
 
 | Schritt | Rechnung | Ergebnis |
 |:---|:---|:---:|
-| 1 · Gewichten | 2 · 1.5 und (−1) · 2 | 3 und −2 |
-| 2 · Zusammenzählen | 3 + (−2) + (−0.5) | Σ = 0.5 |
-| 3 · Entscheiden | 0.5 &gt; 0 | **y = 1** |
+| 1 · Gewichten | <span class="tex">2\cdot 1.5 = 3</span> und <span class="tex">(-1)\cdot 2 = -2</span> | 3 und −2 |
+| 2 · Zusammenzählen | <span class="tex">3 + (-2) + (-0.5) = 0.5</span> | <span class="tex">\Sigma = 0.5</span> |
+| 3 · Entscheiden | <span class="tex">0.5 > 0</span> | <span class="tex">y = 1</span> |
 <!-- MD:END -->
     <!-- MD:START -->
 ### Ausprobieren: Werte verändern und Ausgabe beobachten

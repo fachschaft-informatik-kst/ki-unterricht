@@ -3,16 +3,16 @@
     <h2 class="kapitel-titel">Logische Gatter mit künstlichem Neuron</h2>
   </summary>
   <div class="kapitel-body">
-    <p>Ein Neuron mit zwei Eingaben gibt ebenfalls 0 oder 1 aus. Mit passenden Gewichten w₁, w₂ und passendem Bias b verhält es sich deshalb genau wie ein logisches Gatter. Die Rechnung bleibt immer dieselbe: <strong>Σ = w₁·x₁ + w₂·x₂ + b</strong>. Ist Σ grösser als 0, ist y = 1, sonst 0.</p>
+    <p>Ein Neuron mit zwei Eingaben gibt ebenfalls 0 oder 1 aus. Mit passenden Gewichten w₁, w₂ und passendem Bias b verhält es sich deshalb genau wie ein logisches Gatter. Die Rechnung bleibt immer dieselbe: <span class="tex">\Sigma = w_1\cdot x_1 + w_2\cdot x_2 + b</span>. Ist <span class="tex">\Sigma > 0</span>, ist <span class="tex">y = 1</span>, sonst <span class="tex">y = 0</span>.</p>
     <!-- MD:START -->
 ### Prüfen: Realisiert ein Neuron ein Gatter?
 
 Ein Neuron **realisiert** ein Gatter, wenn es für **alle vier** Eingabekombinationen den Soll-Wert ausgibt. Schon **eine** falsche Zeile genügt für ein Nein.
 
-**Beispiel AND** mit den festen Werten w₁ = 1, w₂ = 1 und b = −1.5. Klicken Sie nacheinander auf alle vier Zeilen der Wahrheitstabelle und beobachten Sie, was das Neuron ausgibt.
+**Beispiel AND** mit den festen Werten <span class="tex">w_1 = 1</span>, <span class="tex">w_2 = 1</span> und <span class="tex">b = -1.5</span>. Klicken Sie nacheinander auf alle vier Zeilen der Wahrheitstabelle und beobachten Sie, was das Neuron ausgibt.
 <!-- MD:END -->
     <div class="basis-neuron-viz" data-basis-gate data-gate="AND" data-soll="0,0,0,1" data-w="1,1" data-b="-1.5"><p class="small muted">Das interaktive Neuron braucht JavaScript.</p></div>
-    <p>Nur wenn beide Eingaben 1 sind, ist die Summe 1 + 1 − 1.5 = 0.5 grösser als 0. In allen anderen Zeilen bleibt sie bei 0 oder darunter. Alle vier Zeilen stimmen: Dieses Neuron realisiert ein AND-Gatter.</p>
+    <p>Nur wenn beide Eingaben 1 sind, ist die Summe grösser als 0: <span class="tex">\Sigma = 1\cdot 1 + 1\cdot 1 + (-1.5) = 0.5</span>. In allen anderen Zeilen bleibt sie bei 0 oder darunter. Alle vier Zeilen stimmen: Dieses Neuron realisiert ein AND-Gatter.</p>
     <!-- MD:START -->
 ### Selbst einstellen: OR und NAND
 
@@ -35,10 +35,10 @@ Jetzt sind Sie dran. Klicken Sie im Bild auf die Gewichte und den Bias und ände
             <tr><th>x₁</th><th>x₂</th><th>Σ vereinfacht</th><th>soll</th><th>Bedingung</th></tr>
           </thead>
           <tbody>
-            <tr><td>0</td><td>0</td><td>b</td><td>1</td><td>b &gt; 0</td></tr>
-            <tr><td>0</td><td>1</td><td>w₂ + b</td><td>1</td><td>w₂ + b &gt; 0</td></tr>
-            <tr><td>1</td><td>0</td><td>w₁ + b</td><td>1</td><td>w₁ + b &gt; 0</td></tr>
-            <tr><td>1</td><td>1</td><td>w₁ + w₂ + b</td><td>0</td><td>w₁ + w₂ + b ≤ 0</td></tr>
+            <tr><td>0</td><td>0</td><td>b</td><td>1</td><td><span class="tex">b > 0</span></td></tr>
+            <tr><td>0</td><td>1</td><td><span class="tex">w_2 + b</span></td><td>1</td><td><span class="tex">w_2 + b > 0</span></td></tr>
+            <tr><td>1</td><td>0</td><td><span class="tex">w_1 + b</span></td><td>1</td><td><span class="tex">w_1 + b > 0</span></td></tr>
+            <tr><td>1</td><td>1</td><td><span class="tex">w_1 + w_2 + b</span></td><td>0</td><td><span class="tex">w_1 + w_2 + b \le 0</span></td></tr>
           </tbody>
         </table>
       </div>
