@@ -375,12 +375,12 @@ const irnGithub=async(_token,route)=>{
   return {encoding:"base64",content:Buffer.from(irnSources[name]).toString("base64")};
 };
 const irnPlan=await teacherData({course:"irn/1-klasse",kind:"planung"},"token",irnGithub,"example/repo");
-// IRN 1 consists only of «01 Was ist KI?» and «02 Wie lernt KI?» without a plan; every teacher tab shows them, empty.
-assert.deepEqual(irnPlan.lessons.map(l=>[l.number,l.title,l.withoutPlan]),[[1,"Was ist KI?",true],[2,"Wie lernt KI?",true]]);
+// IRN 1 consists of «01 Was ist KI?», «02 Wie lernt KI?» and «03 Das künstliche Neuron» without a plan; every teacher tab shows them, empty.
+assert.deepEqual(irnPlan.lessons.map(l=>[l.number,l.title,l.withoutPlan]),[[1,"Was ist KI?",true],[2,"Wie lernt KI?",true],[3,"Das künstliche Neuron",true]]);
 assert.equal(irnPlan.selectedNumber,1);
 assert.equal(irnPlan.withoutPlan,true,"DL 01 opens empty");
 assert.equal(irnPlan.lesson,null);
-const irnUnknown=await teacherData({course:"irn/1-klasse",kind:"planung"},"token",irnGithub,"example/repo",3);
+const irnUnknown=await teacherData({course:"irn/1-klasse",kind:"planung"},"token",irnGithub,"example/repo",4);
 assert.equal(irnUnknown.selectedNumber,1,"Unknown DL numbers fall back to DL 01");
 for(const kind of ["materialien","musterloesungen"]){
   const empty=await teacherData({course:"irn/1-klasse",kind},"token",irnGithub,"example/repo",1);

@@ -183,6 +183,55 @@ for(const lab of document.querySelectorAll('[data-basis-neuron]')){
  for(const slider of sliders)slider.addEventListener('input',render);
  render();
 }
+// Interaktives Neuron (IRN 1): Eingaben, Gewichte und Bias frei einstellbar; Stufenfunktion Σ ≥ 0 → 1.
+for(const lab of document.querySelectorAll('[data-basis-neuron-calc]')){
+ const list=v=>(v||'').split(',').filter(Boolean).map(Number);
+ const start={x:list(lab.dataset.x),w:list(lab.dataset.w),b:Number(lab.dataset.b||0)};
+ let state={x:[...start.x],w:[...start.w],b:start.b};
+ if(!state.x.length){state.x=[1,1];state.w=[1,1];}
+ const sub=i=>String(i+1).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
+ const fmt=n=>{const r=Math.round(n*1e6)/1e6;return (Object.is(r,-0)?0:r).toString().replace('-','−');};
+ const par=n=>n<0?'('+fmt(n)+')':fmt(n);
+ const num=(value,label,set)=>{const input=document.createElement('input');input.type='number';input.step='any';input.value=String(value);input.setAttribute('aria-label',label);
+  input.addEventListener('input',()=>{const v=Number(input.value.replace(',','.'));if(input.value.trim()!==''&&Number.isFinite(v)){set(v);update();}});return input;};
+ const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
+ let products=[],formula,result,big;
+ function build(){
+  lab.replaceChildren();products=[];
+  const table=el('table','neuron-calc-table'),head=el('thead'),hr=el('tr');
+  for(const t of ['','Eingabe x','Gewicht w','x · w'])hr.append(el('th','',t));
+  head.append(hr);table.append(head);const body=el('tbody');
+  state.x.forEach((_,i)=>{const tr=el('tr');tr.append(el('th','','Eingang '+(i+1)));
+   const tx=el('td'),tw=el('td'),tp=el('td','neuron-calc-product');
+   tx.append(num(state.x[i],'Eingabe x'+sub(i),v=>state.x[i]=v));tw.append(num(state.w[i],'Gewicht w'+sub(i),v=>state.w[i]=v));
+   products.push(tp);tr.append(tx,tw,tp);body.append(tr);});
+  const tb=el('tr','neuron-calc-bias');tb.append(el('th','','Bias b'),el('td','','–'));const tbw=el('td');tbw.append(num(state.b,'Bias b',v=>state.b=v));
+  const tbp=el('td','neuron-calc-product');products.push(tbp);tb.append(tbw,tbp);body.append(tb);table.append(body);
+  const scroll=el('div','neuron-calc-scroll');scroll.append(table);
+  const tools=el('div','neuron-calc-tools');
+  const add=el('button','compact','+ Eingang'),remove=el('button','compact','− Eingang'),reset=el('button','compact','Zurücksetzen');
+  for(const b of [add,remove,reset])b.type='button';
+  add.disabled=state.x.length>=5;remove.disabled=state.x.length<=1;
+  add.addEventListener('click',()=>{state.x.push(0);state.w.push(0);build();});
+  remove.addEventListener('click',()=>{state.x.pop();state.w.pop();build();});
+  reset.addEventListener('click',()=>{state={x:[...start.x],w:[...start.w],b:start.b};build();});
+  tools.append(add,remove,reset);
+  const res=el('div','neuron-calc-result');formula=el('p','neuron-calc-formula');result=el('p','neuron-calc-step');
+  big=el('output','neuron-calc-y');big.setAttribute('aria-live','polite');
+  res.append(formula,result,big);
+  lab.append(scroll,tools,res);update();
+ }
+ function update(){
+  let sum=state.b;const terms=[];
+  state.x.forEach((x,i)=>{const p=x*state.w[i];sum+=p;products[i].textContent=fmt(p);terms.push(par(x)+'·'+par(state.w[i]));});
+  products[state.x.length].textContent=fmt(state.b);
+  const y=Math.round(sum*1e6)/1e6>=0?1:0;
+  formula.textContent='Σ = '+terms.join(' + ')+' + '+par(state.b)+' = '+fmt(sum);
+  result.textContent=y?'Σ ≥ 0, also ist der Ausgabewert 1 (Ja).':'Σ < 0, also ist der Ausgabewert 0 (Nein).';
+  big.textContent='y = '+y;big.dataset.on=String(y);
+ }
+ build();
+}
 // Lokale und bewusst vereinfachte Wortvorhersage (kein Chatbot und kein ML-Modell).
 // Feste Beispielwerte illustrieren den Einfluss des Kontexts auf Wortvorschläge.
 for(const lab of document.querySelectorAll('[data-basis-language]')){
