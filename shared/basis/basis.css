@@ -227,3 +227,4 @@ body .lab-loading-spinner{border-color:#d1dffa;border-top-color:var(--accent)}
 .neuron-truth .katex,.truth-table .katex,.typen .katex{font-size:1.08em}
 .neuron-truth td.ok .katex,.neuron-truth td.bad .katex{font-weight:700}
 .kapitel-body td .katex,.kapitel-body th .katex{white-space:nowrap}
+#entscheider .table-scroll .typen{min-width:680px}
