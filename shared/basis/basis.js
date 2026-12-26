@@ -183,54 +183,60 @@ for(const lab of document.querySelectorAll('[data-basis-neuron]')){
  for(const slider of sliders)slider.addEventListener('input',render);
  render();
 }
-// Interaktives Neuron (IRN 1): Eingaben, Gewichte und Bias frei einstellbar; Stufenfunktion Σ ≥ 0 → 1.
-for(const lab of document.querySelectorAll('[data-basis-neuron-calc]')){
+// Interaktives Neuron als Bild (IRN 1): Eingaben, Gewichte und Bias direkt im Bild änderbar; Stufenfunktion Σ ≥ 0 → 1.
+for(const lab of document.querySelectorAll('[data-basis-neuron-viz]')){
  const list=v=>(v||'').split(',').filter(Boolean).map(Number);
  const start={x:list(lab.dataset.x),w:list(lab.dataset.w),b:Number(lab.dataset.b||0)};
- let state={x:[...start.x],w:[...start.w],b:start.b};
- if(!state.x.length){state.x=[1,1];state.w=[1,1];}
- const sub=i=>String(i+1).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
- const fmt=n=>{const r=Math.round(n*1e6)/1e6;return (Object.is(r,-0)?0:r).toString().replace('-','−');};
- const par=n=>n<0?'('+fmt(n)+')':fmt(n);
- const num=(value,label,set)=>{const input=document.createElement('input');input.type='number';input.step='any';input.value=String(value);input.setAttribute('aria-label',label);
-  input.addEventListener('input',()=>{const v=Number(input.value.replace(',','.'));if(input.value.trim()!==''&&Number.isFinite(v)){set(v);update();}});return input;};
- const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
- let products=[],formula,result,big;
- function build(){
-  lab.replaceChildren();products=[];
-  const table=el('table','neuron-calc-table'),head=el('thead'),hr=el('tr');
-  for(const t of ['','Eingabe x','Gewicht w','x · w'])hr.append(el('th','',t));
-  head.append(hr);table.append(head);const body=el('tbody');
-  state.x.forEach((_,i)=>{const tr=el('tr');tr.append(el('th','','Eingang '+(i+1)));
-   const tx=el('td'),tw=el('td'),tp=el('td','neuron-calc-product');
-   tx.append(num(state.x[i],'Eingabe x'+sub(i),v=>state.x[i]=v));tw.append(num(state.w[i],'Gewicht w'+sub(i),v=>state.w[i]=v));
-   products.push(tp);tr.append(tx,tw,tp);body.append(tr);});
-  const tb=el('tr','neuron-calc-bias');tb.append(el('th','','Bias b'),el('td','','–'));const tbw=el('td');tbw.append(num(state.b,'Bias b',v=>state.b=v));
-  const tbp=el('td','neuron-calc-product');products.push(tbp);tb.append(tbw,tbp);body.append(tb);table.append(body);
-  const scroll=el('div','neuron-calc-scroll');scroll.append(table);
-  const tools=el('div','neuron-calc-tools');
-  const add=el('button','compact','+ Eingang'),remove=el('button','compact','− Eingang'),reset=el('button','compact','Zurücksetzen');
-  for(const b of [add,remove,reset])b.type='button';
-  add.disabled=state.x.length>=5;remove.disabled=state.x.length<=1;
-  add.addEventListener('click',()=>{state.x.push(0);state.w.push(0);build();});
-  remove.addEventListener('click',()=>{state.x.pop();state.w.pop();build();});
-  reset.addEventListener('click',()=>{state={x:[...start.x],w:[...start.w],b:start.b};build();});
-  tools.append(add,remove,reset);
-  const res=el('div','neuron-calc-result');formula=el('p','neuron-calc-formula');result=el('p','neuron-calc-step');
-  big=el('output','neuron-calc-y');big.setAttribute('aria-live','polite');
-  res.append(formula,result,big);
-  lab.append(scroll,tools,res);update();
- }
+ const labels=(lab.dataset.labels||'').split('|');
+ const n=start.x.length;let state={x:[...start.x],w:[...start.w],b:start.b};
+ const W=840,H=405,NS='http://www.w3.org/2000/svg';
+ const fmt=v=>{const r=Math.round(v*1e6)/1e6;return (Object.is(r,-0)?0:r).toString().replace('-','−');};
+ const par=v=>v<0?'('+fmt(v)+')':fmt(v);
+ const ys=Array.from({length:n},(_,i)=>n===1?190:75+i*(230/(n-1)));
+ const NX=500,NY=190,NR=62,IX=95,IR=34;
+ const svgEl=(tag,attrs,text)=>{const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e;};
+ const svg=svgEl('svg',{viewBox:`0 0 ${W} ${H}`,class:'neuron-viz-svg','aria-hidden':'true'});
+ for(const [t,x] of [['Eingaben',IX],['Gewichte',265],['Neuron',NX],['Ausgabe',750]])svg.append(svgEl('text',{x,y:20,class:'nv-head','text-anchor':'middle'},t));
+ const lines=ys.map(y=>{const ty=NY+(y-NY)*0.35;const l=svgEl('line',{x1:IX+IR+4,y1:y,x2:NX-NR-14,y2:ty,class:'nv-line'});const head=svgEl('polygon',{class:'nv-head-arrow'});svg.append(l,head);return {l,head,y,ty};});
+ ys.forEach((y,i)=>{svg.append(svgEl('circle',{cx:IX,cy:y,r:IR,class:'nv-input'}));svg.append(svgEl('text',{x:IX,y:y+IR+20,class:'nv-label','text-anchor':'middle'},labels[i]||('Eingabe '+(i+1))));});
+ svg.append(svgEl('circle',{cx:NX,cy:NY,r:NR,class:'nv-neuron'}));
+ svg.append(svgEl('text',{x:NX,y:NY-8,class:'nv-sigma','text-anchor':'middle'},'Σ'));
+ const sumText=svgEl('text',{x:NX,y:NY+26,class:'nv-sum','text-anchor':'middle'});svg.append(sumText);
+ svg.append(svgEl('text',{x:NX-6,y:NY+NR+40,class:'nv-bias','text-anchor':'end'},'Bias b ='));
+ svg.append(svgEl('text',{x:NX,y:NY+NR+70,class:'nv-small','text-anchor':'middle'},'(Grundhaltung)'));
+ svg.append(svgEl('line',{x1:NX+NR+6,y1:NY,x2:660,y2:NY,class:'nv-out-line'}));
+ svg.append(svgEl('polygon',{points:`660,${NY-10} 676,${NY} 660,${NY+10}`,class:'nv-out-arrow'}));
+ const box=svgEl('rect',{x:680,y:NY-38,width:150,height:76,rx:12,class:'nv-box'});
+ const ja=svgEl('text',{x:755,y:NY+2,class:'nv-answer','text-anchor':'middle'});const yt=svgEl('text',{x:755,y:NY+27,class:'nv-y','text-anchor':'middle'});
+ svg.append(box,ja,yt);
+ const note=svgEl('text',{x:IX-50,y:H-10,class:'nv-note','text-anchor':'start'},'Negatives Gewicht: Dieser Faktor spricht dagegen.');svg.append(note);
+ const stage=document.createElement('div');stage.className='neuron-viz-stage';stage.append(svg);
+ const place=(input,x,y,cls)=>{input.style.left=(x/W*100)+'%';input.style.top=(y/H*100)+'%';input.className='nv-field '+cls;stage.append(input);};
+ const field=(value,label,set)=>{const i=document.createElement('input');i.type='number';i.step='any';i.value=String(value);i.setAttribute('aria-label',label);
+  i.addEventListener('input',()=>{const v=Number(i.value.replace(',','.'));if(i.value.trim()!==''&&Number.isFinite(v)){set(v);update();}});return i;};
+ const fields=[];
+ ys.forEach((y,i)=>{const fx=field(state.x[i],'Eingabe '+(labels[i]||i+1),v=>state.x[i]=v);place(fx,IX,y,'nv-x');
+  const mid=lines[i];const fw=field(state.w[i],'Gewicht '+(labels[i]||i+1),v=>state.w[i]=v);place(fw,250,mid.y+(mid.ty-mid.y)*(250-IX-IR)/(NX-NR-14-IX-IR)-40,'nv-w');fields.push(fx,fw);});
+ const fb=field(state.b,'Bias b',v=>state.b=v);place(fb,NX,NY+NR+34,'nv-b');fields.push(fb);
+ const scroll=document.createElement('div');scroll.className='neuron-viz-scroll';scroll.append(stage);
+ const formula=document.createElement('p');formula.className='neuron-viz-formula';formula.setAttribute('aria-live','polite');
+ const reset=document.createElement('button');reset.type='button';reset.className='compact';reset.textContent='Zurücksetzen';
+ reset.addEventListener('click',()=>{state={x:[...start.x],w:[...start.w],b:start.b};let k=0;ys.forEach((_,i)=>{fields[k++].value=String(state.x[i]);fields[k++].value=String(state.w[i]);});fb.value=String(state.b);update();});
+ const hint=document.createElement('p');hint.className='neuron-viz-hint';hint.textContent='Bild seitlich verschieben, um Neuron und Ausgabe zu sehen.';
+ lab.replaceChildren(hint,scroll,formula,reset);
  function update(){
   let sum=state.b;const terms=[];
-  state.x.forEach((x,i)=>{const p=x*state.w[i];sum+=p;products[i].textContent=fmt(p);terms.push(par(x)+'·'+par(state.w[i]));});
-  products[state.x.length].textContent=fmt(state.b);
-  const y=Math.round(sum*1e6)/1e6>=0?1:0;
-  formula.textContent='Σ = '+terms.join(' + ')+' + '+par(state.b)+' = '+fmt(sum);
-  result.textContent=y?'Σ ≥ 0, also ist der Ausgabewert 1 (Ja).':'Σ < 0, also ist der Ausgabewert 0 (Nein).';
-  big.textContent='y = '+y;big.dataset.on=String(y);
+  lines.forEach(({l,head,y,ty},i)=>{const w=state.w[i];sum+=state.x[i]*w;terms.push(par(state.x[i])+'·'+par(w));
+   const cls=w>0?'pos':w<0?'neg':'zero';l.setAttribute('class','nv-line '+cls);head.setAttribute('class','nv-head-arrow '+cls);
+   l.setAttribute('stroke-width',String(Math.min(3+1.6*Math.abs(w),12)));
+   const x2=NX-NR-14,dx=x2-(IX+IR+4),dy=ty-y,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,s=Math.max(9,Math.min(3+1.6*Math.abs(w),12)+5);
+   const tipx=x2+ux*12,tipy=ty+uy*12;head.setAttribute('points',`${tipx},${tipy} ${x2-uy*s},${ty+ux*s} ${x2+uy*s},${ty-ux*s}`);});
+  sum=Math.round(sum*1e6)/1e6;const y=sum>=0?1:0;
+  sumText.textContent='= '+fmt(sum);ja.textContent=y?'Ja':'Nein';yt.textContent='y = '+y;box.setAttribute('class','nv-box '+(y?'on':'off'));ja.setAttribute('class','nv-answer '+(y?'on':'off'));
+  note.style.display=state.w.some(w=>w<0)?'':'none';
+  formula.textContent='Σ = '+terms.join(' + ')+' + '+par(state.b)+' = '+fmt(sum)+(y?'  →  Σ ≥ 0, also ist die Ausgabe 1 (Ja).':'  →  Σ < 0, also ist die Ausgabe 0 (Nein).');
  }
- build();
+ update();
 }
 // Lokale und bewusst vereinfachte Wortvorhersage (kein Chatbot und kein ML-Modell).
 // Feste Beispielwerte illustrieren den Einfluss des Kontexts auf Wortvorschläge.

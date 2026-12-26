@@ -68,11 +68,11 @@ Eingaben x₁ = 2 und x₂ = −1, Gewichte w₁ = 1.5 und w₂ = 2, Bias b = �
 | 3 · Entscheiden | 0.5 ≥ 0 | **y = 1** |
 <!-- MD:END -->
     <!-- MD:START -->
-### Ausprobieren: Ihr eigenes Neuron
+### Ausprobieren: Werte verändern und Ausgabe beobachten
 
-Stellen Sie die Eingaben, die Gewichte und den Bias ein. Das Neuron rechnet die Summe Σ und den Ausgabewert y sofort aus. Zu Beginn ist das Schwimmbad-Beispiel eingestellt.
+Klicken Sie im Bild auf eine Eingabe, ein Gewicht oder den Bias und ändern Sie den Wert. Das Neuron rechnet die Summe Σ und die Ausgabe sofort neu aus.
 <!-- MD:END -->
-    <div class="basis-neuron-calc" data-basis-neuron-calc data-x="1,0,1" data-w="2,2,-4" data-b="-1">
+    <div class="basis-neuron-viz" data-basis-neuron-viz data-x="1,0,1" data-w="2,2,-4" data-b="-1" data-labels="S: Sonne scheint|F: Freund:innen gehen mit|P: Prüfung morgen">
       <p class="small muted">Das interaktive Neuron braucht JavaScript.</p>
     </div>
     <p><strong>Und in der KI?</strong> Auch dort stehen am Ende solche Entscheidungen. Der Unterschied zum Schwimmbad: Es sind nicht drei, sondern oft Tausende Eingaben, und die Gewichte schreibt niemand von Hand. Das Neuron <strong>lernt</strong> sie (Kapitel 5).</p>
