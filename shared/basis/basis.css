@@ -224,3 +224,6 @@ body .lab-loading-spinner{border-color:#d1dffa;border-top-color:var(--accent)}
 .nv-spin-btns button:hover{background:#e3f1ec;border-color:var(--accent)}
 .kapitel-body table:has(.tex){display:block;max-width:100%;overflow-x:auto}
 #basis-neuron .kapitel-body > table{display:block;max-width:100%;overflow-x:auto}
+.neuron-truth .katex,.truth-table .katex,.typen .katex{font-size:1.08em}
+.neuron-truth td.ok .katex,.neuron-truth td.bad .katex{font-weight:700}
+.kapitel-body td .katex,.kapitel-body th .katex{white-space:nowrap}
