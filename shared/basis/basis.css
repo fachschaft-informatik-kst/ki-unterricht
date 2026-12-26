@@ -149,19 +149,28 @@ body .lab-head{background:#e6edff;color:#284b8e}
 body .lab-loading:not([hidden]){background:#f7faff}
 body .lab-loading-spinner{border-color:#d1dffa;border-top-color:var(--accent)}
 @media(max-width:720px){body .concept-figure img{max-width:100%}}
-/* Interaktives Neuron (IRN 1, data-basis-neuron-calc) */
-.basis-neuron-calc{background:#fff;border:1px solid var(--line);padding:18px 20px;border-radius:12px;margin:20px 0}
-.neuron-calc-scroll{overflow-x:auto}
-.neuron-calc-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.neuron-calc-table th,.neuron-calc-table td{padding:7px 8px;text-align:center;border-bottom:1px solid var(--line)}
-.neuron-calc-table tbody th{text-align:left;white-space:nowrap}
-.neuron-calc-table input{width:100%;max-width:7.5em;padding:6px 8px;text-align:center;font:inherit;border:1px solid var(--line);border-radius:8px}
-.neuron-calc-bias th,.neuron-calc-bias td{background:var(--soft)}
-.neuron-calc-product{font-weight:650;white-space:nowrap}
-.neuron-calc-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.neuron-calc-result{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:14px 16px;background:var(--soft);border-radius:10px}
-.neuron-calc-result p{margin:0;overflow-wrap:anywhere}
-.neuron-calc-formula{font-variant-numeric:tabular-nums}
-.neuron-calc-y{grid-column:2;grid-row:1 / span 2;font-size:28px;font-weight:800;padding:6px 16px;border-radius:10px;background:#fff;color:var(--muted);border:2px solid var(--line)}
-.neuron-calc-y[data-on="1"]{color:var(--accent);border-color:var(--accent)}
-@media(max-width:560px){.neuron-calc-result{grid-template-columns:1fr}.neuron-calc-y{grid-column:1;grid-row:auto;justify-self:start}.neuron-calc-table input{max-width:5.5em}.neuron-calc-table th,.neuron-calc-table td{padding:6px 4px}}
+/* Interaktives Neuron als Bild (IRN 1, data-basis-neuron-viz) */
+.basis-neuron-viz{background:#fff;border:1px solid var(--line);padding:16px 18px;border-radius:12px;margin:20px 0}
+.neuron-viz-scroll{overflow-x:auto}
+.neuron-viz-stage{position:relative;width:100%;max-width:840px;min-width:520px;margin:0 auto;container-type:inline-size}
+.neuron-viz-svg{display:block;width:100%;height:auto;font-family:inherit}
+.nv-head{font-size:17px;font-weight:700;fill:#1f2a2e}
+.nv-label{font-size:14px;fill:#1f2a2e}.nv-small{font-size:14px;fill:#52656a}.nv-bias{font-size:16px;fill:#52656a}
+.nv-input{fill:#e8f0fa;stroke:#3d5f8c;stroke-width:2}
+.nv-neuron{fill:#cfe8dc;stroke:#263b43;stroke-width:3}
+.nv-sigma{font-size:30px;font-weight:800;fill:#1f2a2e}.nv-sum{font-size:18px;fill:#1f2a2e}
+.nv-line.pos{stroke:#176c63}.nv-line.neg{stroke:#c0572b}.nv-line.zero{stroke:#9aa7ab;stroke-dasharray:8 6}
+.nv-head-arrow.pos{fill:#176c63}.nv-head-arrow.neg{fill:#c0572b}.nv-head-arrow.zero{fill:#9aa7ab}
+.nv-out-line{stroke:#263b43;stroke-width:3}.nv-out-arrow{fill:#263b43}
+.nv-box{stroke-width:2.5}.nv-box.off{fill:#e6e8ea;stroke:#52656a}.nv-box.on{fill:#d8efe3;stroke:#176c63}
+.nv-answer{font-size:26px;font-weight:800}.nv-answer.off{fill:#52656a}.nv-answer.on{fill:#176c63}.nv-y{font-size:15px;fill:#52656a}
+.nv-note{font-size:14px;fill:#52656a}
+.nv-field{position:absolute;transform:translate(-50%,-50%);width:8.5cqw;min-width:44px;padding:2px 0;text-align:center;font:inherit;font-weight:800;font-size:clamp(14px,2.6cqw,22px);border:1.5px dashed transparent;border-radius:8px;background:transparent;color:#1f2a2e;-moz-appearance:textfield;appearance:textfield}
+.nv-field::-webkit-inner-spin-button,.nv-field::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.nv-field:hover{border-color:#9aa7ab}.nv-field:focus{outline:none;border-color:var(--accent);background:#fff}
+.nv-x{width:6.5cqw}
+.nv-w{background:#fff;border-color:#c9d3d6}
+.nv-b{width:7cqw;font-size:clamp(13px,2cqw,17px);text-align:left;padding-left:4px;background:#fff;border-color:#c9d3d6;transform:translate(0,-50%)}
+.neuron-viz-formula{margin:12px 0 10px;padding:10px 14px;background:var(--soft);border-radius:10px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.neuron-viz-hint{display:none;margin:0 0 6px;font-size:13px;color:var(--muted)}
+@media(max-width:600px){.neuron-viz-hint{display:block}.basis-neuron-viz{padding:12px}}
