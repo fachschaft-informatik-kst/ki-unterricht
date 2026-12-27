@@ -1,6 +1,6 @@
 <details class="kapitel" id="lineare-regression" data-kurz="Eine Gerade passt zu Datenpunkten und sagt neue Werte voraus; Startwert und Steigung sind der Erfahrungsschatz.">
   <summary><span class="kapitel-nr">3</span>
-    <h2 class="kapitel-titel">2. Beispiel: Lineare Regression</h2>
+    <h2 class="kapitel-titel">LS mit linearer Regression</h2>
   </summary>
   <div class="kapitel-body">
     <figure class="kategorie-marker">
