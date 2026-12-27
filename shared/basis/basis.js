@@ -290,7 +290,8 @@ for(const lab of document.querySelectorAll('[data-basis-neuron-viz]')){
   const src='\\Sigma = '+state.x.map((x,i)=>nvTex(x)+'\\cdot '+nvTex(state.w[i])).join(' + ')+' + '+nvTex(state.b)+' = '+(Math.round(sum*1e6)/1e6)
    +(y?' > 0':' \\le 0');
   const math=document.createElement('span');nvSetTex(math,src,plain+(y?' > 0':' ≤ 0'));
-  formula.replaceChildren(math,document.createTextNode(y?'  →  Die Ausgabe ist 1 (Ja).':'  →  Die Ausgabe ist 0 (Nein).'));}
+  const out=document.createElement('span');nvSetTex(out,String(y));
+  formula.replaceChildren(math,'  →  Die Ausgabe ist ',out,y?' (Ja).':' (Nein).');}
  update();
 }
 
@@ -309,7 +310,8 @@ for(const lab of document.querySelectorAll('[data-basis-gate]')){
  let state={x:[...NV_ROWS[0]],w:[...start.w],b:start.b},selected=0;
  const d=neuronDiagram({n:2,labelsAbove:true,labels:['x_1','x_2'],edit:{w:editable,b:editable},
   onInput:(k,i,v)=>{if(k==='b')state.b=v;else state.w[i]=v;update();}});
- const hint=nvP('neuron-truth-hint','👆 Klicken Sie auf eine Zeile der Wahrheitstabelle: Ihre Eingaben x₁ und x₂ werden ins Neuron übernommen.');
+ const hint=nvP('neuron-truth-hint','👆 Klicken Sie auf eine Zeile der Wahrheitstabelle: Ihre Eingaben ');
+ for(const [k,after] of [['x_1',' und '],['x_2',' werden ins Neuron übernommen.']]){const m=document.createElement('span');nvSetTex(m,k,k.replace('_',''));hint.append(m,after);}
  const table=nvTruthTable([NV_COL.x1,NV_COL.x2,NV_COL.sum,NV_COL.y,{...NV_COL.soll,after:' ('+gate+')'},'']);const body=table.tBodies[0];
  const rows=NV_ROWS.map((r,j)=>{const tr=document.createElement('tr');tr.innerHTML='<td></td><td></td><td></td><td></td><td></td><td></td>';
   nvMathNum(tr.cells[0],r[0]);nvMathNum(tr.cells[1],r[1]);nvMathNum(tr.cells[4],soll[j]);
