@@ -36,7 +36,8 @@ for grade in (1,4):
         # Teachers may change their copy after initial cloning; future CI
         # must not require equality with the immutable template.
         assert (copied/"kursseiten/glossar.json").is_file()
-        assert (copied/"lehrperson/musterloesungen.md").is_file()
+        # IRN hat keinen Lehrpersonenbereich (teacherArea: false), BOK schon.
+        assert (copied/"lehrperson/musterloesungen.md").is_file()==(teacher=="bok")
         assert list((copied/"content").rglob("*.ipynb"))
 with tempfile.TemporaryDirectory() as folder:
     target=Path(folder)

@@ -180,11 +180,10 @@ const server=http.createServer((req,res)=>{
     await page.locator("#chapters button").first().waitFor({state:"visible"});
     assert.equal(await page.locator("#courseThemeColor").inputValue(),"#69419b");
     assert.match(await page.locator("#courseThemePreview").innerText(),/IRN/);
-    assert.match(await page.locator("#teacherSolutionsLink").getAttribute("href"),/irn\/1-klasse\/musterloesungen/);
-    await page.locator("#editSolutions").click();
-    await page.locator("#path").filter({hasText:"kurse/irn/1-klasse/lehrperson/musterloesungen.md"}).waitFor();
-    await page.locator("#editSolutionFields").click();
-    await page.locator("#path").filter({hasText:"kurse/irn/1-klasse/lehrperson/musterloesungen-felder.md"}).waitFor();
+    // IRN hat keinen Lehrpersonenbereich: keine Musterlösungen, keine geschützten Ansichten.
+    assert(await page.locator("#editSolutions").isHidden());
+    assert(await page.locator("#editSolutionFields").isHidden());
+    assert(await page.locator(".teacher-access").isHidden());
     await page.locator("#editGlossary").click();
     await page.locator("#path").filter({hasText:"kurse/irn/1-klasse/kursseiten/glossar.json"}).waitFor();
 

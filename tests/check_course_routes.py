@@ -52,7 +52,10 @@ for slug in ("irn/1-klasse", "irn/4-klasse"):
     for private in ("unterrichtsplan.html", "materialien.html", "kurs.json",
                     "musterloesungen/index.html"):
         assert not (dist / slug / private).exists(), "Public teacher-only file: "+slug+"/"+private
-    assert "kst-ki-admin.kevin-bohn.workers.dev/teacher/" in page
+    # IRN-Kurse haben keinen Lehrpersonenbereich: keine Links darauf, Editor-Link bleibt.
+    assert "kst-ki-admin.kevin-bohn.workers.dev/teacher/" not in page
+    assert "Materialkoffer" not in page and "Ablauftabellen (AVIVA)" not in page
+    assert 'href="https://kst-ki-admin.kevin-bohn.workers.dev/"' in page
     if slug.endswith("/4-klasse"):
         progress=(dist/slug/"progress.js").read_text(encoding="utf-8")
         assert "kst-ki-irn-4-klasse-progress-v1" in progress
@@ -105,7 +108,8 @@ for page in other_pages:
     assert KI_HINWEIS not in page.read_text(encoding="utf-8"), f"KI-Hinweis nur für IRN: {page}"
 assert KI_HINWEIS not in (ROOT / "shared/portal/admin/index.html").read_text(encoding="utf-8")
 worker = (ROOT / "admin-worker/src/teacher.mjs").read_text(encoding="utf-8")
-assert worker.count(KI_HINWEIS) == 1 and 'route.course.startsWith("irn/")?' in worker
+# IRN-Kurse haben keinen Lehrpersonenbereich mehr, daher auch keinen Hinweis im Worker.
+assert KI_HINWEIS not in worker
 print(f"PASS KI-Hinweis am Seitenende auf {len(irn_pages)} IRN-Seiten, nicht auf {len(other_pages)} anderen")
 
 # IRN: all chapters (Unterkapitel) start collapsed.

@@ -279,13 +279,20 @@ try{
   assert.equal((await submit([{...image,path:"assets/grafiken/uploads/test.png"}])).status,400);
   assert.equal((await submit([otherCourse,image])).status,400,"Uploads must belong to the same course as chapters");
   assert.equal(writes.length,0);
-  const download=bySlug["irn/1-klasse"].courseRoot+"/"+DOWNLOADS["Arbeitsblatt_Perzeptron_Lsg.md"];
-  sources.set(download,"IRN course-local download");
-  const response=await route("/teacher/downloads/Arbeitsblatt_Perzeptron_Lsg.md?course=irn%2F1-klasse",{
+  const download=bySlug["bok/1-klasse"].courseRoot+"/"+DOWNLOADS["Arbeitsblatt_Perzeptron_Lsg.md"];
+  sources.set(download,"BOK course-local download");
+  const response=await route("/teacher/downloads/Arbeitsblatt_Perzeptron_Lsg.md?course=bok%2F1-klasse",{
     headers:{Cookie:"ki_session="+session}
   });
   assert.equal(response.status,200,await response.clone().text());
-  assert.equal(await response.text(),"IRN course-local download");
+  assert.equal(await response.text(),"BOK course-local download");
+  // IRN-Kurse haben keinen Lehrpersonenbereich: keine Downloads, Seiten oder Daten.
+  sources.set(bySlug["irn/1-klasse"].courseRoot+"/"+DOWNLOADS["Arbeitsblatt_Perzeptron_Lsg.md"],"IRN");
+  for(const path of ["/teacher/downloads/Arbeitsblatt_Perzeptron_Lsg.md?course=irn%2F1-klasse",
+    "/teacher/irn/1-klasse/planung","/teacher/irn/4-klasse/musterloesungen",
+    "/api/teacher?course=irn%2F1-klasse&kind=materialien","/teacher-theme.css?course=irn%2F4-klasse",
+    "/teacher/dokumente/IRN_4-Klasse_Alle_Dokumente.zip?course=irn%2F4-klasse"])
+    assert.equal((await route(path,{headers:{Cookie:"ki_session="+session}})).status,404,path);
   assert.equal((await route("/teacher/downloads/Arbeitsblatt_Perzeptron_Lsg.md?course=unknown",{
     headers:{Cookie:"ki_session="+session}
   })).status,404);
@@ -302,28 +309,28 @@ try{
   assert.equal((await route("/teacher/downloads/musterloesungen.json?course=unknown",{headers:{Cookie:"ki_session="+session}})).status,404);
 
   // Word documents: session download, signed short-lived link for the local Word app.
-  const docRoot=bySlug["irn/4-klasse"].courseRoot+"/lehrperson/dokumente/";
-  // IRN 4 has no AVIVA documents any more (theory pages only); a fixed index keeps the Word route covered.
-  sources.set(docRoot+"dokumente.json",JSON.stringify({version:1,course:"irn/4-klasse",
+  const docRoot=bySlug["bok/4-klasse"].courseRoot+"/lehrperson/dokumente/";
+  // BOK erzeugt HTML-Arbeitsblätter; ein festes Word-Verzeichnis hält die Word-Route abgedeckt.
+  sources.set(docRoot+"dokumente.json",JSON.stringify({version:1,course:"bok/4-klasse",
     zip:{file:"IRN_4-Klasse_Alle_Dokumente.zip",bytes:22},
     documents:["DL03_1_Ankommen.docx","DL03_2_Vorwissen_aktivieren.docx"].map((file,i)=>({dl:3,lesson:"Test",
       phase:i+1,phaseName:i?"Vorwissen aktivieren":"Ankommen",minutes:5,title:"Test",file,bytes:10}))}));
   sources.set(docRoot+"DL03_1_Ankommen.docx","DOCX-BYTES");
-  const docPath="/teacher/dokumente/DL03_1_Ankommen.docx?course=irn%2F4-klasse";
+  const docPath="/teacher/dokumente/DL03_1_Ankommen.docx?course=bok%2F4-klasse";
   assert.equal((await route(docPath)).status,302,"Documents require OAuth without a ticket");
   const direct=await route(docPath,{headers:{Cookie:"ki_session="+session}});
   assert.equal(direct.status,200,await direct.clone().text());
   assert.equal(await direct.text(),"DOCX-BYTES");
   assert.match(direct.headers.get("Content-Type"),/wordprocessingml/);
-  assert.equal((await route("/teacher/dokumente/Unlisted.docx?course=irn%2F4-klasse",
+  assert.equal((await route("/teacher/dokumente/Unlisted.docx?course=bok%2F4-klasse",
     {headers:{Cookie:"ki_session="+session}})).status,404,"Only indexed documents are served");
-  assert.equal((await route("/api/teacher/dokument-link?course=irn%2F4-klasse&file=DL03_1_Ankommen.docx")).status,401);
-  const linkResponse=await route("/api/teacher/dokument-link?course=irn%2F4-klasse&file=DL03_1_Ankommen.docx",
+  assert.equal((await route("/api/teacher/dokument-link?course=bok%2F4-klasse&file=DL03_1_Ankommen.docx")).status,401);
+  const linkResponse=await route("/api/teacher/dokument-link?course=bok%2F4-klasse&file=DL03_1_Ankommen.docx",
     {headers:{Cookie:"ki_session="+session}});
   assert.equal(linkResponse.status,200,await linkResponse.clone().text());
   const link=await linkResponse.json();
   assert.equal(link.word,"ms-word:ofe|u|"+link.url);
-  assert(link.url.startsWith("https://teacher-editor.example/teacher/dokumente/DL03_1_Ankommen.docx?course=irn%2F4-klasse&ticket="));
+  assert(link.url.startsWith("https://teacher-editor.example/teacher/dokumente/DL03_1_Ankommen.docx?course=bok%2F4-klasse&ticket="));
   assert(!link.url.includes("test-user-token"),"The GitHub token is encrypted in the ticket");
   const signedPath=link.url.replace("https://teacher-editor.example","");
   const viaWord=await route(signedPath);
@@ -334,11 +341,11 @@ try{
   assert.equal((await route(signedPath,{method:"OPTIONS"})).status,200);
   assert.equal((await route(signedPath.replace("DL03_1_Ankommen","DL03_2_Vorwissen_aktivieren"))).status,403,
     "A ticket is bound to one document");
-  assert.equal((await route(signedPath.replace("irn%2F4-klasse","bok%2F4-klasse"))).status,403);
+  assert.equal((await route(signedPath.replace("course=bok%2F4-klasse","course=bok%2F1-klasse"))).status,403);
   const ticket=new URL(link.url).searchParams.get("ticket");
   const asSession=await route("/api/session",{headers:{Cookie:"ki_session="+ticket}});
   assert.equal((await asSession.json()).authenticated,false,"A Word ticket is never a session");
-  assert.equal((await route("/api/teacher/dokument-link?course=irn%2F4-klasse&file=IRN_4-Klasse_Alle_Dokumente.zip",
+  assert.equal((await route("/api/teacher/dokument-link?course=bok%2F4-klasse&file=IRN_4-Klasse_Alle_Dokumente.zip",
     {headers:{Cookie:"ki_session="+session}})).status,400,"ZIP files are not opened in Word");
   const realNow=Date.now;
   try{
@@ -364,29 +371,14 @@ const fakeGithub=async(_token,path)=>{
 };
 const teacherPlan=await teacherData({course:"bok/1-klasse",kind:"planung"},"token",fakeGithub,"example/repo");
 assert.equal(teacherPlan.lessons[0].title,"Beispiel");
-const irnSources=Object.fromEntries([...sources.entries()]
-  .filter(([path])=>path.startsWith("kurse/irn/1-klasse/")));
-for(const filepath of Object.values(bySlug["irn/1-klasse"].teacherFiles))
-  irnSources[filepath]=readFileSync(new URL("../"+filepath,import.meta.url),"utf8");
-const irnGithub=async(_token,route)=>{
-  if(route.includes("/git/trees/main"))return {tree:[],truncated:false};
-  const name=route.split("/contents/")[1]?.split("?")[0];
-  assert(name in irnSources,"IRN must only read its own sources: "+name);
-  return {encoding:"base64",content:Buffer.from(irnSources[name]).toString("base64")};
-};
-const irnPlan=await teacherData({course:"irn/1-klasse",kind:"planung"},"token",irnGithub,"example/repo");
-// IRN 1 consists of «01 Was ist KI?», «02 Wie lernt KI?» and «03 Einführung in Deep Learning» without a plan; every teacher tab shows them, empty.
-assert.deepEqual(irnPlan.lessons.map(l=>[l.number,l.title,l.withoutPlan]),[[1,"Was ist KI?",true],[2,"Wie lernt KI?",true],[3,"Einführung in Deep Learning",true]]);
-assert.equal(irnPlan.selectedNumber,1);
-assert.equal(irnPlan.withoutPlan,true,"DL 01 opens empty");
-assert.equal(irnPlan.lesson,null);
-const irnUnknown=await teacherData({course:"irn/1-klasse",kind:"planung"},"token",irnGithub,"example/repo",4);
-assert.equal(irnUnknown.selectedNumber,1,"Unknown DL numbers fall back to DL 01");
-for(const kind of ["materialien","musterloesungen"]){
-  const empty=await teacherData({course:"irn/1-klasse",kind},"token",irnGithub,"example/repo",1);
-  assert(empty.withoutPlan&&!empty.sections.length&&!empty.entries.length,kind+" stays empty for DL 01");
-}
-assert(irnPlan.lessons.every(l=>l.view.startsWith("basis-")));
+// IRN-Kurse haben keinen Lehrpersonenbereich; teacherData liest dafür nichts.
+const noRead=async(_token,route)=>{throw Error("IRN darf keine Lehrpersonenquelle lesen: "+route);};
+for(const course of ["irn/1-klasse","irn/4-klasse"])
+  for(const kind of ["planung","materialien","musterloesungen","dokumente"])
+    await assert.rejects(teacherData({course,kind},"token",noRead,"example/repo"),/Kurs unbekannt/);
+assert.deepEqual(Object.keys(bySlug["irn/1-klasse"].teacherFiles),["glossary"]);
+assert.equal(bySlug["irn/1-klasse"].teacherArea,false);
+assert.equal(bySlug["bok/1-klasse"].teacherArea,undefined,"BOK behält den Lehrpersonenbereich (Standard)");
 
 const teacherKit=await teacherData({course:"bok/1-klasse",kind:"materialien"},"token",fakeGithub,"example/repo");
 assert.match(teacherKit.sections[0].markdown,/Beispielmaterial/);

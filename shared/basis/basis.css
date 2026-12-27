@@ -155,17 +155,21 @@ body .lab-loading-spinner{border-color:#d1dffa;border-top-color:var(--accent)}
 .neuron-viz-stage{position:relative;width:100%;max-width:840px;min-width:520px;margin:0 auto;container-type:inline-size}
 .neuron-viz-svg{display:block;width:100%;height:auto;font-family:inherit}
 .nv-head{font-size:17px;font-weight:700;fill:#1f2a2e}
-.nv-label{font-size:14px;fill:#1f2a2e}.nv-small{font-size:14px;fill:#52656a}.nv-bias{font-size:16px;fill:#52656a}
+/* Text mit LaTeX liegt als HTML über dem SVG; Grössen in cqw entsprechen den SVG-Einheiten (840 breit). */
+.neuron-viz-svg .nv-small{font-size:14px;fill:#52656a}
+.nv-tex{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;line-height:1.2;pointer-events:none;color:#1f2a2e}
+.nv-tex.nv-tex-end{transform:translate(-100%,-50%)}.nv-tex .katex{font-size:1.1em}
+.nv-label{font-size:calc(14cqw/8.4)}.nv-small{font-size:calc(14cqw/8.4);color:#52656a}.nv-bias{font-size:calc(16cqw/8.4);color:#52656a}
 .nv-input{fill:#e8f0fa;stroke:#3d5f8c;stroke-width:2}
 .nv-neuron{fill:#cfe8dc;stroke:#263b43;stroke-width:3}
-.nv-sigma{font-size:30px;font-weight:800;fill:#1f2a2e}.nv-sum{font-size:18px;fill:#1f2a2e}
+.nv-sigma{font-size:calc(30cqw/8.4)}.nv-sum{font-size:calc(18cqw/8.4)}
 .nv-line.pos{stroke:#176c63}.nv-line.neg{stroke:#c0572b}.nv-line.zero{stroke:#9aa7ab;stroke-dasharray:8 6}
 .nv-head-arrow.pos{fill:#176c63}.nv-head-arrow.neg{fill:#c0572b}.nv-head-arrow.zero{fill:#9aa7ab}
 .nv-out-line{stroke:#263b43;stroke-width:3}.nv-out-arrow{fill:#263b43}
 .nv-box{stroke-width:2.5}.nv-box.off{fill:#e6e8ea;stroke:#52656a}.nv-box.on{fill:#d8efe3;stroke:#176c63}
-.nv-answer{font-size:26px;font-weight:800}.nv-answer.off{fill:#52656a}.nv-answer.on{fill:#176c63}.nv-y{font-size:15px;fill:#52656a}
+.nv-answer{font-size:26px;font-weight:400}.nv-answer.off{fill:#52656a}.nv-answer.on{fill:#176c63}.nv-y{font-size:calc(15cqw/8.4);color:#52656a}
 .nv-note{font-size:14px;fill:#52656a}
-.nv-field{position:absolute;transform:translate(-50%,-50%);width:8.5cqw;min-width:44px;padding:2px 0;text-align:center;font:inherit;font-weight:800;font-size:clamp(14px,2.6cqw,22px);border:1.5px dashed transparent;border-radius:8px;background:transparent;color:#1f2a2e;-moz-appearance:textfield;appearance:textfield}
+.nv-field{position:absolute;transform:translate(-50%,-50%);width:8.5cqw;min-width:44px;padding:2px 0;text-align:center;font:inherit;font-weight:400;font-size:clamp(14px,2.6cqw,22px);border:1.5px dashed transparent;border-radius:8px;background:transparent;color:#1f2a2e;-moz-appearance:textfield;appearance:textfield}
 .nv-field::-webkit-inner-spin-button,.nv-field::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .nv-field:hover{border-color:#9aa7ab}.nv-field:focus{outline:none;border-color:var(--accent);background:#fff}
 .nv-x{width:6.5cqw}
@@ -178,7 +182,7 @@ body .lab-loading-spinner{border-color:#d1dffa;border-top-color:var(--accent)}
 .nv-w.nv-static{background:#fff;border:1.5px solid #e1e7e9}
 .nv-b.nv-static{background:transparent;border-color:transparent}
 .nv-field.invalid{border-color:#c0572b;background:#fdf0ea}
-.nv-label-var{font-size:17px;font-weight:700;font-style:italic}
+.nv-label-var{font-size:calc(17cqw/8.4)}
 /* Wahrheitstabelle zum Neuron (IRN 1, data-basis-gate / data-basis-learn) */
 .neuron-truth-hint{margin:14px 0 6px;font-size:14px;color:var(--muted)}
 .neuron-truth-wrap{overflow-x:auto}
@@ -212,7 +216,8 @@ body .lab-loading-spinner{border-color:#d1dffa;border-top-color:var(--accent)}
 /* Einstellbare Werte mit Pfeilen (Schritte von 0.5) */
 .nv-spin{position:absolute;transform:translate(-50%,-50%);display:block}
 .nv-spin.nv-b{transform:translate(0,-50%)}
-.nv-spin input{width:8.5cqw;min-width:44px;padding:2px 0;text-align:center;font:inherit;font-weight:800;font-size:clamp(14px,2.6cqw,22px);border:1.5px solid #c9d3d6;border-radius:8px;background:#fff;color:#1f2a2e}
+.nv-spin.nv-x{width:auto}
+.nv-spin input{display:block;width:8.5cqw;min-width:44px;padding:2px 0;text-align:center;font:inherit;font-weight:400;font-size:clamp(14px,2.6cqw,22px);border:1.5px solid #c9d3d6;border-radius:8px;background:#fff;color:#1f2a2e}
 .nv-spin.nv-x input{width:6cqw;min-width:34px;background:transparent;border-style:dashed;border-color:transparent}
 .nv-spin.nv-x input:hover{border-color:#9aa7ab}
 .nv-spin.nv-b input{width:8cqw;font-size:clamp(13px,2cqw,17px)}
@@ -225,7 +230,7 @@ body .lab-loading-spinner{border-color:#d1dffa;border-top-color:var(--accent)}
 .kapitel-body table:has(.tex){display:block;max-width:100%;overflow-x:auto}
 #basis-neuron .kapitel-body > table{display:block;max-width:100%;overflow-x:auto}
 .neuron-truth .katex,.truth-table .katex,.typen .katex{font-size:1.08em}
-.neuron-truth td.ok .katex,.neuron-truth td.bad .katex{font-weight:700}
+.neuron-truth td.ok .katex,.neuron-truth td.bad .katex{font-weight:400}
 .kapitel-body td .katex,.kapitel-body th .katex{white-space:nowrap}
 #entscheider .table-scroll .typen{min-width:680px}
 .kapitel-body .kategorie-marker{float:right;width:150px;margin:.2rem 0 .8rem 1.2rem;text-align:center}

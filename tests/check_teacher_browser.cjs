@@ -8,18 +8,27 @@ const ROOT=path.resolve(__dirname,"..");
 (async()=>{
   const {teacherShell,teacherThemeStylesheet,normalizeTeacherCourses,DEFAULT_COURSES,documentUrl}=
     await import("../admin-worker/src/teacher.mjs");
-  // IRN 4 now has theory pages only. A frozen fixture of its former AVIVA plans,
-  // material kits and Word index keeps the per-phase Word document view covered.
+  // Eingefrorene Testkopie der früheren IRN-4-Pläne, Materialkoffer und Word-Verzeichnisse;
+  // sie wird unten als erfundener Kurs «WRD» geladen (IRN hat keinen Lehrpersonenbereich mehr).
   const IRN_FIXTURE=path.join(ROOT,"tests/fixtures/irn4-teacher");
   const documentDir=path.join(IRN_FIXTURE,"lehrperson/dokumente");
   const documentIndex=JSON.parse(fs.readFileSync(path.join(documentDir,"dokumente.json"),"utf8"));
-  const irnDocuments=documentIndex.documents.map(d=>({...d,url:documentUrl("irn/4-klasse",d.file)}));
-  const irnZip={...documentIndex.zip,url:documentUrl("irn/4-klasse",documentIndex.zip.file)};
-  const courseRoot=course=>course==="irn/4-klasse"?IRN_FIXTURE:path.join(ROOT,"kurse",course);
+  const irnDocuments=documentIndex.documents.map(d=>({...d,url:documentUrl("wrd/4-klasse",d.file)}));
+  const irnZip={...documentIndex.zip,url:documentUrl("wrd/4-klasse",documentIndex.zip.file)};
+  const courseRoot=course=>course==="wrd/4-klasse"?IRN_FIXTURE:path.join(ROOT,"kurse",course);
   const documentsOf=course=>JSON.parse(fs.readFileSync(path.join(courseRoot(course),
     "lehrperson/dokumente/dokumente.json"),"utf8")).documents.map(d=>({...d,url:documentUrl(course,d.file)}));
-  const teacherCourses=normalizeTeacherCourses({version:1,courses:DEFAULT_COURSES});
-  const irnTheme=DEFAULT_COURSES.find(course=>course.slug==="irn/4-klasse").theme.accent;
+  // IRN hat keinen Lehrpersonenbereich mehr. Der erfundene Kurs «WRD» (4. Klasse) nutzt die
+  // eingefrorene Testkopie und hält die Word-Ansicht pro AVIVA-Phase abgedeckt.
+  const wordCourse={...structuredClone(DEFAULT_COURSES[1]),id:"wrd-4-klasse",teacher:"WRD",slug:"wrd/4-klasse",
+    editorKey:"wrd-4-klasse",courseRoot:"kurse/wrd/4-klasse",manifest:"kurse/wrd/4-klasse/kursseiten/manifest.json",
+    source:"generated",theme:{accent:DEFAULT_COURSES.find(c=>c.slug==="irn/4-klasse").theme.accent},
+    teacherFiles:{solutions:"kurse/wrd/4-klasse/lehrperson/musterloesungen.md",
+      fields:"kurse/wrd/4-klasse/lehrperson/musterloesungen-felder.md",
+      glossary:"kurse/wrd/4-klasse/kursseiten/glossar.json",
+      materialsIntro:"kurse/wrd/4-klasse/lehrperson/materialien.md"}};
+  const teacherCourses=normalizeTeacherCourses({version:1,courses:[...DEFAULT_COURSES,wordCourse]});
+  const irnTheme=wordCourse.theme.accent;
   const materialLessons=fs.readdirSync(path.join(ROOT,"kurse/bok/4-klasse/kursseiten"))
     .map(view=>path.join(ROOT,"kurse/bok/4-klasse/kursseiten",view,"planung.json"))
     .filter(file=>fs.existsSync(file))
@@ -36,7 +45,7 @@ const ROOT=path.resolve(__dirname,"..");
   let realIrnMaterials=false;
   const wordLinkRequests=[];
   const materialFor=(number,course="bok/4-klasse")=>{
-    const lesson=course==="irn/4-klasse"?irnLessons[number-irnStart]:materialLessons[number-1];
+    const lesson=course==="wrd/4-klasse"?irnLessons[number-irnStart]:materialLessons[number-1];
     const source=fs.readFileSync(path.join(courseRoot(course),"kursseiten",lesson.view,"materialien.md"),"utf8");
     const marker="<!-- lesson:"+lesson.id+" -->";
     return source.includes(marker)?source.split(marker)[1].split("<!-- lesson:")[0]:source;
@@ -56,15 +65,17 @@ const ROOT=path.resolve(__dirname,"..");
       {wer:"Ergebnis",text:"Sicherung"}]}]});
   const server=http.createServer((req,res)=>{
     const url=new URL(req.url,"http://127.0.0.1");
-    const route=/^\/teacher\/(bok|irn)\/(1|4)-klasse\/(planung|materialien|musterloesungen|dokumente)$/.exec(url.pathname);
+    const route=/^\/teacher\/(bok|irn|wrd)\/(1|4)-klasse\/(planung|materialien|musterloesungen|dokumente)$/.exec(url.pathname);
     const studentDocument=/^\/teacher\/dokumente\/([A-Za-z0-9_.-]+\.(?:docx|zip))$/.exec(url.pathname);
-    if(studentDocument&&url.searchParams.get("course")==="irn/4-klasse"){
+    if(studentDocument&&url.searchParams.get("course")==="wrd/4-klasse"){
       res.writeHead(200,{"Content-Type":"application/octet-stream",
         "Content-Disposition":'attachment; filename="'+studentDocument[1]+'"'});
       res.end("DOCUMENT-BYTES");return;
     }
     if(route){
-      const html=teacherShell({course:route[1]+"/"+route[2]+"-klasse",kind:route[3]});
+      const course=route[1]+"/"+route[2]+"-klasse";
+      if(!teacherCourses.some(c=>c.slug===course&&c.teacherArea)){res.writeHead(404).end();return;}
+      const html=teacherShell({course,kind:route[3]},teacherCourses);
       res.writeHead(200,{"Content-Type":"text/html; charset=utf-8"}).end(html);return;
     }
     if(url.pathname==="/api/teacher/dokument-link"){
@@ -78,7 +89,7 @@ const ROOT=path.resolve(__dirname,"..");
       const kind=url.searchParams.get("kind");
       const base={kind,course:url.searchParams.get("course"),lessons,selectedNumber:number,
         selectedTitle:lessons[number-1]?.title||""};
-      const irn=base.course==="irn/4-klasse";
+      const irn=base.course==="wrd/4-klasse";
       if(irn&&realIrnMaterials&&reservedIrn.has(number)&&kind!=="dokumente"){
         res.writeHead(200,{"Content-Type":"application/json"}).end(JSON.stringify({...base,withoutPlan:true,
           lesson:null,documents:[],zip:null,intro:"",sections:[],notes:[],entries:[]}));return;
@@ -90,7 +101,7 @@ const ROOT=path.resolve(__dirname,"..");
           documents:irn&&!realIrnMaterials?[]:
             documentsOf(base.course).filter(d=>d.dl===number),zip:irn?irnZip:null,
           sections:[{title:"DL "+number,
-          markdown:base.course==="bok/4-klasse"||realIrnMaterials&&base.course==="irn/4-klasse"&&number>=irnStart?
+          markdown:base.course==="bok/4-klasse"||realIrnMaterials&&base.course==="wrd/4-klasse"&&number>=irnStart?
             materialFor(number,base.course):"## Doppellektion "+number+"\n\nMaterial für DL "+number+
             "\n\n[Studio](studio/) · [Notebook](../lab/index.html?path=portal/basis_neuron.ipynb)"+
             " · [Lösung](materialien/downloads/Arbeitsblatt_Perzeptron_Lsg.md)"}]}:
@@ -128,9 +139,10 @@ const ROOT=path.resolve(__dirname,"..");
     await page.locator(".lesson-heading h2").waitFor();
     assert.match(await page.locator(".lesson-heading h2").innerText(),/DL 03 · Ein Neuron/);
     assert.equal(await page.locator("#teacherCourseSelect").inputValue(),"bok/4-klasse");
-    assert.equal(await page.locator("#teacherCourseSelect option").count(),4);
+    assert.equal(await page.locator("#teacherCourseSelect option").count(),3);
     assert.equal(await page.locator('#teacherCourseSelect option:disabled').count(),0);
-    assert.match(await page.locator("#teacherCourseSelect").innerText(),/IRN · 1. Klasse/);
+    // IRN-Kurse haben keinen Lehrpersonenbereich und fehlen in der Auswahl.
+    assert.doesNotMatch(await page.locator("#teacherCourseSelect").innerText(),/IRN/);
     assert.match(await page.locator(".course-picker-note").innerText(),/in Vorbereitung/);
     assert.match(await page.locator(".course-context").innerText(),/BOK · 4. Klasse/);
 
@@ -215,11 +227,11 @@ const ROOT=path.resolve(__dirname,"..");
     assert.equal(await page.locator("#lessonNav a[aria-current=page]").count(),1);
     const accent=await page.locator("body").evaluate(el=>getComputedStyle(el).getPropertyValue("--accent").trim());
     assert.equal(accent,"#3653a3","Selected course should have the registry accent");
-    await page.locator("#teacherCourseSelect").selectOption("irn/4-klasse");
-    await page.waitForURL("**/teacher/irn/4-klasse/musterloesungen?dl=1");
+    await page.locator("#teacherCourseSelect").selectOption("wrd/4-klasse");
+    await page.waitForURL("**/teacher/wrd/4-klasse/musterloesungen?dl=1");
     await page.locator(".lesson-heading h2").filter({hasText:"DL 01"}).waitFor();
-    assert.equal(await page.locator("#teacherCourseSelect").inputValue(),"irn/4-klasse");
-    assert.match(await page.locator(".course-context").innerText(),/IRN · 4. Klasse/);
+    assert.equal(await page.locator("#teacherCourseSelect").inputValue(),"wrd/4-klasse");
+    assert.match(await page.locator(".course-context").innerText(),/WRD · 4. Klasse/);
     const irnAccent=await page.locator("body").evaluate(el=>getComputedStyle(el).getPropertyValue("--accent").trim());
     assert.equal(irnAccent,irnTheme);
     await page.locator('.area-nav a[href*="/materialien"]').click();
@@ -227,11 +239,11 @@ const ROOT=path.resolve(__dirname,"..");
     const site="https://fachschaft-informatik-kst.github.io/ki-unterricht/";
     assert.equal(await page.locator(".material-phase").count(),0,
       "Legacy material without phase headings must remain readable");
-    assert.equal(await page.getByRole("link",{name:"Studio",exact:true}).getAttribute("href"),site+"irn/4-klasse/studio/");
+    assert.equal(await page.getByRole("link",{name:"Studio",exact:true}).getAttribute("href"),site+"wrd/4-klasse/studio/");
     const notebook=new URL(await page.getByRole("link",{name:"Notebook",exact:true}).getAttribute("href"));
-    assert.equal(notebook.searchParams.get("path"),"portal/irn/4-klasse/basis_neuron.ipynb");
+    assert.equal(notebook.searchParams.get("path"),"portal/wrd/4-klasse/basis_neuron.ipynb");
     const solution=await page.getByRole("link",{name:"Lösung",exact:true}).getAttribute("href");
-    assert.equal(new URL(solution,page.url()).searchParams.get("course"),"irn/4-klasse");
+    assert.equal(new URL(solution,page.url()).searchParams.get("course"),"wrd/4-klasse");
 
     realIrnMaterials=true;
     await page.reload();
@@ -252,7 +264,7 @@ const ROOT=path.resolve(__dirname,"..");
       for(let phase=1;phase<=5;phase++){
         const href=decodeURIComponent(await downloads.nth(phase-1).getAttribute("href"));
         assert(href.startsWith("/teacher/dokumente/DL"+String(number).padStart(2,"0")+"_"+phase+"_"),href);
-        assert(href.endsWith(".docx?course=irn/4-klasse"),href);
+        assert(href.endsWith(".docx?course=wrd/4-klasse"),href);
       }
       if(number===irnStart){
         // The download sits in the top-right corner of its phase card.
@@ -281,7 +293,7 @@ const ROOT=path.resolve(__dirname,"..");
       /^\/teacher\/dokumente\/DL03_Arbeitsmaterial\.html\?course=bok\/1-klasse$/);
 
     // «Alle Dokumente»: overview of every generated file and one ZIP download.
-    await page.goto(origin+"/teacher/irn/4-klasse/materialien?dl="+irnStart);
+    await page.goto(origin+"/teacher/wrd/4-klasse/materialien?dl="+irnStart);
     await page.locator(".material-phase-download").first().waitFor();
     await page.setViewportSize({width:1300,height:900});
     assert.equal(await page.locator(".area-nav a").count(),4);
@@ -301,9 +313,9 @@ const ROOT=path.resolve(__dirname,"..");
     const [docDownload]=await Promise.all([page.waitForEvent("download"),
       page.locator("#dokumente-dl-3 .document-list a").first().click()]);
     assert.equal(docDownload.suggestedFilename(),"DL03_1_Ankommen.docx");
-    for(let i=0;i<20&&!wordLinkRequests.includes("irn/4-klasse|DL03_1_Ankommen.docx");i++)
+    for(let i=0;i<20&&!wordLinkRequests.includes("wrd/4-klasse|DL03_1_Ankommen.docx");i++)
       await new Promise(resolve=>setTimeout(resolve,100));
-    assert(wordLinkRequests.includes("irn/4-klasse|DL03_1_Ankommen.docx"),
+    assert(wordLinkRequests.includes("wrd/4-klasse|DL03_1_Ankommen.docx"),
       "A document click must request the signed Word link");
     assert.equal(wordLinkRequests.filter(r=>r.endsWith(".zip")).length,0,"The ZIP is only downloaded");
     assert.match(await page.locator("#dokumente-dl-3 .document-list a").first().getAttribute("title"),/in Word öffnen/);
@@ -319,7 +331,7 @@ const ROOT=path.resolve(__dirname,"..");
     assert.equal(await page.locator(".document-group").count(),10,"One BOK4 HTML document for each DL");
     assert.equal(await page.locator(".document-group a.document-group-link[href$='course=bok%2F4-klasse']").count(),10);
     // The fixture may still use the legacy index without solutions; when listed, links must be separate.
-    await page.goto(origin+"/teacher/irn/4-klasse/materialien?dl="+irnStart);
+    await page.goto(origin+"/teacher/wrd/4-klasse/materialien?dl="+irnStart);
     await page.locator(".material-phase-download").first().waitFor();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,
       "Phase download must not overflow on mobile");

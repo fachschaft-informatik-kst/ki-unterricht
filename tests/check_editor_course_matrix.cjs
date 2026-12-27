@@ -68,12 +68,21 @@ const server=http.createServer((req,res)=>{
         await page.locator("#chapters button").first().click();
         await page.waitForFunction(root=>document.querySelector("#path")?.textContent?.startsWith(root+"/kursseiten/"),root);
         assert.match(await page.locator("#preview").getAttribute("srcdoc"),/<section/);
-        await page.locator("#editSolutions").click();
-        await page.waitForFunction(root=>document.querySelector("#path")?.textContent===root+"/lehrperson/musterloesungen.md",root);
-        await page.locator("#editSolutionFields").click();
-        await page.waitForFunction(root=>document.querySelector("#path")?.textContent===root+"/lehrperson/musterloesungen-felder.md",root);
+        if(profile.teacherArea===false){
+          // Kein Lehrpersonenbereich (IRN): Musterlösungen und geschützte Ansichten ausgeblendet.
+          assert(await page.locator("#editSolutions").isHidden(),slug);
+          assert(await page.locator("#editSolutionFields").isHidden(),slug);
+          assert(await page.locator(".teacher-access").isHidden(),slug);
+        }else{
+          await page.locator("#editSolutions").click();
+          await page.waitForFunction(root=>document.querySelector("#path")?.textContent===root+"/lehrperson/musterloesungen.md",root);
+          await page.locator("#editSolutionFields").click();
+          await page.waitForFunction(root=>document.querySelector("#path")?.textContent===root+"/lehrperson/musterloesungen-felder.md",root);
+        }
+        await page.locator("#editGlossary").click();
+        await page.waitForFunction(root=>document.querySelector("#path")?.textContent===root+"/kursseiten/glossar.json",root);
         assert.equal(await page.locator("#pendingCount").textContent(),"0");
-        console.log("PASS "+slug+": theory chapters and private solutions (no AVIVA plan)");
+        console.log("PASS "+slug+": theory chapters"+(profile.teacherArea===false?" without teacher area":" and private solutions")+" (no AVIVA plan)");
         continue;
       }
       await page.locator("#section").selectOption(section.id);

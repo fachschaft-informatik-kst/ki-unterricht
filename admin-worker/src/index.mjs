@@ -1,7 +1,7 @@
 import {documentHtml,solutionHtml,validateWorksheetSource} from "../../shared/portal/admin/worksheet-renderer.mjs";
 import {validatePlan,validateManifest} from "../../shared/course-model.js";
 import {validateGlossary} from "../../shared/glossary-model.js";
-import {parseTeacher,teacherData,teacherShell,readTeacherFile,DOWNLOADS,loadTeacherCourses,teacherThemeStylesheet,normalizeTeacherCourses,parseDocumentDownload,loadDocuments,documentPath} from "./teacher.mjs";
+import {parseTeacher,teacherData,teacherShell,readTeacherFile,DOWNLOADS,loadTeacherCourses,teacherThemeStylesheet,normalizeTeacherCourses,parseDocumentDownload,loadDocuments,documentPath,teacherAreaCourse} from "./teacher.mjs";
 const REPO = "fachschaft-informatik-kst/ki-unterricht";
 const STATIC = "https://fachschaft-informatik-kst.github.io/ki-unterricht/projekt/admin/";
 const encoder = new TextEncoder();
@@ -23,7 +23,7 @@ const DOCX_TYPE="application/vnd.openxmlformats-officedocument.wordprocessingml.
 // Only files listed in the course's generated index can be downloaded.
 async function listedDocumentCourse(token,slug,file){
   const courses=await loadTeacherCourses(token,github,REPO);
-  const course=courses.find(c=>c.slug===slug&&c.ready);
+  const course=teacherAreaCourse(courses,slug);
   if(!course)return null;
   const index=await loadDocuments(token,course,github,REPO);
   const listed=index&&(index.zip?.file===file||index.documents.some(d=>d.file===file||d.solutionFile===file));
@@ -421,7 +421,7 @@ export default {
         if(!(await canWrite(active.token)))return fail(403,"Keine Schreibberechtigung.");
         const courses=await loadTeacherCourses(active.token,github,REPO);
         const course=url.searchParams.get("course");
-        if(!courses.some(c=>c.slug===course&&c.ready))return fail(404,"Kurs nicht vorhanden.");
+        if(!teacherAreaCourse(courses,course))return fail(404,"Kurs nicht vorhanden.");
         return new Response(teacherThemeStylesheet(courses,course),{headers:{
           "Content-Type":"text/css; charset=utf-8","Cache-Control":"no-store",
           "X-Content-Type-Options":"nosniff"
@@ -445,7 +445,7 @@ export default {
           if(!relative)return fail(404,"Datei nicht gefunden.");
           const courses=await loadTeacherCourses(active.token,github,REPO);
           const slug=url.searchParams.get("course")||"bok/4-klasse";
-          const course=courses.find(c=>c.slug===slug&&c.ready);
+          const course=teacherAreaCourse(courses,slug);
           if(!course)return fail(404,"Kurs nicht vorhanden.");
           const path=course.courseRoot+"/"+relative;
           const bytes=await readTeacherFile(active.token,path,github,REPO);
@@ -456,7 +456,7 @@ export default {
             "Content-Security-Policy":"default-src 'none'; sandbox"}});
         }
         const courses=await loadTeacherCourses(active.token,github,REPO);
-        if(!courses.some(c=>c.slug===route.course&&c.ready))return fail(404,"Kurs nicht vorhanden.");
+        if(!teacherAreaCourse(courses,route.course))return fail(404,"Für diesen Kurs gibt es keinen Lehrpersonenbereich.");
         return new Response(teacherShell(route,courses),{headers:{
           "Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store",
           "X-Content-Type-Options":"nosniff",
@@ -485,7 +485,7 @@ export default {
           const route=parseTeacher("/teacher/"+url.searchParams.get("course")+"/"+url.searchParams.get("kind"));
           if(!route)return fail(404,"Unbekanntes Lehrpersonenmaterial.");
           const courses=await loadTeacherCourses(active.token,github,REPO);
-          if(!courses.some(c=>c.slug===route.course&&c.ready))return fail(404,"Kurs nicht vorhanden.");
+          if(!teacherAreaCourse(courses,route.course))return fail(404,"Für diesen Kurs gibt es keinen Lehrpersonenbereich.");
           return response(await teacherData(route,active.token,github,REPO,Number(url.searchParams.get("dl")||1),courses));
         }
         if(req.method==="GET"&&url.pathname==="/api/permissions"){

@@ -209,34 +209,45 @@ function neuronDiagram({n,labels=[],labelsAbove=false,edit={},onInput}){
  for(const [t,x] of [['Eingaben',IX],['Gewichte',265],['Neuron',NX],['Ausgabe',750]])svg.append(el('text',{x,y:20,class:'nv-head','text-anchor':'middle'},t));
  const x1=IX+IR+4,x2=NX-NR-14;
  const lines=ys.map(y=>{const ty=NY+(y-NY)*0.35;const l=el('line',{x1,y1:y,x2,y2:ty,class:'nv-line'});const head=el('polygon',{class:'nv-head-arrow'});svg.append(l,head);return {l,head,y,ty};});
- ys.forEach((y,i)=>{svg.append(el('circle',{cx:IX,cy:y,r:IR,class:'nv-input'}));
-  svg.append(el('text',{x:IX,y:labelsAbove?y-IR-10:y+IR+20,class:labelsAbove?'nv-label nv-label-var':'nv-label','text-anchor':'middle'},labels[i]||('x'+'₁₂₃₄₅'[i])));});
+ ys.forEach(y=>svg.append(el('circle',{cx:IX,cy:y,r:IR,class:'nv-input'})));
  svg.append(el('circle',{cx:NX,cy:NY,r:NR,class:'nv-neuron'}));
- svg.append(el('text',{x:NX,y:NY-8,class:'nv-sigma','text-anchor':'middle'},'Σ'));
- const sumText=el('text',{x:NX,y:NY+26,class:'nv-sum','text-anchor':'middle'});svg.append(sumText);
- svg.append(el('text',{x:NX-6,y:NY+NR+40,class:'nv-bias','text-anchor':'end'},'Bias b ='));
  svg.append(el('text',{x:NX,y:NY+NR+70,class:'nv-small','text-anchor':'middle'},'(Grundhaltung)'));
  svg.append(el('line',{x1:NX+NR+6,y1:NY,x2:660,y2:NY,class:'nv-out-line'}));
  svg.append(el('polygon',{points:`660,${NY-10} 676,${NY} 660,${NY+10}`,class:'nv-out-arrow'}));
  const box=el('rect',{x:680,y:NY-38,width:150,height:76,rx:12,class:'nv-box'});
- const ja=el('text',{x:755,y:NY+2,class:'nv-answer','text-anchor':'middle'});const yt=el('text',{x:755,y:NY+27,class:'nv-y','text-anchor':'middle'});
- svg.append(box,ja,yt);
- svg.append(el('text',{x:755,y:NY+66,class:'nv-small','text-anchor':'middle'},'Σ > 0 → 1, sonst 0'));
+ const ja=el('text',{x:755,y:NY+2,class:'nv-answer','text-anchor':'middle'});
+ svg.append(box,ja);
  const note=el('text',{x:IX-50,y:H-10,class:'nv-note','text-anchor':'start'},'Negatives Gewicht: Dieser Faktor spricht dagegen.');svg.append(note);
  const stage=document.createElement('div');stage.className='neuron-viz-stage';stage.append(svg);
+ // Text mit LaTeX über dem Bild: Position (x,y) ist die Mitte bzw. bei align 'end' der rechte Rand.
+ const texAt=(x,y,cls,parts,align='middle')=>{const t=document.createElement('span');t.className='nv-tex '+cls+(align==='end'?' nv-tex-end':'');
+  t.style.left=(x/W*100)+'%';t.style.top=(y/H*100)+'%';
+  for(const part of parts){if(typeof part==='string')t.append(part);else{const m=document.createElement('span');nvSetTex(m,part.t,part.p);t.append(m);}}
+  stage.append(t);return t;};
+ ys.forEach((y,i)=>{const label=labels[i]||'x_'+(i+1);const m=/^([^:]+): (.+)$/.exec(label);
+  texAt(IX,labelsAbove?y-IR-16:y+IR+15,labelsAbove?'nv-label nv-label-var':'nv-label',
+   m?[{t:m[1],p:m[1]},': '+m[2]]:[{t:label,p:label.replace('_','')}]);});
+ texAt(NX,NY-17,'nv-sigma',[{t:'\\Sigma',p:'Σ'}]);
+ const sumText=texAt(NX,NY+20,'nv-sum',[]);
+ texAt(NX-6,NY+NR+35,'nv-bias',['Bias ',{t:'b =',p:'b ='}],'end');
+ const yt=texAt(755,NY+22,'nv-y',[]);
+ texAt(755,NY+61,'nv-small',[{t:'\\Sigma > 0 \\rightarrow 1',p:'Σ > 0 → 1'},', sonst ',{t:'0',p:'0'}]);
  const place=(node,x,y,cls)=>{node.style.left=(x/W*100)+'%';node.style.top=(y/H*100)+'%';node.className=(node.input?'nv-spin ':'nv-field ')+cls;stage.append(node);};
  const field=(editable,label,kind,i)=>{
   if(!editable){const s=document.createElement('span');s.setAttribute('aria-label',label);return s;}
   const inp=document.createElement('input');inp.type='text';inp.inputMode='decimal';inp.setAttribute('aria-label',label);inp.autocomplete='off';
-  inp.addEventListener('input',()=>{const v=nvNum(inp.value);inp.classList.toggle('invalid',v===null);if(v!==null)onInput?.(kind,i,v);});
-  inp.addEventListener('blur',()=>{if(nvNum(inp.value)===null)inp.classList.remove('invalid');});
-  // Pfeile: zum nächsthöheren bzw. nächsttieferen Vielfachen von 0.5.
-  const stepTo=dir=>{const v=nvNum(inp.value)??0;const n=dir>0?(Math.floor(v*2+1e-9)+1)/2:(Math.ceil(v*2-1e-9)-1)/2;
+  // Eingaben kennen nur 0 und 1; Gewichte und Bias jede Zahl.
+  const binary=kind==='x',parse=t=>{const v=nvNum(t);return binary&&v!==0&&v!==1?null:v;};
+  if(binary)inp.inputMode='numeric';
+  inp.addEventListener('input',()=>{const v=parse(inp.value);inp.classList.toggle('invalid',v===null);if(v!==null)onInput?.(kind,i,v);});
+  inp.addEventListener('blur',()=>{if(parse(inp.value)===null)inp.classList.remove('invalid');});
+  // Pfeile: Eingaben auf 1 bzw. 0, sonst zum nächsthöheren bzw. nächsttieferen Vielfachen von 0.5.
+  const stepTo=dir=>{const v=nvNum(inp.value)??0;const n=binary?(dir>0?1:0):dir>0?(Math.floor(v*2+1e-9)+1)/2:(Math.ceil(v*2-1e-9)-1)/2;
    inp.value=nvFmt(n);inp.classList.remove('invalid');onInput?.(kind,i,n);};
   inp.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();stepTo(e.key==='ArrowUp'?1:-1);}});
   const wrap=document.createElement('span');wrap.input=inp;
   const btns=document.createElement('span');btns.className='nv-spin-btns';
-  for(const [dir,txt,lab] of [[1,'▲','um 0.5 erhöhen'],[-1,'▼','um 0.5 verringern']]){const b=document.createElement('button');b.type='button';b.textContent=txt;b.tabIndex=-1;
+  for(const [dir,txt,lab] of binary?[[1,'▲','auf 1 setzen'],[-1,'▼','auf 0 setzen']]:[[1,'▲','um 0.5 erhöhen'],[-1,'▼','um 0.5 verringern']]){const b=document.createElement('button');b.type='button';b.textContent=txt;b.tabIndex=-1;
    b.setAttribute('aria-label',label+' '+lab);b.addEventListener('click',()=>stepTo(dir));btns.append(b);}
   wrap.append(inp,btns);return wrap;};
  const fx=[],fw=[];
@@ -254,7 +265,7 @@ function neuronDiagram({n,labels=[],labelsAbove=false,edit={},onInput}){
    const sw=Math.min(3+1.6*Math.abs(wi),12);l.setAttribute('stroke-width',String(sw));
    const dx=x2-x1,dy=ty-ly,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,s=Math.max(9,sw+5);
    head.setAttribute('points',`${x2+ux*12},${ty+uy*12} ${x2-uy*s},${ty+ux*s} ${x2+uy*s},${ty-ux*s}`);});
-  sumText.textContent='= '+nvFmt(sum);ja.textContent=y?'Ja':'Nein';yt.textContent='y = '+y;
+  nvMath(sumText,'= '+nvNumTex(sum),'= '+nvFmt(sum));ja.textContent=y?'Ja':'Nein';nvMath(yt,'y = '+y,'y = '+y);
   box.setAttribute('class','nv-box '+(y?'on':'off'));ja.setAttribute('class','nv-answer '+(y?'on':'off'));
   note.style.display=w.some(v=>v<0)?'':'none';
   return {sum,y};}
@@ -279,7 +290,8 @@ for(const lab of document.querySelectorAll('[data-basis-neuron-viz]')){
   const src='\\Sigma = '+state.x.map((x,i)=>nvTex(x)+'\\cdot '+nvTex(state.w[i])).join(' + ')+' + '+nvTex(state.b)+' = '+(Math.round(sum*1e6)/1e6)
    +(y?' > 0':' \\le 0');
   const math=document.createElement('span');nvSetTex(math,src,plain+(y?' > 0':' ≤ 0'));
-  formula.replaceChildren(math,document.createTextNode(y?'  →  Die Ausgabe ist 1 (Ja).':'  →  Die Ausgabe ist 0 (Nein).'));}
+  const out=document.createElement('span');nvSetTex(out,String(y));
+  formula.replaceChildren(math,'  →  Die Ausgabe ist ',out,y?' (Ja).':' (Nein).');}
  update();
 }
 
@@ -296,9 +308,10 @@ for(const lab of document.querySelectorAll('[data-basis-gate]')){
  const gate=lab.dataset.gate||'Gatter',soll=nvList(lab.dataset.soll),editable=lab.dataset.edit==='true';
  const start={w:nvList(lab.dataset.w),b:Number(lab.dataset.b||0)};
  let state={x:[...NV_ROWS[0]],w:[...start.w],b:start.b},selected=0;
- const d=neuronDiagram({n:2,labelsAbove:true,labels:['x₁','x₂'],edit:{w:editable,b:editable},
+ const d=neuronDiagram({n:2,labelsAbove:true,labels:['x_1','x_2'],edit:{w:editable,b:editable},
   onInput:(k,i,v)=>{if(k==='b')state.b=v;else state.w[i]=v;update();}});
- const hint=nvP('neuron-truth-hint','👆 Klicken Sie auf eine Zeile der Wahrheitstabelle: Ihre Eingaben x₁ und x₂ werden ins Neuron übernommen.');
+ const hint=nvP('neuron-truth-hint','👆 Klicken Sie auf eine Zeile der Wahrheitstabelle: Ihre Eingaben ');
+ for(const [k,after] of [['x_1',' und '],['x_2',' werden ins Neuron übernommen.']]){const m=document.createElement('span');nvSetTex(m,k,k.replace('_',''));hint.append(m,after);}
  const table=nvTruthTable([NV_COL.x1,NV_COL.x2,NV_COL.sum,NV_COL.y,{...NV_COL.soll,after:' ('+gate+')'},'']);const body=table.tBodies[0];
  const rows=NV_ROWS.map((r,j)=>{const tr=document.createElement('tr');tr.innerHTML='<td></td><td></td><td></td><td></td><td></td><td></td>';
   nvMathNum(tr.cells[0],r[0]);nvMathNum(tr.cells[1],r[1]);nvMathNum(tr.cells[4],soll[j]);
@@ -324,7 +337,7 @@ for(const lab of document.querySelectorAll('[data-basis-learn]')){
  const points=(lab.dataset.points||'').split(';').map(p=>p.split(',').map(Number)).filter(p=>p.length===3);
  const start={w:nvList(lab.dataset.w),b:Number(lab.dataset.b||0),rate:Number(lab.dataset.rate||0.5)};
  let st;const fresh=()=>({w:[...start.w],b:start.b,rate:start.rate,next:0,shown:0,epoch:1,corr:0,history:[],done:false});st=fresh();
- const d=neuronDiagram({n:2,labelsAbove:true,labels:['x₁','x₂'],edit:{w:true,b:true},
+ const d=neuronDiagram({n:2,labelsAbove:true,labels:['x_1','x_2'],edit:{w:true,b:true},
   onInput:(k,i,v)=>{if(k==='b')st.b=v;else st.w[i]=v;st.done=false;update();}});
  const controls=document.createElement('div');controls.className='neuron-learn-controls';
  const stepBtn=nvButton('Ein Lernschritt'),epochBtn=nvButton('Eine Epoche'),resetBtn=nvButton('Zurücksetzen');

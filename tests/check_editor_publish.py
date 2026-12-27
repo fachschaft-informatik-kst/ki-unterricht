@@ -112,8 +112,14 @@ for course in COURSES:
         copy_course_assets(course, target)
         render_clone(course, target)
         page = BeautifulSoup((target / "index.html").read_text(encoding="utf-8"), "html.parser")
-        teacher = BeautifulSoup((target / "unterrichtsplan.html").read_text(encoding="utf-8"), "html.parser")
-        resources = BeautifulSoup((target / "materialien.html").read_text(encoding="utf-8"), "html.parser")
+        area = course.get("teacherArea", True)
+        if not area:
+            # Kurs ohne Lehrpersonenbereich: weder AVIVA-Seite noch Materialkoffer.
+            assert not (target / "unterrichtsplan.html").exists(), course["slug"]
+            assert not (target / "materialien.html").exists(), course["slug"]
+            assert 'href="unterrichtsplan.html"' not in str(page) and 'href="materialien.html"' not in str(page), course["slug"]
+        teacher = BeautifulSoup((target / "unterrichtsplan.html").read_text(encoding="utf-8") if area else "", "html.parser")
+        resources = BeautifulSoup((target / "materialien.html").read_text(encoding="utf-8") if area else "", "html.parser")
         built = json.loads((target / "kurs.json").read_text(encoding="utf-8"))["lessons"]
         expected = [lesson["id"] for lesson in lessons]
         assert [(lesson["id"], lesson["view"], lesson["number"]) for lesson in built] == [
@@ -128,14 +134,17 @@ for course in COURSES:
             assert page.select_one("main > section#" + section["id"]), (course["slug"], section["id"])
         actual = [item["data-lesson"] for item in page.select("details.lesson-plan[data-lesson]")]
         assert len(actual) == len(expected) and set(actual) == set(expected), course["slug"]
-        if course["grade"] == 1:
+        if not area:
+            assert not expected, course["slug"]
+        elif course["grade"] == 1:
             assert len(teacher.select("h2")) == len(lessons), course["slug"]
         else:
             assert [item["data-lesson"] for item in teacher.select(
                 "details.lesson-plan[data-lesson]")] == expected, course["slug"]
-        assert [item["id"] for item in resources.select("article[id]")] == [
-            "dl-" + ident for ident in expected
-        ], course["slug"]
+        if area:
+            assert [item["id"] for item in resources.select("article[id]")] == [
+                "dl-" + ident for ident in expected
+            ], course["slug"]
         for link in page.select(".sidebar nav a[href^='#'], .nav a[href^='#']"):
             anchor = link["href"][1:]
             assert not anchor or page.find(id=anchor), (course["slug"], anchor)

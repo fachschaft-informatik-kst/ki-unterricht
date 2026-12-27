@@ -1,6 +1,6 @@
 <details class="kapitel" id="entscheidungsbaum" data-kurz="Ein Entscheidungsbaum ordnet mit Ja/Nein-Fragen ein; der Baum ist der Erfahrungsschatz.">
   <summary><span class="kapitel-nr">2</span>
-    <h2 class="kapitel-titel">1. Beispiel: Entscheidungsbaum</h2>
+    <h2 class="kapitel-titel">LS mit Entscheidungsbaum</h2>
   </summary>
   <div class="kapitel-body">
     <figure class="kategorie-marker">

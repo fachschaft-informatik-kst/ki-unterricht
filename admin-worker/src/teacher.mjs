@@ -10,6 +10,8 @@ export const DOWNLOADS={
 };
 export const TEACHER_KINDS={planung:"AVIVA-Unterrichtsplanung",materialien:"Materialkoffer",
   musterloesungen:"Musterlösungen",dokumente:"Alle Dokumente"};
+// Nur Kurse mit geschütztem Lehrpersonenbereich (teacherArea im Kursregister).
+export const teacherAreaCourse=(courses,slug)=>courses.find(c=>c.slug===slug&&c.ready&&c.teacherArea);
 export function parseTeacher(path){
   const m=/^\/teacher\/([a-z][a-z0-9-]+\/[1-9][0-9]*-klasse)\/(planung|materialien|musterloesungen|dokumente)\/?$/.exec(path);
   return m?{course:m[1],kind:m[2]}:null;
@@ -259,7 +261,7 @@ export function lessonsWithoutPlan(sections){
   return found;
 }
 export async function teacherData({course,kind},token,github,repo,selected=1,courses=normalizeTeacherCourses({version:1,courses:DEFAULT_COURSES})){
-  const profile=courses.find(c=>c.slug===course&&c.ready);
+  const profile=teacherAreaCourse(courses,course);
   if(!profile)throw Error("Kurs unbekannt.");
   const manifest=await getJson(token,profile.manifest,github,repo);
   const views=(manifest.sections||[]).filter(s=>s.teaching&&/^[a-z][a-z0-9-]*$/.test(s.id));
@@ -349,12 +351,15 @@ export function normalizeTeacherCourses(registry){
     const editorKey=({"bok/1-klasse":"basis","bok/4-klasse":"vertiefung",
       "irn/1-klasse":"irn1","irn/4-klasse":"irn4"})[slug]||id;
     const sources=item?.teacherFiles;
-    const expectedFiles={solutions:base+"/lehrperson/musterloesungen.md",
+    // teacherArea:false = Kurs ohne geschützten Lehrpersonenbereich (nur Glossar im Editor).
+    const teacherArea=item?.teacherArea===undefined?true:item.teacherArea;
+    const expectedFiles=teacherArea===true?{solutions:base+"/lehrperson/musterloesungen.md",
       fields:base+"/lehrperson/musterloesungen-felder.md",
       glossary:base+"/kursseiten/glossar.json",
-      ...(grade===4?{materialsIntro:base+"/lehrperson/materialien.md"}:{})};
+      ...(grade===4?{materialsIntro:base+"/lehrperson/materialien.md"}:{})}:
+      {glossary:base+"/kursseiten/glossar.json"};
     if(!/^[A-Z][A-Z0-9]{1,9}$/.test(teacher||"")||
-       !Number.isInteger(grade)||![1,4].includes(grade)||
+       !Number.isInteger(grade)||![1,4].includes(grade)||![true,false].includes(teacherArea)||
        slug!==teacher.toLowerCase()+"/"+grade+"-klasse"||item.id!==id||
        item.editorKey!==editorKey||item.courseRoot!==base||
        item.manifest!==expectedManifest||
@@ -369,7 +374,7 @@ export function normalizeTeacherCourses(registry){
     ids.add(item.id);slugs.add(slug);keys.add(item.editorKey);manifests.add(item.manifest);
     courses.push({id:item.id,teacher,grade,slug,courseRoot:base,editorKey:item.editorKey,manifest:item.manifest,
       sectionPrefix:item.sectionPrefix,notebookPrefix:item.notebookPrefix,teacherFiles:sources,
-      source:item.source,status:item.status,name:item.name,accent:item.theme.accent,ready:true});
+      source:item.source,status:item.status,name:item.name,accent:item.theme.accent,teacherArea,ready:true});
   }
   return courses;
 }
@@ -378,7 +383,7 @@ export async function loadTeacherCourses(token,github,repo){
 }
 
 export function teacherThemeStylesheet(courses,course){
-  const selected=courses.find(item=>item.slug===course&&item.ready);
+  const selected=teacherAreaCourse(courses,course);
   if(!selected)throw Error("Kurs-Farbthema nicht vorhanden.");
   const accent=selected.accent;
   const rgb=[1,3,5].map(i=>parseInt(accent.slice(i,i+2),16));
@@ -393,11 +398,11 @@ export function teacherShell(route,courses=normalizeTeacherCourses({version:1,co
   const titles=TEACHER_KINDS;
   const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;")
     .replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
-  const active=courses.find(c=>c.slug===route.course&&c.ready);
-  if(!active)throw Error("Dieser Kurs ist noch nicht für Lehrpersonenmaterial freigeschaltet.");
+  const active=teacherAreaCourse(courses,route.course);
+  if(!active)throw Error("Dieser Kurs hat keinen Lehrpersonenbereich.");
   const label=active.teacher+" · "+active.grade+". Klasse";
   const title=titles[route.kind];
-  const opts=courses.map(c=>{
+  const opts=courses.filter(c=>c.teacherArea).map(c=>{
     const name=c.teacher+" · "+c.grade+". Klasse · "+c.name+(c.ready?"":" (in Vorbereitung)");
     return '<option value="'+esc(c.slug)+'"'+(c.slug===route.course?' selected':'')+
       (c.ready?"":' disabled')+'>'+esc(name)+'</option>';
@@ -426,5 +431,5 @@ export function teacherShell(route,courses=normalizeTeacherCourses({version:1,co
     '<footer><a href="https://fachschaft-informatik-kst.github.io/ki-unterricht/'+route.course+'/">Zur Kursseite</a> · '+
     '<a href="/">Lehrpersonen-Editor</a> · <button type="button" id="printPage">Drucken</button></footer>'+
     '<script src="/markdown-it.min.js" defer></script><script src="/teacher.js" defer></script>'+
-    (route.course.startsWith("irn/")?'<p class="ki-hinweis" style="clear:both;margin:2.5rem auto 1.5rem;padding:0 16px;max-width:60rem;text-align:center;font:0.85rem/1.5 system-ui,sans-serif;color:#5f6b6e">Diese Seite wurde mit Hilfe von KI erstellt. Eine wichtige Quelle für den Inhalt ist: <a href="https://inf-schule.de" target="_blank" rel="noopener noreferrer" style="color:inherit">inf-schule.de</a>.</p>':'')+'</body></html>';
+    '</body></html>';
 }

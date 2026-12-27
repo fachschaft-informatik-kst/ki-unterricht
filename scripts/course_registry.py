@@ -60,13 +60,20 @@ def validate_registry(courses: list[dict], root: Path = ROOT, *, check_files: bo
         else:
             raise ValueError(f"Keine Unterrichtsvorlage für Klasse {grade}.")
         files = course.get("teacherFiles")
-        expected_files = {
-            "solutions": f"{base}/lehrperson/musterloesungen.md",
-            "fields": f"{base}/lehrperson/musterloesungen-felder.md",
-            "glossary": f"{base}/kursseiten/glossar.json",
-        }
-        if grade == 4:
-            expected_files["materialsIntro"] = f"{base}/lehrperson/materialien.md"
+        # "teacherArea": false = Kurs ohne geschützten Lehrpersonenbereich
+        # (keine Planung, kein Materialkoffer, keine Musterlösungen, keine Dokumente).
+        teacher_area = course.get("teacherArea", True)
+        if teacher_area not in (True, False):
+            raise ValueError(f"teacherArea muss true oder false sein: {slug}")
+        expected_files = {"glossary": f"{base}/kursseiten/glossar.json"}
+        if teacher_area:
+            expected_files = {
+                "solutions": f"{base}/lehrperson/musterloesungen.md",
+                "fields": f"{base}/lehrperson/musterloesungen-felder.md",
+                **expected_files,
+            }
+            if grade == 4:
+                expected_files["materialsIntro"] = f"{base}/lehrperson/materialien.md"
         if files != expected_files:
             raise ValueError(f"Lehrpersonenmaterial muss vollständig und kurslokal sein: {slug}")
         if check_files:
@@ -88,7 +95,7 @@ def validate_registry(courses: list[dict], root: Path = ROOT, *, check_files: bo
                 folder = root / base / "kursseiten" / sid
                 if not list(folder.glob("[0-9][0-9][0-9]-*.md")):
                     raise ValueError(f"Kapitel fehlen: {folder}")
-                if section.get("teaching") and not ((folder / "planung.json").is_file() and (folder / "materialien.md").is_file()):
+                if teacher_area and section.get("teaching") and not ((folder / "planung.json").is_file() and (folder / "materialien.md").is_file()):
                     raise ValueError(f"AVIVA oder Materialkoffer fehlen: {sid}")
     return courses
 

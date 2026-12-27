@@ -836,7 +836,8 @@ def course_profile(course: str) -> dict:
 
 def all_courses() -> list[str]:
     registry = json.loads((ROOT / "shared/course-sites.json").read_text(encoding="utf-8"))
-    return [c["slug"] for c in registry["courses"]] + \
+    # Kurse ohne Lehrpersonenbereich ("teacherArea": false, z. B. IRN) erhalten keine Dokumente.
+    return [c["slug"] for c in registry["courses"] if c.get("teacherArea", True)] + \
         sorted("_vorlagen/" + p.name for p in (ROOT / "kurse/_vorlagen").glob("*-klasse"))
 
 
@@ -942,6 +943,9 @@ def answer_spaces(phase: Phase, points: dict[str, tuple[int, float, float]]) -> 
 
 
 def build(course: str) -> Path:
+    registry = json.loads((ROOT / "shared/course-sites.json").read_text(encoding="utf-8"))
+    if any(c["slug"] == course and not c.get("teacherArea", True) for c in registry["courses"]):
+        raise SystemExit(f"{course} hat keinen Lehrpersonenbereich; es werden keine Dokumente erzeugt.")
     if course.startswith(("bok/", "_vorlagen/")):
         subprocess.run(["node", str(ROOT / "scripts/build_lesson_documents.mjs"), "--course", course], check=True)
         return ROOT / "kurse" / course / "lehrperson/dokumente"

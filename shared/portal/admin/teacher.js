@@ -206,7 +206,8 @@
     return link;
   }
   function formatMaterialWorkshop(data){
-    if(!["bok/4-klasse","irn/4-klasse"].includes(course)||kind!=="materialien")return;
+    // Materialkoffer der 4. Klasse: Phasenkarten mit Word-Dokument je AVIVA-Phase.
+    if(!/\/4-klasse$/.test(course)||kind!=="materialien")return;
     const documents=new Map((data.documents||[]).filter(doc=>doc.file.endsWith(".docx")).map(doc=>[doc.phase,doc]));
     for(const resource of root.querySelectorAll(".materials-content")){
       resource.classList.add("materials-workshop");

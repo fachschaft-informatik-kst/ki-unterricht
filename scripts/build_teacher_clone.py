@@ -17,6 +17,9 @@ from course_model import load_course
 from build_materials import lesson_materials, material_fragment
 
 ROOT = Path(__file__).resolve().parents[1]
+TEACHER_LINKS = re.compile(r'<a href="unterrichtsplan\.html">[^<]*</a> · <a href="materialien\.html">[^<]*</a> · ')
+
+
 def render_teacher_materials(course: dict, lessons: list[dict]) -> str:
     materials = lesson_materials(ROOT / course["courseRoot"], lessons)
     anchors = {"dl-" + lesson["id"] for lesson in lessons}
@@ -66,11 +69,21 @@ def render_clone(course: dict, target: Path) -> None:
         planning_html = lehrpersonen_seite(lessons, page)
     prefix = "portal/" + course["slug"] + "/"
     page = page.replace("portal/", prefix)
+    teacher_area = course.get("teacherArea", True)
+    if not teacher_area:
+        # Kurs ohne Lehrpersonenbereich: keine Links auf AVIVA-Plan und Materialkoffer.
+        page, count = TEACHER_LINKS.subn("", page)
+        if count != 1:
+            raise ValueError(f"Lehrpersonenlinks in der Fusszeile nicht gefunden: {course['slug']}")
     (target / "index.html").write_text(page, encoding="utf-8")
     (target / "kurs.json").write_text(json.dumps({
         "course": course["id"], "lessons": lessons}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (target / "unterrichtsplan.html").write_text(planning_html, encoding="utf-8")
-    (target / "materialien.html").write_text(render_teacher_materials(course, lessons).replace("portal/", prefix), encoding="utf-8")
+    if teacher_area:
+        (target / "unterrichtsplan.html").write_text(planning_html, encoding="utf-8")
+        (target / "materialien.html").write_text(render_teacher_materials(course, lessons).replace("portal/", prefix), encoding="utf-8")
+    else:
+        for name in ("unterrichtsplan.html", "materialien.html"):
+            (target / name).unlink(missing_ok=True)
     if course["teacher"] == "BOK":
         # Keep BOK storage keys and ZIP schemas, but resolve every import and
         # notebook document against this course (including same-named XOR labs).

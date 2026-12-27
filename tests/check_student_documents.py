@@ -198,9 +198,10 @@ def check(course: str) -> int:
 
 
 def main() -> None:
-    required = {"bok/1-klasse", "bok/4-klasse", "irn/1-klasse", "irn/4-klasse",
-                "_vorlagen/1-klasse", "_vorlagen/4-klasse"}
+    required = {"bok/1-klasse", "bok/4-klasse", "_vorlagen/1-klasse", "_vorlagen/4-klasse"}
     assert required <= set(COURSES), f"Dokumente fehlen für {sorted(required - set(COURSES))}"
+    # IRN-Kurse haben keinen Lehrpersonenbereich und damit keine Dokumente.
+    assert not {"irn/1-klasse", "irn/4-klasse"} & set(COURSES), "IRN darf keine Lehrpersonendokumente haben"
     total = sum(check(course) for course in COURSES)
     print(f"PASS student documents: {total} Arbeitsmaterialien (HTML pro DL für BOK/Vorlagen, Word pro Phase für IRN)")
 
