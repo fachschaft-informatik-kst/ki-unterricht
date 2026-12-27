@@ -3,6 +3,10 @@
     <h2 class="kapitel-titel">1. Beispiel: Entscheidungsbaum</h2>
   </summary>
   <div class="kapitel-body">
+    <figure class="kategorie-marker">
+      <img src="grafiken/ki_einteilung_ml.png" alt="Kategorien der KI als ineinander liegende Kreise; ein roter Punkt markiert den Bereich Maschinelles Lernen." loading="lazy"/>
+      <figcaption>Kategorie: Maschinelles Lernen</figcaption>
+    </figure>
     <p>Ein lernendes System braucht ein <strong>Modell</strong>, in dem es seinen Erfahrungsschatz speichert, und eine Idee, wie es dieses Modell mit neuen Beispielen verbessert. Zwei besonders einfache Modelle sind der <strong>Entscheidungsbaum</strong> und die <strong>lineare Regression</strong>. Dieses Unterkapitel zeigt den Entscheidungsbaum, das nächste die lineare Regression.</p>
     <!-- MD:START -->
 Ein **Entscheidungsbaum** ordnet etwas mit einer Reihe von Fragen ein. Jede Frage hat die Antworten «ja» und «nein». Jede Antwort führt entweder zur nächsten Frage oder zu einem Ergebnis. Die Fragen heissen **Knoten**, die Ergebnisse am Ende heissen **Blätter**. Um etwas einzuordnen, beginnt man oben bei der ersten Frage und folgt den Antworten, bis man bei einem Blatt ankommt.

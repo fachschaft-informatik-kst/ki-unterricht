@@ -3,6 +3,10 @@
     <h2 class="kapitel-titel">2. Beispiel: Lineare Regression</h2>
   </summary>
   <div class="kapitel-body">
+    <figure class="kategorie-marker">
+      <img src="grafiken/ki_einteilung_ml.png" alt="Kategorien der KI als ineinander liegende Kreise; ein roter Punkt markiert den Bereich Maschinelles Lernen." loading="lazy"/>
+      <figcaption>Kategorie: Maschinelles Lernen</figcaption>
+    </figure>
     <!-- MD:START -->
 Bei der **linearen Regression** sucht man eine **Gerade**, die möglichst gut zu gegebenen Datenpunkten passt. Mit dieser Geraden kann man dann für neue Eingaben einen Wert **vorhersagen**. Die Gerade wird durch zwei Zahlen festgelegt: den **Startwert**, bei dem sie beginnt, und die **Steigung**, also wie stark sie pro Schritt steigt oder fällt.
 <!-- MD:END -->
