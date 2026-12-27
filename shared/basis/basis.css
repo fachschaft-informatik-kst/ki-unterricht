@@ -233,3 +233,7 @@ body .lab-loading-spinner{border-color:#d1dffa;border-top-color:var(--accent)}
 .kapitel-body .kategorie-marker figcaption{font-size:.78rem;line-height:1.3;color:var(--muted,#667);margin-top:.3rem}
 .kapitel-body:has(> .kategorie-marker) > figure:not(.kategorie-marker),.kapitel-body:has(> .kategorie-marker) > .formula-box,.kapitel-body:has(> .kategorie-marker) > .table-scroll-plain{clear:both}
 @media (max-width:600px){.kapitel-body .kategorie-marker{width:105px;margin-left:.8rem}}
+.definition-box{border-left:4px solid var(--orange,#c55a11);background:var(--orange-soft,#fbf1e9);border-radius:0 12px 12px 0;padding:12px 18px;margin:14px 0}
+.definition-box .definition-titel{margin:0 0 6px}
+.definition-box .definition-quelle{font-size:.85em;color:var(--muted)}
+.definition-box blockquote{margin:0;font-style:italic;font-size:1.08em;line-height:1.55}
