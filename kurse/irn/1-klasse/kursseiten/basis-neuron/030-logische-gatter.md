@@ -46,7 +46,7 @@ Für zwei Eingaben gibt es genau **vier mögliche Kombinationen**. Eine **Wahrhe
           <tr><td><span class="tex">0</span></td><td><span class="tex">0</span></td><td><span class="tex">0</span></td><td><span class="tex">0</span></td><td><span class="tex">1</span></td></tr>
           <tr><td><span class="tex">0</span></td><td><span class="tex">1</span></td><td><span class="tex">0</span></td><td><span class="tex">1</span></td><td><span class="tex">1</span></td></tr>
           <tr><td><span class="tex">1</span></td><td><span class="tex">0</span></td><td><span class="tex">0</span></td><td><span class="tex">1</span></td><td><span class="tex">1</span></td></tr>
-          <tr><td><span class="tex">1</span></td><td><span class="tex">1</span></td><td><span class="tex">\mathbf{1}</span></td><td><span class="tex">1</span></td><td><span class="tex">\mathbf{0}</span></td></tr>
+          <tr><td><span class="tex">1</span></td><td><span class="tex">1</span></td><td><span class="tex">1</span></td><td><span class="tex">1</span></td><td><span class="tex">0</span></td></tr>
         </tbody>
       </table>
     </div>
