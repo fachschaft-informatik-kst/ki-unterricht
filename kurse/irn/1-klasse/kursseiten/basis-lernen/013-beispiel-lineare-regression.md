@@ -1,23 +1,13 @@
-<details class="kapitel" id="zwei-lernende-systeme" data-kurz="Entscheidungsbaum und lineare Regression: zwei einfache Modelle, die aus Beispielen lernen.">
-  <summary><span class="kapitel-nr">2</span>
-    <h2 class="kapitel-titel">Zwei einfache lernende Systeme</h2>
+<details class="kapitel" id="lineare-regression" data-kurz="Eine Gerade passt zu Datenpunkten und sagt neue Werte voraus; Startwert und Steigung sind der Erfahrungsschatz.">
+  <summary><span class="kapitel-nr">3</span>
+    <h2 class="kapitel-titel">2. Beispiel: Lineare Regression</h2>
   </summary>
   <div class="kapitel-body">
-    <p>Ein lernendes System braucht ein <strong>Modell</strong>, in dem es seinen Erfahrungsschatz speichert, und eine Idee, wie es dieses Modell mit neuen Beispielen verbessert. Zwei besonders einfache Modelle sind der <strong>Entscheidungsbaum</strong> und die <strong>lineare Regression</strong>.</p>
-    <!-- MD:START -->
-### Entscheidungsbaum
-
-Ein **Entscheidungsbaum** ordnet etwas mit einer Reihe von Fragen ein. Jede Frage hat die Antworten «ja» und «nein». Jede Antwort führt entweder zur nächsten Frage oder zu einem Ergebnis. Die Fragen heissen **Knoten**, die Ergebnisse am Ende heissen **Blätter**. Um etwas einzuordnen, beginnt man oben bei der ersten Frage und folgt den Antworten, bis man bei einem Blatt ankommt.
-<!-- MD:END -->
-    <figure class="concept-figure">
-      <img src="grafiken/entscheidungsbaum_tiere.svg" alt="Entscheidungsbaum für fünf Tiere: Kann es fliegen? Ja: Adler. Nein: Lebt es im Wasser? Ja: Hat es Kiemen? Ja: Fisch, nein: Frosch. Nein: Bellt es? Ja: Hund, nein: Katze." loading="lazy"/>
-      <figcaption>Ein Entscheidungsbaum für fünf Tiere: Hund, Katze, Fisch, Adler und Frosch.</figcaption>
+    <figure class="kategorie-marker">
+      <img src="grafiken/ki_einteilung_ml.png" alt="Kategorien der KI als ineinander liegende Kreise; ein roter Punkt markiert den Bereich Maschinelles Lernen." loading="lazy"/>
+      <figcaption>Kategorie: Maschinelles Lernen</figcaption>
     </figure>
-    <p><strong>Beispiel:</strong> Der Baum oben unterscheidet mit vier Fragen fünf Tiere. Ein Hund kann nicht fliegen, lebt nicht im Wasser und bellt; er landet also beim Blatt «Hund». Ein Entscheidungsbaum ist nur so gut wie seine Fragen: Jede Frage muss für jedes Tier eindeutig zu beantworten sein.</p>
-    <p><strong>Als lernendes System:</strong> Der Baum selbst ist der Erfahrungsschatz. Er kennt nur die Tiere, die beim Bau vorkamen. Ein unbekanntes Tier ordnet er trotzdem einem bekannten Blatt zu, falsch, aber ohne Warnung. Aus einem solchen Fehler kann das System lernen, indem es den Baum um eine neue Frage und ein neues Blatt erweitert. Echte Lernverfahren bauen den Baum automatisch aus einer Tabelle mit vielen Beispielen auf.</p>
     <!-- MD:START -->
-### Lineare Regression
-
 Bei der **linearen Regression** sucht man eine **Gerade**, die möglichst gut zu gegebenen Datenpunkten passt. Mit dieser Geraden kann man dann für neue Eingaben einen Wert **vorhersagen**. Die Gerade wird durch zwei Zahlen festgelegt: den **Startwert**, bei dem sie beginnt, und die **Steigung**, also wie stark sie pro Schritt steigt oder fällt.
 <!-- MD:END -->
     <p><strong>Beispiel:</strong> Die Tabelle zeigt, für welchen Preis ein bestimmtes Smartphone-Modell gebraucht verkauft wurde.</p>
