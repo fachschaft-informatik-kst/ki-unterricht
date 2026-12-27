@@ -1,1 +1,1 @@
-<a class="btn" href="#basis-neuron">Weiter: Das künstliche Neuron →</a>
+<a class="btn" href="#basis-neuron">Weiter: Einführung in Deep Learning →</a>

@@ -1,2 +1,2 @@
-<h1>Künstliche <em>Intelligenz</em></h1>
+<h1>Künstliche Intelligenz</h1>
 <!-- OVERVIEW -->

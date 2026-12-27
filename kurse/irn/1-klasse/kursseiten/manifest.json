@@ -38,7 +38,7 @@
       },
       "overview": {
         "title": "Wie lernt KI?",
-        "summary": "EVA-Modelle · drei Lernarten"
+        "summary": "EVA-Modelle · zwei lernende Systeme · drei Lernarten"
       },
       "lessonWithoutPlan": {
         "number": 2
@@ -50,10 +50,10 @@
       "navigation": {
         "order": 4,
         "label": "03",
-        "title": "Das künstliche Neuron"
+        "title": "Einführung in Deep Learning"
       },
       "overview": {
-        "title": "Das künstliche Neuron",
+        "title": "Einführung in Deep Learning",
         "summary": "Ausgabewert berechnen · Logische Gatter · Lernen"
       },
       "lessonWithoutPlan": {

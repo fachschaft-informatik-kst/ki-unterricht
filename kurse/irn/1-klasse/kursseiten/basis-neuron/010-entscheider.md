@@ -1,6 +1,6 @@
 <details class="kapitel" id="entscheider" data-kurz="Ein Neuron macht aus mehreren Zahlen eine Ja/Nein-Entscheidung. So berechnen Sie den Ausgabewert.">
   <summary><span class="kapitel-nr">1</span>
-    <h2 class="kapitel-titel">Ein kleiner Entscheider</h2>
+    <h2 class="kapitel-titel">Das künstliche Neuron</h2>
   </summary>
   <div class="kapitel-body">
     <p><strong>Ein künstliches Neuron ist ein kleiner Entscheider.</strong> Es bekommt mehrere Zahlen (Eingaben) und gibt genau eine Antwort aus: <strong><span class="tex">1</span> (Ja) oder <span class="tex">0</span> (Nein)</strong>. Mehr kann es nicht, und mehr braucht es nicht.</p>
