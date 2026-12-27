@@ -61,9 +61,8 @@
       "manifest": "kurse/irn/1-klasse/kursseiten/manifest.json",
       "sectionPrefix": "basis-",
       "notebookPrefix": "basis_",
+      "teacherArea": false,
       "teacherFiles": {
-        "solutions": "kurse/irn/1-klasse/lehrperson/musterloesungen.md",
-        "fields": "kurse/irn/1-klasse/lehrperson/musterloesungen-felder.md",
         "glossary": "kurse/irn/1-klasse/kursseiten/glossar.json"
       },
       "courseRoot": "kurse/irn/1-klasse"
@@ -83,11 +82,9 @@
       "manifest": "kurse/irn/4-klasse/kursseiten/manifest.json",
       "sectionPrefix": "",
       "notebookPrefix": "",
+      "teacherArea": false,
       "teacherFiles": {
-        "solutions": "kurse/irn/4-klasse/lehrperson/musterloesungen.md",
-        "fields": "kurse/irn/4-klasse/lehrperson/musterloesungen-felder.md",
-        "glossary": "kurse/irn/4-klasse/kursseiten/glossar.json",
-        "materialsIntro": "kurse/irn/4-klasse/lehrperson/materialien.md"
+        "glossary": "kurse/irn/4-klasse/kursseiten/glossar.json"
       },
       "courseRoot": "kurse/irn/4-klasse"
     }

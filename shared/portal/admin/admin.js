@@ -11,8 +11,8 @@ const state={chapters:[],current:null,staged:new Map(),manifest:null,plans:new M
 const COURSE_PROFILES={
   basis:{slug:"bok/1-klasse",theme:"bok-1-klasse",teacher:"BOK",grade:1,root:"kurse/bok/1-klasse",manifest:"kurse/bok/1-klasse/kursseiten/manifest.json",name:"Künstliche Intelligenz"},
   vertiefung:{slug:"bok/4-klasse",theme:"bok-4-klasse",teacher:"BOK",grade:4,root:"kurse/bok/4-klasse",manifest:"kurse/bok/4-klasse/kursseiten/manifest.json",name:"Künstliche Intelligenz"},
-  irn1:{slug:"irn/1-klasse",theme:"irn-1-klasse",teacher:"IRN",grade:1,root:"kurse/irn/1-klasse",manifest:"kurse/irn/1-klasse/kursseiten/manifest.json",name:"Künstliche Intelligenz (Entwurf)",source:"irn-1"},
-  irn4:{slug:"irn/4-klasse",theme:"irn-4-klasse",teacher:"IRN",grade:4,root:"kurse/irn/4-klasse",manifest:"kurse/irn/4-klasse/kursseiten/manifest.json",name:"Künstliche Intelligenz (Entwurf)",source:"irn-4"}
+  irn1:{slug:"irn/1-klasse",theme:"irn-1-klasse",teacher:"IRN",grade:1,root:"kurse/irn/1-klasse",manifest:"kurse/irn/1-klasse/kursseiten/manifest.json",name:"Künstliche Intelligenz (Entwurf)",source:"irn-1",teacherArea:false},
+  irn4:{slug:"irn/4-klasse",theme:"irn-4-klasse",teacher:"IRN",grade:4,root:"kurse/irn/4-klasse",manifest:"kurse/irn/4-klasse/kursseiten/manifest.json",name:"Künstliche Intelligenz (Entwurf)",source:"irn-4",teacherArea:false}
 };
 const courseProfile=()=>COURSE_PROFILES[state.course];
 const coursePath=relative=>courseProfile().root+"/"+relative;
@@ -31,6 +31,10 @@ const teacherSource=(kind)=>{
 function updateTeacherAccessLinks(){
   $("coursePageLink").href=coursePreviewBase();
   $("editWorksheets").hidden=$("editWorksheetSolutions").hidden=!worksheetEnabled();
+  // Kurse ohne Lehrpersonenbereich (teacherArea:false): keine Musterlösungen, keine geschützten Ansichten.
+  const area=courseProfile().teacherArea!==false;
+  $("editSolutions").hidden=$("editSolutionFields").hidden=!area;
+  document.querySelector(".teacher-access").hidden=!area;
   const origin="https://kst-ki-admin.kevin-bohn.workers.dev/teacher/"+courseProfile().slug+"/";
   for(const [id,kind] of [["teacherPlanLink","planung"],["teacherMaterialsLink","materialien"],["teacherSolutionsLink","musterloesungen"]])
     $(id).href=origin+kind;
@@ -2123,7 +2127,7 @@ async function loadEditorCourses(){
       throw Error("Kursprofil unvollständig: "+c.slug);
     fresh[c.editorKey]={slug:c.slug,theme:c.id,teacher:c.teacher,grade:c.grade,
       manifest:c.manifest,root:c.courseRoot,name:c.name+(c.status==="planned"?" (Entwurf)":""),
-      teacherFiles:c.teacherFiles,sectionPrefix:c.sectionPrefix,
+      teacherFiles:c.teacherFiles,teacherArea:c.teacherArea!==false,sectionPrefix:c.sectionPrefix,
       notebookPrefix:c.notebookPrefix};
     const option=document.createElement("option");
     option.value=c.editorKey;

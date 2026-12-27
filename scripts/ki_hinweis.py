@@ -3,7 +3,6 @@ Quelle für den Inhalt ist: inf-schule.de.» (inf-schule.de verlinkt)
 
 Nur IRN-Kurse: Der Hinweis wird beim Bauen in jede HTML-Seite der IRN-Kurse
 eingefügt, als letztes Element vor </body>. Der Text steht nur hier und in
-admin-worker/src/teacher.mjs (Lehrpersonenbereich der IRN-Kurse) und
 shared/eliza/index.html (eigener Footer der ELIZA-Seite).
 """
 from __future__ import annotations

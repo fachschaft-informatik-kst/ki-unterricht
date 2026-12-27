@@ -85,18 +85,25 @@ for(const kind of ["planung","materialien","musterloesungen"]){
   assert(html.includes('id="teacherCourseSelect"'),"Course choice missing on "+kind);
   assert(html.includes('value="bok/4-klasse" selected'),"Current course must be selected");
   assert(html.includes('value="bok/1-klasse"'),"Other BOK course must be selectable");
-  assert(html.includes('value="irn/1-klasse"'),"Independent IRN course should be selectable");
-  assert(html.includes('value="irn/4-klasse"'));
-  assert(!html.includes('value="irn/1-klasse" disabled'));
+  // IRN-Kurse haben keinen Lehrpersonenbereich und erscheinen nicht in der Kursauswahl.
+  assert(!html.includes('value="irn/1-klasse"')&&!html.includes('value="irn/4-klasse"'));
   assert(html.includes('/teacher-theme.css?course=bok%2F4-klasse'),"Theme must load as a stylesheet compatible with strict CSP");
 }
 assert(teacherShell({course:"bok/1-klasse",kind:"materialien"},options)
   .includes('/teacher-theme.css?course=bok%2F1-klasse'));
-for(const course of DEFAULT_COURSES)
+for(const course of DEFAULT_COURSES.filter(c=>c.teacherArea!==false))
   assert.match(teacherThemeStylesheet(options,course.slug),
     new RegExp("--accent:"+course.theme.accent+";--soft:#[a-f0-9]{6}"));
-assert(teacherShell({course:"irn/1-klasse",kind:"planung"},options).includes('data-grade="1"'));
-assert(teacherShell({course:"irn/4-klasse",kind:"materialien"},options).includes('IRN'));
+assert.deepEqual(options.map(x=>x.teacherArea),[true,true,false,false]);
+for(const course of ["irn/1-klasse","irn/4-klasse"]){
+  assert.throws(()=>teacherThemeStylesheet(options,course));
+  for(const kind of ["planung","materialien","musterloesungen","dokumente"])
+    assert.throws(()=>teacherShell({course,kind},options),/keinen Lehrpersonenbereich/);
+}
+const irnFull=structuredClone(DEFAULT_COURSES);
+irnFull[2].teacherFiles.solutions="kurse/irn/1-klasse/lehrperson/musterloesungen.md";
+assert.throws(()=>normalizeTeacherCourses({version:1,courses:irnFull}),/ungültig/,
+  "Ohne Lehrpersonenbereich nur das Glossar als Lehrpersonendatei");
 const subset=normalizeTeacherCourses({version:1,courses:DEFAULT_COURSES.slice(0,2)});
 assert.equal(subset.length,2,"A registry may contain any number of valid teacher courses");
 const extra={...DEFAULT_COURSES[0],id:"mai-1-klasse",teacher:"MAI",slug:"mai/1-klasse",
@@ -182,41 +189,47 @@ assert.equal(solutions.entries[0].questionSource,"original");
 assert(solutions.entries[0].courseLink.endsWith("/bok/1-klasse/#feld-"+solutions.entries[0].field),
   "answers with an original question must deep-link to their field");
 
+// Word-Dokumente werden mit einem erfundenen Kurs «WRD» (4. Klasse, mit Lehrpersonenbereich) geprüft.
+const wordCourse={...structuredClone(DEFAULT_COURSES[1]),id:"wrd-4-klasse",teacher:"WRD",slug:"wrd/4-klasse",
+  editorKey:"wrd-4-klasse",courseRoot:"kurse/wrd/4-klasse",manifest:"kurse/wrd/4-klasse/kursseiten/manifest.json",
+  source:"generated",teacherFiles:{solutions:"kurse/wrd/4-klasse/lehrperson/musterloesungen.md",
+    fields:"kurse/wrd/4-klasse/lehrperson/musterloesungen-felder.md",
+    glossary:"kurse/wrd/4-klasse/kursseiten/glossar.json",
+    materialsIntro:"kurse/wrd/4-klasse/lehrperson/materialien.md"}};
+const wordOptions=normalizeTeacherCourses({version:1,courses:[...DEFAULT_COURSES,wordCourse]});
 // Student Word documents: route, whitelist index and download of large files.
-assert.deepEqual(parseTeacher("/teacher/irn/4-klasse/dokumente"),{course:"irn/4-klasse",kind:"dokumente"});
+assert.deepEqual(parseTeacher("/teacher/wrd/4-klasse/dokumente"),{course:"wrd/4-klasse",kind:"dokumente"});
 assert.equal(parseDocumentDownload("/teacher/dokumente/DL01_1_Ankommen.docx"),"DL01_1_Ankommen.docx");
 assert.equal(parseDocumentDownload("/teacher/dokumente/DL01_Arbeitsmaterial.html"),"DL01_Arbeitsmaterial.html");
-assert.equal(parseDocumentDownload("/teacher/dokumente/IRN_4-Klasse_Alle_Dokumente.zip"),"IRN_4-Klasse_Alle_Dokumente.zip");
+assert.equal(parseDocumentDownload("/teacher/dokumente/WRD_4-Klasse_Alle_Dokumente.zip"),"WRD_4-Klasse_Alle_Dokumente.zip");
 for(const bad of ["/teacher/dokumente/..%2Fmusterloesungen.md","/teacher/dokumente/x.md",
   "/teacher/dokumente/a%2Fb.docx","/teacher/dokumente/.hidden.docx","/teacher/dokumente/%E0.docx"])
   assert.equal(parseDocumentDownload(bad),null,bad);
-const shellDocs=teacherShell({course:"irn/4-klasse",kind:"dokumente"},options);
-assert(shellDocs.includes('href="/teacher/irn/4-klasse/dokumente" aria-current="page">Alle Dokumente</a>'));
+const shellDocs=teacherShell({course:"wrd/4-klasse",kind:"dokumente"},wordOptions);
+assert(shellDocs.includes('href="/teacher/wrd/4-klasse/dokumente" aria-current="page">Alle Dokumente</a>'));
 for(const kind of ["planung","materialien","musterloesungen"])
-  assert(teacherShell({course:"irn/4-klasse",kind},options).includes('href="/teacher/irn/4-klasse/dokumente"'),
+  assert(teacherShell({course:"wrd/4-klasse",kind},wordOptions).includes('href="/teacher/wrd/4-klasse/dokumente"'),
     "Alle Dokumente must be reachable from "+kind);
-const irnProfile=options.find(c=>c.slug==="irn/4-klasse");
-// IRN 4 now has theory pages only and therefore an empty document index;
-// a synthetic Word index (DL 03–10, five AVIVA phases each) keeps the listing covered.
-assert.equal(JSON.parse(readFileSync(new URL("../kurse/irn/4-klasse/lehrperson/dokumente/dokumente.json",import.meta.url))).documents.length,0);
+const wordProfile=wordOptions.find(c=>c.slug==="wrd/4-klasse");
+// Synthetischer Word-Kurs (DL 03–10, je fünf AVIVA-Phasen), seit IRN keinen Lehrpersonenbereich mehr hat.
 const phaseNames=["Ankommen","Vorwissen_aktivieren","Informieren","Verarbeiten","Auswerten"];
-const realIndex=Buffer.from(JSON.stringify({version:1,course:"irn/4-klasse",
-  zip:{file:"IRN_4-Klasse_Alle_Dokumente.zip",bytes:22},
+const realIndex=Buffer.from(JSON.stringify({version:1,course:"wrd/4-klasse",
+  zip:{file:"WRD_4-Klasse_Alle_Dokumente.zip",bytes:22},
   documents:[3,4,5,6,7,8,9,10].flatMap(dl=>phaseNames.map((name,i)=>({dl,lesson:"DL "+dl,phase:i+1,
     phaseName:name.replace("_"," "),minutes:5,title:"Test",file:`DL${String(dl).padStart(2,"0")}_${i+1}_${name}.docx`,bytes:10})))}));
 const docGithub=async(_t,p)=>{
-  if(p.includes("/contents/kurse/irn/4-klasse/lehrperson/dokumente/dokumente.json"))
+  if(p.includes("/contents/kurse/wrd/4-klasse/lehrperson/dokumente/dokumente.json"))
     return {encoding:"base64",content:realIndex.toString("base64")};
   if(p.includes("/contents/big.zip"))return {encoding:"none",content:"",sha:"a".repeat(40)};
   if(p.endsWith("/git/blobs/"+"a".repeat(40)))return {encoding:"base64",content:Buffer.from("ZIPDATA").toString("base64")};
   throw Object.assign(Error("missing"),{status:404});
 };
-const index=await loadDocuments("t",irnProfile,docGithub,"r");
+const index=await loadDocuments("t",wordProfile,docGithub,"r");
 assert.equal(index.documents.length,40);
 assert.equal(new Set(index.documents.map(d=>d.dl+"-"+d.phase)).size,40,"One document per DL and phase");
-assert.equal(index.documents[0].url,documentUrl("irn/4-klasse","DL03_1_Ankommen.docx"));
-assert.equal(index.documents[0].url,"/teacher/dokumente/DL03_1_Ankommen.docx?course=irn%2F4-klasse");
-assert.match(index.zip.url,/^\/teacher\/dokumente\/IRN_4-Klasse_Alle_Dokumente\.zip\?course=irn%2F4-klasse$/);
+assert.equal(index.documents[0].url,documentUrl("wrd/4-klasse","DL03_1_Ankommen.docx"));
+assert.equal(index.documents[0].url,"/teacher/dokumente/DL03_1_Ankommen.docx?course=wrd%2F4-klasse");
+assert.match(index.zip.url,/^\/teacher\/dokumente\/WRD_4-Klasse_Alle_Dokumente\.zip\?course=wrd%2F4-klasse$/);
 const bokIndex=readFileSync(new URL("../kurse/bok/1-klasse/lehrperson/dokumente/dokumente.json",import.meta.url));
 const bokGithub=async(_t,p)=>{
   if(p.includes("/contents/kurse/bok/1-klasse/lehrperson/dokumente/dokumente.json"))
@@ -235,22 +248,22 @@ assert.equal(await loadDocuments("t",options.find(c=>c.slug==="bok/4-klasse"),do
 assert.equal(new TextDecoder().decode(await readTeacherFile("t","big.zip",docGithub,"r")),"ZIPDATA",
   "Files above 1 MB are read through the Git blob API");
 const encoded=value=>({encoding:"base64",content:Buffer.from(value).toString("base64")});
-const irnSources={
-  "kurse/irn/4-klasse/kursseiten/manifest.json":JSON.stringify({sections:[{id:"x",teaching:true}]}),
-  "kurse/irn/4-klasse/kursseiten/x/planung.json":JSON.stringify({lessons:[
+const wordSources={
+  "kurse/wrd/4-klasse/kursseiten/manifest.json":JSON.stringify({sections:[{id:"x",teaching:true}]}),
+  "kurse/wrd/4-klasse/kursseiten/x/planung.json":JSON.stringify({lessons:[
     {id:"a",order:10,view:"x",title:"A",phases:[]},{id:"b",order:20,view:"x",title:"B",phases:[]},
     {id:"c",order:30,view:"x",title:"C",phases:[]}]}),
-  "kurse/irn/4-klasse/kursseiten/x/materialien.md":"## Doppellektion 03\n\nText",
-  "kurse/irn/4-klasse/lehrperson/materialien.md":"Einleitung"
+  "kurse/wrd/4-klasse/kursseiten/x/materialien.md":"## Doppellektion 03\n\nText",
+  "kurse/wrd/4-klasse/lehrperson/materialien.md":"Einleitung"
 };
-const irnGithub=async(t,p)=>{
+const wordGithub=async(t,p)=>{
   const file=p.split("/contents/")[1]?.split("?")[0];
-  return file in irnSources?encoded(irnSources[file]):docGithub(t,p);
+  return file in wordSources?encoded(wordSources[file]):docGithub(t,p);
 };
-const kitDocs=await teacherData({course:"irn/4-klasse",kind:"materialien"},"t",irnGithub,"r",3,options);
+const kitDocs=await teacherData({course:"wrd/4-klasse",kind:"materialien"},"t",wordGithub,"r",3,wordOptions);
 assert.deepEqual(kitDocs.documents.map(d=>d.phase),[1,2,3,4,5],"Materialkoffer receives the documents of its DL");
 assert(kitDocs.documents.every(d=>d.dl===3));
-const allDocs=await teacherData({course:"irn/4-klasse",kind:"dokumente"},"t",irnGithub,"r",1,options);
+const allDocs=await teacherData({course:"wrd/4-klasse",kind:"dokumente"},"t",wordGithub,"r",1,wordOptions);
 assert.equal(allDocs.documents.length,40);
 assert(allDocs.zip.file.endsWith(".zip"));
 console.log("PASS teacher view: DL navigation, color coding, lesson-specific materials, precise questions");
