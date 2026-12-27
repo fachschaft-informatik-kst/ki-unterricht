@@ -1,5 +1,5 @@
 <details class="kapitel" id="meilensteine" data-kurz="Neun Meilensteine zeigen, wann Regeln und wann Daten wichtig wurden; jeder Titel führt zu Wikipedia.">
-  <summary><span class="kapitel-nr">2</span>
+  <summary><span class="kapitel-nr">3</span>
     <h2 class="kapitel-titel">Meilensteine der KI-Geschichte</h2>
   </summary>
   <div class="kapitel-body">
