@@ -1,6 +1,6 @@
-<details class="kapitel" id="eva-modell" data-kurz="EVA-Modell ohne und mit Erfahrungsschatz: feste Regeln oder gelerntes Wissen.">
+<details class="kapitel" id="eva-modell" data-kurz="Wissensbasiertes vs. lernendes System: feste Regeln oder gelerntes Wissen.">
   <summary><span class="kapitel-nr">1</span>
-    <h2 class="kapitel-titel">EVA-Modell ohne und mit Erfahrungsschatz</h2>
+    <h2 class="kapitel-titel">Wissensbasiertes vs. lernendes System</h2>
   </summary>
   <div class="kapitel-body">
     <p>Jedes Programm arbeitet nach dem <strong>EVA-Prinzip</strong>: Es erhält eine <strong>E</strong>ingabe, <strong>V</strong>erarbeitet sie und liefert eine <strong>A</strong>usgabe. Im Kapitel <a href="#basis-ki">«Was ist KI?»</a> haben Sie zwei Wege kennengelernt, wie ein System zu seinen Regeln kommt: Menschen schreiben sie auf, oder das System lernt sie aus Daten. Diese beiden Wege lassen sich mit zwei Varianten des EVA-Modells darstellen: Ein <strong>wissensbasiertes System</strong> arbeitet nach dem EVA-Modell <em>ohne</em> Erfahrungsschatz, ein <strong>lernendes System</strong> nach dem EVA-Modell <em>mit</em> Erfahrungsschatz.</p>
