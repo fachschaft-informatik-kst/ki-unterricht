@@ -97,6 +97,6 @@ ChatGPT macht grosse Sprachmodelle für alle zugänglich. Sie erzeugen Texte, an
           </details>
         </div></li>
     </ol>
-    <p class="small">Anregung für die Auswahl: Meilensteine der KI-Landkarte von inf-schule.de (CC BY-SA 4.0); Texte eigene Fassung.</p>
+    <p class="small">Anregung für die Auswahl: Meilensteine der <a href="https://inf-schule.de/ki/menueansicht" target="_blank" rel="noopener noreferrer">KI-Landkarte von inf-schule.de</a> (CC BY-SA 4.0); Texte eigene Fassung.</p>
   </div>
 </details>
