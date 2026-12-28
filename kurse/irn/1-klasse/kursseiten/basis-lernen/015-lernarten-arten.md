@@ -10,10 +10,10 @@
     </figure>
     <p>Das System lernt aus Beispielen mit der richtigen Antwort, dem <strong>Label</strong>, zum Beispiel E-Mails mit «Spam» oder «kein Spam». Im <strong>Training</strong> sucht es Regeln, mit denen es diese Beispiele richtig zuordnet. Im <strong>Test</strong> wird mit Beispielen, die es beim Training nicht gesehen hat, geprüft, wie gut es ist. Danach wird es auf <strong>neue Daten angewendet</strong>. <em>Beispiele:</em> Spamfilter, Bilderkennung.</p>
     <details class="lernart-detail">
-      <summary>Überwachtes Lernen: Detaillierter Prozess</summary>
+      <summary>Überwachtes Lernen: Schwierigkeiten</summary>
       <div class="lernart-detail-body">
         <figure class="concept-figure lernart-figure">
-          <div class="lernart-scroll"><img class="lernart-img lernart-img-ue" src="grafiken/lernart_ueberwacht.png" alt="Ablauf des überwachten Lernens: Daten sammeln, Daten labeln, Daten aufteilen in Training und Test, Training, Test mit Testdaten, Anwendung auf neue Daten. Rückpfeile: Verfahren ändern, Aufteilung ändern, Datenbasis ändern. Sprechblasen: Bias durch alte, fehlerhafte oder nicht repräsentative Daten; Datenbeschaffung legal?; Verfahren wählen und anpassen; Qualitätsermittlung; Fehlfunktion und Diskriminierung aufgrund Bias, Ergebnisse nachvollziehbar?" loading="lazy"/></div>
+          <div class="lernart-scroll"><img class="lernart-img lernart-img-detail lernart-img-ue-detail" src="grafiken/lernart_ueberwacht_detail.svg" alt="Ablauf des überwachten Lernens: Daten sammeln, Daten labeln, Daten aufteilen in Training und Test, Training mit Trainingsdaten, Test mit Testdaten, Anwendung auf neue Daten. Rückpfeile vom Test: Verfahren ändern, Aufteilung ändern, Datenbasis ändern. Sprechblasen: 1 Bias: Daten alt, fehlerhaft, nicht repräsentativ; 2 Datenbeschaffung legal?; 3 Verfahren wählen und anpassen; 4 Qualitätsermittlung; 5 Fehlfunktion und Diskriminierung wegen Bias? Ergebnisse nachvollziehbar?" loading="lazy"/></div>
         </figure>
         <div class="table-scroll">
           <table class="typen lernart-probleme">
@@ -76,7 +76,7 @@
     </figure>
     <p>Das System erhält Daten <strong>ohne Labels</strong>. Im <strong>Training</strong> findet es selbstständig <strong>Kategorien</strong>, indem es nach Ähnlichkeiten und Mustern sucht, und ordnet die Daten diesen Kategorien zu. In der <strong>Anwendung</strong> ordnet es neue Daten den gefundenen Kategorien zu. <em>Beispiele:</em> Kundinnen und Kunden eines Streamingdienstes nach ähnlichem Verhalten gruppieren, auffällige Buchungen in einem Unternehmen erkennen.</p>
     <details class="lernart-detail">
-      <summary>Unüberwachtes Lernen: Detaillierter Prozess</summary>
+      <summary>Unüberwachtes Lernen: Schwierigkeiten</summary>
       <div class="lernart-detail-body">
         <figure class="concept-figure lernart-figure">
           <div class="lernart-scroll"><img class="lernart-img lernart-img-detail" src="grafiken/lernart_unueberwacht_detail.svg" alt="Ablauf des unüberwachten Lernens mit Sprechblasen zu typischen Problemen: 1 Welche Merkmale zählen? und 4 Datenschutz bei Personendaten? beim Daten sammeln; 2 Wie viele Gruppen?, 3 Ausreisser? und 5 Keine richtige Lösung: Gruppen nicht überprüfbar beim Training; 6 Was bedeuten die Gruppen? bei der Anwendung." loading="lazy"/></div>
@@ -132,7 +132,7 @@
     </figure>
     <p>Das System lernt durch <strong>Handeln</strong> in einem Kreislauf: Es <strong>erfasst den Zustand</strong>, zum Beispiel die Spielsituation, und <strong>führt die Aktion durch</strong>, die es für die beste hält. Den <strong>Folgezustand bewertet</strong> es mit einer Belohnung oder Bestrafung und <strong>passt</strong> damit <strong>die Güte der Aktion an</strong>. Nach vielen Durchgängen entsteht so eine gute <strong>Strategie</strong>. <em>Beispiele:</em> Strategiespiele wie NIM, ein Roboter, der durch Ausprobieren laufen lernt.</p>
     <details class="lernart-detail">
-      <summary>Verstärkendes Lernen: Detaillierter Prozess</summary>
+      <summary>Verstärkendes Lernen: Schwierigkeiten</summary>
       <div class="lernart-detail-body">
         <figure class="concept-figure lernart-figure">
           <div class="lernart-scroll"><img class="lernart-img lernart-img-detail" src="grafiken/lernart_verstaerkend_detail.svg" alt="Kreislauf des verstärkenden Lernens mit Sprechblasen zu typischen Problemen: 1 Ausprobieren oder Bewährtes nutzen? und 2 Ausprobieren in der echten Welt riskant? bei beste Aktion durchführen; 3 Belohnung kommt erst spät und 4 Misst die Belohnung das eigentliche Ziel? bei Folgezustand bewerten; 5 Sehr viele Durchgänge nötig bei Güte der Aktion anpassen." loading="lazy"/></div>

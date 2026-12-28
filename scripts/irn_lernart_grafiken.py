@@ -104,4 +104,28 @@ bub=[
  bubble(40,560,320,120,["⑤ Sehr viele","Durchgänge nötig"],L-95,B,size=24),
 ]
 (OUT/"lernart_verstaerkend_detail.svg").write_text(svg(1560,860,"".join(body)+"".join(bub),"Verstärkendes Lernen mit typischen Problemen"),encoding="utf-8")
+# 5) Überwachtes Lernen, detailliert
+def back(x1,x2,y,depth,label):
+    """Rückpfeil unter der Pfeilreihe von x1 (Start) nach x2 (Ziel, mit Spitze)."""
+    yb=y+depth
+    path=f"M{x1},{y} C{x1},{yb} {x2},{yb} {x2},{y+14}"
+    head=f"{x2-11},{y+30} {x2},{y+4} {x2+11},{y+30}"
+    my=y+depth*0.75
+    return (f'<path d="{path}" fill="none" stroke="{INK}" stroke-width="4"/><polygon points="{head}" fill="{INK}"/>'
+            f'<rect x="{(x1+x2)/2-len(label)*6.2}" y="{my-15}" width="{len(label)*12.4}" height="28" fill="#fff"/>'
+            +text((x1+x2)/2,my-1,[label],22))
+Y=230; H=160  # etwas höher, weil die Grafik breiter ist (gleiche Pfeilhöhe auf der Seite)
+phases=[(250,["Daten","sammeln"],None),(300,["Daten labeln"],["(Kategorien zuordnen)"]),(320,["Daten aufteilen"],["Training/Test (zufällig)"]),
+        (250,["Training"],["Trainingsdaten"]),(230,["Test"],["Testdaten"]),(260,["Anwendung"],["neue Daten"])]
+row,c,end=phase_row(10,Y,H,D,330,["überwachtes","Lernen"],phases)
+W=end+10
+arrows=back(c[4]-50,c[3]-30,Y+H,95,"Verfahren ändern")+back(c[4],c[2],Y+H,165,"Aufteilung ändern")+back(c[4]+50,c[0],Y+H,230,"Datenbasis ändern")
+bub=[
+ bubble(40,20,400,150,["① Bias: Daten alt,","fehlerhaft, nicht","repräsentativ"],c[0]-30,Y+8),
+ bubble(460,20,300,120,["② Daten-","beschaffung legal?"],c[0]+25,Y+8),
+ bubble(860,20,310,120,["③ Verfahren wählen","und anpassen"],c[3]-15,Y+8),
+ bubble(1190,20,205,120,["④ Qualitäts-","ermittlung"],c[4],Y+8),
+ bubble(1410,10,W-1420,190,["⑤ Fehlfunktion und","Diskriminierung","wegen Bias?","Ergebnisse","nachvollziehbar?"],c[5],Y+8,size=23),
+]
+(OUT/"lernart_ueberwacht_detail.svg").write_text(svg(W,Y+H+215,row+arrows+"".join(bub),"Überwachtes Lernen mit typischen Problemen"),encoding="utf-8")
 print("ok")
