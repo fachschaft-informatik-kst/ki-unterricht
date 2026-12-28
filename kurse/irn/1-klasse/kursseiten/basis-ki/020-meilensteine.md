@@ -97,6 +97,14 @@ ChatGPT macht grosse Sprachmodelle für alle zugänglich. Sie erzeugen Texte, an
           </details>
         </div></li>
     </ol>
+    <div class="callout">
+      <p><strong>Warum erst jetzt?</strong> Die Idee lernender Maschinen ist alt (Perzeptron 1958). Ihren Durchbruch erlebt die datengetriebene Programmierung aber erst ab 2012 mit Deep Learning und generativer KI. Dafür mussten drei Voraussetzungen zusammenkommen:</p>
+      <ol>
+        <li><strong>Mathematik:</strong> Die mathematischen Grundlagen, etwa wie ein neuronales Netz aus seinen Fehlern lernt, sind hinreichend erforscht.</li>
+        <li><strong>Daten:</strong> Vor allem dank des Internets gibt es riesige Datenmengen für das Training.</li>
+        <li><strong>Hardware:</strong> Leistungsstarke Hardware steht zur Verfügung: zuerst Grafikprozessoren, heute auch eigens für KI gebaute Chips.</li>
+      </ol>
+    </div>
     <p class="small">Anregung für die Auswahl: Meilensteine der <a href="https://inf-schule.de/ki/menueansicht" target="_blank" rel="noopener noreferrer">KI-Landkarte von inf-schule.de</a> (CC BY-SA 4.0); Texte eigene Fassung.</p>
   </div>
 </details>
