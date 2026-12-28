@@ -6,7 +6,7 @@
     <p>Ein <strong>lernendes System</strong> baut seinen Erfahrungsschatz aus Beispielen auf. Je nachdem, welche Information es dabei erhält, unterscheidet man drei <strong>Lernarten</strong>: <strong>überwachtes</strong>, <strong>unüberwachtes</strong> und <strong>verstärkendes Lernen</strong>. Entscheidend ist das <strong>Lernsignal</strong>, also woraus das System lernt: aus Beispielen mit richtiger Antwort, nur aus den Daten selbst oder aus Rückmeldungen auf seine Handlungen.</p>
     <figure class="concept-figure lernart-figure">
       <p class="eva-label"><strong>Überwachtes Lernen</strong><span>Lernsignal: Labels (richtige Antworten)</span></p>
-      <div class="lernart-scroll"><img class="lernart-img lernart-img-ue-einfach" src="grafiken/lernart_ueberwacht_einfach.svg" alt="Ablauf des überwachten Lernens: Training, Test mit Testdaten, Anwendung auf neue Daten." loading="lazy"/></div>
+      <div class="lernart-scroll"><img class="lernart-img lernart-img-ue-einfach" src="grafiken/lernart_ueberwacht_einfach.svg" alt="Ablauf des überwachten Lernens: Training mit Trainingsdaten, Test mit Testdaten, Anwendung auf neue Daten." loading="lazy"/></div>
     </figure>
     <p>Das System lernt aus Beispielen mit der richtigen Antwort, dem <strong>Label</strong>, zum Beispiel E-Mails mit «Spam» oder «kein Spam». Im <strong>Training</strong> sucht es Regeln, mit denen es diese Beispiele richtig zuordnet. Im <strong>Test</strong> wird mit Beispielen, die es beim Training nicht gesehen hat, geprüft, wie gut es ist. Danach wird es auf <strong>neue Daten angewendet</strong>. <em>Beispiele:</em> Spamfilter, Bilderkennung.</p>
     <details class="lernart-detail">

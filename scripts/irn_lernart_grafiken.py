@@ -61,7 +61,7 @@ def svg(w,h,body,title):
 
 # 1) Überwachtes Lernen, vereinfacht
 H,D=150,58
-row,c,end=phase_row(10,10,H,D,330,["überwachtes","Lernen"],[(300,["Training"],None),(300,["Test"],["Testdaten"]),(300,["Anwendung"],["neue Daten"])])
+row,c,end=phase_row(10,10,H,D,330,["überwachtes","Lernen"],[(300,["Training"],["Trainingsdaten"]),(300,["Test"],["Testdaten"]),(300,["Anwendung"],["neue Daten"])])
 (OUT/"lernart_ueberwacht_einfach.svg").write_text(svg(end+10,H+20,row,"Überwachtes Lernen: Training, Test, Anwendung"),encoding="utf-8")
 
 # 2) Unüberwachtes Lernen, vereinfacht
