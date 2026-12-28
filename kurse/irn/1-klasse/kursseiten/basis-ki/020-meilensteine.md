@@ -98,7 +98,7 @@ ChatGPT macht grosse Sprachmodelle für alle zugänglich. Sie erzeugen Texte, an
         </div></li>
     </ol>
     <div class="callout">
-      <p><strong>Warum erst jetzt?</strong> Die Idee lernender Maschinen ist alt (Perzeptron 1958). Ihren Durchbruch erlebt die datengetriebene Programmierung aber erst ab 2012 mit Deep Learning und generativer KI. Dafür mussten drei Voraussetzungen zusammenkommen:</p>
+      <p><strong>Warum kommt der Durchbruch der datengetriebenen Programmierung erst 2012?</strong> Die Idee lernender Maschinen ist viel älter (Perzeptron 1958). Damit sie sich mit Deep Learning und später mit generativer KI durchsetzen konnte, mussten drei Voraussetzungen zusammenkommen:</p>
       <ol>
         <li><strong>Mathematik:</strong> Die mathematischen Grundlagen, etwa wie ein neuronales Netz aus seinen Fehlern lernt, sind hinreichend erforscht.</li>
         <li><strong>Daten:</strong> Vor allem dank des Internets gibt es riesige Datenmengen für das Training.</li>
