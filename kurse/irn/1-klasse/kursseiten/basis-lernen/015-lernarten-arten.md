@@ -10,10 +10,10 @@
     </figure>
     <p>Das System lernt aus Beispielen mit der richtigen Antwort, dem <strong>Label</strong>, zum Beispiel E-Mails mit «Spam» oder «kein Spam». Im <strong>Training</strong> sucht es Regeln, mit denen es diese Beispiele richtig zuordnet. Im <strong>Test</strong> wird mit Beispielen, die es beim Training nicht gesehen hat, geprüft, wie gut es ist. Danach wird es auf <strong>neue Daten angewendet</strong>. <em>Beispiele:</em> Spamfilter, Bilderkennung.</p>
     <details class="lernart-detail">
-      <summary>Überwachtes Lernen: Detaillierter Prozess</summary>
+      <summary>Überwachtes Lernen: Schwierigkeiten</summary>
       <div class="lernart-detail-body">
         <figure class="concept-figure lernart-figure">
-          <div class="lernart-scroll"><img class="lernart-img lernart-img-ue" src="grafiken/lernart_ueberwacht.png" alt="Ablauf des überwachten Lernens: Daten sammeln, Daten labeln, Daten aufteilen in Training und Test, Training, Test mit Testdaten, Anwendung auf neue Daten. Rückpfeile: Verfahren ändern, Aufteilung ändern, Datenbasis ändern. Sprechblasen: Bias durch alte, fehlerhafte oder nicht repräsentative Daten; Datenbeschaffung legal?; Verfahren wählen und anpassen; Qualitätsermittlung; Fehlfunktion und Diskriminierung aufgrund Bias, Ergebnisse nachvollziehbar?" loading="lazy"/></div>
+          <div class="lernart-scroll"><img class="lernart-img lernart-img-detail lernart-img-ue-detail" src="grafiken/lernart_ueberwacht_detail.svg" alt="Ablauf des überwachten Lernens: Daten sammeln, Daten labeln, Daten aufteilen in Training und Test, Training mit Trainingsdaten, Test mit Testdaten, Anwendung auf neue Daten. Rückpfeile vom Test: Verfahren ändern, Aufteilung ändern, Datenbasis ändern. Sprechblasen: 1 Bias: Daten alt, fehlerhaft, nicht repräsentativ; 2 Datenbeschaffung legal?; 3 Labels falsch oder aufwendig?; 4 Verfahren wählen und anpassen; 5 Qualitätsermittlung; 6 Unbekannte Fälle?; 7 Fehlfunktion, Diskriminierung wegen Bias?; 8 Ergebnisse nachvollziehbar?" loading="lazy"/></div>
         </figure>
         <div class="table-scroll">
           <table class="typen lernart-probleme">
@@ -26,42 +26,42 @@
             </thead>
             <tbody>
               <tr>
-                <th>Bias in den Daten<br/><small>Daten sammeln</small></th>
+                <th>① Bias in den Daten<br/><small>Daten sammeln</small></th>
                 <td>Sind die Daten alt, fehlerhaft oder nicht repräsentativ, übernimmt das System diese Verzerrung. Es lernt die Welt so, wie sie in den Daten aussieht, nicht wie sie wirklich ist.</td>
                 <td>Eine Gesichtserkennung wurde vor allem mit Fotos hellhäutiger Menschen trainiert und erkennt dunkelhäutige Menschen schlechter.</td>
               </tr>
               <tr>
-                <th>Datenbeschaffung legal?<br/><small>Daten sammeln</small></th>
+                <th>② Datenbeschaffung legal?<br/><small>Daten sammeln</small></th>
                 <td>Für viele Daten gelten Urheberrecht und Datenschutz. Nicht alles, was im Internet steht, darf zum Trainieren verwendet werden.</td>
                 <td>Fotos aus sozialen Netzwerken werden ohne Einwilligung der abgebildeten Personen gesammelt.</td>
               </tr>
               <tr>
-                <th>Falsche oder aufwendige Labels<br/><small>Daten labeln</small></th>
+                <th>③ Falsche oder aufwendige Labels<br/><small>Daten labeln</small></th>
                 <td>Jedes Beispiel muss von Menschen mit der richtigen Antwort versehen werden. Das kostet viel Zeit, und falsche Labels lernt das System mit: Es kann nie besser sein als seine Labels.</td>
                 <td>Tausende Röntgenbilder müssen von Fachärztinnen und Fachärzten beschriftet werden; ein falsch beschriftetes Bild verwirrt das Training.</td>
               </tr>
               <tr>
-                <th>Verfahren wählen und anpassen<br/><small>Training</small></th>
+                <th>④ Verfahren wählen und anpassen<br/><small>Training</small></th>
                 <td>Es gibt viele Lernverfahren, zum Beispiel Entscheidungsbaum, Gerade oder neuronales Netz. Oft passen mehrere Regeln zu denselben Trainingsdaten. Lernt das System zu viele Spezialfälle auswendig, spricht man von <strong>Overfitting</strong>: Es passt perfekt zu den Trainingsdaten, aber schlecht zu neuen Daten.</td>
                 <td>Aus acht Spielkarten errät das System die Regel «rote Karten», gemeint war aber «Karten über 7».</td>
               </tr>
               <tr>
-                <th>Qualitätsermittlung<br/><small>Test</small></th>
+                <th>⑤ Qualitätsermittlung<br/><small>Test</small></th>
                 <td>Mit Testdaten, die beim Training nicht vorkamen, wird gemessen, wie oft das System richtig liegt. Man muss festlegen, wann es gut genug ist und welche Fehler besonders schlimm sind.</td>
                 <td>Ein Spamfilter liegt bei 95 von 100 Testmails richtig. Ist er gut genug, wenn eine wichtige Mail im Spam landet?</td>
               </tr>
               <tr>
-                <th>Unbekannte Fälle<br/><small>Anwendung</small></th>
+                <th>⑥ Unbekannte Fälle<br/><small>Anwendung</small></th>
                 <td>Das System kennt nur, was in den Trainingsdaten vorkam. Unbekanntes ordnet es trotzdem ein, oft falsch, aber ohne Warnung.</td>
                 <td>Ein Entscheidungsbaum für fünf Tiere ordnet einen Pinguin als Frosch ein. Eine Preisvorhersage für Smartphones liefert für ein sehr altes Gerät einen negativen Preis.</td>
               </tr>
               <tr>
-                <th>Fehlfunktion und Diskriminierung<br/><small>Anwendung</small></th>
+                <th>⑦ Fehlfunktion und Diskriminierung<br/><small>Anwendung</small></th>
                 <td>Steckt ein Bias in den Daten, trifft das System im Einsatz systematisch falsche oder unfaire Entscheidungen, oft ohne dass es jemand merkt.</td>
                 <td>Ein Programm, das Bewerbungen mit früheren Einstellungsentscheiden gelernt hat, bevorzugt Männer, weil früher vor allem Männer eingestellt wurden.</td>
               </tr>
               <tr>
-                <th>Ergebnisse nachvollziehbar?<br/><small>Anwendung</small></th>
+                <th>⑧ Ergebnisse nachvollziehbar?<br/><small>Anwendung</small></th>
                 <td>Viele lernende Systeme können nicht erklären, warum sie so entschieden haben. Betroffene können eine Entscheidung dann kaum überprüfen oder anfechten.</td>
                 <td>Ein Kreditantrag wird automatisch abgelehnt, und niemand kann sagen, welches Merkmal den Ausschlag gab.</td>
               </tr>
@@ -76,7 +76,7 @@
     </figure>
     <p>Das System erhält Daten <strong>ohne Labels</strong>. Im <strong>Training</strong> findet es selbstständig <strong>Kategorien</strong>, indem es nach Ähnlichkeiten und Mustern sucht, und ordnet die Daten diesen Kategorien zu. In der <strong>Anwendung</strong> ordnet es neue Daten den gefundenen Kategorien zu. <em>Beispiele:</em> Kundinnen und Kunden eines Streamingdienstes nach ähnlichem Verhalten gruppieren, auffällige Buchungen in einem Unternehmen erkennen.</p>
     <details class="lernart-detail">
-      <summary>Unüberwachtes Lernen: Detaillierter Prozess</summary>
+      <summary>Unüberwachtes Lernen: Schwierigkeiten</summary>
       <div class="lernart-detail-body">
         <figure class="concept-figure lernart-figure">
           <div class="lernart-scroll"><img class="lernart-img lernart-img-detail" src="grafiken/lernart_unueberwacht_detail.svg" alt="Ablauf des unüberwachten Lernens mit Sprechblasen zu typischen Problemen: 1 Welche Merkmale zählen? und 4 Datenschutz bei Personendaten? beim Daten sammeln; 2 Wie viele Gruppen?, 3 Ausreisser? und 5 Keine richtige Lösung: Gruppen nicht überprüfbar beim Training; 6 Was bedeuten die Gruppen? bei der Anwendung." loading="lazy"/></div>
@@ -132,7 +132,7 @@
     </figure>
     <p>Das System lernt durch <strong>Handeln</strong> in einem Kreislauf: Es <strong>erfasst den Zustand</strong>, zum Beispiel die Spielsituation, und <strong>führt die Aktion durch</strong>, die es für die beste hält. Den <strong>Folgezustand bewertet</strong> es mit einer Belohnung oder Bestrafung und <strong>passt</strong> damit <strong>die Güte der Aktion an</strong>. Nach vielen Durchgängen entsteht so eine gute <strong>Strategie</strong>. <em>Beispiele:</em> Strategiespiele wie NIM, ein Roboter, der durch Ausprobieren laufen lernt.</p>
     <details class="lernart-detail">
-      <summary>Verstärkendes Lernen: Detaillierter Prozess</summary>
+      <summary>Verstärkendes Lernen: Schwierigkeiten</summary>
       <div class="lernart-detail-body">
         <figure class="concept-figure lernart-figure">
           <div class="lernart-scroll"><img class="lernart-img lernart-img-detail" src="grafiken/lernart_verstaerkend_detail.svg" alt="Kreislauf des verstärkenden Lernens mit Sprechblasen zu typischen Problemen: 1 Ausprobieren oder Bewährtes nutzen? und 2 Ausprobieren in der echten Welt riskant? bei beste Aktion durchführen; 3 Belohnung kommt erst spät und 4 Misst die Belohnung das eigentliche Ziel? bei Folgezustand bewerten; 5 Sehr viele Durchgänge nötig bei Güte der Aktion anpassen." loading="lazy"/></div>
