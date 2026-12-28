@@ -119,13 +119,17 @@ phases=[(250,["Daten","sammeln"],None),(300,["Daten labeln"],["(Kategorien zuord
         (250,["Training"],["Trainingsdaten"]),(230,["Test"],["Testdaten"]),(260,["Anwendung"],["neue Daten"])]
 row,c,end=phase_row(10,Y,H,D,330,["überwachtes","Lernen"],phases)
 W=end+10
-arrows=back(c[4]-50,c[3]-30,Y+H,95,"Verfahren ändern")+back(c[4],c[2],Y+H,165,"Aufteilung ändern")+back(c[4]+50,c[0],Y+H,230,"Datenbasis ändern")
+arrows=back(c[4]-55,c[3]-30,Y+H,95,"Verfahren ändern")+back(c[4]-20,c[2],Y+H,165,"Aufteilung ändern")+back(c[4]+15,c[0],Y+H,230,"Datenbasis ändern")
+W=max(W,1770)
 bub=[
- bubble(40,20,400,150,["① Bias: Daten alt,","fehlerhaft, nicht","repräsentativ"],c[0]-30,Y+8),
- bubble(460,20,300,120,["② Daten-","beschaffung legal?"],c[0]+25,Y+8),
- bubble(860,20,310,120,["③ Verfahren wählen","und anpassen"],c[3]-15,Y+8),
- bubble(1190,20,205,120,["④ Qualitäts-","ermittlung"],c[4],Y+8),
- bubble(1410,10,W-1420,190,["⑤ Fehlfunktion und","Diskriminierung","wegen Bias?","Ergebnisse","nachvollziehbar?"],c[5],Y+8,size=23),
+ bubble(20,20,325,150,["① Bias: Daten alt,","fehlerhaft, nicht","repräsentativ"],c[0]-95,Y+8,size=23),
+ bubble(360,20,235,120,["② Daten-","beschaffung legal?"],c[0]+25,Y+8,size=23),
+ bubble(610,20,245,120,["③ Labels falsch","oder aufwendig?"],c[1],Y+8,size=23),
+ bubble(870,20,305,120,["④ Verfahren wählen","und anpassen"],c[3]-15,Y+8,size=23),
+ bubble(1190,20,195,120,["⑤ Qualitäts-","ermittlung"],c[4],Y+8,size=23),
+ bubble(1390,20,250,120,["⑥ Unbekannte","Fälle?"],c[5]-10,Y+8,size=23),
+ bubble(1400,Y+H+60,188,130,["⑦ Fehlfunktion,","Diskriminierung","wegen Bias?"],c[5]-30,Y+H-8,size=21),
+ bubble(1598,Y+H+60,166,130,["⑧ Ergebnisse","nachvoll-","ziehbar?"],c[5]+40,Y+H-8,size=21),
 ]
 (OUT/"lernart_ueberwacht_detail.svg").write_text(svg(W,Y+H+215,row+arrows+"".join(bub),"Überwachtes Lernen mit typischen Problemen"),encoding="utf-8")
 print("ok")
