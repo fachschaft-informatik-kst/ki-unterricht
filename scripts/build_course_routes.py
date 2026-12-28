@@ -278,8 +278,18 @@ def build(out: Path, courses: list[dict] | None = None) -> None:
                         if file == target / "index.html":
                             # Unterkapitel sind eingeklappt; beim Navigieren bleibt nur das Ziel offen.
                             content = re.sub(r"<body(?=[\s>])", "<body data-collapse-chapters", content, count=1)
+                            # Brotkrumen: hellviolette Hervorhebung nur um den Kurstitel, nicht um den Pfeil davor.
+                            content = re.sub(r'(<div class="crumb">(?:<span>.*?</span>)*?<span>)([^<]*)(</span></div>)',
+                                             r'\1<b class="crumb-current">\2</b>\3', content, count=1)
                             # Menü: umbrochene Kapitelnamen bündig unter dem ersten Wort (hängender Einzug).
-                            content = content.replace("</head>", '<style data-irn-nav>.nav a{display:flex;align-items:baseline}.nav a>span{flex:0 0 auto}</style></head>', 1)
+                            # KI-Hinweis rückt mit der eingeblendeten Navigation nach rechts;
+                            # Pfeil im Ein-/Ausklappknopf als CSS-Winkel, damit er unabhängig von der Schrift mittig sitzt.
+                            content = content.replace("</head>", '<style data-irn-nav>.nav a{display:flex;align-items:baseline}.nav a>span{flex:0 0 auto}'
+                                                      '@media(min-width:721px){.ki-hinweis{padding-left:calc(var(--nav) + 16px)!important;max-width:calc(60rem + var(--nav))!important;transition:padding-left .22s,max-width .22s}}'
+                                                      '.nav-toggle{font-size:0}.nav-toggle::before{content:"";position:absolute;left:calc(50% - 5px);top:calc(50% - 5px);box-sizing:border-box;width:10px;height:10px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:translateX(3px) rotate(45deg)}'
+                                                      'body.nav-collapsed .nav-toggle::before{transform:translateX(-2.75px) rotate(-135deg)}'
+                                                      '.crumb span:last-child{background:none;padding:0;border-radius:0}.crumb .crumb-current{font-weight:inherit;background:var(--soft);border-radius:30px;padding:3px 11px}'
+                                                      '@media(prefers-reduced-motion:reduce){.ki-hinweis{transition:none!important}}</style></head>', 1)
                 file.write_text(content, encoding="utf-8")
         else:
             target.mkdir(parents=True, exist_ok=True)
