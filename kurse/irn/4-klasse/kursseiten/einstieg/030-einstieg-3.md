@@ -3,7 +3,7 @@
     <h2 class="kapitel-titel">Meilensteine der KI-Geschichte</h2>
   </summary>
   <div class="kapitel-body">
-    <p class="section-intro"><strong>Wie wurde aus einer Idee die KI von heute?</strong> Neun Meilensteine zeigen wichtige Wendepunkte in der Geschichte der KI. Die <strong>farbigen Marken</strong> greifen die beiden Ansätze aus <a href="#regeln-vs-daten">Unterkapitel 2</a> auf: <span class="marke regeln">Regelbasierter Ansatz</span> und <span class="marke daten">Datengetriebener Ansatz</span>. Die Einteilung ist vereinfacht; viele Systeme verbinden beides. Beim <strong>KI-Winter</strong> fehlt eine Marke, weil er keine Technik bezeichnet. Ein Klick auf einen Titel öffnet den passenden Wikipedia-Artikel, «Kurz erklärt» blendet eine kurze Erklärung ein.</p>
+    <p class="section-intro"><strong>Wie wurde aus einer Idee die KI von heute?</strong> Neun Meilensteine zeigen wichtige Wendepunkte in der Geschichte der KI. Die <strong>farbigen Marken</strong> greifen die beiden Ansätze aus <a href="#regeln-vs-daten">Unterkapitel 2</a> auf: <span class="marke regeln">Regelbasierter Ansatz</span> und <span class="marke daten">Datengetriebener Ansatz</span>. Die Einteilung ist vereinfacht; viele Systeme verbinden beides. Ein Klick auf einen Titel öffnet den passenden Wikipedia-Artikel, «Kurz erklärt» blendet eine kurze Erklärung ein.</p>
     <ol class="timeline">
       <li><span class="jahr">1950</span>
         <div>
@@ -98,7 +98,7 @@ ChatGPT macht grosse Sprachmodelle für alle zugänglich. Sie erzeugen Texte, an
         </div></li>
     </ol>
     <div class="callout">
-      <p><strong>Warum kommt der Durchbruch der datengetriebenen Programmierung erst 2012?</strong> Die Idee lernender Maschinen ist viel älter (siehe Perzeptron, 1958). Damit sie sich mit Deep Learning und später mit generativer KI durchsetzen konnte, mussten drei Voraussetzungen zusammenkommen:</p>
+      <p><strong>Warum kommt der Durchbruch des datengetriebenen Ansatzes erst 2012?</strong> Die Idee lernender Maschinen ist viel älter (siehe Perzeptron, 1958). Damit sie sich mit Deep Learning und später mit generativer KI durchsetzen konnte, mussten drei Voraussetzungen zusammenkommen:</p>
       <ol>
         <li><strong>Mathematik:</strong> Die mathematischen Grundlagen, etwa wie ein neuronales Netz aus seinen Fehlern lernt, sind hinreichend erforscht.</li>
         <li><strong>Daten:</strong> Vor allem dank des Internets gibt es riesige Datenmengen für das Training.</li>
