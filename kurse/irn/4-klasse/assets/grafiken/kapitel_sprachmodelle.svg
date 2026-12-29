@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Sprachmodelle: Aus dem bisherigen Text schätzt ein Sprachmodell für jedes mögliche nächste Wort eine Wahrscheinlichkeit, zum Beispiel Kaffee 46 Prozent, Tee 27 Prozent.">
+<title>Sprachmodelle: Aus dem bisherigen Text schätzt ein Sprachmodell für jedes mögliche nächste Wort eine Wahrscheinlichkeit, zum Beispiel Kaffee 46 Prozent, Tee 27 Prozent.</title>
+<defs><marker id="pf" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1371a0"/></marker><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e7f1f6"/></linearGradient></defs>
+<rect width="1200" height="360" rx="18" fill="url(#bg)"/>
+<rect x="60" y="70" width="51.0" height="46" rx="10" fill="#fff" stroke="#d5dde0" stroke-width="2"/><text x="85.5" y="100" font-size="20" font-weight="600" fill="#1f2d33" text-anchor="middle">Am</text>
+<rect x="121.0" y="70" width="101.0" height="46" rx="10" fill="#fff" stroke="#d5dde0" stroke-width="2"/><text x="171.5" y="100" font-size="20" font-weight="600" fill="#1f2d33" text-anchor="middle">Morgen</text>
+<rect x="232.0" y="70" width="101.0" height="46" rx="10" fill="#fff" stroke="#d5dde0" stroke-width="2"/><text x="282.5" y="100" font-size="20" font-weight="600" fill="#1f2d33" text-anchor="middle">trinke</text>
+<rect x="343.0" y="70" width="63.5" height="46" rx="10" fill="#fff" stroke="#d5dde0" stroke-width="2"/><text x="374.75" y="100" font-size="20" font-weight="600" fill="#1f2d33" text-anchor="middle">ich</text>
+<rect x="416.5" y="70" width="88.5" height="46" rx="10" fill="#fff" stroke="#d5dde0" stroke-width="2"/><text x="460.75" y="100" font-size="20" font-weight="600" fill="#1f2d33" text-anchor="middle">gerne</text>
+<rect x="515.0" y="70" width="70" height="46" rx="10" fill="#deebf2" stroke="#1371a0" stroke-width="3" stroke-dasharray="7 5"/><text x="550.0" y="101" font-size="22" font-weight="800" fill="#1371a0" text-anchor="middle">…?</text>
+<text x="60" y="52" font-size="16" font-weight="600" fill="#5b6b70" text-anchor="start">Text bis jetzt</text>
+<line x1="250" y1="140" x2="250" y2="196" stroke="#1371a0" stroke-width="4" stroke-linecap="round" marker-end="url(#pf)"/>
+<rect x="80" y="205" width="340" height="96" rx="16" fill="#1371a0"/><text x="250" y="247" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">Sprachmodell</text>
+<text x="250" y="276" font-size="16" font-weight="500" fill="#fff" text-anchor="middle">schätzt, welches Wort folgt</text>
+<line x1="430" y1="253" x2="540" y2="253" stroke="#1371a0" stroke-width="5" stroke-linecap="round" marker-end="url(#pf)"/>
+<text x="570" y="52" font-size="16" font-weight="600" fill="#5b6b70" text-anchor="start">Wahrscheinlichkeit für das nächste Wort</text>
+<text x="680" y="103" font-size="20" font-weight="800" fill="#1f2d33" text-anchor="end">Kaffee</text>
+<rect x="696" y="82" width="420" height="30" rx="8" fill="#fff" stroke="#d5dde0" stroke-width="1.5"/><rect x="696" y="82" width="312" height="30" rx="8" fill="#1371a0"/><text x="1019.6129032258065" y="104" font-size="17" font-weight="700" fill="#1f2d33" text-anchor="start">46 %</text>
+<text x="680" y="155" font-size="20" font-weight="600" fill="#1f2d33" text-anchor="end">Tee</text>
+<rect x="696" y="134" width="420" height="30" rx="8" fill="#fff" stroke="#d5dde0" stroke-width="1.5"/><rect x="696" y="134" width="183" height="30" rx="8" fill="#7db1cb"/><text x="890.9032258064516" y="156" font-size="17" font-weight="700" fill="#1f2d33" text-anchor="start">27 %</text>
+<text x="680" y="207" font-size="20" font-weight="600" fill="#1f2d33" text-anchor="end">Wasser</text>
+<rect x="696" y="186" width="420" height="30" rx="8" fill="#fff" stroke="#d5dde0" stroke-width="1.5"/><rect x="696" y="186" width="95" height="30" rx="8" fill="#7db1cb"/><text x="802.8387096774194" y="208" font-size="17" font-weight="700" fill="#1f2d33" text-anchor="start">14 %</text>
+<text x="680" y="259" font-size="20" font-weight="600" fill="#1f2d33" text-anchor="end">Milch</text>
+<rect x="696" y="238" width="420" height="30" rx="8" fill="#fff" stroke="#d5dde0" stroke-width="1.5"/><rect x="696" y="238" width="54" height="30" rx="8" fill="#7db1cb"/><text x="762.1935483870968" y="260" font-size="17" font-weight="700" fill="#1f2d33" text-anchor="start">8 %</text>
+<text x="680" y="311" font-size="20" font-weight="600" fill="#1f2d33" text-anchor="end">Fahrrad</text>
+<rect x="696" y="290" width="420" height="30" rx="8" fill="#fff" stroke="#d5dde0" stroke-width="1.5"/><rect x="696" y="290" width="6" height="30" rx="8" fill="#7db1cb"/><text x="714" y="312" font-size="17" font-weight="700" fill="#1f2d33" text-anchor="start">&lt; 1 %</text>
+</svg>

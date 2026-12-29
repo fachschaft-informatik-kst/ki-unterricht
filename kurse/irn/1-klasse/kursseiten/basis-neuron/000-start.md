@@ -1,3 +1,3 @@
 <span class="section-label">Theorie</span>
 <h1>Einführung in Deep Learning</h1>
-<p class="section-intro">Diese Seite fasst die Grundlagen zusammen: wie ein künstliches Neuron aus Eingaben, Gewichten und Bias einen Ausgabewert berechnet, welches biologische Vorbild dahintersteckt, wie ein Neuron logische Gatter nachbildet und wie es aus Beispielen lernt. Sie dient zum Nachlesen und enthält keine Aufgaben.</p>
+<figure class="kapitel-bild"><img alt="Von der Nervenzelle zum tiefen Netz: Die Nervenzelle ist das Vorbild. Das künstliche Neuron gewichtet die Eingaben x1 bis x3, bildet Σ + b und gibt 0 oder 1 aus. Viele Neuronen in mehreren Schichten bilden ein tiefes neuronales Netz." src="grafiken/kapitel_deep_learning.svg"/></figure>

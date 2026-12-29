@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Wie lernt KI? Aus Beispieldaten mit Labels lernt ein Verfahren im Training eine Regel, hier eine Trennlinie, die neue Fälle einordnet.">
+<title>Wie lernt KI? Aus Beispieldaten mit Labels lernt ein Verfahren im Training eine Regel, hier eine Trennlinie, die neue Fälle einordnet.</title>
+<defs><marker id="pf" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1371a0"/></marker><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e7f1f6"/></linearGradient></defs>
+<rect width="1200" height="360" rx="18" fill="url(#bg)"/>
+<defs><marker id="pg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b70"/></marker></defs>
+<rect x="60" y="30" width="300" height="270" rx="14" fill="#fff" stroke="#d5dde0" stroke-width="2"/>
+<line x1="82" y1="278" x2="345" y2="278" stroke="#5b6b70" stroke-width="2" marker-end="url(#pg)"/><line x1="82" y1="278" x2="82" y2="44" stroke="#5b6b70" stroke-width="2" marker-end="url(#pg)"/>
+<circle cx="139.0" cy="93.0" r="9" fill="#1371a0" stroke="#fff" stroke-width="2"/>
+<circle cx="172.25" cy="66.0" r="9" fill="#1371a0" stroke="#fff" stroke-width="2"/>
+<circle cx="120.0" cy="138.0" r="9" fill="#1371a0" stroke="#fff" stroke-width="2"/>
+<circle cx="186.5" cy="115.5" r="9" fill="#1371a0" stroke="#fff" stroke-width="2"/>
+<circle cx="153.25" cy="165.0" r="9" fill="#1371a0" stroke="#fff" stroke-width="2"/>
+<circle cx="215.0" cy="84.0" r="9" fill="#1371a0" stroke="#fff" stroke-width="2"/>
+<circle cx="200.75" cy="151.5" r="9" fill="#1371a0" stroke="#fff" stroke-width="2"/>
+<circle cx="110.5" cy="84.0" r="9" fill="#1371a0" stroke="#fff" stroke-width="2"/>
+<rect x="264.0" y="175.0" width="16" height="16" rx="3" fill="#c8692e" stroke="#fff" stroke-width="2"/>
+<rect x="297.25" y="130.0" width="16" height="16" rx="3" fill="#c8692e" stroke="#fff" stroke-width="2"/>
+<rect x="245.0" y="215.5" width="16" height="16" rx="3" fill="#c8692e" stroke="#fff" stroke-width="2"/>
+<rect x="311.5" y="202.0" width="16" height="16" rx="3" fill="#c8692e" stroke="#fff" stroke-width="2"/>
+<rect x="278.25" y="242.5" width="16" height="16" rx="3" fill="#c8692e" stroke="#fff" stroke-width="2"/>
+<rect x="330.5" y="157.0" width="16" height="16" rx="3" fill="#c8692e" stroke="#fff" stroke-width="2"/>
+<rect x="226.0" y="247.0" width="16" height="16" rx="3" fill="#c8692e" stroke="#fff" stroke-width="2"/>
+<rect x="316.25" y="238.0" width="16" height="16" rx="3" fill="#c8692e" stroke="#fff" stroke-width="2"/>
+<text x="210" y="335" font-size="20" font-weight="700" fill="#1f2d33" text-anchor="middle">Beispieldaten mit Labels</text>
+<line x1="390" y1="165" x2="470" y2="165" stroke="#1371a0" stroke-width="5" stroke-linecap="round" marker-end="url(#pf)"/>
+<rect x="533" y="98" width="14" height="18" rx="3" fill="#1371a0" transform="rotate(0 540 150)"/><rect x="533" y="98" width="14" height="18" rx="3" fill="#1371a0" transform="rotate(45 540 150)"/><rect x="533" y="98" width="14" height="18" rx="3" fill="#1371a0" transform="rotate(90 540 150)"/><rect x="533" y="98" width="14" height="18" rx="3" fill="#1371a0" transform="rotate(135 540 150)"/><rect x="533" y="98" width="14" height="18" rx="3" fill="#1371a0" transform="rotate(180 540 150)"/><rect x="533" y="98" width="14" height="18" rx="3" fill="#1371a0" transform="rotate(225 540 150)"/><rect x="533" y="98" width="14" height="18" rx="3" fill="#1371a0" transform="rotate(270 540 150)"/><rect x="533" y="98" width="14" height="18" rx="3" fill="#1371a0" transform="rotate(315 540 150)"/><circle cx="540" cy="150" r="38" fill="#1371a0"/><circle cx="540" cy="150" r="15" fill="#fff"/>
+<rect x="585" y="166" width="10" height="13" rx="2" fill="#66a3c1" transform="rotate(30 590 200)"/><rect x="585" y="166" width="10" height="13" rx="2" fill="#66a3c1" transform="rotate(90 590 200)"/><rect x="585" y="166" width="10" height="13" rx="2" fill="#66a3c1" transform="rotate(150 590 200)"/><rect x="585" y="166" width="10" height="13" rx="2" fill="#66a3c1" transform="rotate(210 590 200)"/><rect x="585" y="166" width="10" height="13" rx="2" fill="#66a3c1" transform="rotate(270 590 200)"/><rect x="585" y="166" width="10" height="13" rx="2" fill="#66a3c1" transform="rotate(330 590 200)"/><circle cx="590" cy="200" r="24" fill="#66a3c1"/><circle cx="590" cy="200" r="9" fill="#fff"/>
+<text x="560" y="268" font-size="22" font-weight="700" fill="#1371a0" text-anchor="middle">Training</text>
+<text x="560" y="294" font-size="16" font-weight="500" fill="#5b6b70" text-anchor="middle">Fehler erkennen,</text>
+<text x="560" y="314" font-size="16" font-weight="500" fill="#5b6b70" text-anchor="middle">Regel anpassen</text>
+<line x1="640" y1="165" x2="720" y2="165" stroke="#1371a0" stroke-width="5" stroke-linecap="round" marker-end="url(#pf)"/>
+<rect x="740" y="30" width="300" height="270" rx="14" fill="#fff" stroke="#d5dde0" stroke-width="2"/>
+<line x1="762" y1="278" x2="1025" y2="278" stroke="#5b6b70" stroke-width="2" marker-end="url(#pg)"/><line x1="762" y1="278" x2="762" y2="44" stroke="#5b6b70" stroke-width="2" marker-end="url(#pg)"/>
+<path d="M762,278 L762,44 L1010,44 Z" fill="#1371a0" fill-opacity=".07"/><path d="M762,278 L1010,44 L1025,44 L1025,278 Z" fill="#c8692e" fill-opacity=".07"/>
+<line x1="762" y1="278" x2="1010" y2="44" stroke="#1f2d33" stroke-width="4" stroke-dasharray="10 7"/>
+<circle cx="819.0" cy="93.0" r="9" fill="#1371a0" stroke="#fff" stroke-width="2"/>
+<circle cx="852.25" cy="66.0" r="9" fill="#1371a0" stroke="#fff" stroke-width="2"/>
+<circle cx="800.0" cy="138.0" r="9" fill="#1371a0" stroke="#fff" stroke-width="2"/>
+<circle cx="866.5" cy="115.5" r="9" fill="#1371a0" stroke="#fff" stroke-width="2"/>
+<circle cx="833.25" cy="165.0" r="9" fill="#1371a0" stroke="#fff" stroke-width="2"/>
+<circle cx="895.0" cy="84.0" r="9" fill="#1371a0" stroke="#fff" stroke-width="2"/>
+<circle cx="880.75" cy="151.5" r="9" fill="#1371a0" stroke="#fff" stroke-width="2"/>
+<circle cx="790.5" cy="84.0" r="9" fill="#1371a0" stroke="#fff" stroke-width="2"/>
+<rect x="944.0" y="175.0" width="16" height="16" rx="3" fill="#c8692e" stroke="#fff" stroke-width="2"/>
+<rect x="977.25" y="130.0" width="16" height="16" rx="3" fill="#c8692e" stroke="#fff" stroke-width="2"/>
+<rect x="925.0" y="215.5" width="16" height="16" rx="3" fill="#c8692e" stroke="#fff" stroke-width="2"/>
+<rect x="991.5" y="202.0" width="16" height="16" rx="3" fill="#c8692e" stroke="#fff" stroke-width="2"/>
+<rect x="958.25" y="242.5" width="16" height="16" rx="3" fill="#c8692e" stroke="#fff" stroke-width="2"/>
+<rect x="1010.5" y="157.0" width="16" height="16" rx="3" fill="#c8692e" stroke="#fff" stroke-width="2"/>
+<rect x="906.0" y="247.0" width="16" height="16" rx="3" fill="#c8692e" stroke="#fff" stroke-width="2"/>
+<rect x="996.25" y="238.0" width="16" height="16" rx="3" fill="#c8692e" stroke="#fff" stroke-width="2"/>
+<circle cx="792" cy="198" r="15" fill="#fff" stroke="#1371a0" stroke-width="4" stroke-dasharray="5 4"/><text x="792" y="205" font-size="20" font-weight="800" fill="#1371a0" text-anchor="middle">?</text>
+<text x="890" y="335" font-size="20" font-weight="700" fill="#1f2d33" text-anchor="middle">Gelernte Regel ordnet neue Fälle ein</text>
+<g font-size="15" fill="#5b6b70"><circle cx="1075" cy="60" r="7" fill="#1371a0"/><text x="1088" y="65">Klasse A</text><rect x="1068" y="80" width="14" height="14" rx="3" fill="#c8692e"/><text x="1088" y="93">Klasse B</text></g>
+</svg>

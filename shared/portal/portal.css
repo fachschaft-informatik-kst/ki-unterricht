@@ -651,3 +651,7 @@ body .groups.role-palette .group-box.train,.data-learning-path .data-role-traini
 body .groups.role-palette .group-box.val,.data-learning-path .data-role-validation,.ab-constants>div>span.data-role-validation{background:#fff4dc;border-color:#a56a16}
 body .groups.role-palette .group-box.test,.data-learning-path .data-role-test{background:#e8f2e9;border-color:#367548}
 .tex-block{display:block;overflow-x:auto;overflow-y:hidden}.callout .katex-display{margin:.3em 0}
+/* Definitionen (IRN 4, «Was ist KI?»): gleich wie in shared/basis/basis.css. */
+.definition-box{border-left:4px solid var(--accent);background:var(--soft);border-radius:0 12px 12px 0;padding:12px 18px;margin:14px 0}.definition-box .definition-titel{margin:0 0 6px}.definition-box .definition-quelle{font-size:.85em;color:var(--muted)}.definition-box blockquote{margin:0;font-style:italic;font-size:1.08em;line-height:1.55}
+/* Titelbild der IRN-Theoriekapitel unter der Überschrift. */
+.kapitel-bild{margin:8px 0 28px}.kapitel-bild img{display:block;width:100%;max-width:960px;height:auto;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(24,43,49,.06)}
