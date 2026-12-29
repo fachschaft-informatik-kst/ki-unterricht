@@ -1,5 +1,5 @@
 <details class="kapitel" id="kategorien" data-kurz="KI, maschinelles Lernen, Deep Learning und generative KI sind ineinander enthalten.">
-  <summary><span class="kapitel-nr">4</span>
+  <summary><span class="kapitel-nr">3</span>
     <h2 class="kapitel-titel">Kategorien von KI</h2>
   </summary>
   <div class="kapitel-body">
