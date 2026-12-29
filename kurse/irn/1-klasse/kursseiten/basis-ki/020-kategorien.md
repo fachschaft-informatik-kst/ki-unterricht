@@ -5,8 +5,14 @@
   <div class="kapitel-body">
     <figure class="concept-figure">
       <div class="venn-hover">
+        <div class="venn-toggles" role="group" aria-label="Bereiche farbig hervorheben">
+          <label class="venn-toggle venn-toggle-regeln"><input type="checkbox"/>Regeln von Menschen</label>
+          <label class="venn-toggle venn-toggle-daten"><input type="checkbox"/>Lernen aus Daten</label>
+        </div>
         <div class="venn-stage">
           <img alt="Ineinander liegende Kreise: Künstliche Intelligenz enthält Maschinelles Lernen, dieses enthält Deep Learning, und dieses enthält Generative KI." loading="lazy" src="grafiken/ki_einteilung.png"/>
+          <span class="venn-area venn-area-regeln" aria-hidden="true"></span>
+          <span class="venn-area venn-area-daten" aria-hidden="true"></span>
           <span class="venn-zone venn-zone-ki" tabindex="0" role="note" aria-label="Künstliche Intelligenz" aria-describedby="venn-tip-ki"></span>
           <span class="venn-zone venn-zone-ml" tabindex="0" role="note" aria-label="Maschinelles Lernen" aria-describedby="venn-tip-ml"></span>
           <span class="venn-zone venn-zone-deep" tabindex="0" role="note" aria-label="Deep Learning" aria-describedby="venn-tip-deep"></span>
