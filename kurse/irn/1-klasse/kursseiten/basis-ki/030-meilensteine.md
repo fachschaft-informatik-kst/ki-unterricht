@@ -3,7 +3,7 @@
     <h2 class="kapitel-titel">Meilensteine der KI-Geschichte</h2>
   </summary>
   <div class="kapitel-body">
-    <p class="section-intro"><strong>Wie wurde aus einer Idee die KI von heute?</strong> Neun Meilensteine zeigen wichtige Wendepunkte in der Geschichte der KI. Die <strong>farbigen Marken</strong> greifen die beiden Ansätze aus <a href="#regeln-vs-daten">Unterkapitel 2</a> auf: <span class="marke regeln">Regelbasierter Ansatz</span> und <span class="marke daten">Datenbasierter Ansatz</span>. Die Einteilung ist vereinfacht; viele Systeme verbinden beides. Beim <strong>KI-Winter</strong> fehlt eine Marke, weil er keine Technik bezeichnet. Ein Klick auf einen Titel öffnet den passenden Wikipedia-Artikel, «Kurz erklärt» blendet eine kurze Erklärung ein.</p>
+    <p class="section-intro"><strong>Wie wurde aus einer Idee die KI von heute?</strong> Neun Meilensteine zeigen wichtige Wendepunkte in der Geschichte der KI. Die <strong>farbigen Marken</strong> greifen die beiden Ansätze aus <a href="#regeln-vs-daten">Unterkapitel 2</a> auf: <span class="marke regeln">Regelbasierter Ansatz</span> und <span class="marke daten">Datengetriebener Ansatz</span>. Die Einteilung ist vereinfacht; viele Systeme verbinden beides. Beim <strong>KI-Winter</strong> fehlt eine Marke, weil er keine Technik bezeichnet. Ein Klick auf einen Titel öffnet den passenden Wikipedia-Artikel, «Kurz erklärt» blendet eine kurze Erklärung ein.</p>
     <ol class="timeline">
       <li><span class="jahr">1950</span>
         <div>
@@ -27,7 +27,7 @@ Auf einer Konferenz in Dartmouth wird der Begriff «Artificial Intelligence» ge
         </div></li>
       <li><span class="jahr">1958</span>
         <div>
-          <a class="milestone-link" href="https://de.wikipedia.org/wiki/Perzeptron" target="_blank" rel="noopener noreferrer" aria-label="Perzeptron: Wikipedia-Artikel öffnen">Perzeptron <span class="milestone-trigger-icon" aria-hidden="true">↗</span></a> <span class="marke daten">Datenbasierter Ansatz</span>
+          <a class="milestone-link" href="https://de.wikipedia.org/wiki/Perzeptron" target="_blank" rel="noopener noreferrer" aria-label="Perzeptron: Wikipedia-Artikel öffnen">Perzeptron <span class="milestone-trigger-icon" aria-hidden="true">↗</span></a> <span class="marke daten">Datengetriebener Ansatz</span>
           <details class="milestone-more">
             <summary>Kurz erklärt</summary>
             <!-- MD:START -->
@@ -78,7 +78,7 @@ Der Schachcomputer von IBM schlägt Weltmeister Garry Kasparov. Er rechnet sehr 
         </div></li>
       <li><span class="jahr">ab 2012</span>
         <div>
-          <a class="milestone-link" href="https://de.wikipedia.org/wiki/Deep_Learning" target="_blank" rel="noopener noreferrer" aria-label="Deep Learning: Wikipedia-Artikel öffnen">Deep Learning <span class="milestone-trigger-icon" aria-hidden="true">↗</span></a> <span class="marke daten">Datenbasierter Ansatz</span>
+          <a class="milestone-link" href="https://de.wikipedia.org/wiki/Deep_Learning" target="_blank" rel="noopener noreferrer" aria-label="Deep Learning: Wikipedia-Artikel öffnen">Deep Learning <span class="milestone-trigger-icon" aria-hidden="true">↗</span></a> <span class="marke daten">Datengetriebener Ansatz</span>
           <details class="milestone-more">
             <summary>Kurz erklärt</summary>
             <!-- MD:START -->
@@ -88,7 +88,7 @@ Tiefe künstliche neuronale Netze gewinnen Wettbewerbe in der Bilderkennung. Mö
         </div></li>
       <li><span class="jahr">2022</span>
         <div>
-          <a class="milestone-link" href="https://de.wikipedia.org/wiki/Generative_k%C3%BCnstliche_Intelligenz" target="_blank" rel="noopener noreferrer" aria-label="Generative KI: Wikipedia-Artikel öffnen">Generative KI <span class="milestone-trigger-icon" aria-hidden="true">↗</span></a> <span class="marke daten">Datenbasierter Ansatz</span>
+          <a class="milestone-link" href="https://de.wikipedia.org/wiki/Generative_k%C3%BCnstliche_Intelligenz" target="_blank" rel="noopener noreferrer" aria-label="Generative KI: Wikipedia-Artikel öffnen">Generative KI <span class="milestone-trigger-icon" aria-hidden="true">↗</span></a> <span class="marke daten">Datengetriebener Ansatz</span>
           <details class="milestone-more">
             <summary>Kurz erklärt</summary>
             <!-- MD:START -->
