@@ -270,7 +270,7 @@ async function checkNotebookFullscreen(page,buttonSelector,panelSelector){
     };
     await assertChapterNavigation('#basis-neuron');
     assert.equal(await page.locator('#basis-neuron img[src="grafiken/neuron_biologisch.svg"]').count(),1);
-    assert.equal(await page.locator('#basis-neuron img[src="grafiken/neuron_entscheider.svg"]').count(),1);
+    assert.equal(await page.locator('#basis-neuron #entscheider [data-basis-neuron-viz]').count(),1,'Schwimmbad-Neuron ist interaktiv');
     assert.equal(await page.locator('#perzeptron-4 img[src="grafiken/schwimmbad_lernschritt.svg"]').count(),1,'DL3 learning diagram must show the updated parameters');
     assert.equal(await page.locator('#perzeptron-4 figure.neuron-detail-figure').count(),1,'Detailed diagram supports readable sizing');
     // Keep the DL3/DL4 diagrams compact in their cards rather than letting

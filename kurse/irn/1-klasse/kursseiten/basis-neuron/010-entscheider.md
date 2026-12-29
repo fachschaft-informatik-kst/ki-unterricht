@@ -5,10 +5,10 @@
   <div class="kapitel-body">
     <p><strong>Ein künstliches Neuron ist ein kleiner Entscheider.</strong> Es bekommt mehrere Eingaben, gewichtet sie und gibt eine Antwort aus. Bei uns heisst das vorläufig: Ein Neuron erhält zwei oder mehr Zahlen (Eingaben) und gibt <span class="tex">1</span> (Ja) oder <span class="tex">0</span> (Nein) aus.</p>
     <p><strong>Ein Beispiel aus dem Alltag: Gehe ich heute schwimmen?</strong> Drei Faktoren, je <span class="tex">1</span> (ja) oder <span class="tex">0</span> (nein): <span class="tex">S</span> für «Sonne scheint», <span class="tex">F</span> für «Freund:innen gehen mit», <span class="tex">P</span> für «Prüfung morgen». Sie wägen ab: Sonne und Freund:innen sprechen dafür, die Prüfung dagegen, und nicht alles ist gleich wichtig. Genau das macht ein Neuron mit Zahlen.</p>
-    <figure class="concept-figure">
-      <img alt="Ein Neuron als Entscheider: Die Eingaben Sonne 1, Freund:innen 0 und Prüfung 1 werden mit den Gewichten 1, 2 und minus 4 multipliziert, summiert und mit dem Bias minus 1 verrechnet. Das Ergebnis minus 4 liegt unter 0, die Ausgabe ist Nein." loading="lazy" src="grafiken/neuron_entscheider.svg"/>
-      <figcaption>Eine Situation durch das Neuron: <span class="tex" style="white-space:nowrap">1\cdot 1 + 0\cdot 2 + 1\cdot(-4) = -3</span>, dazu der Bias <span class="tex" style="white-space:nowrap">-1</span>: <span class="tex" style="white-space:nowrap">-3 + (-1) = -4</span>. Wegen <span class="tex" style="white-space:nowrap">-4 < 0</span> sagt das Neuron Nein, schwimmen fällt aus.</figcaption>
-    </figure>
+    <div class="basis-neuron-viz" data-basis-neuron-viz data-x="1,0,1" data-w="1,2,-4" data-b="-1" data-labels="S: Sonne scheint|F: Freund:innen gehen mit|P: Prüfung morgen">
+      <p class="small muted">Das interaktive Neuron braucht JavaScript.</p>
+    </div>
+    <p class="small muted">Klicken Sie im Bild auf eine Eingabe, ein Gewicht oder den Bias und ändern Sie den Wert. Das Neuron rechnet <span class="tex">\Sigma + b</span> und die Ausgabe <span class="tex">y</span> sofort neu aus.</p>
     <div class="table-scroll">
       <table class="typen">
         <thead>
@@ -68,14 +68,6 @@ Eingaben <span class="tex">x_1 = 2</span> und <span class="tex">x_2 = -1</span>,
 | 3 · Bias dazuzählen | <span class="tex">1 + (-0.5) = 0.5</span> | <span class="tex">\Sigma + b = 0.5</span> |
 | 4 · Entscheiden | <span class="tex">0.5 \ge 0</span> | <span class="tex">y = 1</span> |
 <!-- MD:END -->
-    <!-- MD:START -->
-### Ausprobieren: Werte verändern und Ausgabe beobachten
-
-Klicken Sie im Bild auf eine Eingabe, ein Gewicht oder den Bias und ändern Sie den Wert. Das Neuron rechnet <span class="tex">\Sigma + b</span> und die Ausgabe <span class="tex">y</span> sofort neu aus.
-<!-- MD:END -->
-    <div class="basis-neuron-viz" data-basis-neuron-viz data-x="1,0,1" data-w="1,2,-4" data-b="-1" data-labels="S: Sonne scheint|F: Freund:innen gehen mit|P: Prüfung morgen">
-      <p class="small muted">Das interaktive Neuron braucht JavaScript.</p>
-    </div>
     <p><strong>Und in der KI?</strong> Auch dort stehen am Ende solche Entscheidungen. Der Unterschied zum Schwimmbad: Es sind nicht drei, sondern oft Tausende Eingaben, und die Gewichte schreibt niemand von Hand. Das Neuron <strong>lernt</strong> sie (Kapitel 5).</p>
     <div class="table-scroll">
       <table class="typen">
