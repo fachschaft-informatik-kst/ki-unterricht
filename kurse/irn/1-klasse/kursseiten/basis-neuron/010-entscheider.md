@@ -4,7 +4,7 @@
   </summary>
   <div class="kapitel-body">
     <p><strong>Ein künstliches Neuron ist ein kleiner Entscheider.</strong> Es bekommt mehrere Eingaben, gewichtet sie und gibt eine Antwort aus. Bei uns heisst das vorläufig: Ein Neuron erhält zwei oder mehr Zahlen (Eingaben) und gibt <span class="tex">1</span> (Ja) oder <span class="tex">0</span> (Nein) aus.</p>
-    <p><strong>Ein Beispiel aus dem Alltag: Gehe ich heute im See schwimmen?</strong> Drei Faktoren, je <span class="tex">1</span> (ja) oder <span class="tex">0</span> (nein): <span class="tex">S</span> für «Sonne scheint», <span class="tex">F</span> für «Freund:innen gehen mit», <span class="tex">P</span> für «Prüfung morgen». Sie wägen ab: Sonne und Freund:innen sprechen dafür, die Prüfung dagegen, und nicht alles ist gleich wichtig. Genau das macht ein Neuron mit Zahlen.</p>
+    <p><strong>Ein Beispiel aus dem Alltag: Gehe ich heute im Fluss schwimmen?</strong> Drei Faktoren, je <span class="tex">1</span> (ja) oder <span class="tex">0</span> (nein): <span class="tex">S</span> für «Sonne scheint», <span class="tex">F</span> für «Freund:innen gehen mit», <span class="tex">P</span> für «Prüfung morgen». Sie wägen ab: Sonne und Freund:innen sprechen dafür, die Prüfung dagegen, und nicht alles ist gleich wichtig. Genau das macht ein Neuron mit Zahlen.</p>
     <div class="basis-neuron-viz" data-basis-neuron-viz data-x="1,0,1" data-w="1,2,-4" data-b="-1" data-labels="S: Sonne scheint|F: Freund:innen gehen mit|P: Prüfung morgen">
       <p class="small muted">Das interaktive Neuron braucht JavaScript.</p>
     </div>
@@ -68,7 +68,7 @@ Eingaben <span class="tex">x_1 = 2</span> und <span class="tex">x_2 = -1</span>,
 | 3 · Bias dazuzählen | <span class="tex">1 + (-0.5) = 0.5</span> | <span class="tex">\Sigma + b = 0.5</span> |
 | 4 · Entscheiden | <span class="tex">0.5 \ge 0</span> | <span class="tex">y = 1</span> |
 <!-- MD:END -->
-    <p><strong>Und in der KI?</strong> Auch dort stehen am Ende solche Entscheidungen. Der Unterschied zum See-Beispiel: Es sind nicht drei, sondern oft Tausende Eingaben, und die Gewichte schreibt niemand von Hand. Das Neuron <strong>lernt</strong> sie (Kapitel 5).</p>
+    <p><strong>Und in der KI?</strong> Auch dort stehen am Ende solche Entscheidungen. Der Unterschied zum Fluss-Beispiel: Es sind nicht drei, sondern oft Tausende Eingaben, und die Gewichte schreibt niemand von Hand. Das Neuron <strong>lernt</strong> sie (Kapitel 5).</p>
     <div class="table-scroll">
       <table class="typen">
         <thead>
