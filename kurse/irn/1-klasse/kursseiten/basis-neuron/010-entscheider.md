@@ -59,15 +59,11 @@
     <!-- MD:START -->
 ### Ein Beispiel mit beliebigen Zahlen
 
-Eingaben <span class="tex">x_1 = 2</span> und <span class="tex">x_2 = -1</span>, Gewichte <span class="tex">w_1 = 1.5</span> und <span class="tex">w_2 = 2</span>, Bias <span class="tex">b = -0.5</span>:
-
-| Schritt | Rechnung | Ergebnis |
-|:---|:---|:---:|
-| 1 · Gewichten | <span class="tex">2\cdot 1.5 = 3</span> und <span class="tex">(-1)\cdot 2 = -2</span> | <span class="tex">3</span> und <span class="tex">-2</span> |
-| 2 · Zusammenzählen | <span class="tex">3 + (-2) = 1</span> | <span class="tex">\Sigma = 1</span> |
-| 3 · Bias dazuzählen | <span class="tex">1 + (-0.5) = 0.5</span> | <span class="tex">\Sigma + b = 0.5</span> |
-| 4 · Entscheiden | <span class="tex">0.5 \ge 0</span> | <span class="tex">y = 1</span> |
+Eingaben können beliebige Zahlen sein, auch negative oder Dezimalzahlen. Im Beispiel starten die Eingaben mit <span class="tex">x_1 = 1.5</span> und <span class="tex">x_2 = -1</span>, die Gewichte mit <span class="tex">w_1 = 2</span> und <span class="tex">w_2 = 1</span>, der Bias mit <span class="tex">b = -0.5</span>. Stellen Sie die Eingaben in Schritten von <span class="tex">0.5</span> und die Gewichte als ganze Zahlen ein und beobachten Sie, wie sich <span class="tex">\Sigma + b</span> und die Ausgabe <span class="tex">y</span> verändern.
 <!-- MD:END -->
+    <div class="basis-neuron-viz" data-basis-neuron-viz data-input-step="0.5" data-x="1.5,-1" data-w="2,1" data-b="-0.5">
+      <p class="small muted">Das interaktive Neuron braucht JavaScript.</p>
+    </div>
     <p><strong>Und in der KI, die wir benutzen?</strong> Auch dort werden ständig solche Entscheidungen gefällt. Der Unterschied zum See-Beispiel: Es sind nicht drei, sondern oft Tausende Eingaben, und die Gewichte schreibt niemand von Hand. Das Neuron <strong>lernt</strong> sie (Kapitel 5).</p>
     <div class="table-scroll">
       <table class="typen">

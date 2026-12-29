@@ -203,7 +203,7 @@ const nvMathNum=(el,v)=>nvMath(el,nvNumTex(v),nvFmt(v));
 function nvSetTex(el,src,plain){el.dataset.tex=src;el.classList.add('tex');
  if(window.katex){try{window.katex.render(src,el,{throwOnError:false});return;}catch{}}
  el.textContent=plain??src;}
-function neuronDiagram({n,labels=[],labelsAbove=false,edit={},onInput}){
+function neuronDiagram({n,labels=[],labelsAbove=false,edit={},onInput,inputStep=0}){
  const W=840,H=n===2?370:405,NX=500,NR=62,IX=95,IR=34;
  const NY=n===2?185:190;
  const ys=n===2?[95,275]:Array.from({length:n},(_,i)=>n===1?NY:75+i*(230/(n-1)));
@@ -239,18 +239,20 @@ function neuronDiagram({n,labels=[],labelsAbove=false,edit={},onInput}){
  const field=(editable,label,kind,i)=>{
   if(!editable){const s=document.createElement('span');s.setAttribute('aria-label',label);return s;}
   const inp=document.createElement('input');inp.type='text';inp.inputMode='decimal';inp.setAttribute('aria-label',label);inp.autocomplete='off';
-  // Eingaben kennen nur 0 und 1; Gewichte und Bias jede Zahl.
-  const binary=kind==='x',parse=t=>{const v=nvNum(t);return binary&&v!==0&&v!==1?null:v;};
-  if(binary)inp.inputMode='numeric';
+  // Eingaben: 0 und 1 (bzw. Vielfache von inputStep); Gewichte: ganze Zahlen; Bias: jede Zahl, Pfeile in 0.5-Schritten.
+  const binary=kind==='x'&&!inputStep,step=kind==='w'?1:kind==='x'?inputStep:0.5;
+  const grid=v=>Math.abs(v/step-Math.round(v/step))<1e-9;
+  const parse=t=>{const v=nvNum(t);if(v===null)return null;if(binary)return v===0||v===1?v:null;return kind==='b'||grid(v)?v:null;};
+  if(binary||kind==='w')inp.inputMode='numeric';
   inp.addEventListener('input',()=>{const v=parse(inp.value);inp.classList.toggle('invalid',v===null);if(v!==null)onInput?.(kind,i,v);});
   inp.addEventListener('blur',()=>{if(parse(inp.value)===null)inp.classList.remove('invalid');});
-  // Pfeile: Eingaben auf 1 bzw. 0, sonst zum nächsthöheren bzw. nächsttieferen Vielfachen von 0.5.
-  const stepTo=dir=>{const v=nvNum(inp.value)??0;const n=binary?(dir>0?1:0):dir>0?(Math.floor(v*2+1e-9)+1)/2:(Math.ceil(v*2-1e-9)-1)/2;
+  // Pfeile: Eingaben auf 1 bzw. 0, sonst zum nächsthöheren bzw. nächsttieferen Vielfachen der Schrittweite.
+  const stepTo=dir=>{const v=nvNum(inp.value)??0;const n=binary?(dir>0?1:0):dir>0?(Math.floor(v/step+1e-9)+1)*step:(Math.ceil(v/step-1e-9)-1)*step;
    inp.value=nvFmt(n);inp.classList.remove('invalid');onInput?.(kind,i,n);};
   inp.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();stepTo(e.key==='ArrowUp'?1:-1);}});
   const wrap=document.createElement('span');wrap.input=inp;
   const btns=document.createElement('span');btns.className='nv-spin-btns';
-  for(const [dir,txt,lab] of binary?[[1,'▲','auf 1 setzen'],[-1,'▼','auf 0 setzen']]:[[1,'▲','um 0.5 erhöhen'],[-1,'▼','um 0.5 verringern']]){const b=document.createElement('button');b.type='button';b.textContent=txt;b.tabIndex=-1;
+  for(const [dir,txt,lab] of binary?[[1,'▲','auf 1 setzen'],[-1,'▼','auf 0 setzen']]:[[1,'▲','um '+step+' erhöhen'],[-1,'▼','um '+step+' verringern']]){const b=document.createElement('button');b.type='button';b.textContent=txt;b.tabIndex=-1;
    b.setAttribute('aria-label',label+' '+lab);b.addEventListener('click',()=>stepTo(dir));btns.append(b);}
   wrap.append(inp,btns);return wrap;};
  const fx=[],fw=[];
@@ -283,7 +285,7 @@ const nvP=(cls,text)=>{const p=document.createElement('p');p.className=cls;if(te
 for(const lab of document.querySelectorAll('[data-basis-neuron-viz]')){
  const start={x:nvList(lab.dataset.x),w:nvList(lab.dataset.w),b:Number(lab.dataset.b||0)};
  let state=structuredClone(start);
- const d=neuronDiagram({n:start.x.length,labels:(lab.dataset.labels||'').split('|'),edit:{x:true,w:true,b:true},
+ const d=neuronDiagram({n:start.x.length,labels:(lab.dataset.labels||'').split('|'),edit:{x:true,w:true,b:true},inputStep:Number(lab.dataset.inputStep||0),
   onInput:(k,i,v)=>{if(k==='b')state.b=v;else state[k][i]=v;update();}});
  const formula=nvP('neuron-viz-formula');formula.setAttribute('aria-live','polite');
  const reset=nvButton('Zurücksetzen');reset.addEventListener('click',()=>{state=structuredClone(start);update(true);});
