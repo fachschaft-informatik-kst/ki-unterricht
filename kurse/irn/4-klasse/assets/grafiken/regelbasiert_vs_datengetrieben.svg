@@ -1750,7 +1750,7 @@ z
    </g>
    <g id="text_10">
     <!-- Ausgabe -->
-    <g transform="translate(1059.215625 210.254062) scale(0.24 -0.24)">
+    <g transform="translate(1080.545625 210.254062) scale(0.24 -0.24)">
      <defs>
       <path id="Carlito-Bold-86" d="M 1128 3103 
 L 1128 1131 
@@ -1787,11 +1787,11 @@ z
    </g>
    <g id="patch_19">
     <path d="M 1036.8 223.92 
-Q 1099.8 223.92 1159.740407 223.92 
+Q 1119.6 223.92 1202.400000 223.92 
 " style="fill: none; stroke: #000000; stroke-width: 3; stroke-linecap: round"/>
-    <path d="M 1151.740407 219.42 
-L 1159.740407 223.92 
-L 1151.740407 228.42 
+    <path d="M 1194.400000 219.42 
+L 1202.400000 223.92 
+L 1194.400000 228.42 
 z
 " style="stroke: #000000; stroke-width: 3; stroke-linecap: round"/>
    </g>
@@ -2585,7 +2585,7 @@ z
    </g>
    <g id="text_21">
     <!-- Ausgabe -->
-    <g transform="translate(1059.215625 561.614063) scale(0.24 -0.24)">
+    <g transform="translate(1080.545625 561.614063) scale(0.24 -0.24)">
      <use xlink:href="#Carlito-Bold-3"/>
      <use xlink:href="#Carlito-Bold-86" transform="translate(60.59375 0)"/>
      <use xlink:href="#Carlito-Bold-76" transform="translate(114.25 0)"/>
@@ -2597,11 +2597,11 @@ z
    </g>
    <g id="patch_24">
     <path d="M 1036.8 575.28 
-Q 1099.8 575.28 1159.740407 575.28 
+Q 1119.6 575.28 1202.400000 575.28 
 " style="fill: none; stroke: #000000; stroke-width: 3; stroke-linecap: round"/>
-    <path d="M 1151.740407 570.78 
-L 1159.740407 575.28 
-L 1151.740407 579.78 
+    <path d="M 1194.400000 570.78 
+L 1202.400000 575.28 
+L 1194.400000 579.78 
 z
 " style="stroke: #000000; stroke-width: 3; stroke-linecap: round"/>
    </g>
