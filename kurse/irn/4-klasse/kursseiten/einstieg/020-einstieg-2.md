@@ -6,8 +6,8 @@
     <figure class="concept-figure">
       <div class="venn-hover">
         <div class="venn-toggles" role="group" aria-label="Bereiche farbig hervorheben">
-          <label class="venn-toggle venn-toggle-regeln"><input type="checkbox"/>Regeln von Menschen</label>
-          <label class="venn-toggle venn-toggle-daten"><input type="checkbox"/>Lernen aus Daten</label>
+          <label class="venn-toggle venn-toggle-regeln"><input type="checkbox"/>Regelbasierter Ansatz</label>
+          <label class="venn-toggle venn-toggle-daten"><input type="checkbox"/>Datengetriebener Ansatz</label>
         </div>
         <div class="venn-stage">
           <img alt="Ineinander liegende Kreise: Künstliche Intelligenz enthält Maschinelles Lernen, dieses enthält Deep Learning, und dieses enthält Generative KI." loading="lazy" src="grafiken/ki_einteilung.png"/>
