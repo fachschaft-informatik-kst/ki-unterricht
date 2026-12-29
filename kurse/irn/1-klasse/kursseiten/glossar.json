@@ -135,7 +135,7 @@
       "begriff": "Gewicht",
       "basis": "Eine Zahl, die bestimmt, wie stark eine Eingabe die Ausgabe beeinflusst.",
       "vertieft": "Ein trainierbarer Parameter, der den Beitrag einer Eingabe zur gewichteten Summe skaliert.",
-      "beispiel": "Sonnenschein kann das Schwimmbad-Neuron stark beeinflussen.",
+      "beispiel": "Die Prüfung beeinflusst das Schwimmbad-Neuron stärker als der Sonnenschein.",
       "frage": "Was bewirkt ein negatives Gewicht?",
       "antwort": "Es kann den Einfluss einer Eingabe abschwächen oder der Entscheidung entgegenwirken."
     },
