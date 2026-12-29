@@ -675,9 +675,9 @@ h1.titel-im-bild{position:absolute!important;width:1px;height:1px;margin:-1px;pa
 .kapitel .kapitel{clear:both;margin:18px 0;box-shadow:none}
 .kapitel .kapitel>summary{padding:12px 18px}
 .kapitel .kapitel>summary h3{margin:0;font-size:1.12rem;line-height:1.25;font-weight:700}
-.kapitel .kapitel>summary .kapitel-nr{flex-basis:40px;width:40px;border-radius:17px;font-size:13px}
+.kapitel .kapitel>summary .kapitel-nr{flex-basis:auto;width:auto;min-width:40px;padding:0 9px;border-radius:17px;font-size:13px}
 .kapitel .kapitel>.kapitel-body{padding:4px 18px 20px}
 body .nav .nav-sub a.nav-sub-tief{padding-left:24px;font-size:12px}
-.nav-sub a.nav-sub-tief span{width:24px}
+.nav-sub a.nav-sub-tief span{width:32px}
 /* IRN: breitere Darstellung einzelner Grafiken (z. B. «Regelbasierter vs. datengetriebener Ansatz») */
 .concept-figure.figur-breit img{max-width:920px}

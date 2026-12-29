@@ -9,7 +9,7 @@
     </figure>
     <p>Ein lernendes System braucht ein <strong>Modell</strong>, in dem es seinen Erfahrungsschatz speichert, und eine Idee, wie es dieses Modell mit neuen Beispielen verbessert. Zwei besonders einfache Modelle sind der <strong>Entscheidungsbaum</strong> und die <strong>lineare Regression</strong>. Der Entscheidungsbaum ordnet ein, die lineare Regression sagt eine Zahl voraus.</p>
     <details class="kapitel unterkapitel" id="entscheidungsbaum" data-kurz="Ein Entscheidungsbaum ordnet mit Ja/Nein-Fragen ein; der Baum ist der Erfahrungsschatz.">
-      <summary><span class="kapitel-nr">2.1</span>
+      <summary><span class="kapitel-nr">2.2.1</span>
         <h3 class="kapitel-titel">Entscheidungsbaum</h3>
       </summary>
       <div class="kapitel-body">
@@ -25,7 +25,7 @@ Ein **Entscheidungsbaum** ordnet etwas mit einer Reihe von Fragen ein. Jede Frag
       </div>
     </details>
     <details class="kapitel unterkapitel" id="lineare-regression" data-kurz="Eine Gerade passt zu Datenpunkten und sagt neue Werte voraus; Startwert und Steigung sind der Erfahrungsschatz.">
-      <summary><span class="kapitel-nr">2.2</span>
+      <summary><span class="kapitel-nr">2.2.2</span>
         <h3 class="kapitel-titel">Lineare Regression</h3>
       </summary>
       <div class="kapitel-body">
