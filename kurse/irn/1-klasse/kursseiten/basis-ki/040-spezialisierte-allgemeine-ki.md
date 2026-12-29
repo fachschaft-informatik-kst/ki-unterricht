@@ -1,5 +1,5 @@
 <details class="kapitel" id="spezialisierte-allgemeine-ki" data-kurz="Spezialisierte und allgemeine KI unterscheiden.">
-  <summary><span class="kapitel-nr">5</span>
+  <summary><span class="kapitel-nr">1.5</span>
     <h2 class="kapitel-titel">Spezialisierte und allgemeine KI</h2>
   </summary>
   <div class="kapitel-body">

@@ -1,5 +1,5 @@
 <details class="kapitel" id="trigramm-modell" data-kurz="Aus einem Trainingstext entsteht eine Tabelle: welche Wörter auf welche zwei Wörter folgen.">
-  <summary><span class="kapitel-nr">2</span>
+  <summary><span class="kapitel-nr">3.2</span>
     <h2 class="kapitel-titel">Das Trigramm-Sprachmodell</h2>
   </summary>
   <div class="kapitel-body">

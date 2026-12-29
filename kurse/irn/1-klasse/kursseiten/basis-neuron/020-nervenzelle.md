@@ -1,5 +1,5 @@
 <details class="kapitel" id="nervenzelle" data-kurz="Wie eine Nervenzelle Reize aufnimmt, gewichtet, summiert und weiterleitet.">
-  <summary><span class="kapitel-nr">2</span>
+  <summary><span class="kapitel-nr">3.2</span>
     <h2 class="kapitel-titel">Das Vorbild: Die Nervenzelle</h2>
   </summary>
   <div class="kapitel-body">

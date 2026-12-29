@@ -1,5 +1,5 @@
 <details class="kapitel" id="eva-modell" data-kurz="Repetition: Ein lernendes System leitet seine Regeln aus Daten ab.">
-  <summary><span class="kapitel-nr">1</span>
+  <summary><span class="kapitel-nr">2.1</span>
     <h2 class="kapitel-titel">Repetition: Lernendes System</h2>
   </summary>
   <div class="kapitel-body">

@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "navLabelsPlain": true,
   "course": "basis",
   "title": "Künstliche Intelligenz · 1. Kurzgymnasium",
   "sections": [
@@ -8,7 +9,7 @@
       "class": "hero",
       "navigation": {
         "order": 0,
-        "label": "00",
+        "label": "",
         "title": "Übersicht"
       }
     },
@@ -17,7 +18,7 @@
       "class": "section",
       "navigation": {
         "order": 2,
-        "label": "01",
+        "label": "1",
         "title": "Was ist KI?"
       },
       "overview": {
@@ -33,7 +34,7 @@
       "class": "section",
       "navigation": {
         "order": 3,
-        "label": "02",
+        "label": "2",
         "title": "Lernende Systeme"
       },
       "overview": {
@@ -49,7 +50,7 @@
       "class": "section",
       "navigation": {
         "order": 4,
-        "label": "03",
+        "label": "3",
         "title": "Einführung in Deep Learning"
       },
       "overview": {

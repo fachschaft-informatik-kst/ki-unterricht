@@ -1,5 +1,5 @@
 <details class="kapitel" id="texte-erzeugen" data-kurz="Präfix finden, Suffix auswählen, Wort ergänzen: so entsteht ein neuer Text.">
-  <summary><span class="kapitel-nr">3</span>
+  <summary><span class="kapitel-nr">3.3</span>
     <h2 class="kapitel-titel">Texte erzeugen</h2>
   </summary>
   <div class="kapitel-body">

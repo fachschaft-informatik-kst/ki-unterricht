@@ -1,5 +1,5 @@
 <details class="kapitel" id="naechstes-wort" data-kurz="Ein Sprachmodell schreibt Wort für Wort und schaut dabei nur auf die letzten Wörter.">
-  <summary><span class="kapitel-nr">1</span>
+  <summary><span class="kapitel-nr">3.1</span>
     <h2 class="kapitel-titel">Texte Wort für Wort fortsetzen</h2>
   </summary>
   <div class="kapitel-body">

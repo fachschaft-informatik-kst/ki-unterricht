@@ -1,9 +1,9 @@
 <details class="kapitel" id="meilensteine" data-kurz="Neun Meilensteine zeigen, wann Regeln und wann Daten wichtig wurden; jeder Titel führt zu Wikipedia.">
-  <summary><span class="kapitel-nr">4</span>
+  <summary><span class="kapitel-nr">1.4</span>
     <h2 class="kapitel-titel">Meilensteine der KI-Geschichte</h2>
   </summary>
   <div class="kapitel-body">
-    <p class="section-intro"><strong>Wie wurde aus einer Idee die KI von heute?</strong> Neun Meilensteine zeigen wichtige Wendepunkte in der Geschichte der KI. Die <strong>farbigen Marken</strong> greifen die beiden Ansätze aus <a href="#regeln-vs-daten">Unterkapitel 2</a> auf: <span class="marke regeln">Regelbasierter Ansatz</span> und <span class="marke daten">Datengetriebener Ansatz</span>. Die Einteilung ist vereinfacht; viele Systeme verbinden beides. Beim <strong>KI-Winter</strong> fehlt eine Marke, weil er keine Technik bezeichnet. Ein Klick auf einen Titel öffnet den passenden Wikipedia-Artikel, «Kurz erklärt» blendet eine kurze Erklärung ein.</p>
+    <p class="section-intro"><strong>Wie wurde aus einer Idee die KI von heute?</strong> Neun Meilensteine zeigen wichtige Wendepunkte in der Geschichte der KI. Die <strong>farbigen Marken</strong> greifen die beiden Ansätze aus <a href="#regeln-vs-daten">Unterkapitel 1.2</a> auf: <span class="marke regeln">Regelbasierter Ansatz</span> und <span class="marke daten">Datengetriebener Ansatz</span>. Die Einteilung ist vereinfacht; viele Systeme verbinden beides. Ein Klick auf einen Titel öffnet den passenden Wikipedia-Artikel, «Kurz erklärt» blendet eine kurze Erklärung ein.</p>
     <ol class="timeline">
       <li><span class="jahr">1950</span>
         <div>
@@ -41,7 +41,7 @@ Frank Rosenblatt stellt das Perzeptron vor, ein einfaches lernendes Neuron. Es i
           <details class="milestone-more">
             <summary>Kurz erklärt</summary>
             <!-- MD:START -->
-Joseph Weizenbaum programmiert Eliza. Das Programm antwortet nach festen Textmustern wie eine Therapeutin, und trotzdem fühlen sich viele verstanden.
+Joseph Weizenbaum programmiert Eliza. Er will damit zeigen, wie oberflächlich ein Gespräch mit einem Computer ist: Das Programm antwortet nach festen Textmustern wie eine Psychotherapeutin und versteht nichts. Trotzdem fühlen sich viele verstanden.
 <!-- MD:END -->
             <p class="milestone-chat"><a href="eliza/" target="_blank" data-popup-window="eliza">Mit Eliza chatten <span aria-hidden="true">↗</span></a></p>
           </details>
@@ -98,7 +98,7 @@ ChatGPT macht grosse Sprachmodelle für alle zugänglich. Sie erzeugen Texte, an
         </div></li>
     </ol>
     <div class="callout">
-      <p><strong>Warum kommt der Durchbruch der datengetriebenen Programmierung erst 2012?</strong> Die Idee lernender Maschinen ist viel älter (siehe Perzeptron, 1958). Damit sie sich mit Deep Learning und später mit generativer KI durchsetzen konnte, mussten drei Voraussetzungen zusammenkommen:</p>
+      <p><strong>Warum kommt der Durchbruch des datengetriebenen Ansatzes erst 2012?</strong> Die Idee lernender Maschinen ist viel älter (siehe Perzeptron, 1958). Damit sie sich mit Deep Learning und später mit generativer KI durchsetzen konnte, mussten drei Voraussetzungen zusammenkommen:</p>
       <ol>
         <li><strong>Mathematik:</strong> Die mathematischen Grundlagen, etwa wie ein neuronales Netz aus seinen Fehlern lernt, sind hinreichend erforscht.</li>
         <li><strong>Daten:</strong> Vor allem dank des Internets gibt es riesige Datenmengen für das Training.</li>
