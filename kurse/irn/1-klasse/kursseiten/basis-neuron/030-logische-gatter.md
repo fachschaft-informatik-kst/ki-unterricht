@@ -16,17 +16,17 @@
         <tbody>
           <tr>
             <th>AND <span class="gate-de">(UND)</span></th>
-            <td>Die Ausgabe ist <span class="tex">1</span>, wenn <strong>beide</strong> Eingaben <span class="tex">\mathbf{1}</span> sind.</td>
+            <td>Die Ausgabe ist <span class="tex">1</span>, wenn <strong>beide Eingaben</strong> <span class="tex">\mathbf{1}</span> sind.</td>
             <td>Ein Banktresor öffnet sich nur, wenn zwei Personen gleichzeitig ihren Schlüssel drehen.</td>
           </tr>
           <tr>
             <th>OR <span class="gate-de">(ODER)</span></th>
-            <td>Die Ausgabe ist <span class="tex">1</span>, wenn <strong>mindestens eine</strong> Eingabe <span class="tex">\mathbf{1}</span> ist.</td>
+            <td>Die Ausgabe ist <span class="tex">1</span>, wenn <strong>mindestens eine Eingabe</strong> <span class="tex">\mathbf{1}</span> ist.</td>
             <td>Die Hausklingel läutet, wenn jemand an der Vordertür <em>oder</em> an der Hintertür drückt, und natürlich auch, wenn an beiden gedrückt wird.</td>
           </tr>
           <tr>
             <th>NAND <span class="gate-de">(NICHT UND)</span></th>
-            <td>Die Ausgabe ist <span class="tex">1</span>, wenn <strong>mindestens eine</strong> Eingabe <span class="tex">\mathbf{0}</span> ist (das Gegenteil von AND).</td>
+            <td>Die Ausgabe ist <span class="tex">1</span>, wenn <strong>mindestens eine Eingabe</strong> <span class="tex">\mathbf{0}</span> ist (das Gegenteil von AND).</td>
             <td>Eine Warnlampe leuchtet, solange <em>nicht beide</em> Sicherheitsgurte geschlossen sind.</td>
           </tr>
         </tbody>
