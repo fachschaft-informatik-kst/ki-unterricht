@@ -56,7 +56,6 @@
 4. **Entscheiden:** Ist <span class="tex">\Sigma + b \ge 0</span>, ist der Ausgabewert <span class="tex">y = 1</span>. Ist <span class="tex">\Sigma + b < 0</span>, ist <span class="tex">y = 0</span>.
 <!-- MD:END -->
     <div class="formula-box"><span class="tex tex-block">\Sigma = w_1\cdot x_1 + w_2\cdot x_2 + \dots \qquad y = \begin{cases} 1 &amp; \text{falls } \Sigma + b \ge 0 \\ 0 &amp; \text{falls } \Sigma + b < 0 \end{cases}</span></div>
-    <p>Diese Entscheidungsregel heisst <strong>Stufenfunktion</strong>: Bei <span class="tex">\Sigma + b < 0</span> gibt sie <span class="tex">0</span> aus, ab <span class="tex">\Sigma + b = 0</span> springt sie auf <span class="tex">1</span>. Wichtig: Bei <span class="tex">\Sigma + b = 0</span> gibt das Neuron bereits <span class="tex">y = 1</span> aus. Es feuert genau dann, wenn <span class="tex">\Sigma + b \ge 0</span> ist.</p>
     <!-- MD:START -->
 ### Ein Beispiel mit beliebigen Zahlen
 
