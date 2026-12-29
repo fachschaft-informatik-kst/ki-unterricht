@@ -1,15 +1,17 @@
 """Titelbilder der IRN-Theoriekapitel (SVG), je Kurs in der Kursfarbe.
 
+Die Bilder sind bewusst künstlerisch: Sie stellen die Leitfrage des Kapitels
+stimmungsvoll dar und erklären nichts vorweg (keine Beschriftungen, keine Formeln).
+
 Aufruf: python scripts/irn_kapitel_bilder.py
 Schreibt kapitel_*.svg nach kurse/irn/<klasse>/assets/grafiken/.
 """
+import math
+import random
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 W, H = 1200, 360
-INK, MUTED, LINE = "#1f2d33", "#5b6b70", "#d5dde0"
-WARM, WARM_SOFT = "#c8692e", "#fbe9dc"
-FONT = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
 
 
 def shade(hexcolor, percent):
@@ -19,206 +21,203 @@ def shade(hexcolor, percent):
         for x in rgb)
 
 
-def svg(body, title, acc):
-    soft = shade(acc, .9)
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
-            f'font-family="{FONT}" role="img" aria-label="{title}">\n<title>{title}</title>\n'
-            f'<defs><marker id="pf" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" orient="auto-start-reverse">'
-            f'<path d="M0,0 L10,5 L0,10 z" fill="{acc}"/></marker>'
-            f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/>'
-            f'<stop offset="1" stop-color="{soft}"/></linearGradient></defs>\n'
-            f'<rect width="{W}" height="{H}" rx="18" fill="url(#bg)"/>\n{body}</svg>\n')
+def svg(body, title, acc, defs=""):
+    dark, light = shade(acc, -.55), shade(acc, -.25)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{title}">\n'
+            f'<title>{title}</title>\n<defs>'
+            f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{dark}"/><stop offset="1" stop-color="{light}"/></linearGradient>'
+            f'<radialGradient id="glow"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>'
+            f'<radialGradient id="halo"><stop offset="0" stop-color="{shade(acc, .55)}" stop-opacity=".55"/><stop offset="1" stop-color="{shade(acc, .55)}" stop-opacity="0"/></radialGradient>'
+            f'<clipPath id="rund"><rect width="{W}" height="{H}" rx="18"/></clipPath>{defs}</defs>\n'
+            f'<g clip-path="url(#rund)"><rect width="{W}" height="{H}" fill="url(#bg)"/>\n{body}</g></svg>\n')
 
 
-def label(x, y, t, size=20, fill=INK, weight=700, anchor="middle"):
-    return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{fill}" text-anchor="{anchor}">{t}</text>\n'
+def stars(rng, n, acc, x0=0, x1=W):
+    out = ""
+    for _ in range(n):
+        x, y, r = rng.uniform(x0, x1), rng.uniform(0, H), rng.uniform(.6, 1.8)
+        out += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" fill="#fff" fill-opacity="{rng.uniform(.15, .6):.2f}"/>'
+    return out + "\n"
 
 
-def arrow(x1, y1, x2, y2, acc, width=4, dash=""):
-    d = f' stroke-dasharray="{dash}"' if dash else ""
-    return (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{acc}" stroke-width="{width}" '
-            f'stroke-linecap="round" marker-end="url(#pf)"{d}/>\n')
-
-
-def net(nodes, edges, acc, r=7, fill=None, stroke_w=2):
-    out = "".join(f'<line x1="{nodes[a][0]}" y1="{nodes[a][1]}" x2="{nodes[b][0]}" y2="{nodes[b][1]}" '
-                  f'stroke="{acc}" stroke-opacity=".55" stroke-width="{stroke_w}"/>\n' for a, b in edges)
-    out += "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill or acc}" stroke="#fff" stroke-width="2"/>\n'
-                   for x, y in nodes)
-    return out
-
-
-# 1 · Was ist KI? Menschliche Intelligenz als Vorbild, Maschine ahmt nach.
+# 1 · Was ist KI? Ein menschliches Profil löst sich ein wenig in Lichtpunkte auf,
+# die rechts wieder zu einem Computerprogramm zusammenfinden.
 def was_ist_ki(acc):
-    soft = shade(acc, .86)
-    b = ""
-    # Kopf im Profil (Blick nach rechts)
-    b += (f'<path d="M150,300 L150,250 C112,232 92,196 96,150 C100,92 148,52 210,52 C272,52 318,94 320,150 '
-          f'C322,170 330,182 344,198 C350,206 344,212 334,214 L326,216 C330,236 326,252 306,256 '
-          f'C292,258 282,262 280,280 L280,300 Z" fill="{soft}" stroke="{acc}" stroke-width="4" stroke-linejoin="round"/>\n')
-    # Netz im Kopf (Gehirn als Netzwerk)
-    hn = [(160, 120), (205, 92), (255, 105), (180, 165), (232, 150), (280, 150), (205, 205), (255, 195)]
-    he = [(0, 1), (1, 2), (0, 3), (1, 4), (2, 4), (2, 5), (3, 4), (4, 5), (3, 6), (4, 6), (4, 7), (5, 7), (6, 7), (0, 4)]
-    b += net(hn, he, acc, r=8)
-    b += label(215, 336, "Menschliche Intelligenz", 21)
-    # Mittelteil: Begriffe und Pfeil
-    b += arrow(362, 176, 436, 176, acc, 4)
-    for i, t in enumerate(["wahrnehmen", "denken", "lernen", "handeln"]):
-        y = 112 + i * 40
-        b += f'<rect x="452" y="{y - 24}" width="150" height="34" rx="17" fill="#fff" stroke="{LINE}" stroke-width="2"/>\n'
-        b += label(527, y, t, 18, INK, 600)
-    b += arrow(632, 176, 760, 176, acc, 5)
-    b += label(696, 160, "nachahmen", 18, acc, 700)
-    # Chip mit Netz
-    cx, cy, s = 950, 176, 150
-    pins = ""
-    for k in range(5):
-        o = -60 + k * 30
-        pins += (f'<line x1="{cx + o}" y1="{cy - s / 2 - 22}" x2="{cx + o}" y2="{cy - s / 2}" stroke="{acc}" stroke-width="6" stroke-linecap="round"/>'
-                 f'<line x1="{cx + o}" y1="{cy + s / 2}" x2="{cx + o}" y2="{cy + s / 2 + 22}" stroke="{acc}" stroke-width="6" stroke-linecap="round"/>'
-                 f'<line x1="{cx - s / 2 - 22}" y1="{cy + o}" x2="{cx - s / 2}" y2="{cy + o}" stroke="{acc}" stroke-width="6" stroke-linecap="round"/>'
-                 f'<line x1="{cx + s / 2}" y1="{cy + o}" x2="{cx + s / 2 + 22}" y2="{cy + o}" stroke="{acc}" stroke-width="6" stroke-linecap="round"/>\n')
-    b += pins
-    b += f'<rect x="{cx - s / 2}" y="{cy - s / 2}" width="{s}" height="{s}" rx="16" fill="{soft}" stroke="{acc}" stroke-width="4"/>\n'
-    cn = [(cx - 45, cy - 40), (cx - 45, cy), (cx - 45, cy + 40), (cx, cy - 22), (cx, cy + 22), (cx + 45, cy)]
-    ce = [(0, 3), (0, 4), (1, 3), (1, 4), (2, 3), (2, 4), (3, 5), (4, 5)]
-    b += net(cn, ce, acc, r=8)
-    b += label(950, 336, "Künstliche Intelligenz", 21)
-    return svg(b, "Was ist KI? Menschliche Intelligenz als Vorbild: Eine Maschine ahmt Wahrnehmen, Denken, Lernen und Handeln nach.", acc)
+    rng = random.Random(7)
+    light = shade(acc, .7)
+    b = stars(rng, 80, acc)
+    b += f'<ellipse cx="600" cy="180" rx="520" ry="220" fill="url(#halo)"/>\n'
+    prof = ("M250,360 L250,300 C200,280 170,236 174,180 C178,112 236,62 312,62 C386,62 440,112 444,178 "
+            "C446,200 454,214 470,232 C477,241 470,248 459,250 L450,252 C454,276 449,294 426,299 "
+            "C410,301 398,306 396,328 L396,360")
+    b += f'<path d="{prof}" fill="#ffffff" fill-opacity=".10" stroke="{light}" stroke-width="3" stroke-opacity=".9"/>\n'
+    # Programmfenster rechts
+    X0, Y0, X1, Y1 = 830, 70, 1140, 292
+    b += (f'<rect x="{X0}" y="{Y0}" width="{X1 - X0}" height="{Y1 - Y0}" rx="16" fill="#ffffff" fill-opacity=".10" '
+          f'stroke="{light}" stroke-width="3" stroke-opacity=".9"/>'
+          f'<line x1="{X0}" y1="{Y0 + 30}" x2="{X1}" y2="{Y0 + 30}" stroke="{light}" stroke-opacity=".5" stroke-width="1.5"/>')
+    for i, c in enumerate(["#ff9b8a", "#ffd479", "#9be3a6"]):
+        b += f'<circle cx="{X0 + 20 + i * 18}" cy="{Y0 + 15}" r="5" fill="{c}" fill-opacity=".85"/>'
+    b += "\n"
+    # Codezeilen: Einrückung und Länge, als Folge leuchtender Punkte
+    code = [(0, 5), (1, 8), (2, 6), (2, 9), (1, 3), (1, 7), (2, 5), (0, 2)]
+    targets = []
+    for r, (ind, ln) in enumerate(code):
+        y = Y0 + 50 + r * 22
+        x = X0 + 26 + ind * 26
+        colr = [light, "#ffd479", "#9be3a6", "#ff9b8a"][(r + ln) % 4]
+        b += (f'<rect x="{x - 6}" y="{y - 6}" width="{ln * 20 + 12}" height="12" rx="6" fill="{colr}" fill-opacity=".22"/>')
+        for k in range(ln):
+            targets.append((x + k * 20 + 3, y))
+            b += f'<circle cx="{x + k * 20 + 3}" cy="{y}" r="3.6" fill="#fff" fill-opacity=".95"/>'
+    b += "\n"
+    # Punkte im Kopf
+    pts = []
+    for _ in range(170):
+        x, y = rng.uniform(190, 440), rng.uniform(75, 300)
+        if (x - 312) ** 2 / 135 ** 2 + (y - 180) ** 2 / 118 ** 2 < 1:
+            pts.append((x, y))
+    head_n = len(pts)
+    # Unterwegs: der Strom weitet sich nur wenig und zieht sich zum Fenster wieder zusammen
+    for _ in range(230):
+        t = rng.random()
+        x = 440 + t * 380
+        cy = 180 + (181 - 180) * t
+        sigma = 22 + 48 * math.sin(math.pi * t)
+        y = cy + rng.gauss(0, sigma) * (1 - .5 * t)
+        pts.append((x, y))
+    lines = ""
+    for i, (x, y) in enumerate(pts):
+        for (u, v) in pts[i + 1:i + 40]:
+            d = math.hypot(x - u, y - v)
+            if d < 46:
+                lines += f'<line x1="{x:.0f}" y1="{y:.0f}" x2="{u:.0f}" y2="{v:.0f}" stroke="{light}" stroke-opacity="{.45 * (1 - d / 46):.2f}" stroke-width="1.2"/>'
+    # Die letzten Punkte des Stroms münden in die Codezeilen
+    stream = sorted(pts[head_n:], key=lambda p: -p[0])[:40]
+    for (tx, ty) in targets:
+        sx, sy = min(stream, key=lambda p: (p[1] - ty) ** 2 + (p[0] - 820) ** 2 * .1)
+        lines += (f'<path d="M{sx:.0f},{sy:.0f} C{sx + 60:.0f},{sy:.0f} {X0 - 20:.0f},{ty:.0f} {tx:.0f},{ty:.0f}" fill="none" '
+                  f'stroke="{light}" stroke-opacity=".22" stroke-width="1"/>')
+    b += lines + "\n"
+    for i, (x, y) in enumerate(pts):
+        r = rng.uniform(1.6, 4.2) if i < head_n else rng.uniform(1, 3.4)
+        b += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" fill="#fff" fill-opacity="{rng.uniform(.55, 1):.2f}"/>'
+    b += "\n"
+    for cx, cy, r in [(312, 165, 70), (630, 180, 60), (985, 180, 90)]:
+        b += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#glow)" fill-opacity=".2"/>'
+    return svg(b, "Künstlerisches Titelbild: Ein menschliches Profil löst sich in Lichtpunkte auf, die als Netz nach rechts strömen und sich dort zu den Zeilen eines Computerprogramms zusammenfügen.", acc)
 
 
-# 2 · Wie lernt KI? Aus Beispieldaten entsteht eine Regel (Trennlinie), die neue Fälle einordnet.
-POINTS_A = [(60, 70), (95, 40), (40, 120), (110, 95), (75, 150), (140, 60), (125, 135), (30, 60)]
-POINTS_B = [(200, 170), (235, 120), (180, 215), (250, 200), (215, 245), (270, 150), (160, 250), (255, 240)]
-
-
-def panel(x0, y0, acc, line=False, new=False, colored=True):
-    b = f'<rect x="{x0}" y="{y0}" width="300" height="270" rx="14" fill="#fff" stroke="{LINE}" stroke-width="2"/>\n'
-    b += (f'<line x1="{x0 + 22}" y1="{y0 + 248}" x2="{x0 + 285}" y2="{y0 + 248}" stroke="{MUTED}" stroke-width="2" marker-end="url(#pg)"/>'
-          f'<line x1="{x0 + 22}" y1="{y0 + 248}" x2="{x0 + 22}" y2="{y0 + 14}" stroke="{MUTED}" stroke-width="2" marker-end="url(#pg)"/>\n')
-    if line:
-        b += (f'<path d="M{x0 + 22},{y0 + 248} L{x0 + 22},{y0 + 14} L{x0 + 270},{y0 + 14} Z" fill="{acc}" fill-opacity=".07"/>'
-              f'<path d="M{x0 + 22},{y0 + 248} L{x0 + 270},{y0 + 14} L{x0 + 285},{y0 + 14} L{x0 + 285},{y0 + 248} Z" fill="{WARM}" fill-opacity=".07"/>\n')
-        b += f'<line x1="{x0 + 22}" y1="{y0 + 248}" x2="{x0 + 270}" y2="{y0 + 14}" stroke="{INK}" stroke-width="4" stroke-dasharray="10 7"/>\n'
-    for (px, py) in POINTS_A:
-        c = acc if colored else MUTED
-        b += f'<circle cx="{x0 + 22 + px * .95}" cy="{y0 + py * .9}" r="9" fill="{c}" stroke="#fff" stroke-width="2"/>\n'
-    for (px, py) in POINTS_B:
-        c = WARM if colored else MUTED
-        b += (f'<rect x="{x0 + 22 + px * .95 - 8}" y="{y0 + py * .9 - 8}" width="16" height="16" rx="3" fill="{c}" '
-              f'stroke="#fff" stroke-width="2"/>\n')
-    if new:
-        nx, ny = x0 + 52, y0 + 168
-        b += (f'<circle cx="{nx}" cy="{ny}" r="15" fill="#fff" stroke="{acc}" stroke-width="4" stroke-dasharray="5 4"/>'
-              f'<text x="{nx}" y="{ny + 7}" font-size="20" font-weight="800" fill="{acc}" text-anchor="middle">?</text>\n')
-    return b
-
-
+# 2 · Wie lernt KI? Aus wirren Punkten entsteht von links nach rechts Ordnung;
+# rechts liegt die Linie genau zwischen Kreisen und Quadraten.
 def wie_lernt_ki(acc):
-    b = f'<defs><marker id="pg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{MUTED}"/></marker></defs>\n'
-    b += panel(60, 30, acc)
-    b += label(210, 335, "Beispieldaten mit Labels", 20)
-    # Training: Zahnräder
-    b += arrow(390, 165, 470, 165, acc, 5)
-    gx, gy = 540, 150
-    teeth = "".join(f'<rect x="{gx - 7}" y="{gy - 52}" width="14" height="18" rx="3" fill="{acc}" transform="rotate({k * 45} {gx} {gy})"/>' for k in range(8))
-    b += teeth + f'<circle cx="{gx}" cy="{gy}" r="38" fill="{acc}"/><circle cx="{gx}" cy="{gy}" r="15" fill="#fff"/>\n'
-    hx, hy = 590, 200
-    teeth2 = "".join(f'<rect x="{hx - 5}" y="{hy - 34}" width="10" height="13" rx="2" fill="{shade(acc, .35)}" transform="rotate({k * 60 + 30} {hx} {hy})"/>' for k in range(6))
-    b += teeth2 + f'<circle cx="{hx}" cy="{hy}" r="24" fill="{shade(acc, .35)}"/><circle cx="{hx}" cy="{hy}" r="9" fill="#fff"/>\n'
-    b += label(560, 268, "Training", 22, acc)
-    b += label(560, 294, "Fehler erkennen,", 16, MUTED, 500)
-    b += label(560, 314, "Regel anpassen", 16, MUTED, 500)
-    b += arrow(640, 165, 720, 165, acc, 5)
-    b += panel(740, 30, acc, line=True, new=True)
-    b += label(890, 335, "Gelernte Regel ordnet neue Fälle ein", 20)
-    b += (f'<g font-size="15" fill="{MUTED}"><circle cx="1075" cy="60" r="7" fill="{acc}"/><text x="1088" y="65">Klasse A</text>'
-          f'<rect x="1068" y="80" width="14" height="14" rx="3" fill="{WARM}"/><text x="1088" y="93">Klasse B</text></g>\n')
-    return svg(b, "Wie lernt KI? Aus Beispieldaten mit Labels lernt ein Verfahren im Training eine Regel, hier eine Trennlinie, die neue Fälle einordnet.", acc)
+    rng = random.Random(11)
+    warm, light = "#f2a46b", shade(acc, .72)
+    b = stars(rng, 50, acc)
+    b += f'<ellipse cx="900" cy="180" rx="380" ry="200" fill="url(#halo)"/>\n'
+    border = lambda x: 158 + 22 * math.sin(x / 190 + .6)       # Trennlinie, leicht über der Mitte
+    for col in range(46):
+        t = col / 45                                             # 0 = Chaos, 1 = Ordnung
+        x_base = 50 + col * 24.5
+        yb = border(x_base)
+        rows = [(yb - 18 - 27 * k, True) for k in range(7)] + [(yb + 18 + 27 * k, False) for k in range(8)]
+        for y_order, cls in rows:
+            if not 12 < y_order < H - 12:
+                continue
+            x = x_base + rng.uniform(-60, 60) * (1 - t) ** 2
+            y = y_order + rng.uniform(-150, 150) * (1 - t) ** 1.6
+            r = 3 + 3.5 * t * rng.uniform(.7, 1)
+            colr = (light if cls else warm) if t > .25 or rng.random() < t * 4 else "#ffffff"
+            op = .35 + .6 * t
+            if cls:
+                b += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" fill="{colr}" fill-opacity="{op:.2f}"/>'
+            else:
+                b += (f'<rect x="{x - r:.0f}" y="{y - r:.0f}" width="{2 * r:.1f}" height="{2 * r:.1f}" rx="{r * .3:.1f}" '
+                      f'fill="{colr}" fill-opacity="{op:.2f}" transform="rotate({(1 - t) * rng.uniform(-60, 60):.0f} {x:.0f} {y:.0f})"/>')
+        b += "\n"
+    # Linie: links unruhig, nach rechts beruhigt sie sich genau auf die Trennlinie
+    path = "M30," + f"{border(30):.1f} " + " ".join(
+        f"L{x},{border(x) + 75 * math.exp(-(x - 30) / 260) * math.sin((x - 30) * .045):.1f}" for x in range(38, 1200, 8))
+    b += f'<path d="{path}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round"/>\n'
+    return svg(b, "Künstlerisches Titelbild: Links wirbeln Punkte und Quadrate durcheinander, nach rechts ordnen sie sich; eine anfangs unruhige Linie kommt genau zwischen Kreisen und Quadraten zur Ruhe.", acc)
 
 
-# 3 · Deep Learning: Nervenzelle als Vorbild, künstliches Neuron als Rechenmodell, viele Neuronen bilden ein Netz.
+# 3 · Deep Learning: Leuchtende Schichten unterschiedlicher Grösse reihen sich in die Tiefe.
 def deep_learning(acc):
-    soft = shade(acc, .86)
-    b = ""
-    # Nervenzelle
-    sx, sy = 175, 165
-    dend = ""
-    for ang, ln in [(-150, 70), (-120, 60), (-200, 64), (150, 66), (-90, 52), (200, 58)]:
-        import math
-        r = math.radians(ang)
-        ex, ey = sx + ln * math.cos(r), sy + ln * math.sin(r)
-        dend += f'<path d="M{sx},{sy} Q{(sx + ex) / 2 + 8},{(sy + ey) / 2 - 8} {ex:.0f},{ey:.0f}" stroke="{WARM}" stroke-width="7" fill="none" stroke-linecap="round"/>'
-        for d in (-25, 25):
-            r2 = math.radians(ang + d)
-            dend += (f'<line x1="{ex:.0f}" y1="{ey:.0f}" x2="{ex + 22 * math.cos(r2):.0f}" y2="{ey + 22 * math.sin(r2):.0f}" '
-                     f'stroke="{WARM}" stroke-width="4" stroke-linecap="round"/>')
-    b += dend + "\n"
-    b += (f'<path d="M{sx + 30},{sy} C{sx + 90},{sy - 10} {sx + 120},{sy + 30} {sx + 175},{sy + 22}" stroke="{WARM}" stroke-width="9" fill="none" stroke-linecap="round"/>'
-          f'<g fill="{WARM}"><circle cx="{sx + 188}" cy="{sy + 10}" r="7"/><circle cx="{sx + 192}" cy="{sy + 30}" r="7"/><circle cx="{sx + 180}" cy="{sy + 44}" r="7"/></g>\n')
-    b += f'<circle cx="{sx}" cy="{sy}" r="38" fill="{WARM_SOFT}" stroke="{WARM}" stroke-width="5"/><circle cx="{sx - 4}" cy="{sy - 3}" r="13" fill="{WARM}" fill-opacity=".55"/>\n'
-    b += label(185, 312, "Nervenzelle", 21)
-    b += label(185, 336, "das Vorbild", 16, MUTED, 500)
-    b += arrow(395, 165, 445, 165, acc, 5)
-    # Künstliches Neuron
-    nx, ny = 625, 165
-    ins = [(495, 90), (495, 165), (495, 240)]
-    for i, (x, y) in enumerate(ins):
-        b += f'<line x1="{x + 22}" y1="{y}" x2="{nx - 52}" y2="{ny + (y - ny) * .3}" stroke="{acc}" stroke-width="{[5, 3, 4][i]}" marker-end="url(#pf)"/>\n'
-        b += f'<circle cx="{x}" cy="{y}" r="22" fill="#fff" stroke="{acc}" stroke-width="3"/>' + label(x, y + 7, f"x<tspan font-size=\"13\" dy=\"4\">{i + 1}</tspan>", 19, INK, 600)
-    b += label(540, 96, "w₁", 17, acc, 700) + label(545, 155, "w₂", 17, acc, 700) + label(540, 250, "w₃", 17, acc, 700)
-    b += f'<circle cx="{nx}" cy="{ny}" r="48" fill="{soft}" stroke="{acc}" stroke-width="4"/>' + label(nx, ny + 9, "Σ + b", 26, INK, 800)
-    b += arrow(nx + 50, ny, nx + 98, ny, acc, 4)
-    b += f'<rect x="{nx + 104}" y="{ny - 24}" width="56" height="48" rx="10" fill="#fff" stroke="{acc}" stroke-width="3"/>' + label(nx + 132, ny + 9, "0/1", 20, INK, 700)
-    b += label(640, 312, "Künstliches Neuron", 21)
-    b += label(640, 336, "ein Rechenmodell", 16, MUTED, 500)
-    b += arrow(810, 165, 860, 165, acc, 5)
-    # Tiefes Netz: 4 Schichten
-    layers = [[95, 165, 235], [70, 130, 200, 260], [70, 130, 200, 260], [130, 200]]
-    xs = [895, 975, 1055, 1135]
-    nodes, edges, idx = [], [], []
-    for li, ys in enumerate(layers):
-        row = []
-        for y in ys:
-            row.append(len(nodes)); nodes.append((xs[li], y))
-        idx.append(row)
-    for a, bb in zip(idx, idx[1:]):
-        edges += [(i, j) for i in a for j in bb]
-    b += net(nodes, edges, acc, r=11, stroke_w=1.6)
-    b += label(1015, 312, "Tiefes neuronales Netz", 21)
-    b += label(1015, 336, "viele Schichten", 16, MUTED, 500)
-    return svg(b, "Einführung in Deep Learning: Die Nervenzelle ist das Vorbild, das künstliche Neuron rechnet mit Eingaben, Gewichten und Bias, viele Neuronen in Schichten bilden ein tiefes neuronales Netz.", acc)
+    rng = random.Random(5)
+    light = shade(acc, .7)
+    b = stars(rng, 70, acc)
+    vx, vy = 900, 175
+    b += f'<circle cx="{vx}" cy="{vy}" r="230" fill="url(#halo)"/><circle cx="{vx}" cy="{vy}" r="70" fill="url(#glow)" fill-opacity=".5"/>\n'
+    # Verhältnisse wie bei einem gängigen Bildklassifikator: breite Eingabe, gleich breite
+    # verborgene Schichten, schmale Ausgabe (z. B. 784 → 512 → … → 512 → 10).
+    counts = [8, 5, 5, 5, 5, 5, 5, 5, 2]
+    layers = []
+    for k in range(len(counts)):
+        s = .82 ** k
+        layers.append((vx + (140 - vx) * s, s, counts[k]))
+    for cx, s, m in reversed(layers):
+        h, w = 300 * s * (.45 + .55 * m / 8), 80 * s
+        op = .12 + .5 * s
+        b += (f'<rect x="{cx - w / 2:.0f}" y="{vy - h / 2:.0f}" width="{w:.0f}" height="{h:.0f}" rx="{14 * s:.0f}" '
+              f'fill="#fff" fill-opacity="{op * .25:.2f}" stroke="{light}" stroke-opacity="{op:.2f}" stroke-width="{2 * s + .5:.1f}"/>\n')
+    nodes = []
+    for cx, s, m in layers:
+        h = 300 * s * (.45 + .55 * m / 8)
+        nodes.append([(cx, vy - h / 2 + h * (j + .5) / m, s) for j in range(m)])
+    for a, c in zip(nodes, nodes[1:]):
+        for (x1, y1, s1) in a:
+            for (x2, y2, s2) in c:
+                if rng.random() < .75:
+                    b += f'<line x1="{x1:.0f}" y1="{y1:.0f}" x2="{x2:.0f}" y2="{y2:.0f}" stroke="{light}" stroke-opacity="{.35 * s1:.2f}" stroke-width="{1.4 * s1 + .3:.1f}"/>'
+    b += "\n"
+    for row in nodes:
+        for (x, y, s) in row:
+            b += (f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{16 * s:.1f}" fill="url(#glow)" fill-opacity="{.5 * s:.2f}"/>'
+                  f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{6 * s + 1:.1f}" fill="#fff" fill-opacity="{.4 + .6 * s:.2f}"/>')
+    return svg(b, "Künstlerisches Titelbild: Leuchtende Schichten aus Lichtpunkten reihen sich hintereinander in die Tiefe, verbunden durch feine Lichtfäden.", acc)
 
 
-# 4 · Sprachmodelle: Wahrscheinlichkeiten für das nächste Wort.
+# 4 · Sprachmodelle: Aus einem hellen Kern fliessen Buchstabenströme und fächern sich sanft auf.
 def sprachmodelle(acc):
-    soft = shade(acc, .86)
-    b = ""
-    words = ["Am", "Morgen", "trinke", "ich", "gerne"]
-    x = 60
-    for w in words:
-        wd = 26 + len(w) * 12.5
-        b += f'<rect x="{x}" y="70" width="{wd}" height="46" rx="10" fill="#fff" stroke="{LINE}" stroke-width="2"/>' + label(x + wd / 2, 100, w, 20, INK, 600)
-        x += wd + 10
-    b += f'<rect x="{x}" y="70" width="70" height="46" rx="10" fill="{soft}" stroke="{acc}" stroke-width="3" stroke-dasharray="7 5"/>' + label(x + 35, 101, "…?", 22, acc, 800)
-    b += label(60, 52, "Text bis jetzt", 16, MUTED, 600, "start")
-    # Modell
-    b += arrow(250, 140, 250, 196, acc, 4)
-    b += f'<rect x="80" y="205" width="340" height="96" rx="16" fill="{acc}"/>'
-    b += label(250, 247, "Sprachmodell", 24, "#fff", 800) + label(250, 276, "schätzt, welches Wort folgt", 16, "#fff", 500)
-    b += arrow(430, 253, 540, 253, acc, 5)
-    # Balken
-    bars = [("Kaffee", .46), ("Tee", .27), ("Wasser", .14), ("Milch", .08), ("Fahrrad", .001)]
-    b += label(570, 52, "Wahrscheinlichkeit für das nächste Wort", 16, MUTED, 600, "start")
-    for i, (w, p) in enumerate(bars):
-        y = 78 + i * 52
-        b += label(680, y + 25, w, 20, INK, 600 if i else 800, "end")
-        b += f'<rect x="696" y="{y + 4}" width="420" height="30" rx="8" fill="#fff" stroke="{LINE}" stroke-width="1.5"/>'
-        wd = max(6, 420 * p / .62)
-        b += f'<rect x="696" y="{y + 4}" width="{min(wd, 420):.0f}" height="30" rx="8" fill="{acc if i == 0 else shade(acc, .45)}"/>'
-        pct = f"{p * 100:.0f} %" if p >= .01 else "&lt; 1 %"
-        b += label(696 + min(wd, 420) + 12, y + 26, pct, 17, INK, 700, "start")
-    return svg(b, "Sprachmodelle: Aus dem bisherigen Text schätzt ein Sprachmodell für jedes mögliche nächste Wort eine Wahrscheinlichkeit, zum Beispiel Kaffee 46 Prozent, Tee 27 Prozent.", acc)
+    rng = random.Random(3)
+    light = shade(acc, .75)
+    sx, sy = 150, 180
+    defs = (f'<linearGradient id="strang" gradientUnits="userSpaceOnUse" x1="{sx}" y1="0" x2="1200" y2="0">'
+            f'<stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".05" stop-color="#ffffff" stop-opacity=".9"/>'
+            f'<stop offset=".35" stop-color="{light}" stop-opacity=".8"/><stop offset="1" stop-color="{light}" stop-opacity=".35"/></linearGradient>'
+            f'<filter id="weich" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>')
+    b = stars(rng, 60, acc)
+    b += f'<ellipse cx="{sx + 110}" cy="{sy}" rx="300" ry="170" fill="url(#halo)"/>\n'
+    letters = "ABCDEFGHIJKLMNOPRSTUVWZaeinrstudhlmgo?!.,ÄÖÜäöü"
+    smooth = lambda t: t * t * (3 - 2 * t)
+    paths, glyphs = "", ""
+    for k in range(13):
+        spread = (k - 6) / 6
+        weight = math.exp(-abs(spread) * 1.6)
+        pts = []
+        for i in range(90):
+            t = i / 89
+            x = sx + t * 1080
+            fan = smooth(min(1, t * 1.25)) ** 1.15
+            y = sy + spread * (16 + 160 * fan) + 12 * math.sin(t * 9 + k) * fan
+            pts.append((x, y))
+        d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+        paths += f'<path d="{d}" fill="none" stroke="url(#strang)" stroke-opacity="{.3 + .6 * weight:.2f}" stroke-width="{1 + 3 * weight:.1f}" stroke-linecap="round"/>'
+        for i in range(14, 90, 4):
+            if rng.random() < .25 + .55 * weight:
+                x, y = pts[i]
+                t = i / 89
+                size = (11 + 14 * weight * rng.uniform(.6, 1.1)) * min(1, .4 + t * 2)
+                op = (.3 + .65 * weight) * min(1, (t - .12) * 5) * (1 - .45 * t)
+                glyphs += (f'<text x="{x:.0f}" y="{y + size * .35:.0f}" font-family="Georgia, \'Times New Roman\', serif" font-size="{size:.0f}" '
+                           f'fill="#fff" fill-opacity="{op:.2f}" text-anchor="middle" transform="rotate({rng.uniform(-20, 20) * t:.0f} {x:.0f} {y:.0f})">{rng.choice(letters)}</text>')
+    # weicher Lichtschweif hinter den Strängen, dann die Stränge, dann der Kern
+    b += f'<g filter="url(#weich)" opacity=".55">{paths}</g>\n{paths}\n{glyphs}\n'
+    b += (f'<ellipse cx="{sx + 70}" cy="{sy}" rx="190" ry="80" fill="url(#glow)" fill-opacity=".35"/>'
+          f'<circle cx="{sx}" cy="{sy}" r="70" fill="url(#glow)" fill-opacity=".6"/>'
+          f'<circle cx="{sx}" cy="{sy}" r="26" fill="url(#glow)" fill-opacity=".9"/>\n')
+    return svg(b, "Künstlerisches Titelbild: Aus einem hellen Kern fliessen Buchstaben in vielen Bahnen nach rechts und fächern sich sanft auf, die mittleren Bahnen leuchten am stärksten.", acc, defs)
 
 
 COURSES = {"1-klasse": "#69419b", "4-klasse": "#1371a0"}
