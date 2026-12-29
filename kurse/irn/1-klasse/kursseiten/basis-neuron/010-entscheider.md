@@ -68,7 +68,7 @@ Eingaben <span class="tex">x_1 = 2</span> und <span class="tex">x_2 = -1</span>,
 | 3 · Bias dazuzählen | <span class="tex">1 + (-0.5) = 0.5</span> | <span class="tex">\Sigma + b = 0.5</span> |
 | 4 · Entscheiden | <span class="tex">0.5 \ge 0</span> | <span class="tex">y = 1</span> |
 <!-- MD:END -->
-    <p><strong>Und in der KI?</strong> Auch dort stehen am Ende solche Entscheidungen. Der Unterschied zum See-Beispiel: Es sind nicht drei, sondern oft Tausende Eingaben, und die Gewichte schreibt niemand von Hand. Das Neuron <strong>lernt</strong> sie (Kapitel 5).</p>
+    <p><strong>Und in der KI, die wir benutzen?</strong> Auch dort werden ständig solche Entscheidungen gefällt. Der Unterschied zum See-Beispiel: Es sind nicht drei, sondern oft Tausende Eingaben, und die Gewichte schreibt niemand von Hand. Das Neuron <strong>lernt</strong> sie (Kapitel 5).</p>
     <div class="table-scroll">
       <table class="typen">
         <thead>
