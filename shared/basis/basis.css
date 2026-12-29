@@ -232,7 +232,7 @@ body .lab-loading-spinner{border-color:#d1dffa;border-top-color:var(--accent)}
   min-width:0;max-width:100%;overflow-x:auto;
 }
 .kapitel-body > table,.lernart-detail-body > table{
-  display:table;table-layout:auto;margin:16px auto;
+  display:table;width:auto;max-width:100%;table-layout:auto;margin:16px auto;
 }
 .table-scroll-plain{max-width:100%;overflow-x:auto}
 .table-scroll-plain > table{margin-inline:auto}
