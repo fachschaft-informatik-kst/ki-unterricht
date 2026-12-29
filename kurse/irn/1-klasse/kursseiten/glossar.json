@@ -125,7 +125,7 @@
       "begriff": "Künstliches Neuron",
       "basis": "Ein kleiner Rechenbaustein: Er bewertet Eingaben und berechnet daraus eine Ausgabe.",
       "vertieft": "Es bildet typischerweise eine gewichtete Summe mit Bias und wendet darauf eine Aktivierungsfunktion an.",
-      "beispiel": "Das Schwimmbad-Neuron berücksichtigt Sonne und Begleitung.",
+      "beispiel": "Das See-Neuron berücksichtigt Sonne und Begleitung.",
       "frage": "Ist ein künstliches Neuron eine Kopie einer Nervenzelle?",
       "antwort": "Nein. Es ist ein stark vereinfachtes mathematisches Modell."
     },
@@ -135,7 +135,7 @@
       "begriff": "Gewicht",
       "basis": "Eine Zahl, die bestimmt, wie stark eine Eingabe die Ausgabe beeinflusst.",
       "vertieft": "Ein trainierbarer Parameter, der den Beitrag einer Eingabe zur gewichteten Summe skaliert.",
-      "beispiel": "Die Prüfung beeinflusst das Schwimmbad-Neuron stärker als der Sonnenschein.",
+      "beispiel": "Die Prüfung beeinflusst das See-Neuron stärker als der Sonnenschein.",
       "frage": "Was bewirkt ein negatives Gewicht?",
       "antwort": "Es kann den Einfluss einer Eingabe abschwächen oder der Entscheidung entgegenwirken."
     },
