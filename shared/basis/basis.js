@@ -77,6 +77,8 @@ for(const section of sections){
    // IRN (data-collapse-chapters): Unterkapitel in der Navigation nummerieren wie in IRN 4.
    const nr=document.body.hasAttribute('data-collapse-chapters')&&chapter.querySelector(':scope > summary .kapitel-nr');
    if(nr){const n=document.createElement('span');n.textContent=nr.textContent.trim();a.prepend(n);}
+   // Verschachtelte Unterkapitel (z. B. 2.1, 2.2) eingerückt als zweite Ebene zeigen.
+   if(chapter.parentElement.closest('details.kapitel'))a.classList.add('nav-sub-tief');
    submenu.append(a);
  }
  if(section.id==='basis-daten'&&section.querySelector('#projekt-4')){
