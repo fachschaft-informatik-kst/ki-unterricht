@@ -54,11 +54,11 @@ assert "3 von 30 Punkten je Person" in fragments["08"]
 
 irn = ROOT / "kurse/irn/4-klasse"
 irn_lessons = load_course(irn)["lessons"]
-# IRN 4 führt nur noch die Theorieseiten «Was ist KI?», «Wie lernt KI?» und «Sprachmodelle» ohne Plan.
+# IRN 4 führt nur noch die Theorieseiten «Was ist KI?», «Lernende Systeme» und «Sprachmodelle» ohne Plan.
 assert irn_lessons == []
 assert build_materials.lesson_materials(irn, irn_lessons) == {}
 assert load_course(irn)["placeholders"] == [{"number": 1, "title": "Was ist KI?", "view": "einstieg"},
-                                               {"number": 2, "title": "Wie lernt KI?", "view": "lernarten"},
+                                               {"number": 2, "title": "Lernende Systeme", "view": "lernarten"},
                                                {"number": 3, "title": "Sprachmodelle", "view": "sprachmodelle"}]
 
 with TemporaryDirectory() as temporary:

@@ -126,8 +126,8 @@ assert.deepEqual((await loadTeacherCourses("token",courseMock,"example/repo")).m
   [true,true,true,true],"Course picker must use the source registry");
 
 // IRN courses are independent copies that the teacher reshaped on purpose:
-// IRN 4 keeps only «01 Was ist KI?», «02 Wie lernt KI?» and «03 Sprachmodelle» (theory pages without plan) plus the glossary;
-// IRN 1 keeps only «01 Was ist KI?» and «02 Wie lernt KI?» (theory pages without plan).
+// IRN 4 keeps only «01 Was ist KI?», «02 Lernende Systeme» and «03 Sprachmodelle» (theory pages without plan) plus the glossary;
+// IRN 1 keeps only «01 Was ist KI?» and «02 Lernende Systeme» (theory pages without plan).
 const irnShape={
   1:{removedAllBut:["basis-start","basis-ki","basis-lernen","basis-neuron"],withoutPlan:[1,2,3],lessons:3},
   4:{removedAllBut:["start","einstieg","lernarten","sprachmodelle"],withoutPlan:[1,2,3],lessons:3}

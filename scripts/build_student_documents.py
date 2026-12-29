@@ -53,7 +53,7 @@ FIXED_DATE = (2026, 1, 1, 0, 0, 0)
 # Jede Regel muss genau einmal greifen; so fällt eine geänderte Vorlage sofort auf.
 # Gilt für alle Kurse der 4. Klasse (BOK, IRN, Vorlage), die denselben Materialkoffer nutzen.
 # Regeln für den Materialkoffer einzelner Bereiche. Sie greifen nur, wenn ein Kurs für diesen
-# Bereich noch einen Plan hat (IRN führt «Was ist KI?» und «Wie lernt KI?» als Theorieseiten ohne Plan).
+# Bereich noch einen Plan hat (IRN führt «Was ist KI?» und «Lernende Systeme» als Theorieseiten ohne Plan).
 VIEW_EDITS: dict[str, dict[str, list[tuple[str, str]]]] = {
     "einstieg": {"4-klasse": [
         ("Der Input ist in zwei Blöcke geteilt. Block 1 (7 Min.): Regeln von Menschen oder Lernen "

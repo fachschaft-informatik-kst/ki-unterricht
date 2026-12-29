@@ -1,1 +1,1 @@
-<a class="btn" href="#lernarten">Weiter: Wie lernt KI? →</a>
+<a class="btn" href="#lernarten">Weiter: Lernende Systeme →</a>

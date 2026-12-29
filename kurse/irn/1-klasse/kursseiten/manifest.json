@@ -22,7 +22,7 @@
       },
       "overview": {
         "title": "Was ist KI?",
-        "summary": "Definitionen · Regeln vs. Daten · Kategorien von KI · Meilensteine"
+        "summary": "Definitionen · Regelbasiert vs. datengetrieben · Kategorien von KI · Meilensteine"
       },
       "lessonWithoutPlan": {
         "number": 1
@@ -34,10 +34,10 @@
       "navigation": {
         "order": 3,
         "label": "02",
-        "title": "Wie lernt KI?"
+        "title": "Lernende Systeme"
       },
       "overview": {
-        "title": "Wie lernt KI?",
+        "title": "Lernende Systeme",
         "summary": "Wissensbasiert vs. lernend · Entscheidungsbaum · Lineare Regression · drei Lernarten"
       },
       "lessonWithoutPlan": {

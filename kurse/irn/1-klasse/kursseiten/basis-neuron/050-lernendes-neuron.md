@@ -3,7 +3,7 @@
     <h2 class="kapitel-titel">Das lernende Neuron</h2>
   </summary>
   <div class="kapitel-body">
-    <p>Gewichte und Bias von Hand zu suchen, ist schon bei zwei Eingaben mühsam, bei Tausenden unmöglich. Darum lässt man das Neuron <strong>lernen</strong>: Es bekommt <strong>Trainingspunkte</strong>, also Beispiele, bei denen der richtige Ausgabewert, der <strong>Soll-Wert</strong>, bekannt ist. Diese Lernart kennen Sie aus dem Kapitel <a href="#basis-lernen">«Wie lernt KI?»</a>: <strong>überwachtes Lernen</strong>.</p>
+    <p>Gewichte und Bias von Hand zu suchen, ist schon bei zwei Eingaben mühsam, bei Tausenden unmöglich. Darum lässt man das Neuron <strong>lernen</strong>: Es bekommt <strong>Trainingspunkte</strong>, also Beispiele, bei denen der richtige Ausgabewert, der <strong>Soll-Wert</strong>, bekannt ist. Diese Lernart kennen Sie aus dem Kapitel <a href="#basis-lernen">«Lernende Systeme»</a>: <strong>überwachtes Lernen</strong>.</p>
     <p><strong>Gelernt werden nur die Gewichte und der Bias.</strong> Die Rechnung «Summe bilden, Bias dazuzählen; ist <span class="tex">\Sigma + b \ge 0</span>, ist <span class="tex">y = 1</span>» ändert sich nie. Gewichte und Bias sind der <strong>Erfahrungsschatz</strong> des Neurons aus dem EVA-Modell: Alles, was es aus den Beispielen gelernt hat, steckt in diesen Zahlen.</p>
     <!-- MD:START -->
 ### Die Lernregel
