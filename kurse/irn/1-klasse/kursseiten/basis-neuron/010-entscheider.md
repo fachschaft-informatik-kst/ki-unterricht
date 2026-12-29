@@ -3,7 +3,7 @@
     <h2 class="kapitel-titel">Das künstliche Neuron</h2>
   </summary>
   <div class="kapitel-body">
-    <p><strong>Ein künstliches Neuron ist ein kleiner Entscheider.</strong> Es bekommt mehrere Zahlen (Eingaben) und gibt genau eine Antwort aus: <strong><span class="tex">1</span> (Ja) oder <span class="tex">0</span> (Nein)</strong>. Mehr kann es nicht, und mehr braucht es nicht.</p>
+    <p><strong>Ein künstliches Neuron ist ein kleiner Entscheider.</strong> Es bekommt mehrere Eingaben, gewichtet sie und gibt eine Antwort aus. Bei uns heisst das vorläufig: Ein Neuron erhält zwei oder mehr Zahlen (Eingaben) und gibt <span class="tex">1</span> (Ja) oder <span class="tex">0</span> (Nein) aus.</p>
     <p><strong>Ein Beispiel aus dem Alltag: Gehe ich heute schwimmen?</strong> Drei Faktoren, je <span class="tex">1</span> (ja) oder <span class="tex">0</span> (nein): <span class="tex">S</span> Sonne scheint, <span class="tex">F</span> Freund:innen gehen mit, <span class="tex">P</span> Prüfung morgen. Sie wägen ab: Sonne und Freund:innen sprechen dafür, die Prüfung dagegen, und nicht alles ist gleich wichtig. Genau das macht ein Neuron mit Zahlen.</p>
     <figure class="concept-figure">
       <img alt="Ein Neuron als Entscheider: Die Eingaben Sonne 1, Freund:innen 0 und Prüfung 1 werden mit den Gewichten 2, 2 und minus 4 multipliziert, summiert und mit dem Bias minus 1 verrechnet. Das Ergebnis minus 3 liegt unter 0, die Ausgabe ist Nein." loading="lazy" src="grafiken/neuron_entscheider.svg"/>
