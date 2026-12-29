@@ -4,9 +4,10 @@
   </summary>
   <div class="kapitel-body">
     <figure class="concept-figure">
-      <img alt="Zwei Abläufe: Bei der Programmierung durch Menschen werden aus einer Eingabe mit definierten Regeln eine Ausgabe. Bei der datengetriebenen Programmierung erzeugt maschinelles Lernen aus Daten die Regeln." loading="lazy" src="grafiken/ki_programmierung.png"/>
-      <figcaption>Programmierung durch Menschen und datengetriebene Programmierung. Ausschnitt aus der <a href="https://inf-schule.de/ki/menueansicht" target="_blank" rel="noopener noreferrer">KI-Landkarte von inf-schule.de</a> (CC BY-SA 4.0).</figcaption>
+      <img alt="Zwei Zeilen, links jeweils «Regeln erstellen», rechts «Regeln anwenden (EVA-Modell)». Regelbasierter Ansatz: Aus Wissen formulieren Menschen Regeln; die Regeln verarbeiten eine Eingabe zu einer Ausgabe. Datengetriebener Ansatz: Aus Daten erzeugt maschinelles Lernen Regeln, den Erfahrungsschatz; die Verarbeitung greift auf den Erfahrungsschatz zurück und macht aus einer Eingabe eine Ausgabe." loading="lazy" src="grafiken/regelbasiert_vs_datengetrieben.svg"/>
+      <figcaption>Regelbasierter und datengetriebener Ansatz. Nach der <a href="https://inf-schule.de/ki/menueansicht" target="_blank" rel="noopener noreferrer">KI-Landkarte von inf-schule.de</a> (CC BY-SA 4.0), mit Hilfe von KI verändert.</figcaption>
     </figure>
-    <p><strong>Programmierung durch Menschen:</strong> Menschen schreiben die Regeln auf. Ein Taschenrechner oder ein Schachprogramm mit festen Bewertungsregeln arbeitet so. <strong>Datengetriebene Programmierung:</strong> Wir geben dem System Daten, und es findet die Regeln selbst. Ein Spamfilter lernt so aus markierten E-Mails, was Spam ist.</p>
+    <p><strong>Regelbasierter Ansatz:</strong> Menschen bringen ihr Wissen ein, formulieren daraus die Regeln und programmieren sie. Das fertige System wendet diese Regeln nach dem EVA-Modell an: Die Verarbeitung macht aus einer Eingabe eine Ausgabe. Weil sich die Regeln nicht von selbst ändern, führt dieselbe Eingabe immer zur selben Ausgabe. Ein Taschenrechner oder ein Schachprogramm mit festen Bewertungsregeln arbeitet so.</p>
+    <p><strong>Datengetriebener Ansatz:</strong> Hier programmieren Menschen nicht die Regeln, sondern ein Lernverfahren, und sie wählen die Daten aus. Beim maschinellen Lernen leitet das Lernverfahren aus diesen Daten die Regeln selbst ab; sie bilden den Erfahrungsschatz, auf den die Verarbeitung zurückgreift. Neue Daten können den Erfahrungsschatz verändern. Deshalb kann dieselbe Eingabe später zu einer anderen Ausgabe führen. Ein Spamfilter lernt so aus markierten E-Mails, was Spam ist.</p>
   </div>
 </details>
