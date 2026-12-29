@@ -32,6 +32,6 @@
     </div>
     <p>Die letzte Zeile zeigt: Trigramme gehen auch über das Satzende hinaus. Nach «grosses tier.» folgt im Trainingstext der nächste Satz mit «es».</p>
     <p>Das Sprachmodell besteht aus nichts anderem als dieser Tabelle. Es beruht also nur auf <strong>statistischen Informationen über den Trainingstext</strong>. Ändert man den Trainingstext, ändert sich auch das Modell: Hängt man zum Beispiel «Ein Pferd macht» an, erhält das Präfix «ein pferd» das zusätzliche Suffix «macht».</p>
-    <p>Im EVA-Modell aus «Wie lernt KI?» ist das Trigramm-Sprachmodell ein <strong>lernendes System</strong>: Die Tabelle ist sein Erfahrungsschatz. Niemand hat die Regeln von Hand geschrieben; sie wurden aus den Daten, dem Trainingstext, gewonnen.</p>
+    <p>Im EVA-Modell aus «Lernende Systeme» ist das Trigramm-Sprachmodell ein <strong>lernendes System</strong>: Die Tabelle ist sein Erfahrungsschatz. Niemand hat die Regeln von Hand geschrieben; sie wurden aus den Daten, dem Trainingstext, gewonnen.</p>
   </div>
 </details>

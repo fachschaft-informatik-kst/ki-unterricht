@@ -34,10 +34,10 @@
       "navigation": {
         "order": 3,
         "label": "02",
-        "title": "Wie lernt KI?"
+        "title": "Lernende Systeme"
       },
       "overview": {
-        "title": "Wie lernt KI?",
+        "title": "Lernende Systeme",
         "summary": "Wissensbasiert vs. lernend · Entscheidungsbaum · Lineare Regression · drei Lernarten"
       },
       "lessonWithoutPlan": {

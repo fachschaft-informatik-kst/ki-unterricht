@@ -132,7 +132,7 @@ def was_ist_ki(acc):
                head=heading(acc, [("Was ist KI?", 52)], 640, 328, "middle", (640, 312, 260, 60)))
 
 
-# 2 · Wie lernt KI? Aus wirren Punkten entsteht von links nach rechts Ordnung;
+# 2 · Lernende Systeme: Aus wirren Punkten entsteht von links nach rechts Ordnung;
 # rechts liegt die Linie genau zwischen Kreisen und Quadraten.
 def wie_lernt_ki(acc):
     rng = random.Random(11)
@@ -164,7 +164,7 @@ def wie_lernt_ki(acc):
         f"L{x},{border(x) + 75 * math.exp(-(x - 30) / 260) * math.sin((x - 30) * .045):.1f}" for x in range(38, 1200, 8))
     b += f'<path d="{path}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round"/>\n'
     return svg(b, "Künstlerisches Titelbild: Links wirbeln Punkte und Quadrate durcheinander, nach rechts ordnen sie sich; eine anfangs unruhige Linie kommt genau zwischen Kreisen und Quadraten zur Ruhe.", acc,
-               head=heading(acc, [("Wie lernt KI?", 52)], 56, 82, "start", (210, 64, 260, 70)))
+               head=heading(acc, [("Lernende Systeme", 52)], 56, 82, "start", (250, 64, 310, 72)))
 
 
 # 3 · Deep Learning: Leuchtende Schichten unterschiedlicher Grösse reihen sich in die Tiefe.

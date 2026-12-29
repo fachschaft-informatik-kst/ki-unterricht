@@ -55,7 +55,7 @@ Bis Ende Doppellektion 6 bei jedem Tandem kurz den Zeitplan und mögliche Daten-
 
 Nach einem vorgeführten Beispiel im selben Notebook arbeiten. Handrechnung auf Papier daneben, nicht zusätzlich das ganze Arbeitsblatt und das ganze Notebook abarbeiten. Die Tandems stellen im Notebook Gewicht und Bias für AND und OR ein; Schwimmbad-Neuron und einen ersten Lernschritt mit AND zeigt die Lehrperson als Demo, danach lassen die Tandems selbst einen Lernschritt mit OR ablaufen (Vorhersage, Nachrechnen der ersten Korrektur); dazu kommt eine eigene Handrechnung. Die XOR-Grenze wird erst in Doppellektion 4 eingeführt.
 
-Das Neuron lernt überwacht (Begriff aus dem Kapitel «Wie lernt KI?» aufgreifen): Zu jedem Beispiel ist das Ziel (Label) bekannt. Gewichte und Bias werden gelernt, Eingaben und Labels nicht. Bei falscher Ausgabe die Richtung einer Korrektur erklären lassen. Zur Brücke nach Doppellektion 4 nur sagen, dass ein einzelnes Neuron nicht jede Entscheidungsaufgabe lösen kann; die Begründung mit den Punkten folgt dort.
+Das Neuron lernt überwacht (Begriff aus dem Kapitel «Lernende Systeme» aufgreifen): Zu jedem Beispiel ist das Ziel (Label) bekannt. Gewichte und Bias werden gelernt, Eingaben und Labels nicht. Bei falscher Ausgabe die Richtung einer Korrektur erklären lassen. Zur Brücke nach Doppellektion 4 nur sagen, dass ein einzelnes Neuron nicht jede Entscheidungsaufgabe lösen kann; die Begründung mit den Punkten folgt dort.
 
 ### Doppellektion 4 · Netz und Projektbrücke entlasten
 
