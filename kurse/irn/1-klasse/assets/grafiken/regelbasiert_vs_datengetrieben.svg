@@ -70,7 +70,7 @@ L 417.6 270.72
 z
 " clip-path="url(#p1cfe5aa000)" style="fill: #eeeeee; stroke: #a6a6a6; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
-   <g id="patch_7">
+   <g transform="translate(10.8 0)"><g id="patch_7">
     <path d="M 829.44 165.64 
 L 1020.96 165.64 
 Q 1036.8 165.64 1036.8 181.48 
@@ -82,8 +82,8 @@ L 813.6 181.48
 Q 813.6 165.64 829.44 165.64 
 z
 " clip-path="url(#p1cfe5aa000)" style="fill: #548235"/>
-   </g>
-   <g id="patch_8">
+   </g></g>
+   <g transform="translate(10.8 0)"><g id="patch_8">
     <path d="M 837.36 203.04 
 L 1013.04 203.04 
 Q 1018.8 203.04 1018.8 208.8 
@@ -95,7 +95,7 @@ L 831.6 208.8
 Q 831.6 203.04 837.36 203.04 
 z
 " clip-path="url(#p1cfe5aa000)" style="fill: #eeeeee; stroke: #a6a6a6; stroke-width: 1.5; stroke-linejoin: miter"/>
-   </g>
+   </g></g>
    <g id="patch_9">
     <path d="M 0 401.76 
 L 1224 401.76 
@@ -128,7 +128,7 @@ L 417.6 622.08
 z
 " clip-path="url(#p1cfe5aa000)" style="fill: #eeeeee; stroke: #a6a6a6; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
-   <g id="patch_13">
+   <g transform="translate(10.8 0)"><g id="patch_13">
     <path d="M 829.44 480.96 
 L 1020.96 480.96 
 Q 1036.8 480.96 1036.8 496.8 
@@ -140,8 +140,8 @@ L 813.6 496.8
 Q 813.6 480.96 829.44 480.96 
 z
 " clip-path="url(#p1cfe5aa000)" style="fill: #333f50"/>
-   </g>
-   <g id="patch_14">
+   </g></g>
+   <g transform="translate(10.8 0)"><g id="patch_14">
     <path d="M 837.36 518.4 
 L 1013.04 518.4 
 Q 1018.8 518.4 1018.8 524.16 
@@ -153,8 +153,8 @@ L 831.6 524.16
 Q 831.6 518.4 837.36 518.4 
 z
 " clip-path="url(#p1cfe5aa000)" style="fill: #eeeeee; stroke: #a6a6a6; stroke-width: 1.5; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_15">
+   </g></g>
+   <g transform="translate(10.8 0)"><g id="patch_15">
     <path d="M 837.36 590.4 
 L 1013.04 590.4 
 Q 1018.8 590.4 1018.8 596.16 
@@ -166,7 +166,7 @@ L 831.6 596.16
 Q 831.6 590.4 837.36 590.4 
 z
 " clip-path="url(#p1cfe5aa000)" style="fill: #eeeeee; stroke: #a6a6a6; stroke-width: 1.5; stroke-linejoin: miter"/>
-   </g>
+   </g></g>
    <g id="line2d_1">
     <path d="M 637.2 8.64 
 L 637.2 41.76 
@@ -540,7 +540,7 @@ z
    </g>
    <g id="text_2">
     <!-- 2. Regeln anwenden (EVA-Modell) -->
-    <g transform="translate(741.629844 34.238281) scale(0.26 -0.26)">
+    <g transform="translate(753.254844 34.238281) scale(0.26 -0.26)">
      <defs>
       <path id="Carlito-Bold-191" d="M 216 0 
 L 216 0 
@@ -1365,7 +1365,7 @@ z
    </g>
    <g id="text_7">
     <!-- Eingabe -->
-    <g transform="translate(706.0725 210.254062) scale(0.24 -0.24)">
+    <g transform="translate(702.47 210.254062) scale(0.24 -0.24)">
      <use xlink:href="#Carlito-Bold-b"/>
      <use xlink:href="#Carlito-Bold-62" transform="translate(48.78125 0)"/>
      <use xlink:href="#Carlito-Bold-6d" transform="translate(73.34375 0)"/>
@@ -1376,16 +1376,16 @@ z
     </g>
    </g>
    <g id="patch_18">
-    <path d="M 687.6 223.92 
-Q 748.8 223.92 806.940407 223.92 
+    <path d="M 669.6 223.92 
+Q 743.67 223.92 817.740407 223.92 
 " style="fill: none; stroke: #000000; stroke-width: 3; stroke-linecap: round"/>
-    <path d="M 798.940407 219.42 
-L 806.940407 223.92 
-L 798.940407 228.42 
+    <path d="M 809.740407 219.42 
+L 817.740407 223.92 
+L 809.740407 228.42 
 z
 " style="stroke: #000000; stroke-width: 3; stroke-linecap: round"/>
    </g>
-   <g id="text_8">
+   <g transform="translate(10.8 0)"><g id="text_8">
     <!-- Regelbasiertes System -->
     <g style="fill: #ffffff" transform="translate(828.334219 191.040000) scale(0.21 -0.21)">
      <defs>
@@ -1523,8 +1523,8 @@ z
      <use xlink:href="#Carlito-Bold-3b" transform="translate(790.84375 0)"/>
      <use xlink:href="#Carlito-Bold-6c" transform="translate(841.1875 0)"/>
     </g>
-   </g>
-   <g id="text_9">
+   </g></g>
+   <g transform="translate(10.8 0)"><g id="text_9">
     <!-- Verarbeitung -->
     <g transform="translate(867.12 229.51875) scale(0.22 -0.22)">
      <defs>
@@ -1747,10 +1747,10 @@ z
      <use xlink:href="#Carlito-Regular-6d" transform="translate(428.375 0)"/>
      <use xlink:href="#Carlito-Regular-5d" transform="translate(480.921875 0)"/>
     </g>
-   </g>
+   </g></g>
    <g id="text_10">
     <!-- Ausgabe -->
-    <g transform="translate(1059.215625 210.254062) scale(0.24 -0.24)">
+    <g transform="translate(1085.95 210.254062) scale(0.24 -0.24)">
      <defs>
       <path id="Carlito-Bold-86" d="M 1128 3103 
 L 1128 1131 
@@ -1786,12 +1786,12 @@ z
     </g>
    </g>
    <g id="patch_19">
-    <path d="M 1036.8 223.92 
-Q 1099.8 223.92 1159.740407 223.92 
+    <path d="M 1047.6 223.92 
+Q 1125 223.92 1202.400000 223.92 
 " style="fill: none; stroke: #000000; stroke-width: 3; stroke-linecap: round"/>
-    <path d="M 1151.740407 219.42 
-L 1159.740407 223.92 
-L 1151.740407 228.42 
+    <path d="M 1194.400000 219.42 
+L 1202.400000 223.92 
+L 1194.400000 228.42 
 z
 " style="stroke: #000000; stroke-width: 3; stroke-linecap: round"/>
    </g>
@@ -2489,7 +2489,7 @@ z
    </g>
    <g id="text_17">
     <!-- Eingabe -->
-    <g transform="translate(706.0725 561.614063) scale(0.24 -0.24)">
+    <g transform="translate(702.47 561.614063) scale(0.24 -0.24)">
      <use xlink:href="#Carlito-Bold-b"/>
      <use xlink:href="#Carlito-Bold-62" transform="translate(48.78125 0)"/>
      <use xlink:href="#Carlito-Bold-6d" transform="translate(73.34375 0)"/>
@@ -2500,16 +2500,16 @@ z
     </g>
    </g>
    <g id="patch_22">
-    <path d="M 687.6 575.28 
-Q 748.8 575.28 806.940407 575.28 
+    <path d="M 669.6 575.28 
+Q 743.67 575.28 817.740407 575.28 
 " style="fill: none; stroke: #000000; stroke-width: 3; stroke-linecap: round"/>
-    <path d="M 798.940407 570.78 
-L 806.940407 575.28 
-L 798.940407 579.78 
+    <path d="M 809.740407 570.78 
+L 817.740407 575.28 
+L 809.740407 579.78 
 z
 " style="stroke: #000000; stroke-width: 3; stroke-linecap: round"/>
    </g>
-   <g id="text_18">
+   <g transform="translate(10.8 0)"><g id="text_18">
     <!-- Lernendes System -->
     <g style="fill: #ffffff" transform="translate(846.576328 506.416289) scale(0.21 -0.21)">
      <use xlink:href="#Carlito-Bold-15"/>
@@ -2529,8 +2529,8 @@ z
      <use xlink:href="#Carlito-Bold-3b" transform="translate(617.109375 0)"/>
      <use xlink:href="#Carlito-Bold-6c" transform="translate(667.453125 0)"/>
     </g>
-   </g>
-   <g id="text_19">
+   </g></g>
+   <g transform="translate(10.8 0)"><g id="text_19">
     <!-- Verarbeitung -->
     <g transform="translate(867.12 544.87875) scale(0.22 -0.22)">
      <use xlink:href="#Carlito-Regular-28"/>
@@ -2546,8 +2546,8 @@ z
      <use xlink:href="#Carlito-Regular-6d" transform="translate(428.375 0)"/>
      <use xlink:href="#Carlito-Regular-5d" transform="translate(480.921875 0)"/>
     </g>
-   </g>
-   <g id="text_20">
+   </g></g>
+   <g transform="translate(10.8 0)"><g id="text_20">
     <!-- Erfahrungsschatz -->
     <g transform="translate(848.995781 616.87875) scale(0.22 -0.22)">
      <use xlink:href="#Carlito-Regular-b"/>
@@ -2567,8 +2567,8 @@ z
      <use xlink:href="#Carlito-Regular-7c" transform="translate(619.765625 0)"/>
      <use xlink:href="#Carlito-Regular-8c" transform="translate(653.265625 0)"/>
     </g>
-   </g>
-   <g id="patch_23">
+   </g></g>
+   <g transform="translate(10.8 0)"><g id="patch_23">
     <path d="M 925.2 561.69347 
 Q 925.2 575.28 925.2 588.86653 
 " style="fill: none; stroke: #eeeeee; stroke-width: 2.5; stroke-linecap: round"/>
@@ -2582,10 +2582,10 @@ L 925.2 588.86653
 L 922.2 584.36653 
 z
 " style="fill: #eeeeee; stroke: #eeeeee; stroke-width: 2.5; stroke-linecap: round"/>
-   </g>
+   </g></g>
    <g id="text_21">
     <!-- Ausgabe -->
-    <g transform="translate(1059.215625 561.614063) scale(0.24 -0.24)">
+    <g transform="translate(1085.95 561.614063) scale(0.24 -0.24)">
      <use xlink:href="#Carlito-Bold-3"/>
      <use xlink:href="#Carlito-Bold-86" transform="translate(60.59375 0)"/>
      <use xlink:href="#Carlito-Bold-76" transform="translate(114.25 0)"/>
@@ -2596,12 +2596,12 @@ z
     </g>
    </g>
    <g id="patch_24">
-    <path d="M 1036.8 575.28 
-Q 1099.8 575.28 1159.740407 575.28 
+    <path d="M 1047.6 575.28 
+Q 1125 575.28 1202.400000 575.28 
 " style="fill: none; stroke: #000000; stroke-width: 3; stroke-linecap: round"/>
-    <path d="M 1151.740407 570.78 
-L 1159.740407 575.28 
-L 1151.740407 579.78 
+    <path d="M 1194.400000 570.78 
+L 1202.400000 575.28 
+L 1194.400000 579.78 
 z
 " style="stroke: #000000; stroke-width: 3; stroke-linecap: round"/>
    </g>
