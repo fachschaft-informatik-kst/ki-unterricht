@@ -671,3 +671,11 @@ body .groups.role-palette .group-box.test,.data-learning-path .data-role-test{ba
 .kapitel-bild{margin:8px 0 28px}.kapitel-bild img{display:block;width:100%;max-width:960px;height:auto;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(24,43,49,.06)}
 /* IRN: Kapiteltitel steht im Titelbild; die Überschrift bleibt für Screenreader und Gliederung erhalten. */
 h1.titel-im-bild{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+/* Verschachtelte Unterkapitel (IRN 1: «Zwei Modelle maschinellen Lernens» mit 2.1 und 2.2) */
+.kapitel .kapitel{clear:both;margin:18px 0;box-shadow:none}
+.kapitel .kapitel>summary{padding:12px 18px}
+.kapitel .kapitel>summary h3{margin:0;font-size:1.12rem;line-height:1.25;font-weight:700}
+.kapitel .kapitel>summary .kapitel-nr{flex-basis:40px;width:40px;border-radius:17px;font-size:13px}
+.kapitel .kapitel>.kapitel-body{padding:4px 18px 20px}
+body .nav .nav-sub a.nav-sub-tief{padding-left:24px;font-size:12px}
+.nav-sub a.nav-sub-tief span{width:24px}
