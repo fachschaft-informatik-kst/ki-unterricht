@@ -7,7 +7,7 @@
     <p><strong>Ein Beispiel aus dem Alltag: Gehe ich heute schwimmen?</strong> Drei Faktoren, je <span class="tex">1</span> (ja) oder <span class="tex">0</span> (nein): <span class="tex">S</span> für «Sonne scheint», <span class="tex">F</span> für «Freund:innen gehen mit», <span class="tex">P</span> für «Prüfung morgen». Sie wägen ab: Sonne und Freund:innen sprechen dafür, die Prüfung dagegen, und nicht alles ist gleich wichtig. Genau das macht ein Neuron mit Zahlen.</p>
     <figure class="concept-figure">
       <img alt="Ein Neuron als Entscheider: Die Eingaben Sonne 1, Freund:innen 0 und Prüfung 1 werden mit den Gewichten 1, 2 und minus 4 multipliziert, summiert und mit dem Bias minus 1 verrechnet. Das Ergebnis minus 4 liegt unter 0, die Ausgabe ist Nein." loading="lazy" src="grafiken/neuron_entscheider.svg"/>
-      <figcaption>Eine Situation durch das Neuron: <span class="tex">1\cdot 1 + 0\cdot 2 + 1\cdot(-4) = -3</span>, dazu der Bias <span class="tex">-1</span>: <span class="tex">-3 + (-1) = -4</span>. Wegen <span class="tex">-4 \le 0</span> sagt das Neuron Nein, schwimmen fällt aus.</figcaption>
+      <figcaption>Eine Situation durch das Neuron: <span class="tex" style="white-space:nowrap">1\cdot 1 + 0\cdot 2 + 1\cdot(-4) = -3</span>, dazu der Bias <span class="tex" style="white-space:nowrap">-1</span>: <span class="tex" style="white-space:nowrap">-3 + (-1) = -4</span>. Wegen <span class="tex" style="white-space:nowrap">-4 \le 0</span> sagt das Neuron Nein, schwimmen fällt aus.</figcaption>
     </figure>
     <div class="table-scroll">
       <table class="typen">
