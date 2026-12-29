@@ -184,7 +184,7 @@ for(const lab of document.querySelectorAll('[data-basis-neuron]')){
  render();
 }
 // Künstliches Neuron (IRN 1): ein gemeinsames Bild für alle interaktiven Neuronen.
-// Stufenfunktion: Σ = w₁·x₁ + … ist die gewichtete Summe; ist Σ + b grösser als 0, ist y = 1, sonst 0.
+// Stufenfunktion: Σ = w₁·x₁ + … ist die gewichtete Summe; ist Σ + b grösser oder gleich 0, ist y = 1, sonst 0.
 const NV_NS='http://www.w3.org/2000/svg';
 const nvFmt=v=>{const r=Math.round(v*1e6)/1e6;return (Object.is(r,-0)?0:r).toString().replace('-','−');};
 const nvPar=v=>v<0?'('+nvFmt(v)+')':nvFmt(v);
@@ -192,7 +192,7 @@ const nvTex=v=>{const r=Math.round(v*1e6)/1e6;return v<0?'('+r+')':String(Object
 const nvNum=s=>{const t=String(s).trim().replace(',','.').replace('−','-');const v=Number(t);return t!==''&&Number.isFinite(v)?v:null;};
 const nvList=v=>(v||'').split(',').filter(s=>s.trim()!=='').map(Number);
 const nvSum=(x,w,b)=>Math.round((x.reduce((s,xi,i)=>s+xi*w[i],0)+b)*1e9)/1e9;
-const nvFire=sum=>sum>0?1:0;
+const nvFire=sum=>sum>=0?1:0;
 const nvNumTex=v=>{const r=Math.round(v*1e6)/1e6;return String(Object.is(r,-0)?0:r);};
 // Zelle oder Element mit einer Zahl bzw. Formel in LaTeX füllen (Ersatztext ohne KaTeX).
 function nvMath(el,src,plain){const s=document.createElement('span');nvSetTex(s,src,plain??src);el.replaceChildren(s);return el;}
@@ -231,7 +231,7 @@ function neuronDiagram({n,labels=[],labelsAbove=false,edit={},onInput}){
  const sumText=texAt(NX,NY+20,'nv-sum',[]);
  texAt(NX-6,NY+NR+35,'nv-bias',['Bias ',{t:'b =',p:'b ='}],'end');
  const yt=texAt(755,NY+22,'nv-y',[]);
- texAt(755,NY+61,'nv-small',[{t:'\\Sigma + b > 0 \\rightarrow 1',p:'Σ + b > 0 → 1'},', sonst ',{t:'0',p:'0'}]);
+ texAt(755,NY+61,'nv-small',[{t:'\\Sigma + b \\ge 0 \\rightarrow 1',p:'Σ + b ≥ 0 → 1'},', sonst ',{t:'0',p:'0'}]);
  const place=(node,x,y,cls)=>{node.style.left=(x/W*100)+'%';node.style.top=(y/H*100)+'%';node.className=(node.input?'nv-spin ':'nv-field ')+cls;stage.append(node);};
  const field=(editable,label,kind,i)=>{
   if(!editable){const s=document.createElement('span');s.setAttribute('aria-label',label);return s;}
@@ -288,8 +288,8 @@ for(const lab of document.querySelectorAll('[data-basis-neuron-viz]')){
  function update(){const {sum,y}=d.set(state);
   const plain='Σ + b = '+state.x.map((x,i)=>nvPar(x)+'·'+nvPar(state.w[i])).join(' + ')+' + '+nvPar(state.b)+' = '+nvFmt(sum);
   const src='\\Sigma + b = '+state.x.map((x,i)=>nvTex(x)+'\\cdot '+nvTex(state.w[i])).join(' + ')+' + '+nvTex(state.b)+' = '+(Math.round(sum*1e6)/1e6)
-   +(y?' > 0':' \\le 0');
-  const math=document.createElement('span');nvSetTex(math,src,plain+(y?' > 0':' ≤ 0'));
+   +(y?' \\ge 0':' < 0');
+  const math=document.createElement('span');nvSetTex(math,src,plain+(y?' ≥ 0':' < 0'));
   const out=document.createElement('span');nvSetTex(out,String(y));
   formula.replaceChildren(math,'  →  Die Ausgabe ist ',out,y?' (Ja).':' (Nein).');}
  update();
