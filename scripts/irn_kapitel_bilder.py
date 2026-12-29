@@ -149,7 +149,9 @@ def deep_learning(acc):
     b = stars(rng, 70, acc)
     vx, vy = 900, 175
     b += f'<circle cx="{vx}" cy="{vy}" r="230" fill="url(#halo)"/><circle cx="{vx}" cy="{vy}" r="70" fill="url(#glow)" fill-opacity=".5"/>\n'
-    counts = [4, 7, 5, 8, 3, 6, 4, 5, 2]
+    # Verhältnisse wie bei einem gängigen Bildklassifikator: breite Eingabe, gleich breite
+    # verborgene Schichten, schmale Ausgabe (z. B. 784 → 512 → … → 512 → 10).
+    counts = [8, 5, 5, 5, 5, 5, 5, 5, 2]
     layers = []
     for k in range(len(counts)):
         s = .82 ** k
@@ -173,7 +175,7 @@ def deep_learning(acc):
         for (x, y, s) in row:
             b += (f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{16 * s:.1f}" fill="url(#glow)" fill-opacity="{.5 * s:.2f}"/>'
                   f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{6 * s + 1:.1f}" fill="#fff" fill-opacity="{.4 + .6 * s:.2f}"/>')
-    return svg(b, "Künstlerisches Titelbild: Leuchtende Schichten mit unterschiedlich vielen Lichtpunkten reihen sich hintereinander in die Tiefe, verbunden durch feine Lichtfäden.", acc)
+    return svg(b, "Künstlerisches Titelbild: Leuchtende Schichten aus Lichtpunkten reihen sich hintereinander in die Tiefe, verbunden durch feine Lichtfäden.", acc)
 
 
 # 4 · Sprachmodelle: Aus einem hellen Kern fliessen Buchstabenströme und fächern sich sanft auf.
