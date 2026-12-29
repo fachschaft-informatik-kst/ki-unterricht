@@ -41,7 +41,7 @@ Frank Rosenblatt stellt das Perzeptron vor, ein einfaches lernendes Neuron. Es i
           <details class="milestone-more">
             <summary>Kurz erklärt</summary>
             <!-- MD:START -->
-Joseph Weizenbaum programmiert Eliza. Das Programm antwortet nach festen Textmustern wie eine Psychotherapeutin, und trotzdem fühlen sich viele verstanden.
+Joseph Weizenbaum programmiert Eliza. Er will damit zeigen, wie oberflächlich ein Gespräch mit einem Computer ist: Das Programm antwortet nach festen Textmustern wie eine Psychotherapeutin und versteht nichts. Trotzdem fühlen sich viele verstanden. Das erschreckt Weizenbaum, und er wird zu einem frühen Kritiker der KI.
 <!-- MD:END -->
             <p class="milestone-chat"><a href="eliza/" target="_blank" data-popup-window="eliza">Mit Eliza chatten <span aria-hidden="true">↗</span></a></p>
           </details>
