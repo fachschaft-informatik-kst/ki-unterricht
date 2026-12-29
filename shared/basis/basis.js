@@ -184,7 +184,7 @@ for(const lab of document.querySelectorAll('[data-basis-neuron]')){
  render();
 }
 // Künstliches Neuron (IRN 1): ein gemeinsames Bild für alle interaktiven Neuronen.
-// Stufenfunktion: Ist Σ = w₁·x₁ + … + b grösser als 0, ist y = 1, sonst 0.
+// Stufenfunktion: Σ = w₁·x₁ + … ist die gewichtete Summe; ist Σ + b grösser als 0, ist y = 1, sonst 0.
 const NV_NS='http://www.w3.org/2000/svg';
 const nvFmt=v=>{const r=Math.round(v*1e6)/1e6;return (Object.is(r,-0)?0:r).toString().replace('-','−');};
 const nvPar=v=>v<0?'('+nvFmt(v)+')':nvFmt(v);
@@ -227,11 +227,11 @@ function neuronDiagram({n,labels=[],labelsAbove=false,edit={},onInput}){
  ys.forEach((y,i)=>{const label=labels[i]||'x_'+(i+1);const m=/^([^:]+): (.+)$/.exec(label);
   texAt(IX,labelsAbove?y-IR-16:y+IR+15,labelsAbove?'nv-label nv-label-var':'nv-label',
    m?[{t:m[1],p:m[1]},': '+m[2]]:[{t:label,p:label.replace('_','')}]);});
- texAt(NX,NY-17,'nv-sigma',[{t:'\\Sigma',p:'Σ'}]);
+ texAt(NX,NY-17,'nv-sigma',[{t:'\\Sigma + b',p:'Σ + b'}]);
  const sumText=texAt(NX,NY+20,'nv-sum',[]);
  texAt(NX-6,NY+NR+35,'nv-bias',['Bias ',{t:'b =',p:'b ='}],'end');
  const yt=texAt(755,NY+22,'nv-y',[]);
- texAt(755,NY+61,'nv-small',[{t:'\\Sigma > 0 \\rightarrow 1',p:'Σ > 0 → 1'},', sonst ',{t:'0',p:'0'}]);
+ texAt(755,NY+61,'nv-small',[{t:'\\Sigma + b > 0 \\rightarrow 1',p:'Σ + b > 0 → 1'},', sonst ',{t:'0',p:'0'}]);
  const place=(node,x,y,cls)=>{node.style.left=(x/W*100)+'%';node.style.top=(y/H*100)+'%';node.className=(node.input?'nv-spin ':'nv-field ')+cls;stage.append(node);};
  const field=(editable,label,kind,i)=>{
   if(!editable){const s=document.createElement('span');s.setAttribute('aria-label',label);return s;}
@@ -286,8 +286,8 @@ for(const lab of document.querySelectorAll('[data-basis-neuron-viz]')){
  const reset=nvButton('Zurücksetzen');reset.addEventListener('click',()=>{state=structuredClone(start);update(true);});
  lab.replaceChildren(...d.nodes,formula,reset);
  function update(){const {sum,y}=d.set(state);
-  const plain='Σ = '+state.x.map((x,i)=>nvPar(x)+'·'+nvPar(state.w[i])).join(' + ')+' + '+nvPar(state.b)+' = '+nvFmt(sum);
-  const src='\\Sigma = '+state.x.map((x,i)=>nvTex(x)+'\\cdot '+nvTex(state.w[i])).join(' + ')+' + '+nvTex(state.b)+' = '+(Math.round(sum*1e6)/1e6)
+  const plain='Σ + b = '+state.x.map((x,i)=>nvPar(x)+'·'+nvPar(state.w[i])).join(' + ')+' + '+nvPar(state.b)+' = '+nvFmt(sum);
+  const src='\\Sigma + b = '+state.x.map((x,i)=>nvTex(x)+'\\cdot '+nvTex(state.w[i])).join(' + ')+' + '+nvTex(state.b)+' = '+(Math.round(sum*1e6)/1e6)
    +(y?' > 0':' \\le 0');
   const math=document.createElement('span');nvSetTex(math,src,plain+(y?' > 0':' ≤ 0'));
   const out=document.createElement('span');nvSetTex(out,String(y));
@@ -300,7 +300,7 @@ const NV_ROWS=[[0,0],[0,1],[1,0],[1,1]];
 function nvTruthTable(cols){const t=document.createElement('table');t.className='neuron-truth';
  t.innerHTML='<thead><tr>'+cols.map(()=>'<th scope="col"></th>').join('')+'</tr></thead><tbody></tbody>';
  cols.forEach((c,i)=>{const th=t.tHead.rows[0].cells[i];if(typeof c==='string')th.textContent=c;else{nvMath(th,c.t,c.p);if(c.after)th.append(c.after);}});return t;}
-const NV_COL={x1:{t:'x_1',p:'x₁'},x2:{t:'x_2',p:'x₂'},sum:{t:'\\Sigma',p:'Σ'},y:{t:'y',p:'y'},soll:{t:'\\text{soll}',p:'soll'},
+const NV_COL={x1:{t:'x_1',p:'x₁'},x2:{t:'x_2',p:'x₂'},sum:{t:'\\Sigma + b',p:'Σ + b'},y:{t:'y',p:'y'},soll:{t:'\\text{soll}',p:'soll'},
  w1:{t:'w_1',p:'w₁'},w2:{t:'w_2',p:'w₂'},b:{t:'b',p:'b'}};
 function nvSelectable(tr,select){tr.tabIndex=0;tr.addEventListener('click',select);
  tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();}});}
@@ -363,8 +363,8 @@ for(const lab of document.querySelectorAll('[data-basis-learn]')){
   const j=st.next,[a,b2,soll]=points[j],x=[a,b2],sum=nvSum(x,st.w,st.b),y=nvFire(sum),e=soll-y,old={w:[...st.w],b:st.b},r=st.rate;
   const head=nvP('neuron-learn-head');head.append('Epoche '+st.epoch+', Lernschritt '+(j+1)+': Trainingspunkt ');
   const pt=document.createElement('span');nvSetTex(pt,`(${a}, ${b2}),\\ \\text{soll} = ${soll}`,`(${a}, ${b2}), soll = ${soll}`);head.append(pt);
-  const lines=[head,texLine(`\\Sigma = ${nvTex(old.w[0])}\\cdot ${a} + ${nvTex(old.w[1])}\\cdot ${b2} + ${nvTex(old.b)} = ${Math.round(sum*1e6)/1e6} \\;\\Rightarrow\\; y = ${y}`,
-   `Σ = ${nvPar(old.w[0])}·${a} + ${nvPar(old.w[1])}·${b2} + ${nvPar(old.b)} = ${nvFmt(sum)} → y = ${y}`),
+  const lines=[head,texLine(`\\Sigma + b = ${nvTex(old.w[0])}\\cdot ${a} + ${nvTex(old.w[1])}\\cdot ${b2} + ${nvTex(old.b)} = ${Math.round(sum*1e6)/1e6} \\;\\Rightarrow\\; y = ${y}`,
+   `Σ + b = ${nvPar(old.w[0])}·${a} + ${nvPar(old.w[1])}·${b2} + ${nvPar(old.b)} = ${nvFmt(sum)} → y = ${y}`),
    texLine(`e = \\text{soll} - y = ${soll} - ${y} = ${e}`,`e = soll − y = ${soll} − ${y} = ${nvFmt(e)}`)];
   if(e===0)lines.push(nvP('neuron-learn-ok','Die Antwort stimmt: Gewichte und Bias bleiben gleich.'));
   else{st.corr++;

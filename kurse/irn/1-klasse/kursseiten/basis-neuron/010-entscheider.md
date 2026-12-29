@@ -36,13 +36,13 @@
           </tr>
           <tr>
             <th>Summe <span class="tex">\Sigma</span></th>
-            <td><span class="tex">S\cdot 1 + F\cdot 2 + P\cdot(-4) + (-1)</span></td>
-            <td>Alle Eingaben, gewichtet und zusammengezählt, dazu der Bias</td>
+            <td><span class="tex">S\cdot 1 + F\cdot 2 + P\cdot(-4)</span></td>
+            <td>Alle Eingaben, gewichtet und zusammengezählt</td>
           </tr>
           <tr>
             <th>Ausgabe <span class="tex">y</span></th>
             <td>Ja (<span class="tex">1</span>) oder Nein (<span class="tex">0</span>)</td>
-            <td>Ist <span class="tex">\Sigma > 0</span>, lautet die Antwort <span class="tex">1</span>, sonst <span class="tex">0</span></td>
+            <td>Ist <span class="tex">\Sigma + b > 0</span>, lautet die Antwort <span class="tex">1</span>, sonst <span class="tex">0</span></td>
           </tr>
         </tbody>
       </table>
@@ -51,11 +51,12 @@
 ### So berechnen Sie den Ausgabewert
 
 1. **Gewichten:** Multiplizieren Sie jede Eingabe mit ihrem Gewicht: <span class="tex">x_1\cdot w_1,\ x_2\cdot w_2,\ \dots</span>
-2. **Zusammenzählen:** Addieren Sie alle Produkte und zählen Sie den Bias dazu. Das Ergebnis heisst **Summe** <span class="tex">\Sigma</span>.
-3. **Entscheiden:** Ist <span class="tex">\Sigma > 0</span>, ist der Ausgabewert <span class="tex">y = 1</span>. Ist <span class="tex">\Sigma \le 0</span>, ist <span class="tex">y = 0</span>.
+2. **Zusammenzählen:** Addieren Sie alle Produkte. Das Ergebnis heisst **Summe** <span class="tex">\Sigma</span>.
+3. **Bias dazuzählen:** Zählen Sie den Bias zur Summe dazu: <span class="tex">\Sigma + b</span>.
+4. **Entscheiden:** Ist <span class="tex">\Sigma + b > 0</span>, ist der Ausgabewert <span class="tex">y = 1</span>. Ist <span class="tex">\Sigma + b \le 0</span>, ist <span class="tex">y = 0</span>.
 <!-- MD:END -->
-    <div class="formula-box"><span class="tex tex-block">\Sigma = w_1\cdot x_1 + w_2\cdot x_2 + \dots + b \qquad y = \begin{cases} 1 &amp; \text{falls } \Sigma &gt; 0 \\ 0 &amp; \text{falls } \Sigma \le 0 \end{cases}</span></div>
-    <p>Diese Entscheidungsregel heisst <strong>Stufenfunktion</strong>: Bei <span class="tex">\Sigma \le 0</span> gibt sie <span class="tex">0</span> aus, bei <span class="tex">\Sigma > 0</span> springt sie auf <span class="tex">1</span>. Wichtig: Bei <span class="tex">\Sigma = 0</span> gibt das Neuron noch <span class="tex">y = 0</span> aus. Es feuert erst bei <span class="tex">\Sigma > 0</span>.</p>
+    <div class="formula-box"><span class="tex tex-block">\Sigma = w_1\cdot x_1 + w_2\cdot x_2 + \dots \qquad y = \begin{cases} 1 &amp; \text{falls } \Sigma + b &gt; 0 \\ 0 &amp; \text{falls } \Sigma + b \le 0 \end{cases}</span></div>
+    <p>Diese Entscheidungsregel heisst <strong>Stufenfunktion</strong>: Bei <span class="tex">\Sigma + b \le 0</span> gibt sie <span class="tex">0</span> aus, bei <span class="tex">\Sigma + b > 0</span> springt sie auf <span class="tex">1</span>. Wichtig: Bei <span class="tex">\Sigma + b = 0</span> gibt das Neuron noch <span class="tex">y = 0</span> aus. Es feuert genau dann, wenn <span class="tex">\Sigma + b > 0</span> ist.</p>
     <!-- MD:START -->
 ### Ein Beispiel mit beliebigen Zahlen
 
@@ -64,13 +65,14 @@ Eingaben <span class="tex">x_1 = 2</span> und <span class="tex">x_2 = -1</span>,
 | Schritt | Rechnung | Ergebnis |
 |:---|:---|:---:|
 | 1 · Gewichten | <span class="tex">2\cdot 1.5 = 3</span> und <span class="tex">(-1)\cdot 2 = -2</span> | <span class="tex">3</span> und <span class="tex">-2</span> |
-| 2 · Zusammenzählen | <span class="tex">3 + (-2) + (-0.5) = 0.5</span> | <span class="tex">\Sigma = 0.5</span> |
-| 3 · Entscheiden | <span class="tex">0.5 > 0</span> | <span class="tex">y = 1</span> |
+| 2 · Zusammenzählen | <span class="tex">3 + (-2) = 1</span> | <span class="tex">\Sigma = 1</span> |
+| 3 · Bias dazuzählen | <span class="tex">1 + (-0.5) = 0.5</span> | <span class="tex">\Sigma + b = 0.5</span> |
+| 4 · Entscheiden | <span class="tex">0.5 > 0</span> | <span class="tex">y = 1</span> |
 <!-- MD:END -->
     <!-- MD:START -->
 ### Ausprobieren: Werte verändern und Ausgabe beobachten
 
-Klicken Sie im Bild auf eine Eingabe, ein Gewicht oder den Bias und ändern Sie den Wert. Das Neuron rechnet die Summe <span class="tex">\Sigma</span> und die Ausgabe <span class="tex">y</span> sofort neu aus.
+Klicken Sie im Bild auf eine Eingabe, ein Gewicht oder den Bias und ändern Sie den Wert. Das Neuron rechnet <span class="tex">\Sigma + b</span> und die Ausgabe <span class="tex">y</span> sofort neu aus.
 <!-- MD:END -->
     <div class="basis-neuron-viz" data-basis-neuron-viz data-x="1,0,1" data-w="1,2,-4" data-b="-1" data-labels="S: Sonne scheint|F: Freund:innen gehen mit|P: Prüfung morgen">
       <p class="small muted">Das interaktive Neuron braucht JavaScript.</p>
