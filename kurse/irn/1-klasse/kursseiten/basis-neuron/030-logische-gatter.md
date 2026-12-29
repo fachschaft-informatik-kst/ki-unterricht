@@ -22,7 +22,7 @@
           <tr>
             <th>OR <span class="gate-de">(ODER)</span></th>
             <td>Die Ausgabe ist <span class="tex">1</span>, wenn <strong>mindestens eine Eingabe</strong> <span class="tex">\mathbf{1}</span> ist.</td>
-            <td>Die Hausklingel läutet, wenn jemand an der Vordertür <em>oder</em> an der Hintertür drückt, und natürlich auch, wenn an beiden gedrückt wird.</td>
+            <td>Die Hausklingel läutet, wenn jemand an der Vordertür <em>oder</em> an der Hintertür klingelt, und natürlich auch, wenn an beiden geklingelt wird.</td>
           </tr>
           <tr>
             <th>NAND <span class="gate-de">(NICHT UND)</span></th>
