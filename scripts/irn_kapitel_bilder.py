@@ -40,61 +40,92 @@ def stars(rng, n, acc, x0=0, x1=W):
     return out + "\n"
 
 
-# 1 · Was ist KI? Ein menschliches Profil zerfällt in Lichtpunkte und wird zu einem Netz.
+# 1 · Was ist KI? Ein menschliches Profil löst sich ein wenig in Lichtpunkte auf,
+# die rechts wieder zu einem Computerprogramm zusammenfinden.
 def was_ist_ki(acc):
     rng = random.Random(7)
     light = shade(acc, .7)
-    b = stars(rng, 90, acc)
-    b += f'<ellipse cx="560" cy="180" rx="420" ry="220" fill="url(#halo)"/>\n'
-    # Profil (Blick nach rechts) als Umriss
-    prof = ("M330,360 L330,300 C280,280 250,236 254,180 C258,112 316,62 392,62 C466,62 520,112 524,178 "
-            "C526,200 534,214 550,232 C557,241 550,248 539,250 L530,252 C534,276 529,294 506,299 "
-            "C490,301 478,306 476,328 L476,360")
+    b = stars(rng, 80, acc)
+    b += f'<ellipse cx="600" cy="180" rx="520" ry="220" fill="url(#halo)"/>\n'
+    prof = ("M250,360 L250,300 C200,280 170,236 174,180 C178,112 236,62 312,62 C386,62 440,112 444,178 "
+            "C446,200 454,214 470,232 C477,241 470,248 459,250 L450,252 C454,276 449,294 426,299 "
+            "C410,301 398,306 396,328 L396,360")
     b += f'<path d="{prof}" fill="#ffffff" fill-opacity=".10" stroke="{light}" stroke-width="3" stroke-opacity=".9"/>\n'
-    # Punkte innerhalb des Kopfes werden nach rechts zu fliegenden Partikeln
+    # Programmfenster rechts
+    X0, Y0, X1, Y1 = 830, 70, 1140, 292
+    b += (f'<rect x="{X0}" y="{Y0}" width="{X1 - X0}" height="{Y1 - Y0}" rx="16" fill="#ffffff" fill-opacity=".10" '
+          f'stroke="{light}" stroke-width="3" stroke-opacity=".9"/>'
+          f'<line x1="{X0}" y1="{Y0 + 30}" x2="{X1}" y2="{Y0 + 30}" stroke="{light}" stroke-opacity=".5" stroke-width="1.5"/>')
+    for i, c in enumerate(["#ff9b8a", "#ffd479", "#9be3a6"]):
+        b += f'<circle cx="{X0 + 20 + i * 18}" cy="{Y0 + 15}" r="5" fill="{c}" fill-opacity=".85"/>'
+    b += "\n"
+    # Codezeilen: Einrückung und Länge, als Folge leuchtender Punkte
+    code = [(0, 5), (1, 8), (2, 6), (2, 9), (1, 3), (1, 7), (2, 5), (0, 2)]
+    targets = []
+    for r, (ind, ln) in enumerate(code):
+        y = Y0 + 50 + r * 22
+        x = X0 + 26 + ind * 26
+        colr = [light, "#ffd479", "#9be3a6", "#ff9b8a"][(r + ln) % 4]
+        b += (f'<rect x="{x - 6}" y="{y - 6}" width="{ln * 20 + 12}" height="12" rx="6" fill="{colr}" fill-opacity=".22"/>')
+        for k in range(ln):
+            targets.append((x + k * 20 + 3, y))
+            b += f'<circle cx="{x + k * 20 + 3}" cy="{y}" r="3.6" fill="#fff" fill-opacity=".95"/>'
+    b += "\n"
+    # Punkte im Kopf
     pts = []
     for _ in range(170):
-        x, y = rng.uniform(270, 520), rng.uniform(75, 300)
-        if (x - 392) ** 2 / 135 ** 2 + (y - 180) ** 2 / 118 ** 2 < 1:
+        x, y = rng.uniform(190, 440), rng.uniform(75, 300)
+        if (x - 312) ** 2 / 135 ** 2 + (y - 180) ** 2 / 118 ** 2 < 1:
             pts.append((x, y))
-    for _ in range(260):
-        t = rng.random() ** 1.4
-        x = 520 + t * 640
-        y = 180 + rng.gauss(0, 30 + 90 * t)
+    head_n = len(pts)
+    # Unterwegs: der Strom weitet sich nur wenig und zieht sich zum Fenster wieder zusammen
+    for _ in range(230):
+        t = rng.random()
+        x = 440 + t * 380
+        cy = 180 + (181 - 180) * t
+        sigma = 22 + 48 * math.sin(math.pi * t)
+        y = cy + rng.gauss(0, sigma) * (1 - .5 * t)
         pts.append((x, y))
-    # Verbindungen zwischen nahen Punkten
     lines = ""
     for i, (x, y) in enumerate(pts):
         for (u, v) in pts[i + 1:i + 40]:
             d = math.hypot(x - u, y - v)
             if d < 46:
                 lines += f'<line x1="{x:.0f}" y1="{y:.0f}" x2="{u:.0f}" y2="{v:.0f}" stroke="{light}" stroke-opacity="{.45 * (1 - d / 46):.2f}" stroke-width="1.2"/>'
+    # Die letzten Punkte des Stroms münden in die Codezeilen
+    stream = sorted(pts[head_n:], key=lambda p: -p[0])[:40]
+    for (tx, ty) in targets:
+        sx, sy = min(stream, key=lambda p: (p[1] - ty) ** 2 + (p[0] - 820) ** 2 * .1)
+        lines += (f'<path d="M{sx:.0f},{sy:.0f} C{sx + 60:.0f},{sy:.0f} {X0 - 20:.0f},{ty:.0f} {tx:.0f},{ty:.0f}" fill="none" '
+                  f'stroke="{light}" stroke-opacity=".22" stroke-width="1"/>')
     b += lines + "\n"
-    for x, y in pts:
-        r = rng.uniform(1.6, 4.2) if x < 520 else rng.uniform(1, 3.4)
+    for i, (x, y) in enumerate(pts):
+        r = rng.uniform(1.6, 4.2) if i < head_n else rng.uniform(1, 3.4)
         b += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" fill="#fff" fill-opacity="{rng.uniform(.55, 1):.2f}"/>'
     b += "\n"
-    for cx, cy, r in [(392, 165, 70), (760, 175, 60), (1010, 150, 45)]:
-        b += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#glow)" fill-opacity=".25"/>'
-    return svg(b, "Künstlerisches Titelbild: Ein menschliches Profil löst sich in Lichtpunkte auf, die sich zu einem Netz verbinden und davonfliegen.", acc)
+    for cx, cy, r in [(312, 165, 70), (630, 180, 60), (985, 180, 90)]:
+        b += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#glow)" fill-opacity=".2"/>'
+    return svg(b, "Künstlerisches Titelbild: Ein menschliches Profil löst sich in Lichtpunkte auf, die als Netz nach rechts strömen und sich dort zu den Zeilen eines Computerprogramms zusammenfügen.", acc)
 
 
-# 2 · Wie lernt KI? Aus wirren Punkten entsteht von links nach rechts allmählich Ordnung.
+# 2 · Wie lernt KI? Aus wirren Punkten entsteht von links nach rechts Ordnung;
+# rechts liegt die Linie genau zwischen Kreisen und Quadraten.
 def wie_lernt_ki(acc):
     rng = random.Random(11)
     warm, light = "#f2a46b", shade(acc, .72)
     b = stars(rng, 50, acc)
     b += f'<ellipse cx="900" cy="180" rx="380" ry="200" fill="url(#halo)"/>\n'
+    border = lambda x: 158 + 22 * math.sin(x / 190 + .6)       # Trennlinie, leicht über der Mitte
     for col in range(46):
-        t = col / 45                 # 0 = Chaos, 1 = Ordnung
+        t = col / 45                                             # 0 = Chaos, 1 = Ordnung
         x_base = 50 + col * 24.5
-        for row in range(11):
-            y_order = 40 + row * 28
-            cls = row < 5.5 + 1.6 * math.sin(col * .18)
-            jitter_x, jitter_y = rng.uniform(-60, 60), rng.uniform(-150, 150)
-            x = x_base + jitter_x * (1 - t) ** 2
-            y = y_order + jitter_y * (1 - t) ** 1.6
-            y = 180 + (y - 180) * (1 - .15 * t)
+        yb = border(x_base)
+        rows = [(yb - 18 - 27 * k, True) for k in range(7)] + [(yb + 18 + 27 * k, False) for k in range(8)]
+        for y_order, cls in rows:
+            if not 12 < y_order < H - 12:
+                continue
+            x = x_base + rng.uniform(-60, 60) * (1 - t) ** 2
+            y = y_order + rng.uniform(-150, 150) * (1 - t) ** 1.6
             r = 3 + 3.5 * t * rng.uniform(.7, 1)
             colr = (light if cls else warm) if t > .25 or rng.random() < t * 4 else "#ffffff"
             op = .35 + .6 * t
@@ -104,34 +135,33 @@ def wie_lernt_ki(acc):
                 b += (f'<rect x="{x - r:.0f}" y="{y - r:.0f}" width="{2 * r:.1f}" height="{2 * r:.1f}" rx="{r * .3:.1f}" '
                       f'fill="{colr}" fill-opacity="{op:.2f}" transform="rotate({(1 - t) * rng.uniform(-60, 60):.0f} {x:.0f} {y:.0f})"/>')
         b += "\n"
-    # Eine sanfte Welle, die mit zunehmender Ordnung ruhiger wird
-    path = "M40,180 " + " ".join(f"L{40 + i * 8},{180 + 70 * math.exp(-i / 45) * math.sin(i * .35):.1f}" for i in range(1, 146))
-    b += f'<path d="{path}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>\n'
-    return svg(b, "Künstlerisches Titelbild: Links wirbeln Punkte und Quadrate wild durcheinander, nach rechts ordnen sie sich allmählich zu einem ruhigen Muster.", acc)
+    # Linie: links unruhig, nach rechts beruhigt sie sich genau auf die Trennlinie
+    path = "M30," + f"{border(30):.1f} " + " ".join(
+        f"L{x},{border(x) + 75 * math.exp(-(x - 30) / 260) * math.sin((x - 30) * .045):.1f}" for x in range(38, 1200, 8))
+    b += f'<path d="{path}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round"/>\n'
+    return svg(b, "Künstlerisches Titelbild: Links wirbeln Punkte und Quadrate durcheinander, nach rechts ordnen sie sich; eine anfangs unruhige Linie kommt genau zwischen Kreisen und Quadraten zur Ruhe.", acc)
 
 
-# 3 · Deep Learning: Leuchtende Schichten reihen sich in die Tiefe, verbunden durch feine Lichtfäden.
+# 3 · Deep Learning: Leuchtende Schichten unterschiedlicher Grösse reihen sich in die Tiefe.
 def deep_learning(acc):
     rng = random.Random(5)
     light = shade(acc, .7)
     b = stars(rng, 70, acc)
-    vx, vy = 900, 175           # Fluchtpunkt
+    vx, vy = 900, 175
     b += f'<circle cx="{vx}" cy="{vy}" r="230" fill="url(#halo)"/><circle cx="{vx}" cy="{vy}" r="70" fill="url(#glow)" fill-opacity=".5"/>\n'
+    counts = [4, 7, 5, 8, 3, 6, 4, 5, 2]
     layers = []
-    for k in range(9):
+    for k in range(len(counts)):
         s = .82 ** k
-        cx = vx + (140 - vx) * s
-        layers.append((cx, s))
-    prev = None
-    for k, (cx, s) in reversed(list(enumerate(layers))):
-        h, w = 300 * s, 80 * s
+        layers.append((vx + (140 - vx) * s, s, counts[k]))
+    for cx, s, m in reversed(layers):
+        h, w = 300 * s * (.45 + .55 * m / 8), 80 * s
         op = .12 + .5 * s
         b += (f'<rect x="{cx - w / 2:.0f}" y="{vy - h / 2:.0f}" width="{w:.0f}" height="{h:.0f}" rx="{14 * s:.0f}" '
               f'fill="#fff" fill-opacity="{op * .25:.2f}" stroke="{light}" stroke-opacity="{op:.2f}" stroke-width="{2 * s + .5:.1f}"/>\n')
     nodes = []
-    for k, (cx, s) in enumerate(layers):
-        m = 6 if k < 3 else 5 if k < 6 else 4
-        h = 300 * s
+    for cx, s, m in layers:
+        h = 300 * s * (.45 + .55 * m / 8)
         nodes.append([(cx, vy - h / 2 + h * (j + .5) / m, s) for j in range(m)])
     for a, c in zip(nodes, nodes[1:]):
         for (x1, y1, s1) in a:
@@ -143,36 +173,49 @@ def deep_learning(acc):
         for (x, y, s) in row:
             b += (f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{16 * s:.1f}" fill="url(#glow)" fill-opacity="{.5 * s:.2f}"/>'
                   f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{6 * s + 1:.1f}" fill="#fff" fill-opacity="{.4 + .6 * s:.2f}"/>')
-    return svg(b, "Künstlerisches Titelbild: Leuchtende Schichten aus Lichtpunkten reihen sich hintereinander in die Tiefe, verbunden durch feine Lichtfäden.", acc)
+    return svg(b, "Künstlerisches Titelbild: Leuchtende Schichten mit unterschiedlich vielen Lichtpunkten reihen sich hintereinander in die Tiefe, verbunden durch feine Lichtfäden.", acc)
 
 
-# 4 · Sprachmodelle: Ein Strom aus Buchstaben fächert sich in viele mögliche Wege auf.
+# 4 · Sprachmodelle: Aus einem hellen Kern fliessen Buchstabenströme und fächern sich sanft auf.
 def sprachmodelle(acc):
     rng = random.Random(3)
     light = shade(acc, .75)
+    sx, sy = 150, 180
+    defs = (f'<linearGradient id="strang" gradientUnits="userSpaceOnUse" x1="{sx}" y1="0" x2="1200" y2="0">'
+            f'<stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".05" stop-color="#ffffff" stop-opacity=".9"/>'
+            f'<stop offset=".35" stop-color="{light}" stop-opacity=".8"/><stop offset="1" stop-color="{light}" stop-opacity=".35"/></linearGradient>'
+            f'<filter id="weich" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>')
     b = stars(rng, 60, acc)
-    b += f'<ellipse cx="260" cy="180" rx="260" ry="170" fill="url(#halo)"/><circle cx="170" cy="180" r="60" fill="url(#glow)" fill-opacity=".55"/>\n'
+    b += f'<ellipse cx="{sx + 110}" cy="{sy}" rx="300" ry="170" fill="url(#halo)"/>\n'
     letters = "ABCDEFGHIJKLMNOPRSTUVWZaeinrstudhlmgo?!.,ÄÖÜäöü"
+    smooth = lambda t: t * t * (3 - 2 * t)
+    paths, glyphs = "", ""
     for k in range(13):
         spread = (k - 6) / 6
         weight = math.exp(-abs(spread) * 1.6)
         pts = []
-        for i in range(60):
-            t = i / 59
-            x = 170 + t * 1060
-            y = 180 + spread * 175 * t ** 1.3 + 12 * math.sin(t * 9 + k)
+        for i in range(90):
+            t = i / 89
+            x = sx + t * 1080
+            fan = smooth(min(1, t * 1.25)) ** 1.15
+            y = sy + spread * (16 + 160 * fan) + 12 * math.sin(t * 9 + k) * fan
             pts.append((x, y))
-        d = "M" + " L".join(f"{x:.0f},{y:.0f}" for x, y in pts)
-        b += f'<path d="{d}" fill="none" stroke="{light}" stroke-opacity="{.18 + .4 * weight:.2f}" stroke-width="{1 + 3 * weight:.1f}"/>\n'
-        for i in range(4, 60, 3):
+        d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+        paths += f'<path d="{d}" fill="none" stroke="url(#strang)" stroke-opacity="{.3 + .6 * weight:.2f}" stroke-width="{1 + 3 * weight:.1f}" stroke-linecap="round"/>'
+        for i in range(14, 90, 4):
             if rng.random() < .25 + .55 * weight:
                 x, y = pts[i]
-                size = 11 + 14 * weight * rng.uniform(.6, 1.1)
-                op = (.3 + .65 * weight) * (1 - .45 * i / 60)
-                b += (f'<text x="{x:.0f}" y="{y + size * .35:.0f}" font-family="Georgia, \'Times New Roman\', serif" font-size="{size:.0f}" '
-                      f'fill="#fff" fill-opacity="{op:.2f}" text-anchor="middle" transform="rotate({rng.uniform(-20, 20):.0f} {x:.0f} {y:.0f})">{rng.choice(letters)}</text>')
-        b += "\n"
-    return svg(b, "Künstlerisches Titelbild: Aus einem hellen Punkt strömen Buchstaben in vielen Bahnen nach rechts und fächern sich auf, die mittleren Bahnen leuchten am stärksten.", acc)
+                t = i / 89
+                size = (11 + 14 * weight * rng.uniform(.6, 1.1)) * min(1, .4 + t * 2)
+                op = (.3 + .65 * weight) * min(1, (t - .12) * 5) * (1 - .45 * t)
+                glyphs += (f'<text x="{x:.0f}" y="{y + size * .35:.0f}" font-family="Georgia, \'Times New Roman\', serif" font-size="{size:.0f}" '
+                           f'fill="#fff" fill-opacity="{op:.2f}" text-anchor="middle" transform="rotate({rng.uniform(-20, 20) * t:.0f} {x:.0f} {y:.0f})">{rng.choice(letters)}</text>')
+    # weicher Lichtschweif hinter den Strängen, dann die Stränge, dann der Kern
+    b += f'<g filter="url(#weich)" opacity=".55">{paths}</g>\n{paths}\n{glyphs}\n'
+    b += (f'<ellipse cx="{sx + 70}" cy="{sy}" rx="190" ry="80" fill="url(#glow)" fill-opacity=".35"/>'
+          f'<circle cx="{sx}" cy="{sy}" r="70" fill="url(#glow)" fill-opacity=".6"/>'
+          f'<circle cx="{sx}" cy="{sy}" r="26" fill="url(#glow)" fill-opacity=".9"/>\n')
+    return svg(b, "Künstlerisches Titelbild: Aus einem hellen Kern fliessen Buchstaben in vielen Bahnen nach rechts und fächern sich sanft auf, die mittleren Bahnen leuchten am stärksten.", acc, defs)
 
 
 COURSES = {"1-klasse": "#69419b", "4-klasse": "#1371a0"}
