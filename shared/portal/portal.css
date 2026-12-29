@@ -117,6 +117,20 @@ tr.wer-l td.wer{color:#1f4e8c}tr.wer-e td.wer{color:#8a5a00}tr.wer-t td.wer{colo
 .venn-zone-ml{left:11.7%;top:24.1%;width:77.2%;height:64.6%}
 .venn-zone-deep{left:24.4%;top:43.5%;width:51.7%;height:41.7%}
 .venn-zone-gen{left:33.9%;top:64.4%;width:33.3%;height:16.5%}
+/* Hervorhebung «Regeln von Menschen» (KI ohne maschinelles Lernen) bzw. «Lernen aus Daten» (maschinelles Lernen) */
+.venn-toggles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 14px}
+.venn-toggle{position:relative;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:2px solid var(--venn-c);border-radius:999px;background:#fff;color:var(--venn-c);font-size:14px;font-weight:700;cursor:pointer;user-select:none;transition:background .15s,color .15s}
+.venn-toggle::before{content:"";width:12px;height:12px;border:2px solid currentColor;border-radius:3px;box-sizing:border-box}
+.venn-toggle input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.venn-toggle:has(input:checked){background:var(--venn-c);color:#fff}
+.venn-toggle:has(input:checked)::before{background:currentColor}
+.venn-toggle:has(input:focus-visible){outline:3px solid #3653a3;outline-offset:2px}
+.venn-toggle-regeln,.venn-area-regeln{--venn-c:#548235}
+.venn-toggle-daten,.venn-area-daten{--venn-c:#334155}
+.venn-area{position:absolute;border-radius:50%;background:var(--venn-c);opacity:0;pointer-events:none;transition:opacity .2s}
+.venn-area-regeln{left:2.8%;top:2.4%;width:93.9%;height:95.2%;-webkit-mask:radial-gradient(41.1% 33.9% at 50.6% 56.7%,transparent 99%,#000 100%);mask:radial-gradient(41.1% 33.9% at 50.6% 56.7%,transparent 99%,#000 100%)}
+.venn-area-daten{left:11.7%;top:24.1%;width:77.2%;height:64.6%}
+.venn-hover:has(.venn-toggle-regeln input:checked) .venn-area-regeln,.venn-hover:has(.venn-toggle-daten input:checked) .venn-area-daten{opacity:.42}
 .venn-tips{position:relative;min-height:6.2em;margin-top:12px;text-align:left}
 .venn-tip{margin:0;padding:10px 14px;background:var(--soft);border-left:4px solid var(--accent);border-radius:8px;font-size:15px;line-height:1.45}
 .venn-tip:not(.venn-tip-hint){display:none}
