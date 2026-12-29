@@ -227,19 +227,15 @@ body .lab-loading-spinner{border-color:#d1dffa;border-top-color:var(--accent)}
 .nv-spin.nv-x .nv-spin-btns{left:calc(50% - 4.05cqw - 30px)}
 .nv-spin-btns button{width:22px;height:17px;padding:0;margin:0;min-height:0;font-size:10px;line-height:1;border:1px solid #c9d3d6;border-radius:4px;background:#fff;color:#263b43;cursor:pointer}
 .nv-spin-btns button:hover{background:#e3f1ec;border-color:var(--accent)}
-.kapitel-body table:has(.tex){display:block;max-width:100%;overflow-x:auto}
-#basis-neuron .kapitel-body > table{display:block;max-width:100%;overflow-x:auto}
-/* Neuron, Kapitel 3 und 4: native Tabellenformatierung statt Blocklayout. */
-#basis-neuron :is(#perzeptron-3,#perzeptron-4) .kapitel-body > table{
-  display:table;width:auto;min-width:min(100%, 420px);max-width:100%;
-  margin:16px auto;table-layout:auto;overflow:visible;
+/* Keep native table layout for every course. Scroll the containing box, not the table. */
+.kapitel-body:has(> table),.lernart-detail-body:has(> table){
+  min-width:0;max-width:100%;overflow-x:auto;
 }
-#basis-neuron :is(#perzeptron-3,#perzeptron-4) .kapitel-body > table :is(th,td){
-  padding:8px 14px;overflow-wrap:anywhere;
+.kapitel-body > table,.lernart-detail-body > table{
+  display:table;table-layout:auto;margin:16px auto;
 }
-@media (max-width:600px){
-  #basis-neuron :is(#perzeptron-3,#perzeptron-4) .kapitel-body > table :is(th,td){padding:6px 5px}
-}
+.table-scroll-plain{max-width:100%;overflow-x:auto}
+.table-scroll-plain > table{margin-inline:auto}
 .neuron-truth .katex,.truth-table .katex,.typen .katex{font-size:1.08em}
 .neuron-truth td.ok .katex,.neuron-truth td.bad .katex{font-weight:400}
 .kapitel-body td .katex,.kapitel-body th .katex{white-space:nowrap}
