@@ -7,7 +7,7 @@
       <img src="grafiken/ki_einteilung_ml.png" alt="Kategorien der KI als ineinander liegende Kreise; ein roter Punkt markiert den Bereich Maschinelles Lernen." loading="lazy"/>
       <figcaption>Kategorie: Maschinelles Lernen</figcaption>
     </figure>
-    <p>Ein lernendes System braucht ein <strong>Modell</strong>, in dem es seinen Erfahrungsschatz speichert, und eine Idee, wie es dieses Modell mit neuen Beispielen verbessert. Zwei besonders einfache Modelle sind der <strong>Entscheidungsbaum</strong> und die <strong>lineare Regression</strong>. Der Entscheidungsbaum ordnet ein, die lineare Regression sagt eine Zahl voraus. Klappen Sie die beiden Teile nacheinander auf.</p>
+    <p>Ein lernendes System braucht ein <strong>Modell</strong>, in dem es seinen Erfahrungsschatz speichert, und eine Idee, wie es dieses Modell mit neuen Beispielen verbessert. Zwei besonders einfache Modelle sind der <strong>Entscheidungsbaum</strong> und die <strong>lineare Regression</strong>. Der Entscheidungsbaum ordnet ein, die lineare Regression sagt eine Zahl voraus.</p>
     <details class="kapitel unterkapitel" id="entscheidungsbaum" data-kurz="Ein Entscheidungsbaum ordnet mit Ja/Nein-Fragen ein; der Baum ist der Erfahrungsschatz.">
       <summary><span class="kapitel-nr">2.1</span>
         <h3 class="kapitel-titel">Entscheidungsbaum</h3>
