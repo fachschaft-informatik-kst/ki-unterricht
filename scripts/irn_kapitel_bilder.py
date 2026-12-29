@@ -21,15 +21,38 @@ def shade(hexcolor, percent):
         for x in rgb)
 
 
-def svg(body, title, acc, defs=""):
+FONT = "Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif"
+
+
+def heading(acc, lines, x, y, anchor="start", scrim=None):
+    """Kapiteltitel im Bild: lines = [(Text, Schriftgrösse), …], y = Grundlinie der letzten Zeile.
+    scrim = (cx, cy, rx, ry): weicher dunkler Hintergrund, damit der Titel gut lesbar bleibt."""
+    out = ""
+    if scrim:
+        cx, cy, rx, ry = scrim
+        out += f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="url(#scrim)"/>'
+    yy = y - sum(int(sz * 1.15) for _, sz in lines[1:])
+    for i, (text, sz) in enumerate(lines):
+        if i:
+            yy += int(sz * 1.15)
+        weight = 800 if sz >= 44 else 600
+        op = 1 if sz >= 44 else .85
+        out += (f'<text x="{x}" y="{yy}" text-anchor="{anchor}" font-family="{FONT}" font-size="{sz}" font-weight="{weight}" '
+                f'letter-spacing="{-sz * .02:.1f}" fill="#fff" fill-opacity="{op}" filter="url(#schatten)">{text}</text>')
+    return out + "\n"
+
+
+def svg(body, title, acc, defs="", head=""):
     dark, light = shade(acc, -.55), shade(acc, -.25)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{title}">\n'
             f'<title>{title}</title>\n<defs>'
             f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{dark}"/><stop offset="1" stop-color="{light}"/></linearGradient>'
             f'<radialGradient id="glow"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>'
             f'<radialGradient id="halo"><stop offset="0" stop-color="{shade(acc, .55)}" stop-opacity=".55"/><stop offset="1" stop-color="{shade(acc, .55)}" stop-opacity="0"/></radialGradient>'
+            f'<radialGradient id="scrim"><stop offset="0" stop-color="{shade(acc, -.7)}" stop-opacity=".75"/><stop offset=".6" stop-color="{shade(acc, -.7)}" stop-opacity=".45"/><stop offset="1" stop-color="{shade(acc, -.7)}" stop-opacity="0"/></radialGradient>'
+            f'<filter id="schatten" x="-10%" y="-40%" width="120%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="{shade(acc, -.8)}" flood-opacity=".7"/></filter>'
             f'<clipPath id="rund"><rect width="{W}" height="{H}" rx="18"/></clipPath>{defs}</defs>\n'
-            f'<g clip-path="url(#rund)"><rect width="{W}" height="{H}" fill="url(#bg)"/>\n{body}</g></svg>\n')
+            f'<g clip-path="url(#rund)"><rect width="{W}" height="{H}" fill="url(#bg)"/>\n{body}{head}</g></svg>\n')
 
 
 def stars(rng, n, acc, x0=0, x1=W):
@@ -105,7 +128,8 @@ def was_ist_ki(acc):
     b += "\n"
     for cx, cy, r in [(312, 165, 70), (630, 180, 60), (985, 180, 90)]:
         b += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#glow)" fill-opacity=".2"/>'
-    return svg(b, "Künstlerisches Titelbild: Ein menschliches Profil löst sich in Lichtpunkte auf, die als Netz nach rechts strömen und sich dort zu den Zeilen eines Computerprogramms zusammenfügen.", acc)
+    return svg(b, "Künstlerisches Titelbild: Ein menschliches Profil löst sich in Lichtpunkte auf, die als Netz nach rechts strömen und sich dort zu den Zeilen eines Computerprogramms zusammenfügen.", acc,
+               head=heading(acc, [("Was ist KI?", 52)], 640, 328, "middle", (640, 312, 260, 60)))
 
 
 # 2 · Wie lernt KI? Aus wirren Punkten entsteht von links nach rechts Ordnung;
@@ -139,7 +163,8 @@ def wie_lernt_ki(acc):
     path = "M30," + f"{border(30):.1f} " + " ".join(
         f"L{x},{border(x) + 75 * math.exp(-(x - 30) / 260) * math.sin((x - 30) * .045):.1f}" for x in range(38, 1200, 8))
     b += f'<path d="{path}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round"/>\n'
-    return svg(b, "Künstlerisches Titelbild: Links wirbeln Punkte und Quadrate durcheinander, nach rechts ordnen sie sich; eine anfangs unruhige Linie kommt genau zwischen Kreisen und Quadraten zur Ruhe.", acc)
+    return svg(b, "Künstlerisches Titelbild: Links wirbeln Punkte und Quadrate durcheinander, nach rechts ordnen sie sich; eine anfangs unruhige Linie kommt genau zwischen Kreisen und Quadraten zur Ruhe.", acc,
+               head=heading(acc, [("Wie lernt KI?", 52)], 56, 82, "start", (210, 64, 260, 70)))
 
 
 # 3 · Deep Learning: Leuchtende Schichten unterschiedlicher Grösse reihen sich in die Tiefe.
@@ -175,7 +200,8 @@ def deep_learning(acc):
         for (x, y, s) in row:
             b += (f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{16 * s:.1f}" fill="url(#glow)" fill-opacity="{.5 * s:.2f}"/>'
                   f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{6 * s + 1:.1f}" fill="#fff" fill-opacity="{.4 + .6 * s:.2f}"/>')
-    return svg(b, "Künstlerisches Titelbild: Leuchtende Schichten aus Lichtpunkten reihen sich hintereinander in die Tiefe, verbunden durch feine Lichtfäden.", acc)
+    return svg(b, "Künstlerisches Titelbild: Leuchtende Schichten aus Lichtpunkten reihen sich hintereinander in die Tiefe, verbunden durch feine Lichtfäden.", acc,
+               head=heading(acc, [("Einführung in", 30), ("Deep Learning", 52)], 1150, 322, "end", (990, 290, 260, 90)))
 
 
 # 4 · Sprachmodelle: Aus einem hellen Kern fliessen Buchstabenströme und fächern sich sanft auf.
@@ -217,7 +243,8 @@ def sprachmodelle(acc):
     b += (f'<ellipse cx="{sx + 70}" cy="{sy}" rx="190" ry="80" fill="url(#glow)" fill-opacity=".35"/>'
           f'<circle cx="{sx}" cy="{sy}" r="70" fill="url(#glow)" fill-opacity=".6"/>'
           f'<circle cx="{sx}" cy="{sy}" r="26" fill="url(#glow)" fill-opacity=".9"/>\n')
-    return svg(b, "Künstlerisches Titelbild: Aus einem hellen Kern fliessen Buchstaben in vielen Bahnen nach rechts und fächern sich sanft auf, die mittleren Bahnen leuchten am stärksten.", acc, defs)
+    return svg(b, "Künstlerisches Titelbild: Aus einem hellen Kern fliessen Buchstaben in vielen Bahnen nach rechts und fächern sich sanft auf, die mittleren Bahnen leuchten am stärksten.", acc, defs,
+               head=heading(acc, [("Sprachmodelle", 52)], 56, 326, "start", (230, 310, 280, 62)))
 
 
 COURSES = {"1-klasse": "#69419b", "4-klasse": "#1371a0"}
