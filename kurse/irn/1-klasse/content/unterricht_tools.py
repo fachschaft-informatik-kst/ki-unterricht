@@ -43,7 +43,7 @@ def _grenze(ax, w1, w2, bias, **stil):
 
 def neuron_zeigen(x1=1, x2=1, w1=1., w2=1., bias=-1.5):
     """Ein künstliches Neuron mit konkreten Zahlen: Eingaben, Gewichte, Summe, Bias, Ausgabe."""
-    summe = x1 * w1 + x2 * w2; gesamt = summe + bias; feuert = gesamt > 0
+    summe = x1 * w1 + x2 * w2; gesamt = summe + bias; feuert = gesamt >= 0
     fig, ax = plt.subplots(figsize=(9, 3.8)); ax.axis('off'); ax.set(xlim=(0, 10), ylim=(0, 5))
     for y, name, x, w in [(3.7, 'x₁', x1, w1), (1.3, 'x₂', x2, w2)]:
         ax.add_patch(plt.Circle((.9, y), .6, fc='#eaf1f8', ec='#30628c'))
@@ -57,9 +57,9 @@ def neuron_zeigen(x1=1, x2=1, w1=1., w2=1., bias=-1.5):
     ax.annotate('', xy=(9.0, 2.5), xytext=(7.1, 2.5), arrowprops=dict(arrowstyle='->', lw=2))
     ax.text(9.5, 2.5, f'y = {int(feuert)}', ha='center', va='center', fontsize=13, weight='bold', color='#176c63' if feuert else '#52656a')
     ax.text(5, .35, f'Σ = {x1:g}·{w1:g} + {x2:g}·{w2:g} = {summe:g}   ·   {summe:g} + ({bias:g}) = {gesamt:g}   ·   '
-            + (f'{gesamt:g} > 0: das Neuron «feuert»' if feuert else f'{gesamt:g} ≤ 0: das Neuron feuert nicht'), ha='center', fontsize=9.5)
+            + (f'{gesamt:g} ≥ 0: das Neuron «feuert»' if feuert else f'{gesamt:g} < 0: das Neuron feuert nicht'), ha='center', fontsize=9.5)
     plt.tight_layout(); plt.show()
-    print(f'Stufenfunktion: Das Neuron feuert, wenn Σ + b = {gesamt:g} grösser als 0 ist.')
+    print(f'Stufenfunktion: Das Neuron feuert, wenn Σ + b = {gesamt:g} grösser oder gleich 0 ist.')
     return int(feuert)
 
 
@@ -97,10 +97,10 @@ def neuron_vergleich():
     ax.annotate('', xy=(8.6, 3), xytext=(5.4, 3), arrowprops=dict(arrowstyle='->', lw=2))
     ax.text(9.2, 3, 'y', fontsize=13, ha='center', va='center')
     ax.text(5.0, 6.0, 'Ausgabe 1 oder 0', ha='center', fontsize=8, color='#52656a')
-    ax.text(4.5, 1.0, 'Bias b\n(feuert bei Σ > 0)', ha='center', fontsize=8, color='#52656a')
+    ax.text(4.5, 1.0, 'Bias b\n(feuert bei Σ + b ≥ 0)', ha='center', fontsize=8, color='#52656a')
     ax.text(1.2, 6.0, 'Eingaben (Zahlen)', ha='center', fontsize=8, color='#52656a')
     for n, (x, y) in {1: (.5, 5.7), 2: (2.4, 4.5), 3: (4.5, 4.2), 4: (4.5, 1.7), 5: (7, 3.6)}.items(): marke(ax, x, y, n)
-    fig.text(.5, .02, '1 Reize aufnehmen · 2 Verbindungsstärke · 3 Summieren · 4 Feuern bei Σ > 0 · 5 Weiterleiten (ganz oder gar nicht)', ha='center', fontsize=9)
+    fig.text(.5, .02, '1 Reize aufnehmen · 2 Verbindungsstärke · 3 Summieren · 4 Feuern bei Σ + b ≥ 0 · 5 Weiterleiten (ganz oder gar nicht)', ha='center', fontsize=9)
     plt.tight_layout(rect=(0, .05, 1, 1)); plt.show()
     print('Gleiche Nummer = gleiche Aufgabe. Die Dicke der Verbindung in beiden Bildern steht für ihre Stärke (Gewicht).')
 
@@ -111,8 +111,8 @@ def perzeptron(w1=1., w2=1., bias=-1.5, aufgabe='AND'):
     z = X @ [w1, w2] + bias
     fig, ax = plt.subplots(figsize=(6, 4)); _punkte(ax, X, y)
     _grenze(ax, w1, w2, bias, color='#263b43')
-    pred = (z > 0).astype(int)
-    ax.set_title(f'{aufgabe}: {np.sum(pred == y)} von 4 richtig · Ausgabe 1 bei Summe > 0')
+    pred = (z >= 0).astype(int)
+    ax.set_title(f'{aufgabe}: {np.sum(pred == y)} von 4 richtig · Ausgabe 1 bei Summe ≥ 0')
     plt.tight_layout(); plt.show()
     print('Eingaben → Summe (mit Bias) → Ausgabe (Ziel)')
     for x, s, p, target in zip(X, z, pred, y):
@@ -146,7 +146,7 @@ def perzeptron_lernen(aufgabe='AND', lernrate=.2, runden=10, start=(.2, .2, -.5)
     for runde in range(1, runden + 1):
         n = 0
         for x, t in zip(X, y):
-            f = t - int(x @ w + b > 0)
+            f = t - int(x @ w + b >= 0)
             if not f: continue
             n += 1; alt = (w.copy(), b)
             w = w + lernrate * f * x; b = b + lernrate * f
@@ -171,7 +171,7 @@ def perzeptron_lernen(aufgabe='AND', lernrate=.2, runden=10, start=(.2, .2, -.5)
         print('So entscheidet es jetzt: Summe = x₁·w₁ + x₂·w₂ + b, ab Summe 0 ist die Ausgabe 1.')
         for x, t in zip(X, y):
             summe = float(x @ w + b)
-            print(f'  {_t(x)} → {summe:+.2f} → Ausgabe {int(summe > 0)} (Ziel {t})')
+            print(f'  {_t(x)} → {summe:+.2f} → Ausgabe {int(summe >= 0)} (Ziel {t})')
     else:
         print(f'Auch nach {runden} Runden sind noch Zeilen falsch. Das Neuron korrigiert immer weiter, ohne anzukommen:')
         print('Für diese Aufgabe gibt es keine Gerade, die die Klassen trennt.' if aufgabe == 'XOR' else 'Mehr Runden oder eine andere Lernrate probieren.')
@@ -188,7 +188,7 @@ def iris_neuron(lernrate=.1, runden=15):
     for _ in range(runden):
         n = 0
         for i in rng.permutation(train):
-            f = y[i] - int(X[i] @ w + b > 0)
+            f = y[i] - int(X[i] @ w + b >= 0)
             if f: w = w + lernrate * f * X[i]; b += lernrate * f; n += 1
         fehler.append(n); staende.append((w.copy(), b))
         if n == 0: break
@@ -205,13 +205,13 @@ def iris_neuron(lernrate=.1, runden=15):
     for k, f in enumerate(fehler, 1): axes[1].text(k, f + .08, str(f) if f else '0 ✓', ha='center')
     axes[1].set(xlabel='Runde', ylabel='Korrekturen in dieser Runde', title='Das Neuron lernt von Runde zu Runde', xticks=range(1, len(fehler) + 1))
     plt.tight_layout(); plt.show()
-    pred = (X[neu] @ w + b > 0).astype(int)
+    pred = (X[neu] @ w + b >= 0).astype(int)
     print(f'Training: 70 von 100 Pflanzen, {len(fehler)} Runde(n). Gelernt: Gewichte {w[0]:.2f} / {w[1]:.2f}, Bias {b:.2f}.')
     print(f'Neue, nie gesehene Pflanzen: {int(np.sum(pred == y[neu]))} von {len(neu)} richtig.')
     print('Drei neue Messungen (Länge cm, Breite cm) → Summe → Antwort:')
     for laenge, breite in [(1.4, .2), (4.5, 1.4), (2.9, .9)]:
         s = laenge * w[0] + breite * w[1] + b
-        print(f'  ({laenge}, {breite}) → {s:+.2f} → {namen[int(s > 0)]}')
+        print(f'  ({laenge}, {breite}) → {s:+.2f} → {namen[int(s >= 0)]}')
     print('Das Neuron kennt nur eine Gerade. Die dritte Messung liegt zwischen den Gruppen: Hier ist die Antwort unsicher.')
     return w, b
 
@@ -247,13 +247,13 @@ def xor_lernen(neuronen=2, startwert=1):
 
 def lernschritt():
     x=np.array([1.,1.]); w=np.array([.2,.2]); b=-.5; ziel=1; rate=.2
-    vorher=int(w@x+b>0); fehler=ziel-vorher
+    vorher=int(w@x+b>=0); fehler=ziel-vorher
     neu=w+rate*fehler*x; neuer_bias=b+rate*fehler
     print('Eingabe (1, 1), Ziel 1. Start: Gewichte 0.2 / 0.2, Bias −0.5.')
     print(f'Vorher: Summe {w@x+b:.1f} → Ausgabe {vorher}.')
     print('Korrektur: 0.2 × (Ziel − Ausgabe) × Eingang. Bias-Eingang ist 1.')
     print(f'Nachher: Gewichte {neu[0]:.1f} / {neu[1]:.1f}, Bias {neuer_bias:.1f}.')
-    print(f'Neue Summe {neu@x+neuer_bias:.1f} → Ausgabe {int(neu@x+neuer_bias>0)}.')
+    print(f'Neue Summe {neu@x+neuer_bias:.1f} → Ausgabe {int(neu@x+neuer_bias>=0)}.')
     print('Ein korrigiertes Beispiel bedeutet noch nicht, dass alle Beispiele richtig sind.')
 
 
@@ -268,7 +268,7 @@ def alltagsneuron(sonne=1., freunde=1., pruefung=-1., bias=-1.5):
     """Ein Neuron als Entscheider: Gehe ich schwimmen? Die Gewichte sagen, wie wichtig jeder Faktor ist."""
     zeilen = [(s, f, p) for s in (0, 1) for f in (0, 1) for p in (0, 1)]
     summen = [s * sonne + f * freunde + p * pruefung + bias for s, f, p in zeilen]
-    pred = [int(v > 0) for v in summen]; ziel = [_alltag_ziel(*z) for z in zeilen]
+    pred = [int(v >= 0) for v in summen]; ziel = [_alltag_ziel(*z) for z in zeilen]
     fig, ax = plt.subplots(figsize=(9, 3.6))
     farben = [('#176c63' if p else '#8d9aa0') for p in pred]
     ax.bar(range(8), summen, color=farben, edgecolor=['#263b43' if p == t else '#be572b' for p, t in zip(pred, ziel)], linewidth=[1 if p == t else 3 for p, t in zip(pred, ziel)])
@@ -301,7 +301,7 @@ def _schwimmbad_svg(eingaben, gewichte, bias):
     s, f, p = (int(x) for x in eingaben)
     w_s, w_f, w_p = (float(w) for w in gewichte)
     summe = s * w_s + f * w_f + p * w_p + bias
-    ausgabe = int(summe > 0)
+    ausgabe = int(summe >= 0)
 
     def zahl(w):
         return f'{w:+g}'.replace('-', '−')
@@ -363,7 +363,7 @@ def _schwimmbad_bild(eingaben, gewichte, bias):
     s, f, p = (int(x) for x in eingaben)
     w_s, w_f, w_p = gewichte
     summe = s*w_s + f*w_f + p*w_p + bias
-    ausgabe = int(summe > 0)
+    ausgabe = int(summe >= 0)
     svg = _schwimmbad_svg(eingaben, gewichte, bias)
     bild = base64.b64encode(svg.encode('utf-8')).decode('ascii')
     alternativ = escape(f'Schwimmbad-Neuron: Sonne {s}, Freund:innen {f}, Prüfung {p}; Summe {summe:+g}, Ausgabe {ausgabe}.', quote=True)
@@ -401,7 +401,7 @@ def live_alltag():
             for freunde in (0,1):
                 for pruefung in (0,1):
                     summe=sonne*w_s+freunde*w_f+pruefung*w_p+b
-                    y=int(summe>0)
+                    y=int(summe>=0)
                     ziel=_alltag_ziel(sonne,freunde,pruefung)
                     korrekt+=y==ziel
                     rows.append((sonne,freunde,pruefung,f'{summe:+.1f}',
@@ -435,7 +435,7 @@ def _neuron_zwei_svg(x1, x2, w1, w2, bias, ziel):
     x1, x2 = int(x1), int(x2)
     w1, w2, bias = float(w1), float(w2), float(bias)
     summe = x1*w1 + x2*w2 + bias
-    ausgabe = int(summe > 0)
+    ausgabe = int(summe >= 0)
     richtig = ausgabe == int(ziel)
 
     def zahl(v):
@@ -500,7 +500,7 @@ def _neuron_zwei_karte(x1, x2, w1, w2, bias, ziel, titel):
     from html import escape
     import base64
     summe = int(x1)*w1 + int(x2)*w2 + bias
-    ausgabe = int(summe > 0)
+    ausgabe = int(summe >= 0)
     richtig = ausgabe == int(ziel)
     bild = base64.b64encode(_neuron_zwei_svg(x1, x2, w1, w2, bias, ziel).encode('utf-8')).decode('ascii')
     status = '✓ stimmt mit dem Ziel überein' if richtig else '✗ stimmt nicht mit dem Ziel überein'
@@ -522,7 +522,7 @@ def _neuron_vier_faelle(aufgabe, w1, w2, bias):
     karten = []
     korrekt = 0
     for i, (x1, x2) in enumerate(_EINGABEN):
-        ausgabe = int(x1*w1 + x2*w2 + bias > 0)
+        ausgabe = int(x1*w1 + x2*w2 + bias >= 0)
         korrekt += ausgabe == zielwerte[i]
         karten.append(_neuron_zwei_karte(
             x1, x2, w1, w2, bias, zielwerte[i],
@@ -551,7 +551,7 @@ def live_gatter(aufgabe='AND'):
         rows=[];correct=0
         for i,(x1,x2) in enumerate(((0,0),(0,1),(1,0),(1,1))):
             s=x1*w1.value+x2*w2.value+b.value
-            y=int(s>0);correct+=y==target[i]
+            y=int(s>=0);correct+=y==target[i]
             rows.append((x1,x2,f'{s:+.1f}',y,target[i],'✓' if y==target[i] else '✗'))
         diagramme.value=_neuron_vier_faelle(gate.value,w1.value,w2.value,b.value)
         result.value=(f'<p><strong>{gate.value}: {correct}/4 richtig.</strong> '
@@ -625,7 +625,7 @@ class _Lerner:
     def schritt(self):
         if self.fertig or self.abgebrochen: return None
         x = _EINGABEN[self.i]; t = int(self.y[self.i]); summe = float(x @ self.w + self.b)
-        ausgabe = int(summe > 0); f = t - ausgabe
+        ausgabe = int(summe >= 0); f = t - ausgabe
         info = dict(runde=self.runde, x=x, ziel=t, summe=summe, ausgabe=ausgabe, w_alt=self.w.copy(), b_alt=self.b, fehler=f)
         if f:
             self.w = self.w + self.rate * f * x; self.b += self.rate * f; self.korr += 1
@@ -716,7 +716,7 @@ def _lern_bild(l, aktuell=None):
              for ex in (xmin, xmax) for ey in (xmin, xmax)]
     hat_grenze = abs(float(w_akt[0])) > 1e-10 or abs(float(w_akt[1])) > 1e-10
     if not (hat_grenze and min(ecken) <= 0 <= max(ecken)):
-        ueberall = int(ecken[0] > 0)
+        ueberall = int(ecken[0] >= 0)
         mx, my = left + breite / 2, top + hoehe / 2
         svg.append(f'<rect x="{mx-150}" y="{my-26}" width="300" height="52" rx="6" '
                    'fill="#fff" fill-opacity=".92" stroke="#263b43" '
@@ -849,10 +849,10 @@ def xor_problem():
 
 def xor_versuch(w1=1., w2=1., bias=-.5):
     """XOR mit einem Neuron: Jede Zeile wird zu einer Bedingung an Gewichte und Bias."""
-    y = np.array(_ZIELE['XOR']); z = _EINGABEN @ [w1, w2] + bias; pred = (z > 0).astype(int)
+    y = np.array(_ZIELE['XOR']); z = _EINGABEN @ [w1, w2] + bias; pred = (z >= 0).astype(int)
     fig, ax = plt.subplots(figsize=(5.4, 4)); _punkte(ax, _EINGABEN, y); _grenze(ax, w1, w2, bias, color='#263b43')
     ax.set_title(f'XOR: {int(np.sum(pred == y))} von 4 richtig'); plt.tight_layout(); plt.show()
-    bed = {(0, 0): 'b ≤ 0', (0, 1): 'w₂ + b > 0', (1, 0): 'w₁ + b > 0', (1, 1): 'w₁ + w₂ + b ≤ 0'}
+    bed = {(0, 0): 'b < 0', (0, 1): 'w₂ + b ≥ 0', (1, 0): 'w₁ + b ≥ 0', (1, 1): 'w₁ + w₂ + b < 0'}
     for x, v, p, t in zip(_EINGABEN, z, pred, y):
         print(f'{_t(x)} Ziel {t}: Bedingung «{bed[_t(x)]}» → Summe {v:+.1f} → Ausgabe {p} ' + ('✓' if p == t else '✗'))
     if np.all(pred == y): print('Alle vier stimmen. (Das lässt sich nach der Rechnung unten nie erreichen.)')
@@ -872,7 +872,7 @@ def xor_suche():
     werte = np.arange(-3, 3.01, .5)
     w1, w2, b = np.meshgrid(werte, werte, werte, indexing='ij')
     z = _EINGABEN[:, 0, None] * w1.ravel() + _EINGABEN[:, 1, None] * w2.ravel() + b.ravel()
-    pred = (z > 0).astype(int)
+    pred = (z >= 0).astype(int)
     zaehler = {}
     for aufgabe in ('AND', 'XOR'):
         richtig = (pred == np.array(_ZIELE[aufgabe])[:, None]).sum(axis=0)
@@ -892,9 +892,9 @@ def xor_suche():
 
 def xor_netz():
     X=np.array([[0,0],[0,1],[1,0],[1,1]])
-    h1=(X.sum(axis=1)-.5>0).astype(int)   # OR
-    h2=(-X.sum(axis=1)+1.5>0).astype(int) # NAND
-    y=(h1+h2-1.5>0).astype(int)           # AND
+    h1=(X.sum(axis=1)-.5>=0).astype(int)   # OR
+    h2=(-X.sum(axis=1)+1.5>=0).astype(int) # NAND
+    y=(h1+h2-1.5>=0).astype(int)           # AND
     fig,axes=plt.subplots(1,2,figsize=(9,3.6))
     _punkte(axes[0],X,y)
     xx=np.array([-.4,1.4]);axes[0].plot(xx,.5-xx,color='#526fa0');axes[0].plot(xx,1.5-xx,color='#526fa0')
@@ -1087,7 +1087,7 @@ def neuron_ziffern(ziffer_a=0, ziffer_b=1):
     ziel = y == ziffer_b
     neuron = Perceptron(max_iter=100, tol=None, random_state=11).fit(X[t], ziel[t])
     w = neuron.coef_[0]; b = float(neuron.intercept_[0])
-    summe = X[v] @ w + b; pred = summe > 0
+    summe = X[v] @ w + b; pred = summe >= 0
     fig = plt.figure(figsize=(12, 4.2)); gs = fig.add_gridspec(2, 6)
     ax = fig.add_subplot(gs[:, 0:2]); grenze = np.abs(w).max()
     ax.imshow(w.reshape(8, 8), cmap='coolwarm', vmin=-grenze, vmax=grenze); ax.axis('off')
@@ -1097,7 +1097,7 @@ def neuron_ziffern(ziffer_a=0, ziffer_b=1):
             ax = fig.add_subplot(gs[r, 2 + c]); guess = ziffer_b if pred[k] else ziffer_a
             ax.imshow(X[v[k]].reshape(8, 8), cmap='gray_r'); ax.axis('off')
             ax.set_title(f"{'✓' if guess == ziffer else '✗'} Summe {summe[k]:+.1f}\n→ {guess}", fontsize=9, color='#176c63' if guess == ziffer else '#b84d27')
-    fig.suptitle(f'Ein Neuron: {ziffer_a} oder {ziffer_b}? Summe > 0 bedeutet {ziffer_b}')
+    fig.suptitle(f'Ein Neuron: {ziffer_a} oder {ziffer_b}? Summe ≥ 0 bedeutet {ziffer_b}')
     plt.tight_layout(); plt.show()
     print(f'Training: {neuron.score(X[t], ziel[t]):.0%} richtig · neue Bilder: {np.mean(pred == ziel[v]):.0%} richtig ({len(v)} Bilder).')
     print('Summe = Σ Pixel × Gewicht + Bias, wie bei AND und OR, nur mit 64 statt 2 Eingaben.')
