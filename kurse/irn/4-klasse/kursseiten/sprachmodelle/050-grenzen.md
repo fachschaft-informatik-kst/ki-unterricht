@@ -1,5 +1,5 @@
 <details class="kapitel" id="grenzen" data-kurz="Ein Sprachmodell lernt nur aus Trainingstexten und versteht nicht, was es schreibt.">
-  <summary><span class="kapitel-nr">5</span>
+  <summary><span class="kapitel-nr">3.5</span>
     <h2 class="kapitel-titel">Was eine texterzeugende KI kann und was nicht</h2>
   </summary>
   <div class="kapitel-body">

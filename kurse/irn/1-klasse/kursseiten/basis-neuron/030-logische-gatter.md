@@ -1,5 +1,5 @@
 <details class="kapitel" id="logische-gatter" data-kurz="AND, OR und NAND: drei einfache Regeln, die aus zwei Eingaben 0 oder 1 machen.">
-  <summary><span class="kapitel-nr">3</span>
+  <summary><span class="kapitel-nr">3.3</span>
     <h2 class="kapitel-titel">Logische Gatter: AND, OR, NAND</h2>
   </summary>
   <div class="kapitel-body">

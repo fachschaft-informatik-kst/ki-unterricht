@@ -1,5 +1,5 @@
 <details class="kapitel" id="gatter-mit-neuron" data-kurz="Mit passenden Gewichten und Bias verhält sich ein Neuron wie ein logisches Gatter. Prüfen und selbst einstellen.">
-  <summary><span class="kapitel-nr">4</span>
+  <summary><span class="kapitel-nr">3.4</span>
     <h2 class="kapitel-titel">Logische Gatter mit künstlichem Neuron</h2>
   </summary>
   <div class="kapitel-body">

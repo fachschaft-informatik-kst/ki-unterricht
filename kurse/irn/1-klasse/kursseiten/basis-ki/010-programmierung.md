@@ -1,5 +1,5 @@
 <details class="kapitel" id="regeln-vs-daten" data-kurz="Wer legt fest, wie das System entscheidet: Menschen oder die Daten?">
-  <summary><span class="kapitel-nr">2</span>
+  <summary><span class="kapitel-nr">1.2</span>
     <h2 class="kapitel-titel">Regelbasierter vs. datengetriebener Ansatz</h2>
   </summary>
   <div class="kapitel-body">

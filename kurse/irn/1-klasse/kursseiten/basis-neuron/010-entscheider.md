@@ -1,5 +1,5 @@
 <details class="kapitel" id="entscheider" data-kurz="Ein Neuron macht aus mehreren Zahlen eine Ja/Nein-Entscheidung. So berechnen Sie den Ausgabewert.">
-  <summary><span class="kapitel-nr">1</span>
+  <summary><span class="kapitel-nr">3.1</span>
     <h2 class="kapitel-titel">Das künstliche Neuron</h2>
   </summary>
   <div class="kapitel-body">
@@ -64,7 +64,7 @@ Eingaben können beliebige Zahlen sein, auch negative oder Dezimalzahlen. Im Bei
     <div class="basis-neuron-viz" data-basis-neuron-viz data-input-step="1" data-x="2,-1" data-w="1.5,2" data-b="-0.5">
       <p class="small muted">Das interaktive Neuron braucht JavaScript.</p>
     </div>
-    <p><strong>Und in der KI, die wir benutzen?</strong> Auch dort werden ständig solche Entscheidungen gefällt. Der Unterschied zum See-Beispiel: Es sind nicht drei, sondern oft Tausende Eingaben, und die Gewichte schreibt niemand von Hand. Das Neuron <strong>lernt</strong> sie (Kapitel 5).</p>
+    <p><strong>Und in der KI, die wir benutzen?</strong> Auch dort werden ständig solche Entscheidungen gefällt. Der Unterschied zum See-Beispiel: Es sind nicht drei, sondern oft Tausende Eingaben, und die Gewichte schreibt niemand von Hand. Das Neuron <strong>lernt</strong> sie (<a href="#lernendes-neuron">Unterkapitel 3.5</a>).</p>
     <div class="table-scroll">
       <table class="typen">
         <thead>

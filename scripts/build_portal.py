@@ -57,6 +57,8 @@ def assemble(pages: Path | None = None, manifest_path: str = "kurse/bok/4-klasse
     pages = PAGES if pages is None else pages
     manifest = json.loads((pages / "manifest.json").read_text(encoding="utf-8"))
     sections = manifest["sections"]
+    # IRN (navLabelsPlain): Kapitelnummern ohne führende Null (1, 2, 3); andere Kurse behalten 01, 02, …
+    num = (lambda n: str(n)) if manifest.get("navLabelsPlain") else (lambda n: f"{n:02d}")
     course = load_course(ROOT, manifest_path)
     grouped = {s["id"]: [l for l in course["lessons"] if l["view"] == s["id"]] for s in sections}
     def nav_order(section):
@@ -117,10 +119,10 @@ def assemble(pages: Path | None = None, manifest_path: str = "kurse/bok/4-klasse
         nav = section["navigation"]
         label = nav["label"]
         if section.get("lessonWithoutPlan"):
-            label = f'{section["lessonWithoutPlan"]["number"]:02d}'
+            label = num(section["lessonWithoutPlan"]["number"])
         elif grouped[section["id"]]:
             nums = [l["number"] for l in grouped[section["id"]]]
-            label = f"{nums[0]:02d}" if len(nums) == 1 else f"{nums[0]:02d}–{nums[-1]:02d}"
+            label = num(nums[0]) if len(nums) == 1 else f"{num(nums[0])}–{num(nums[-1])}"
         navigation.append(f'<a href="#{section["id"]}"><span>{html.escape(label)}</span>{html.escape(nav["title"])}</a>')
     for marker, content in [("<!-- COURSE -->", "".join(rendered)), ("<!-- NAVIGATION -->", "".join(navigation))]:
         if page.count(marker) != 1:

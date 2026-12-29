@@ -1,5 +1,5 @@
 <details class="kapitel" id="zwei-modelle" data-kurz="Entscheidungsbaum und lineare Regression: zwei einfache Modelle, in denen ein lernendes System seinen Erfahrungsschatz speichert.">
-  <summary><span class="kapitel-nr">2</span>
+  <summary><span class="kapitel-nr">2.2</span>
     <h2 class="kapitel-titel">Zwei Modelle maschinellen Lernens</h2>
   </summary>
   <div class="kapitel-body">

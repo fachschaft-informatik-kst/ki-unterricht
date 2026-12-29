@@ -1,5 +1,5 @@
 <details class="kapitel" id="chatbots" data-kurz="Moderne Chatbots sagen ebenfalls das nächste Wort voraus, aber mit viel mehr Kontext und Daten.">
-  <summary><span class="kapitel-nr">7</span>
+  <summary><span class="kapitel-nr">3.7</span>
     <h2 class="kapitel-titel">Vom Trigramm zum Chatbot</h2>
   </summary>
   <div class="kapitel-body">

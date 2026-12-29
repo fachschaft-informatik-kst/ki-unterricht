@@ -1,5 +1,5 @@
 <details class="kapitel" id="wahrscheinlichkeiten" data-kurz="Häufige Wortfolgen werden wahrscheinlicher, und ein längerer Trainingstext liefert mehr Auswahl.">
-  <summary><span class="kapitel-nr">4</span>
+  <summary><span class="kapitel-nr">3.4</span>
     <h2 class="kapitel-titel">Häufigkeiten und Wahrscheinlichkeiten</h2>
   </summary>
   <div class="kapitel-body">

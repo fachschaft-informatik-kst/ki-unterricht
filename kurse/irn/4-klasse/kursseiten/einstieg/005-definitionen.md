@@ -1,5 +1,5 @@
 <details class="kapitel" id="definitionen" data-kurz="Was ist Intelligenz, was ist künstliche Intelligenz? Zwei mögliche Definitionen.">
-  <summary><span class="kapitel-nr">1</span>
+  <summary><span class="kapitel-nr">1.1</span>
     <h2 class="kapitel-titel">Intelligenz und KI: Mögliche Definitionen</h2>
   </summary>
   <div class="kapitel-body">

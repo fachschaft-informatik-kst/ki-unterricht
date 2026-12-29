@@ -1,5 +1,5 @@
 <details class="kapitel" id="lernendes-neuron" data-kurz="Aus Fehlern lernen: Lernregel, Lernrate, Lernschritt und Epoche, Schritt für Schritt am interaktiven Neuron.">
-  <summary><span class="kapitel-nr">5</span>
+  <summary><span class="kapitel-nr">3.5</span>
     <h2 class="kapitel-titel">Das lernende Neuron</h2>
   </summary>
   <div class="kapitel-body">

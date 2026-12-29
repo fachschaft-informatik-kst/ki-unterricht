@@ -1,9 +1,9 @@
 <details class="kapitel" id="meilensteine" data-kurz="Neun Meilensteine zeigen, wann Regeln und wann Daten wichtig wurden; jeder Titel führt zu Wikipedia.">
-  <summary><span class="kapitel-nr">4</span>
+  <summary><span class="kapitel-nr">1.4</span>
     <h2 class="kapitel-titel">Meilensteine der KI-Geschichte</h2>
   </summary>
   <div class="kapitel-body">
-    <p class="section-intro"><strong>Wie wurde aus einer Idee die KI von heute?</strong> Neun Meilensteine zeigen wichtige Wendepunkte in der Geschichte der KI. Die <strong>farbigen Marken</strong> greifen die beiden Ansätze aus <a href="#regeln-vs-daten">Unterkapitel 2</a> auf: <span class="marke regeln">Regelbasierter Ansatz</span> und <span class="marke daten">Datengetriebener Ansatz</span>. Die Einteilung ist vereinfacht; viele Systeme verbinden beides. Ein Klick auf einen Titel öffnet den passenden Wikipedia-Artikel, «Kurz erklärt» blendet eine kurze Erklärung ein.</p>
+    <p class="section-intro"><strong>Wie wurde aus einer Idee die KI von heute?</strong> Neun Meilensteine zeigen wichtige Wendepunkte in der Geschichte der KI. Die <strong>farbigen Marken</strong> greifen die beiden Ansätze aus <a href="#regeln-vs-daten">Unterkapitel 1.2</a> auf: <span class="marke regeln">Regelbasierter Ansatz</span> und <span class="marke daten">Datengetriebener Ansatz</span>. Die Einteilung ist vereinfacht; viele Systeme verbinden beides. Ein Klick auf einen Titel öffnet den passenden Wikipedia-Artikel, «Kurz erklärt» blendet eine kurze Erklärung ein.</p>
     <ol class="timeline">
       <li><span class="jahr">1950</span>
         <div>

@@ -1,5 +1,5 @@
 <details class="kapitel" id="soekiagpt" data-kurz="Längere N-Gramme und die Temperatur bestimmen, wie verständlich und wie zufällig die Texte werden.">
-  <summary><span class="kapitel-nr">6</span>
+  <summary><span class="kapitel-nr">3.6</span>
     <h2 class="kapitel-titel">N-Gramme und Temperatur mit SoekiaGPT</h2>
   </summary>
   <div class="kapitel-body">

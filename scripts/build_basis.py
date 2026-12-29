@@ -30,6 +30,8 @@ def render_basis_lesson(lesson):
 def assemble(manifest_path: str = "kurse/bok/1-klasse/kursseiten/manifest.json", glossary_path: Path | None = None) -> tuple[str, list[dict]]:
     manifest = json.loads((ROOT / manifest_path).read_text(encoding="utf-8"))
     sections = manifest["sections"]
+    # IRN (navLabelsPlain): Kapitelnummern ohne führende Null (1, 2, 3); andere Kurse behalten 01, 02, …
+    num = (lambda n: str(n)) if manifest.get("navLabelsPlain") else (lambda n: f"{n:02d}")
     course = load_course(ROOT, manifest_path)
     lessons = course["lessons"]
     by_view = {s["id"]: [lesson for lesson in lessons if lesson["view"] == s["id"]] for s in sections}
@@ -100,12 +102,12 @@ def assemble(manifest_path: str = "kurse/bok/1-klasse/kursseiten/manifest.json",
         page_mode = f' data-pages="{html.escape(pages)}"' if pages else ""
         pieces.append(f'<section class="{klass}" id="{ident}"{page_mode}>{content}</section>')
         if section.get("lessonWithoutPlan"):
-            label = f'{section["lessonWithoutPlan"]["number"]:02d}'
+            label = num(section["lessonWithoutPlan"]["number"])
         else:
             group = by_view[ident]
             if group:
                 first, last = group[0]["number"], group[-1]["number"]
-                label = f"{first:02d}–{last:02d}" if first != last else f"{first:02d}"
+                label = f"{num(first)}–{num(last)}" if first != last else num(first)
             else:
                 label = section["navigation"]["label"]
         nav.append(f'<a href="#{ident}"><span>{label}</span>{html.escape(section["navigation"]["title"])}</a>')
