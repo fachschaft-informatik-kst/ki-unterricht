@@ -679,3 +679,5 @@ h1.titel-im-bild{position:absolute!important;width:1px;height:1px;margin:-1px;pa
 .kapitel .kapitel>.kapitel-body{padding:4px 18px 20px}
 body .nav .nav-sub a.nav-sub-tief{padding-left:24px;font-size:12px}
 .nav-sub a.nav-sub-tief span{width:24px}
+/* IRN: breitere Darstellung einzelner Grafiken (z. B. «Regelbasierter vs. datengetriebener Ansatz») */
+.concept-figure.figur-breit img{max-width:920px}
