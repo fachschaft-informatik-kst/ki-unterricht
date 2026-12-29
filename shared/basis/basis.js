@@ -74,6 +74,9 @@ for(const section of sections){
  for(const chapter of chapters){
    const a=document.createElement('a');a.href='#'+chapter.id;
    a.textContent=chapter.querySelector('.kapitel-titel')?.textContent||chapter.id;
+   // IRN (data-collapse-chapters): Unterkapitel in der Navigation nummerieren wie in IRN 4.
+   const nr=document.body.hasAttribute('data-collapse-chapters')&&chapter.querySelector(':scope > summary .kapitel-nr');
+   if(nr){const n=document.createElement('span');n.textContent=nr.textContent.trim();a.prepend(n);}
    submenu.append(a);
  }
  if(section.id==='basis-daten'&&section.querySelector('#projekt-4')){
