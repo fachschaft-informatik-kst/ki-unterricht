@@ -229,6 +229,17 @@ body .lab-loading-spinner{border-color:#d1dffa;border-top-color:var(--accent)}
 .nv-spin-btns button:hover{background:#e3f1ec;border-color:var(--accent)}
 .kapitel-body table:has(.tex){display:block;max-width:100%;overflow-x:auto}
 #basis-neuron .kapitel-body > table{display:block;max-width:100%;overflow-x:auto}
+/* Neuron, Kapitel 3 und 4: native Tabellenformatierung statt Blocklayout. */
+#basis-neuron :is(#perzeptron-3,#perzeptron-4) .kapitel-body > table{
+  display:table;width:auto;min-width:min(100%, 420px);max-width:100%;
+  margin:16px auto;table-layout:auto;overflow:visible;
+}
+#basis-neuron :is(#perzeptron-3,#perzeptron-4) .kapitel-body > table :is(th,td){
+  padding:8px 14px;overflow-wrap:anywhere;
+}
+@media (max-width:600px){
+  #basis-neuron :is(#perzeptron-3,#perzeptron-4) .kapitel-body > table :is(th,td){padding:6px 5px}
+}
 .neuron-truth .katex,.truth-table .katex,.typen .katex{font-size:1.08em}
 .neuron-truth td.ok .katex,.neuron-truth td.bad .katex{font-weight:400}
 .kapitel-body td .katex,.kapitel-body th .katex{white-space:nowrap}
