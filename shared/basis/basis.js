@@ -239,11 +239,11 @@ function neuronDiagram({n,labels=[],labelsAbove=false,edit={},onInput,inputStep=
  const field=(editable,label,kind,i)=>{
   if(!editable){const s=document.createElement('span');s.setAttribute('aria-label',label);return s;}
   const inp=document.createElement('input');inp.type='text';inp.inputMode='decimal';inp.setAttribute('aria-label',label);inp.autocomplete='off';
-  // Eingaben: 0 und 1 (bzw. Vielfache von inputStep); Gewichte: ganze Zahlen; Bias: jede Zahl, Pfeile in 0.5-Schritten.
-  const binary=kind==='x'&&!inputStep,step=kind==='w'?1:kind==='x'?inputStep:0.5;
+  // Eingaben: 0 und 1 (bzw. Vielfache von inputStep); Gewichte: Vielfache von 0.5; Bias: jede Zahl, Pfeile in 0.5-Schritten.
+  const binary=kind==='x'&&!inputStep,step=kind==='x'?inputStep:0.5;
   const grid=v=>Math.abs(v/step-Math.round(v/step))<1e-9;
   const parse=t=>{const v=nvNum(t);if(v===null)return null;if(binary)return v===0||v===1?v:null;return kind==='b'||grid(v)?v:null;};
-  if(binary||kind==='w')inp.inputMode='numeric';
+  if(binary)inp.inputMode='numeric';
   inp.addEventListener('input',()=>{const v=parse(inp.value);inp.classList.toggle('invalid',v===null);if(v!==null)onInput?.(kind,i,v);});
   inp.addEventListener('blur',()=>{if(parse(inp.value)===null)inp.classList.remove('invalid');});
   // Pfeile: Eingaben auf 1 bzw. 0, sonst zum nächsthöheren bzw. nächsttieferen Vielfachen der Schrittweite.
