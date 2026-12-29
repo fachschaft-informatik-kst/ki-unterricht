@@ -242,7 +242,9 @@ body .lab-loading-spinner{border-color:#d1dffa;border-top-color:var(--accent)}
 .definition-box .definition-titel{margin:0 0 6px}
 .definition-box .definition-quelle{font-size:.85em;color:var(--muted)}
 .definition-box blockquote{margin:0;font-style:italic;font-size:1.08em;line-height:1.55}
-/* IRN 1 (data-collapse-chapters): Neuron nicht grün färben, damit Grün eindeutig «Ja» bedeutet; «Nein» rötlich. */
-body[data-collapse-chapters] .nv-neuron{fill:#ebe3f4}
+/* IRN 1 (data-collapse-chapters): Neuron weiss statt grün, damit Grün eindeutig «Ja» bedeutet; «Nein» rötlich;
+   gewählte Tabellenzeile im Blau der Eingabekreise. */
+body[data-collapse-chapters] .nv-neuron{fill:#fff}
+body[data-collapse-chapters] .neuron-truth tbody tr.selected td{background:#e8f0fa}
 body[data-collapse-chapters] .nv-box.off{fill:#fbe4dc;stroke:#c0572b}
 body[data-collapse-chapters] .nv-answer.off{fill:#a8441c}
