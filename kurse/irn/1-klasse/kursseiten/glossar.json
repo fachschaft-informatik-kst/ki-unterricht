@@ -125,7 +125,7 @@
       "begriff": "Künstliches Neuron",
       "basis": "Ein kleiner Rechenbaustein: Er bewertet Eingaben und berechnet daraus eine Ausgabe.",
       "vertieft": "Es bildet typischerweise eine gewichtete Summe mit Bias und wendet darauf eine Aktivierungsfunktion an.",
-      "beispiel": "Das Schwimmbad-Neuron berücksichtigt Sonne und Begleitung.",
+      "beispiel": "Das See-Neuron berücksichtigt Sonne und Begleitung.",
       "frage": "Ist ein künstliches Neuron eine Kopie einer Nervenzelle?",
       "antwort": "Nein. Es ist ein stark vereinfachtes mathematisches Modell."
     },
@@ -135,7 +135,7 @@
       "begriff": "Gewicht",
       "basis": "Eine Zahl, die bestimmt, wie stark eine Eingabe die Ausgabe beeinflusst.",
       "vertieft": "Ein trainierbarer Parameter, der den Beitrag einer Eingabe zur gewichteten Summe skaliert.",
-      "beispiel": "Sonnenschein kann das Schwimmbad-Neuron stark beeinflussen.",
+      "beispiel": "Die Prüfung beeinflusst das See-Neuron stärker als der Sonnenschein.",
       "frage": "Was bewirkt ein negatives Gewicht?",
       "antwort": "Es kann den Einfluss einer Eingabe abschwächen oder der Entscheidung entgegenwirken."
     },
@@ -155,7 +155,7 @@
       "begriff": "Aktivierungsfunktion",
       "basis": "Eine Rechenregel, die aus der Summe eines Neurons seine Ausgabe macht.",
       "vertieft": "Eine Funktion f, häufig nichtlinear, die auf die gewichtete Summe mit Bias angewendet wird.",
-      "beispiel": "Die Stufenfunktion gibt bei Σ > 0 eine 1 aus, sonst 0.",
+      "beispiel": "Die Stufenfunktion gibt bei Σ + b ≥ 0 eine 1 aus, sonst 0.",
       "frage": "Warum reicht eine reine Summe oft nicht?",
       "antwort": "Nichtlineare Aktivierungen ermöglichen Muster, die eine reine Summe nicht darstellen kann."
     },
