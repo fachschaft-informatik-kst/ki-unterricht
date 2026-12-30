@@ -55,7 +55,7 @@ Die Python-Zellen hier öffnen, bearbeiten und mit Shift + Enter ausführen.
   <details class="journal-step">
     <summary>4 · Abschlusstest &amp; Grenzen<span class="completion" data-completion="3"></span></summary>
     <div class="detail-body">
-      <label class="field"><span>a) Vergleichen Sie V1 mit dem Abschlusstest. Was bedeutet der Unterschied?<br>b) Warum darf jetzt nicht mehr trainiert werden?</span><textarea data-basis-answer="test" maxlength="20000" placeholder="Im Vergleich zu V1 …; unabhängig, weil …" rows="3"></textarea></label>
+      <label class="field"><span>a) Vergleichen Sie V1 mit dem Abschlusstest. Was fällt auch bei P1 und P2 auf?<br>b) Warum darf jetzt nicht mehr trainiert werden?</span><textarea data-basis-answer="test" maxlength="20000" placeholder="Im Vergleich zu V1 …; unabhängig, weil …" rows="3"></textarea></label>
       <label class="field"><span>a) Wählen Sie ein konkretes Testbild (Bildnummer) und erklären Sie die Vorhersage.<br>b) Welche mögliche Ursache gibt es für einen Fehler oder eine Unsicherheit? Wenn alles richtig ist, nennen Sie eine nicht geprüfte Situation.</span><textarea data-basis-answer="examples" maxlength="20000" placeholder="Bild Nr. …; Beobachtung …; mögliche Erklärung …" rows="3"></textarea></label>
       
     </div>
