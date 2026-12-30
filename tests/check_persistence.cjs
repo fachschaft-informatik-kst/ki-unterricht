@@ -13,7 +13,7 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),asse
   {id:'setup',cell_type:'code',metadata:{jupyter:{source_hidden:false}},source:"raise RuntimeError('Imported code must stay manual')",execution_count:null,outputs:[]},
   {id:'result',cell_type:'code',metadata:{},source:"print('Mein Ergebnis')",execution_count:3,outputs:[{output_type:'stream',name:'stdout',text:'Mein Ergebnis\n'},{output_type:'display_data',data:{'image/png':png},metadata:{}}]}
  ]});
- const state={schema:'ki-kursportal-v1',journal:{names:'Ada & Alan',class:'4f',purpose:'Äpfel erkennen'},answers:{ki_ordnung:'Meine eigene Erklärung'},files:[{id:'original',name:'äpfel.png',type:'image/png'}],progress:{schema:'ki-projekt-seitenstand-v1',scores:{k1:'2'}},notebooks:['versuch.ipynb',...names.map(n=>'notebooks/'+n)]};
+ const state={schema:'ki-kursportal-v1',journal:{names:'Ada & Alan',class:'4f',purpose:'Äpfel erkennen'},answers:{neuron_wozu:'Meine eigene Erklärung'},files:[{id:'original',name:'äpfel.png',type:'image/png'}],progress:{schema:'ki-projekt-seitenstand-v1',scores:{k1:'2'}},notebooks:['versuch.ipynb',...names.map(n=>'notebooks/'+n)]};
  const entries=[{name:'kursstand.json',data:JSON.stringify(state)},{name:'daten/original__pfel.png',data:Buffer.from(png,'base64')},{name:'versuch.ipynb',data:JSON.stringify(doc('Projekt'))},...names.map(n=>({name:'notebooks/'+n,data:JSON.stringify(doc(n))}))];
  async function zipFile(entries,name){const file=path.join(tmp,name);fs.writeFileSync(file,Buffer.from(await (await archive.makeZip(entries)).arrayBuffer()));return file;}
  const fixture=await zipFile(entries,'alle-daten.zip');
@@ -98,7 +98,7 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),asse
     for(const el of document.querySelectorAll('[data-answer], [data-journal]')){
       const kind=el.hasAttribute('data-answer')?'answers':'journal';
       const key=el.getAttribute(kind==='answers'?'data-answer':'data-journal');
-      if(kind==='answers'&&key==='ki_ordnung'){
+      if(kind==='answers'&&key==='neuron_wozu'){
         saved.answers[key]=el.value;
         continue; // preserve the fixture's existing answer
       }
@@ -114,8 +114,24 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),asse
     }
     return saved;
   });
-  assert(Object.keys(formSnapshot.answers).length>=140,'Not all course answer fields found');
-  assert(Object.keys(formSnapshot.journal).length>=15,'Not all project journal fields found');
+  // Check source-authored field IDs rather than an obsolete fixed count.
+  // The export/restore assertions below still cover every rendered field.
+  const courseRoot=path.join(__dirname,'../kurse/bok/4-klasse/kursseiten');
+  const courseManifest=JSON.parse(fs.readFileSync(path.join(courseRoot,'manifest.json'),'utf8'));
+  const expected={answers:new Set(),journal:new Set()};
+  for(const section of courseManifest.sections){
+    const directory=path.join(courseRoot,section.id);
+    for(const file of fs.readdirSync(directory).filter(name=>/^\d{3}-.*\.md$/.test(name))){
+      const source=fs.readFileSync(path.join(directory,file),'utf8');
+      for(const match of source.matchAll(/<(?:textarea|input|select)\b[^>]*\bdata-(answer|journal)="([^"]+)"/g))
+        expected[match[1]==='answer'?'answers':'journal'].add(match[2]);
+    }
+  }
+  for(const kind of ['answers','journal']){
+    assert(expected[kind].size>0,'No authored '+kind+' fields');
+    for(const key of expected[kind])assert(Object.hasOwn(formSnapshot[kind],key),'Missing authored '+kind+' field: '+key);
+    console.log('Checked '+Object.keys(formSnapshot[kind]).length+' rendered '+kind+' fields against '+expected[kind].size+' authored fields');
+  }
   // Immediate export must include edits even before the background save delay.
   await edit(p,cells.nth(1),"print('zuletzt geändert – noch nicht ausgeführt')");
   const exported=await download(p,'export.zip'),manifest=JSON.parse(await exported.files.get('kursstand.json').text());
@@ -127,7 +143,7 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),asse
   for(const [key,value] of Object.entries(formSnapshot.answers))assert.equal(manifest.answers[key],value,'ZIP answer: '+key);
   for(const [key,value] of Object.entries(formSnapshot.journal))assert.equal(manifest.journal[key],value,'ZIP journal: '+key);
   assert.equal(manifest.notebooks.length,7);
-  assert.equal(manifest.answers.ki_ordnung,state.answers.ki_ordnung);
+  assert.equal(manifest.answers.neuron_wozu,state.answers.neuron_wozu);
   const uploaded=manifest.files.find(f=>f.name==='daten..json');assert(uploaded,'Notebook upload missing');
   assert.equal(await exported.files.get('daten/'+uploaded.id+'_daten_json').text(),'{"meine_daten":[1,2,3],"text":"Äpfel"}');
   assert.deepEqual(Buffer.from(await exported.files.get('daten/original__pfel.png').arrayBuffer()),Buffer.from(png,'base64'));

@@ -52,7 +52,10 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   await p.reload();
   assert.equal(await p.locator('#lernziele [data-skill="fremd_reproduktion"]').inputValue(),'sicher');
   assert.equal(await p.locator('#lernziele [data-skill="fremd_kritik"]').inputValue(),'hilfe');
-  await p.locator('#lernziele a[href="#bewertung"]').click();const scoring=p.locator('[data-score]');assert.equal(await scoring.count(),11);
+  // The assessment belongs to the project journal, not the learning goals.
+  await p.locator('.sidebar-bottom a[href="#journal"]').click();
+  await p.locator('#journal a[href="#bewertung"]').first().click();
+  const scoring=p.locator('#bewertung [data-score]');assert.equal(await scoring.count(),11);
   assert((await p.locator('#grade-result').innerText()).includes('Noch keine Gesamtnote'));
   for(let i=0;i<11;i++)await scoring.nth(i).selectOption(i<6?'3':'0');assert((await p.locator('#grade-result').innerText()).includes('18 / 30 Punkte → Note 4.00'));
   // The four conversation criteria still accept 0–3 raw points each.
@@ -181,8 +184,14 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     assert.equal(await p.locator('#journal #studio-frame').count(),0,'Do not duplicate photo studio on the journal page');
     assert.equal(await p.locator('#journal #start-studio').count(),0,'Journal is for the model experiment, not photo preparation');
     assert.equal(await p.locator('#journal #projekt-reflexionen .journal-step').count(),5,'All five saved reflections remain available');
-    assert.equal(await p.locator('#projekt-reflexionen [data-journal]:not([data-optional])').count(),10,'Two required fields per reflection');
-    assert.equal(await p.locator('#projekt-reflexionen [data-journal][data-optional]').count(),3,'Optional legacy fields remain available');
+    const reflectionFields=p.locator('#projekt-reflexionen [data-journal]');
+    assert((await reflectionFields.count())>0,'Project reflections must contain editable journal fields');
+    assert.equal(await p.locator('#projekt-reflexionen [data-journal][data-optional]').count(),0,'Project reflections are no longer optional');
+    for(const step of await p.locator('#projekt-reflexionen .journal-step').all()){
+      const fields=step.locator('[data-journal]');
+      assert((await fields.count())>0,'Each reflection must have a saved field');
+      assert.equal(await step.locator('.completion').innerText(),'0 / '+await fields.count(),'Completion matches current required fields');
+    }
 
 
 
@@ -284,7 +293,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 
   await p.locator('#lernarten [data-answer="lernart_sicherung"]').fill('Labels, Ähnlichkeit und Rückmeldungen sind unterschiedliche Lernsignale.');
   await p.locator('.nav a[href="#perzeptron"]').click();
-  await p.locator('#perzeptron [data-answer="perzeptron"]').fill('0.5');await p.locator('.nav a[href="#netze"]').click();await p.locator('#netze [data-answer="xornetz_1"]').selectOption('3');
+  await p.locator('#perzeptron [data-answer="neuron_wozu"]').fill('0.5');await p.locator('.nav a[href="#netze"]').click();await p.locator('#netze [data-answer="xornetz_1"]').selectOption('3');
   await p.locator('.nav a[href="#sprache"]').click();
   await p.locator('#sprache [data-answer="pst_beob"]').fill('Am Samstag gehe ich Brot');await p.locator('#sprache [data-answer="netz_kennt"]').selectOption('ja');
   await p.locator('.nav a[href="#gesellschaft"]').click();
@@ -314,18 +323,18 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   const answerFile=await answersDownload;await answerFile.saveAs('/tmp/ki-portal-answers.json');
   const answerJSON=JSON.parse(fs.readFileSync('/tmp/ki-portal-answers.json','utf8'));
   assert.equal(answerJSON.schema,'ki-kursantworten-v1');
-  assert.equal(answerJSON.answers.perzeptron,'0.5');
+  assert.equal(answerJSON.answers.neuron_wozu,'0.5');
   assert.equal(answerJSON.answers.xornetz_1,'3','Select answers must be exported');
   assert.match(answerJSON.journal.names,/Ada/);
   await p.locator('.sidebar-bottom a[href="#journal"]').click();
   await p.locator('[data-journal="names"]').fill('Wird durch JSON ersetzt');
   await p.locator('.nav a[href="#perzeptron"]').click();
-  await p.locator('[data-answer="perzeptron"]').fill('9.0');
+  await p.locator('[data-answer="neuron_wozu"]').fill('9.0');
   await p.locator('a[href="#sicherung"]').first().click();
   await p.locator('#restore-answers').setInputFiles('/tmp/ki-portal-answers.json');
   await p.waitForFunction(()=>document.querySelector('#answers-transfer-status')?.textContent?.includes('wiederhergestellt'));
   await p.locator('.nav a[href="#perzeptron"]').click();
-  assert.equal(await p.locator('[data-answer="perzeptron"]').inputValue(),'0.5');
+  assert.equal(await p.locator('[data-answer="neuron_wozu"]').inputValue(),'0.5');
   assert.equal(await p.locator('[data-answer="xornetz_1"]').inputValue(),'3');
   await p.locator('.sidebar-bottom a[href="#journal"]').click();
   assert.match(await p.locator('[data-journal="names"]').inputValue(),/Ada/);
@@ -339,7 +348,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   await p.locator('#restore-package').setInputFiles('/tmp/ki-portal-backup.zip');await p.waitForFunction(()=>document.querySelector('#download-status').textContent.includes('Projektstand wiederhergestellt'));
   await p.locator('.sidebar-bottom a[href="#journal"]').click();assert((await p.locator('[data-journal="names"]').inputValue()).includes('Ada'));
   await p.locator('.nav a[href="#perzeptron"]').click();
-  assert.equal(await p.locator('#perzeptron [data-answer="perzeptron"]').inputValue(),'0.5');await p.locator('.nav a[href="#netze"]').click();assert.equal(await p.locator('#netze [data-answer="xornetz_1"]').inputValue(),'3');
+  assert.equal(await p.locator('#perzeptron [data-answer="neuron_wozu"]').inputValue(),'0.5');await p.locator('.nav a[href="#netze"]').click();assert.equal(await p.locator('#netze [data-answer="xornetz_1"]').inputValue(),'3');
   await p.locator('.nav a[href="#sprache"]').click();
   assert.equal(await p.locator('#sprache [data-answer="pst_beob"]').inputValue(),'Am Samstag gehe ich Brot');assert.equal(await p.locator('#sprache [data-answer="netz_kennt"]').inputValue(),'ja');
   await p.locator('.nav a[href="#gesellschaft"]').click();
