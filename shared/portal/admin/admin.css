@@ -793,3 +793,16 @@ button[aria-current=true] .chapter-number{color:var(--accent);background:#fff;bo
 
 /* Worksheet form: keep the task and exact print preview side by side. */
 .worksheet-task{margin:12px 0;border:1px solid var(--line);border-radius:8px;background:white}.worksheet-task>summary{padding:12px;font-weight:650;cursor:pointer}.worksheet-task>.detail-body{padding:12px}.worksheet-task .field{display:grid;gap:5px;margin:10px 0}.worksheet-task textarea{min-height:70px;width:100%}.worksheet-edit-table{table-layout:fixed;width:100%;border-collapse:collapse}.worksheet-edit-table td,.worksheet-edit-table th{padding:3px;border:1px solid var(--line)}.worksheet-edit-table textarea{padding:4px;min-height:45px;width:100%;resize:vertical}
+
+/* Generated lesson actions may wrap in a narrow preview pane. Reserve their
+   actual height instead of letting the fixed heading overlap the iframe. */
+.split-editor .split-preview:has(#editGeneratedPlan:not([hidden])){
+  grid-template-rows:auto var(--pane-height);height:auto
+}
+.split-editor .preview-heading:has(#editGeneratedPlan:not([hidden])){
+  height:auto;min-height:34px;gap:6px
+}
+.split-editor #editGeneratedPlan{
+  max-width:100%;min-width:0;padding:6px 9px;font-size:12px;line-height:1.35;
+  white-space:normal;overflow-wrap:anywhere;text-align:center
+}
