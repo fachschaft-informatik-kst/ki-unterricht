@@ -40,10 +40,10 @@ Jedes Bild wird proportional in **224 × 224 RGB-Pixel** eingepasst, mit weissem
 
 ## Vergleich
 
-A: acht Fotos aus T1 pro Klasse. B: vier aus T1 und vier aus T2 pro Klasse. Auswahl, Netz, Epochen und Startwert sind vorbereitet. V1 hilft auswählen. P1/P2 erst nach der begründeten Auswahl prüfen.
+A: acht Fotos aus T1 pro Klasse. B: vier aus T1 und vier aus T2 pro Klasse. Bildauswahl und 60 Epochen sind vorbereitet; Netzparameter werden vor dem Vergleich festgelegt. V1 hilft auswählen. P1/P2 erst nach der begründeten Auswahl prüfen; Gesamtwert und Gruppenwerte getrennt betrachten.
 
 Ein Lauf, eine Validierungsgruppe und zwei Testgruppen erlauben nur vorsichtige Aussagen. Auch die konkreten Bilder ändern sich; ein Unterschied ist kein isolierter Beweis für den Einfluss der Vielfalt.
 
 ## Übung oder Ersatz
 
-`UEBUNG` verwendet 80 ausgewählte künstliche Formen aus dem mitgelieferten Datensatz mit echten MobileNet-Merkmalen. `ERSATZ` verwendet nach Absprache dieselben Daten; die Frage muss sich auf diese Formen beziehen. Keine eigene Fotosammlung oder Übertragbarkeit auf echte Fotos behaupten.
+`UEBUNG` verwendet 80 echte Commons-Referenzfotos von Leopard/Jaguar. `ERSATZ` nutzt nach Absprache dieselben Fotos; die automatisch gebildeten Gruppen haben keine gesicherte Exemplaridentität. Die Übung zeigt die Bedienung und Interpretation, nicht den kausalen Effekt der Exemplarvielfalt. Quellen stehen in der JSON. Die synthetischen Formen bleiben nur interne technische Prüfdaten.

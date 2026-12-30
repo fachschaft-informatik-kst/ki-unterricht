@@ -190,8 +190,8 @@ def training_zeigen(exp):
         if run is None:
             continue
         h=np.asarray(run['verlauf'])
-        axes[0].plot(h[:,0],h[:,1],marker=marker,markersize=3,color=ki.DATENFARBEN['Training'],label=name)
-        axes[1].plot(h[:,0],h[:,2]*100,marker=marker,markersize=3,color=ki.DATENFARBEN['Training'],label=name)
+        axes[0].plot(h[:,0],h[:,1],marker=marker,ls='-' if name=='A' else '--',markersize=3,color=ki.DATENFARBEN['Training'],label=name)
+        axes[1].plot(h[:,0],h[:,2]*100,marker=marker,ls='-' if name=='A' else '--',markersize=3,color=ki.DATENFARBEN['Training'],label=name)
     axes[0].set(title='Lernfehler',xlabel='Epoche',ylabel='Fehlerwert')
     axes[1].set(title='Richtige Trainingsvorhersagen',xlabel='Epoche',ylabel='Trefferquote (%)',ylim=(0,105))
     for ax in axes:
@@ -305,7 +305,7 @@ def vergleich_zeigen(exp):
     ax.axhline(50,ls=':',c='#52656a');ax.text(.5,52,'Immer dieselbe Klasse: 50 %',ha='center',fontsize=9)
     plt.tight_layout();plt.show()
     for name,train,val in zeilen:print(f'{name}: Training {train:.0f} % · Validierung {val:.0f} % · Abstand {train-val:+.0f} Prozentpunkte')
-    print('Blau, gestrichelt: Training. Gold: Validierung. Diese Bilder kennt das Netz; V1 zeigt neue Exemplare. Ein grosser Abstand heisst: Das Netz erkennt Gesehenes besser als Neues (Überanpassung).')
+    print('Blau, gestrichelt: Training (bekannte Bilder). Gold: Validierung (V1, neue Exemplare). Ein grosser Abstand heisst: Das Netz erkennt Gesehenes besser als Neues (Überanpassung).')
     e=exp['einstellungen']
     print(f"Beide Varianten: 8 Trainingsbilder pro Klasse · {e['varianten'][0]['neuronen']} Neuronen · Lernrate {e['lernrate']:g} · {e['epochen']} Epochen · Startwert(e) {e['seeds']}.")
     print('A: 8 Fotos aus T1. B: je 4 aus T1 und T2. Validierung: nur V1.')
@@ -346,6 +346,16 @@ def projekt_test(exp, variante='B', begruendung='', freigabe=False):
     result=ki.abschlusstest(exp,variante,begruendung,freigabe)
     if result is not None:
         print(f"Modellwahl: {result['variante']} · Begründung: {result['begruendung']}")
+        if 'gruppenwerte' in result:
+            import matplotlib.pyplot as plt
+            gruppen = result['gruppenwerte']
+            werte = [result['mittelwert'], gruppen['P1']['mittelwert'], gruppen['P2']['mittelwert']]
+            fig, ax = plt.subplots(figsize=(6,3))
+            bars = ax.bar(['P1/P2 gesamt (32)', 'P1 (16)', 'P2 (16)'],
+                          np.array(werte)*100, color=ki.DATENFARBEN['Test'])
+            ax.bar_label(bars, labels=[f'{v:.1%}' for v in werte], padding=3)
+            ax.set(ylim=(0,110), ylabel='Richtige Vorhersagen (%)', title='Abschlusstest · festgelegte Variante')
+            plt.tight_layout();plt.show()
         beispiele(exp,variante,test=True)
     return result
 
@@ -394,3 +404,48 @@ def fremdtest(exp, eigene, variante=None):
     else:print('Das fremde Modell trennt Ihre Klassen kaum besser als Raten. Es hat diese Unterscheidung nie gelernt.')
     print('Das Modell kann nur zwischen seinen zwei Klassen wählen; «weder noch» kennt es nicht. Ein hoher Modellwert heisst nicht, dass es sich auskennt.')
     return dict(variante=variante,matrix=M,trennschaerfe=float(trenn),zuordnung=best,mittlerer_modellwert=float(sicher.mean()))
+
+
+def protokoll_laden(upload):
+    """Read exactly one original protocol from the upload widget (ipywidgets 7/8)."""
+    values = list(upload.value.values()) if isinstance(upload.value, dict) else list(upload.value)
+    ki.pruefe(len(values) == 1, 'Genau ein originales Versuchsprotokoll.json auswählen.')
+    doc = json.loads(bytes(values[0]['content']).decode('utf-8'))
+    ki.pruefe(isinstance(doc, dict) and isinstance(doc.get('klassen'), list) and
+               len(doc['klassen']) == 2 and all(isinstance(x,str) and x.strip() for x in doc['klassen']),
+               'Kein gültiges Bildprojekt-Protokoll.')
+    ki.pruefe(isinstance(doc.get('abschlusstest'), dict), 'Originalprojekt muss bereits getestet sein.')
+    return doc
+
+
+def fremdmodell_wiederherstellen(daten, protokoll):
+    """Rebuild the originally selected model; reject mismatched inputs before fitting."""
+    ki.pruefe(daten.klassen == protokoll.get('klassen'), 'Klassen oder Reihenfolge stimmen nicht mit dem Protokoll überein.')
+    ki.pruefe(daten.checksum == protokoll.get('daten_sha256'), 'Fotostudio-JSON passt nicht zum Protokoll (Prüfsumme).')
+    e = protokoll['einstellungen']
+    varianten = e['varianten']
+    ki.pruefe(e['weg'] == 'vielfalt' and e['epochen'] == 60 and e.get('daten_seed',2026)==2026
+              and len(e['seeds']) == 1 and len(varianten) == 2 and
+              [v['name'] for v in varianten] == ['A','B'] and
+              [v['personen'] for v in varianten] == [['T1'], ['T1','T2']] and
+              all(v['bilder_pro_klasse']==8 for v in varianten) and
+              varianten[0]['neuronen']==varianten[1]['neuronen'],
+              'Versuchsaufbau entspricht nicht dem Bildprojekt.')
+    ki.pruefe(e.get('auswahl_startwert') in (None,11), 'Unbekannte Bildauswahlregel.')
+    original = protokoll['abschlusstest']
+    ki.pruefe(original['variante'] in ('A','B') and len(original['begruendung'].strip())>=30,
+              'Originale Modellwahl oder Begründung fehlt.')
+    exp = vergleichen(daten, neuronen=varianten[0]['neuronen'], lernrate=e['lernrate'],
+                      startwert=e['seeds'][0], feste_auswahl=e.get('auswahl_startwert')==11)
+    laeufe = protokoll['laeufe']
+    ki.pruefe(len(laeufe)==2, 'Zwei originale A/B-Läufe erwartet.')
+    for r, alt in zip(exp['laeufe'], laeufe):
+        ki.pruefe(r['variante']==alt['variante'] and r['seed']==alt['seed'] and
+                  [daten.ids[i] for i in r['ids']]==alt['training_ids'], 'Originale Trainingsbildauswahl stimmt nicht überein.')
+        print(f"{r['variante']}: V1 Original {alt['val']:.1%} · Nachlauf {r['val']:.1%}")
+    vergleich_zeigen(exp)
+    result = projekt_test(exp, original['variante'], original['begruendung'], True)
+    print(f"Abschlusstest: Original {original['mittelwert']:.1%} · Nachlauf {result['mittelwert']:.1%}")
+    if any(r['val'] != alt['val'] for r,alt in zip(exp['laeufe'],laeufe)) or result['mittelwert'] != original['mittelwert']:
+        print('Abweichung: im Prüfbericht dokumentieren; auch Bibliotheksversionen können eine Rolle spielen. Nicht optimieren.')
+    return exp, result

@@ -50,13 +50,16 @@ for folder, labels in sets:
     d = foto.projekt_laden("EIGENE_DATEN", labels, dateien=[collection])
     assert d.X.shape == (80, 1280)
     assert len(d.val) == 16 and len(d.test) == 32
-    exp = foto.vergleichen(d)
+    exp = foto.vergleichen(d, feste_auswahl=True)
     validation = {r["variante"]: float(r["val"]) for r in exp["laeufe"]}
     foto.vergleich_zeigen(exp)
     plt.savefig(args.output / ("-".join(labels) + "-validierung.png"), dpi=130, bbox_inches="tight")
     repeat = []
     if args.course.endswith("4-klasse"):
-        more = foto.vergleichen(d, wiederholen=True)
+        more = foto.startwerte_pruefen(exp)
+        for r in more['laeufe']:
+            original = next(x for x in exp['laeufe'] if x['variante']==r['variante'])
+            np.testing.assert_array_equal(r['ids'], original['ids'])
         repeat = [{"variante": r["variante"], "seed": r["seed"], "val": float(r["val"])}
                   for r in more["laeufe"]]
         choice = max(("A", "B"), key=lambda v: np.mean([r["val"] for r in repeat if r["variante"] == v]))
@@ -67,6 +70,8 @@ for folder, labels in sets:
     result = foto.projekt_test(exp, choice, reason, True)
     plt.savefig(args.output / ("-".join(labels) + "-testbeispiele.png"), dpi=130, bbox_inches="tight")
     assert result["n_bilder"] == 32
+    assert [result["gruppenwerte"][g]["n_bilder"] for g in ("P1", "P2")] == [16,16]
+    assert np.isclose(result["mittelwert"], np.mean([v["mittelwert"] for v in result["gruppenwerte"].values()]))
     protocol = ki.protokoll(exp, export=False)
     protocol["validierungswiederholungen"] = repeat
     protocol["referenz_gruppierung"] = manifest["grouping"]
@@ -83,9 +88,8 @@ for folder, labels in sets:
 for i, exp in enumerate(experiments):
     folder, labels = sets[i]
     fresh = foto.projekt_laden("EIGENE_DATEN", labels, dateien=[folder / "beispielbilder_fotostudio.json"])
-    replay = foto.vergleichen(fresh)
     old = exp["test"]
-    new = foto.projekt_test(replay, old["variante"], old["begruendung"], True)
+    replay, new = foto.fremdmodell_wiederherstellen(fresh, ki.protokoll(exp, export=False))
     assert new == old
     assert [r["val"] for r in exp["laeufe"]] == [r["val"] for r in replay["laeufe"]]
     foreign = foto.fremdtest(replay, data[1-i])

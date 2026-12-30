@@ -21,7 +21,7 @@
             </div>
           </div>
           <p class="ab-legend"><span><i class="ab-photo t1"></i> T1</span><span><i class="ab-photo t2"></i> T2</span><small>Blau = Training; T2 ist schraffiert. Jedes Kästchen steht für ein Foto; dargestellt ist eine der beiden Klassen.</small></p>
-          <div class="ab-constants"><strong>Bleibt gleich</strong><div><span>16 Trainingsbilder</span><span>Gewählte Neuronenzahl</span><span>Gewählte Lernrate</span><span>Gewählter Startwert</span><span>60 Epochen</span><span class="data-role-validation">V1: 16 Bilder</span></div></div>
+          <div class="ab-constants"><strong>Bleibt gleich</strong><div><span>16 Trainingsbilder</span><span>16 Neuronen</span><span>Lernrate 0,003</span><span>Startwert 11</span><span>60 Epochen</span><span class="data-role-validation">V1: 16 Bilder</span></div></div>
         </article>
         <p class="ab-note">Bei eigenen Daten: vergleichbare Beleuchtung, Hintergründe und Perspektiven wählen. Unterschiede können trotzdem mehrere Ursachen haben.</p>
       </section>
@@ -49,15 +49,15 @@
         <h3><span class="ab-number">3</span> Durchführen und auswerten</h3>
         <p>Arbeiten Sie im <strong>Notebook «Unser Versuch»</strong>. Dort sind alle Schritte vorbereitet. Sie ändern nur Einstellungen und analysieren die Ausgaben; eigener Python-Code ist nicht nötig.</p>
         <div class="ab-decisions">
-          <div><strong>Neuronenzahl · 4–32</strong><p>Ausgang: 16. Mehr Neuronen können komplexere Muster lernen, aber auch überanpassen.</p></div>
-          <div><strong>Lernrate · 0,001–0,03</strong><p>Ausgang: 0,003. Kleine Werte ändern Gewichte vorsichtiger, grössere stärker.</p></div>
-          <div><strong>Startwert · 11 / 22 / 33</strong><p>Ausgang: 11. Bestimmt die zufällige Initialisierung und Lernreihenfolge. Höher ist nicht besser; die Bildauswahl bleibt gleich.</p></div>
+          <div><strong>Neuronenzahl · 16</strong><p>Mehr Neuronen können komplexere Muster lernen, aber auch überanpassen.</p></div>
+          <div><strong>Lernrate · 0,003</strong><p>Kleine Werte ändern Gewichte vorsichtiger, grössere stärker.</p></div>
+          <div><strong>Startwert · 11</strong><p>Bestimmt die zufällige Initialisierung und Lernreihenfolge. Höher ist nicht besser; die Bildauswahl bleibt gleich.</p></div>
         </div>
         <div class="ab-actions"><a class="btn primary" href="#projekt-werkbank">Notebook «Unser Versuch» öffnen</a><a class="btn" href="#projekt-reflexionen">Reflexion 3 im Journal</a></div>
         <ol class="ab-checks">
           <li><b>Parameter erkunden:</b> Die Lehrperson kann eine Änderung mit Leopard/Jaguar gemeinsam demonstrieren.</li>
           <li><b>Daten prüfen:</b> eigene Fotostudio-JSON importieren oder mit Leopard/Jaguar einen Probelauf machen.</li>
-          <li><b>Gemeinsame Einstellungen festlegen:</b> gewählte Neuronenzahl, Lernrate und Startwert im Journal begründen. Für A und B gleich halten.</li>
+          <li><b>Vorgegebene Einstellungen:</b> für A und B unverändert lassen und im Journal erklären, weshalb das für einen fairen Vergleich wichtig ist.</li>
           <li><b>A und B trainieren:</b> Lernfehler und Trefferquoten ansehen.</li>
           <li><b>Ein Bild untersuchen:</b> Merkmale, Aktivierungen der Neuronen und Klassenwerte vergleichen.</li>
           <li><b>V1 auswerten:</b> richtige, falsche und unsichere Vorhersagen vergleichen.</li>
@@ -71,7 +71,7 @@
           <div><strong>Einordnen</strong><p>B muss nicht besser sein. V1 enthält bei eigenen Daten nur ein Exemplar je Klasse; 16 Fotos sind nicht 16 unabhängige Exemplare. Kleine Unterschiede sind kein sicherer Beleg.</p></div>
           <div><strong>Entscheiden</strong><p>Wahl A oder B und Begründung einmal im Notebook dokumentieren und von der Lehrperson prüfen lassen. Bei ähnlichen Ergebnissen konkrete Beispiele als zusätzliches Argument nutzen.</p></div>
         </div>
-        <div class="ab-test-lock"><strong>P1/P2 bleiben gesperrt</strong><span>Erst nach der begründeten Wahl einmal testen. Danach keine neue Modellwahl und kein weiteres Training.</span></div>
+        <div class="ab-test-lock"><strong>P1/P2 bleiben gesperrt</strong><span>Erst nach der begründeten Wahl einmal testen. P1 und P2 getrennt und zusammen betrachten. Danach keine neue Modellwahl und kein weiteres Training.</span></div>
       </section>
     </div>
     <nav class="page-next" aria-label="Weiter im Projekt">

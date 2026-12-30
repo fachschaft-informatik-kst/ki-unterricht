@@ -48,14 +48,14 @@ Die Python-Zellen hier öffnen, bearbeiten und mit Shift + Enter ausführen.
   <details class="journal-step">
     <summary>3 · Lernen &amp; Vergleich – vor dem Test<span class="completion" data-completion="2"></span></summary>
     <div class="detail-body">
-      <label class="field"><span>a) Warum haben Sie diese Netzgrösse und Lernrate gewählt?<br>b) Was fällt im Lernverlauf und im Vergleich von Training und V1 auf? Nutzen Sie die Ausgaben als Belege.</span><textarea data-basis-answer="comparison" maxlength="20000" placeholder="Unsere Einstellungen passen, weil …; auffällig ist …; das könnte bedeuten …" rows="5"></textarea></label>
+      <label class="field"><span>a) Warum bleiben die vorgegebene Netzgrösse, Lernrate und der Startwert für A und B gleich?<br>b) Was fällt im Lernverlauf und im Vergleich von Training und V1 auf? Nutzen Sie die Ausgaben als Belege.</span><textarea data-basis-answer="comparison" maxlength="20000" placeholder="Die Einstellungen bleiben gleich, weil …; auffällig ist …; das könnte bedeuten …" rows="5"></textarea></label>
       <label class="field"><span>a) Warum ist A/B ein fairer Vergleich?<br>b) Was macht das Ergebnis trotzdem unsicher? Die Modellwahl begründen Sie nur im Notebook.</span><textarea data-basis-answer="selection" maxlength="20000" placeholder="Fair, weil …; unsicher bleibt …" rows="3"></textarea></label>
     </div>
   </details>
   <details class="journal-step">
     <summary>4 · Abschlusstest &amp; Grenzen<span class="completion" data-completion="3"></span></summary>
     <div class="detail-body">
-      <label class="field"><span>a) Vergleichen Sie V1 mit dem Abschlusstest. Was bedeutet der Unterschied?<br>b) Warum darf jetzt nicht mehr trainiert werden?</span><textarea data-basis-answer="test" maxlength="20000" placeholder="Im Vergleich zu V1 …; unabhängig, weil …" rows="3"></textarea></label>
+      <label class="field"><span>a) Vergleichen Sie V1 mit dem Abschlusstest. Was fällt auch bei P1 und P2 auf?<br>b) Warum darf jetzt nicht mehr trainiert werden?</span><textarea data-basis-answer="test" maxlength="20000" placeholder="Im Vergleich zu V1 …; unabhängig, weil …" rows="3"></textarea></label>
       <label class="field"><span>a) Wählen Sie ein konkretes Testbild (Bildnummer) und erklären Sie die Vorhersage.<br>b) Welche mögliche Ursache gibt es für einen Fehler oder eine Unsicherheit? Wenn alles richtig ist, nennen Sie eine nicht geprüfte Situation.</span><textarea data-basis-answer="examples" maxlength="20000" placeholder="Bild Nr. …; Beobachtung …; mögliche Erklärung …" rows="3"></textarea></label>
       
     </div>
