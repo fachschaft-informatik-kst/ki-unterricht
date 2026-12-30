@@ -8,7 +8,7 @@
 
 Wählen Sie aus den zwölf Projektideen zwei Klassen, die kein anderes Tandem verwendet. Die Lehrperson führt in die Datenregeln ein und nimmt Ihre Exemplarliste ab. Sammeln Sie danach 80 Fotos: fünf unabhängige Gruppen, je acht Fotos pro Klasse und Gruppe. Gleiche Aufnahmebedingungen für beide Klassen; Personen nur mit Einverständnis. Details: `ki_fotodaten.md`.
 
-Für den eigenen Versuch sind 16 Neuronen, Lernrate 0.003 und Startwert 11 vorgegeben. Die Lehrperson kann eine Parameteränderung mit Leopard/Jaguar demonstrieren. Erklären Sie im Journal, warum A und B dieselben Einstellungen verwenden.
+Für den eigenen Versuch sind 16 Neuronen, Lernrate 0.003 und Startwert 11 vorgegeben. Die 60 Epochen sind ebenfalls festgelegt. Erklären Sie im Journal, was im A/B-Vergleich verändert wird und was gleich bleibt.
 
 | Variante A | Variante B | Gleich bleibt |
 |---|---|---|
@@ -22,7 +22,7 @@ Das Notebook speichert Einstellungen, Lernkurven, Vorhersagen und Modellwahl. Sc
 
 1. Anwendung und Vermutung: Klassen, Nutzen und Vermutung.
 2. Datenplan und Quellen: Gruppen, Herkunft und mögliches Datenproblem.
-3. Lernen und Vergleich: gleiche Einstellungen erklären, Lernverlauf und fairen Vergleich beurteilen. Modellwahl einmal im Notebook begründen.
+3. Lernen und Vergleich: fairen Vergleich erklären und Lernverlauf beurteilen. Modellwahl einmal im Notebook begründen.
 4. Abschlusstest und Grenzen: Unterschied zu V1 und getrennte Werte für P1 und P2 deuten und ein konkretes Testbild erklären.
 5. Fazit: Erkenntnis und nächster Versuch.
 

@@ -742,6 +742,17 @@ def frage(text, optionen, richtig, erklaerung):
     return antwort,feedback
 
 
+def selbstcheck_ziffern():
+    """Interaktiver Selbstcheck; kein Lösungsschlüssel im Schülernotebook."""
+    return frage('Wie viele Ausgabeneuronen hat das Ziffernnetz, und was bedeutet das?',
+        ['Eines: Es gibt die erkannte Ziffer direkt als Zahl aus',
+         'Zehn: Jedes steht für eine Ziffer, und die Ausgabe mit dem höchsten Wert ist die Antwort',
+         'Vierundsechzig: Jedes steht für einen Pixel',
+         'Sechzehn: so viele, wie es versteckte Neuronen gibt'],
+        richtig=1,
+        erklaerung='Zehn Ausgaben für die Ziffern 0 bis 9. Die 64 Pixel sind die Eingaben, die 16 Neuronen bilden die versteckte Schicht.')
+
+
 def _zahl(v):
     return f'{round(float(v), 6):g}'
 
