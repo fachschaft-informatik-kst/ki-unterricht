@@ -50,14 +50,14 @@ TEST_FREIGEBEN = True
 test = foto.projekt_test(experiment, AUSGEWAEHLT, BEGRUENDUNG, TEST_FREIGEBEN)
 ```
 
-- Test zeigt 32 Bilder in der Gesamtauswertung sowie P1 und P2 mit je 16 Bildern. Danach nicht optimieren. Reflexion 4 mit zwei konkreten Vorhersagen (1. Klasse) bzw. drei (4. Klasse) ausfüllen. Richtige Beispiele sind zulässig.
+- Test zeigt 32 Bilder in der Gesamtauswertung sowie P1 und P2 mit je 16 Bildern. Danach nicht optimieren. Reflexion 4 mit einer konkreten Vorhersage (1. Klasse) bzw. zwei (4. Klasse) ausfüllen. Richtige Beispiele sind zulässig.
 - Reflexion 5: Erkenntnis, Grenzen, nächster Versuch. Protokollzelle ausführen, Versuchsprotokoll.json herunterladen. Notebook sichern.
 
 ## 5. Eigene Abgabe sichern
 
 In «Notizen & Projekt» die Fotostudio-JSON und die Originalfotos hinzufügen bzw. prüfen, ob sie bereits vorhanden sind. «Ganzes Projekt als ZIP sichern» verwenden. Die beiden ZIPs eindeutig benennen (z.B. Wildtiere-1klasse.zip, Instrumente-1klasse.zip).
 
-Entpacken und kontrollieren: Journal.html, Projekt-Notebook, Versuchsprotokoll.json und Fotostudio-JSON (1. Klasse: fotodaten/, 4. Klasse: daten/), Originalfotos und Quellen separat bzw. im Paket. Bei fehlendem Protokoll die Datei aus dem Notebook zusätzlich sichern. ZIP nicht im produktiven Moodle-Kurs einreichen. Ein Probeupload ist nur in einem Testabgabekanal sinnvoll.
+Entpacken und kontrollieren: Journal.html, Projekt-Notebook, Versuchsprotokoll.json und Fotostudio-JSON (1. Klasse: daten/notebook-uploads/ bzw. fotodaten/, 4. Klasse: daten/), Originalfotos und Quellen separat bzw. im Paket. Bei fehlendem Protokoll die Datei aus dem Notebook zusätzlich sichern. ZIP nicht im produktiven Moodle-Kurs einreichen. Ein Probeupload ist nur in einem Testabgabekanal sinnvoll.
 
 ## 6. Fremdmodell prüfen (DL 6 bzw. DL 8)
 

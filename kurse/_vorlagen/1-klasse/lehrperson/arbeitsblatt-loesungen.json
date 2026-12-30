@@ -430,18 +430,13 @@
     },
     "Fiktives Beispiel: A 11/16, B 14/16 auf V1. B vor dem Test wählen, weil drei Bilder mehr richtig erkannt werden. Das ist kein allgemeiner Beweis; Licht oder Hintergrund können mitwirken. Bei Gleichstand mit konkreten Beispielen begründen.",
     {
-      "text": "Fiktives Beispiel: 26/32 richtige Vorhersagen = 81,25 %. Apfel → Apfel (richtig), Birne → Apfel (falsch), Birne → Birne (richtig). Nur die tatsächlich beobachteten Bilder und Zahlen verwenden. Keine weitere Optimierung nach Testeinsicht.",
+      "text": "Fiktives Beispiel: 26/32 richtige Vorhersagen = 81,25 %. Birne → Apfel (falsch). Nur die tatsächlich beobachteten Bilder und Zahlen verwenden. Keine weitere Optimierung nach Testeinsicht.",
       "tables": [
         [
           [
             "",
             "26/32 (Beispiel)",
             "81,25 %"
-          ],
-          [
-            "",
-            "Apfel → Apfel",
-            "Richtig"
           ],
           [
             "",

@@ -18,7 +18,7 @@
 Prüfen Sie nur die gewählte Variante an den unabhängigen Testbildern (Gruppen P1 und P2, siehe [Daten &amp; Fotos](#projekt-3)). Danach nichts mehr optimieren.
 <!-- MD:END -->
         <!-- MD:START -->
-Untersuchen Sie drei Beispiele und benennen Sie Grenzen; richtige Beispiele sind erlaubt.
+Untersuchen Sie zwei Beispiele und benennen Sie Grenzen; richtige Beispiele sind erlaubt.
 <!-- MD:END -->
         <p><a class="btn" href="#projekt-werkbank">Notebook «Unser Versuch» →</a> <a class="btn" href="#projekt-reflexionen">Reflexion 4 →</a></p>
       </div>

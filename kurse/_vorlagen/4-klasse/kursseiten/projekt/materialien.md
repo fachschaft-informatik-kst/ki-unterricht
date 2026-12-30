@@ -96,7 +96,7 @@ Unsere zwei Klassen: ____________________ / ____________________.
 | P1 | ____________________ | ____________________ | ______ |
 | P2 | ____________________ | ____________________ | ______ |
 
-**Stresstest:** Nehmen Sie P2 für **beide Klassen** an einem anderen Ort oder vor einem anderen Hintergrund auf als T1, T2, V1 und P1. Innerhalb von P2 bleiben die Bedingungen für beide Klassen gleich. Halten Sie den Ort in Reflexion 2 fest.
+**Stresstest (freiwillig):** Sie können P2 für **beide Klassen** an einem anderen Ort oder vor einem anderen Hintergrund aufnehmen als T1, T2, V1 und P1. Innerhalb von P2 bleiben die Bedingungen für beide Klassen gleich. Halten Sie in Reflexion 2 fest, ob P2 an einem anderen Ort entstanden ist.
 
 **Allein, 5 Min.:** Prüfen Sie ein eigenes P1-Beispiel. Ist es wirklich unabhängig? Notieren Sie einen möglichen Fehler und die Korrektur.
 
@@ -230,7 +230,7 @@ Testen Sie die begründet ausgewählte Variante **einmal auf P1/P2**. Das Notebo
 | 2: ____________________ | ______ | ______ | ____________________ |
 | 3: ____________________ | ______ | ______ | ____________________ |
 
-Falls keine Fehler auftreten, untersuchen Sie drei richtige Beispiele und die Grenzen des kleinen Tests. **Keine Fehler oder Ergebnisse erfinden.** Achten Sie darauf, ob Fehler vor allem Bilder mit anderem Hintergrund oder Ort betreffen (zum Beispiel ein Stresstest mit P2).
+Falls keine Fehler auftreten, untersuchen Sie zwei richtige Beispiele und die Grenzen des kleinen Tests. **Keine Fehler oder Ergebnisse erfinden.** Falls Sie P2 als Stresstest aufgenommen haben, achten Sie darauf, ob Fehler vor allem Bilder mit anderem Hintergrund oder Ort betreffen.
 
 **Reflexion 4–5 im bestehenden Journal:** In Reflexion 4 beantworten Sie auch: Welcher Teil hat unsere zwei Klassen unterscheiden gelernt (MobileNet oder das kleine Netz), und könnten Hintergrund oder Licht mitgeholfen haben? Welche Aussage stützen die Daten? Was bleibt ungesichert? Was wäre ein nächster Versuch? Wie waren Arbeitsteilung, Hilfen und Etappenplan? Erklären Sie sich gegenseitig das ganze Projekt, vom Foto mit seinem Label über das überwachte Training bis zur Vorhersage.
 

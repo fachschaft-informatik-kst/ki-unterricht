@@ -34,7 +34,7 @@
         <ol class="project-train-flow">
           <li><strong>1 · Fotos</strong><span>80 Bilder, zwei Labels.</span></li>
           <li class="model-fixed"><strong>2 · MobileNet</strong><span>1280 Merkmale pro Foto.</span><em>Vortrainiert · bleibt unverändert</em></li>
-          <li class="model-trained"><strong>3 · Kleines Netz</strong><span>4–32 Neuronen · 60 Epochen · Vorhersage mit Label vergleichen.</span><em>Hier wird wirklich trainiert!</em></li>
+          <li class="model-trained"><strong>3 · Kleines Netz</strong><span>16 Neuronen · 60 Epochen · Vorhersage mit Label vergleichen.</span><em>Hier wird wirklich trainiert!</em></li>
           <li><strong>4 · Ausgabe</strong><span>Zwei Klassenwerte; Prüfung mit neuen Bildern.</span></li>
         </ol>
         <div class="project-who-knows" id="projekt-wer-weiss-was">

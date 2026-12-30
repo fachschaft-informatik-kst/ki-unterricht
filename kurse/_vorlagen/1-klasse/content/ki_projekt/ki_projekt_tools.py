@@ -315,7 +315,7 @@ def abschlusstest(exp, variante='B', begruendung='', freigabe=False):
     if 'gruppenwerte' in result:
         for gruppe, wert in result['gruppenwerte'].items():
             print(f"{gruppe}: {wert['mittelwert']:.1%} ({wert['n_bilder']} Bilder)")
-        print('P1 und P2 enthalten neue Exemplare. Bei eigenen Fotos wird für P2 zusätzlich die Umgebung verändert. Eine Differenz isoliert den Hintergrundeffekt nicht.')
+        print('P1 und P2 enthalten neue Exemplare. Falls P2 an einem anderen Ort entstanden ist: Eine Differenz beweist nicht, dass der Hintergrund die Ursache ist.')
     fig,ax=plt.subplots(figsize=(6,5))
     pred=runs[0]['netz'].predict(d.X[d.test])
     ConfusionMatrixDisplay(confusion_matrix(d.y[d.test],pred,labels=np.arange(len(d.klassen))),display_labels=d.klassen).plot(ax=ax,cmap=__import__('matplotlib.colors', fromlist=['LinearSegmentedColormap']).LinearSegmentedColormap.from_list('test', ['white', DATENFARBEN['Test']]),colorbar=False)

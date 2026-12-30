@@ -1002,7 +1002,7 @@
       },
       "context": {
         "title": "Fünf unabhängige Exemplare je Klasse",
-        "text": "Pro Gruppe ein anderes Exemplar und acht Bilder davon. Beide Klassen sollen unter vergleichbaren Bedingungen aufgenommen werden; P2 dient als Stresstest mit anderem Hintergrund oder Ort.",
+        "text": "Pro Gruppe ein anderes Exemplar und acht Bilder davon. Beide Klassen sollen unter vergleichbaren Bedingungen aufgenommen werden; P2 kann als freiwilliger Stresstest an einem anderen Ort oder Hintergrund entstehen.",
         "explanation": "Ein Exemplar ist ein konkreter Gegenstand, nicht eine Aufnahme. Fünf verschiedene Exemplare pro Klasse ergeben fünf getrennte Gruppen mit je acht Bildern. Insgesamt sind es 80 Fotos. P2 soll neue Aufnahmebedingungen enthalten, die für beide Klassen vergleichbar sind."
       }
     },
@@ -1126,7 +1126,7 @@
     },
     {
       "title": "Abschlusstest",
-      "prompt": "Testen Sie die ausgewählte Variante einmal auf P1/P2. Notieren Sie richtig/gesamt über beide Gruppen und untersuchen Sie drei konkrete Beispiele.",
+      "prompt": "Testen Sie die ausgewählte Variante einmal auf P1/P2. Notieren Sie richtig/gesamt über beide Gruppen und untersuchen Sie zwei konkrete Beispiele.",
       "table": {
         "head": [
           "Ergebnis / Beispiel",
@@ -1146,11 +1146,6 @@
           ],
           [
             "Beispiel 2",
-            "",
-            ""
-          ],
-          [
-            "Beispiel 3",
             "",
             ""
           ]
