@@ -25,6 +25,36 @@ sys.path.insert(0, str(folder))
 import ki_foto_tools as foto
 import ki_projekt_tools as ki
 
+# Authored student notebooks: no answer key in a visible or expandable cell.
+sys.path.insert(0, str(folder.parent))
+import unterricht_tools as u
+from unittest.mock import patch
+for name in ('ziffernerkennung.ipynb', 'unterricht_tools.py'):
+    assert (folder.parent/name).read_bytes() == (template.parent/name).read_bytes(), name
+quiz = json.loads((folder.parent/'ziffernerkennung.ipynb').read_text())
+question = next(c for c in quiz['cells'] if c['id']=='e1364708')
+assert ''.join(question['source']).strip() == 'u.selbstcheck_ziffern();'
+assert question['metadata']['jupyter']['source_hidden'] is True
+assert 'ki-autostart' in question['metadata']['tags']
+with patch.object(u, 'display'):
+    answer, feedback = u.selbstcheck_ziffern()
+    assert answer.value is None and not feedback.value
+    answer.value = 0
+    assert 'Noch nicht' in feedback.value
+    answer.value = 1
+    assert 'Richtig' in feedback.value
+    answer.value = None
+    assert not feedback.value
+if args.grade == 1:
+    for path in (folder/'ki_tandemprojekt.ipynb', folder.parent/'basis_fotoprojekt.ipynb'):
+        nb=json.loads(path.read_text())
+        code='\n'.join(''.join(c['source']) for c in nb['cells'] if c['cell_type']=='code')
+        assert 'parameter_erkunden' not in code and 'startwerte_pruefen' not in code
+        assert 'wiederholen=True' not in code and 'STARTWERT_VERGLEICHEN' not in code
+        assert 'neuronen=16, lernrate=0.003, startwert=11, feste_auswahl=True' in code
+        assert path.read_bytes()==(template.parent/path.relative_to(folder.parent)).read_bytes()
+print('PASS hidden quiz source, feedback and fixed first-grade project')
+
 def rejects(call, message):
     try:
         call()

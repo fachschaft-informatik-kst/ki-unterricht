@@ -47,15 +47,14 @@
       </section>
       <section class="card ab-card ab-work">
         <h3><span class="ab-number">3</span> Durchführen und auswerten</h3>
-        <p>Arbeiten Sie im <strong>Notebook «Unser Versuch»</strong>. Dort sind alle Schritte vorbereitet. Sie ändern nur Einstellungen und analysieren die Ausgaben; eigener Python-Code ist nicht nötig.</p>
+        <p>Arbeiten Sie im <strong>Notebook «Unser Versuch»</strong>. Dort sind alle Schritte vorbereitet. Sie wählen Ihre Daten aus, führen die vorbereiteten Zellen aus und analysieren die Ergebnisse; die Netzparameter bleiben unverändert.</p>
         <div class="ab-decisions">
           <div><strong>Neuronenzahl · 16</strong><p>Mehr Neuronen können komplexere Muster lernen, aber auch überanpassen.</p></div>
           <div><strong>Lernrate · 0,003</strong><p>Kleine Werte ändern Gewichte vorsichtiger, grössere stärker.</p></div>
-          <div><strong>Startwert · 11</strong><p>Bestimmt die zufällige Initialisierung und Lernreihenfolge. Höher ist nicht besser; die Bildauswahl bleibt gleich.</p></div>
+          <div><strong>Startwert · 11</strong><p>Legt den zufälligen Ausgangszustand fest. Beide Varianten beginnen mit demselben Startwert.</p></div>
         </div>
         <div class="ab-actions"><a class="btn primary" href="#projekt-werkbank">Notebook «Unser Versuch» öffnen</a><a class="btn" href="#projekt-reflexionen">Reflexion 3 im Journal</a></div>
         <ol class="ab-checks">
-          <li><b>Parameter erkunden:</b> Die Lehrperson kann eine Änderung mit Leopard/Jaguar gemeinsam demonstrieren.</li>
           <li><b>Daten prüfen:</b> eigene Fotostudio-JSON importieren oder mit Leopard/Jaguar einen Probelauf machen.</li>
           <li><b>Vorgegebene Einstellungen:</b> für A und B unverändert lassen und im Journal erklären, weshalb das für einen fairen Vergleich wichtig ist.</li>
           <li><b>A und B trainieren:</b> Lernfehler und Trefferquoten ansehen.</li>

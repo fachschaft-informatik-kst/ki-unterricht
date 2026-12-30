@@ -48,7 +48,7 @@ Die Python-Zellen hier öffnen, bearbeiten und mit Shift + Enter ausführen.
   <details class="journal-step">
     <summary>3 · Lernen &amp; Vergleich – vor dem Test<span class="completion" data-completion="2"></span></summary>
     <div class="detail-body">
-      <label class="field"><span>a) Warum bleiben die vorgegebene Netzgrösse, Lernrate und der Startwert für A und B gleich?<br>b) Was fällt im Lernverlauf und im Vergleich von Training und V1 auf? Nutzen Sie die Ausgaben als Belege.</span><textarea data-basis-answer="comparison" maxlength="20000" placeholder="Die Einstellungen bleiben gleich, weil …; auffällig ist …; das könnte bedeuten …" rows="5"></textarea></label>
+      <label class="field"><span>a) Warum ist der Vergleich von A und B fair? Was wird verändert und was bleibt gleich?<br>b) Was fällt im Lernverlauf und im Vergleich von Training und V1 auf? Nutzen Sie die Ausgaben als Belege.</span><textarea data-basis-answer="comparison" maxlength="20000" placeholder="Der Vergleich ist fair, weil …; auffällig ist …; das könnte bedeuten …" rows="5"></textarea></label>
       <label class="field"><span>a) Warum ist A/B ein fairer Vergleich?<br>b) Was macht das Ergebnis trotzdem unsicher? Die Modellwahl begründen Sie nur im Notebook.</span><textarea data-basis-answer="selection" maxlength="20000" placeholder="Fair, weil …; unsicher bleibt …" rows="3"></textarea></label>
     </div>
   </details>
