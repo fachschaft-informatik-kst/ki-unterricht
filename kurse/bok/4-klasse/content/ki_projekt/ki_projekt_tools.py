@@ -297,6 +297,14 @@ def abschlusstest(exp, variante='B', begruendung='', freigabe=False):
     scores=[float(r['netz'].score(d.X[d.test],d.y[d.test])) for r in runs]
     result=dict(variante=variante, begruendung=begruendung, scores=scores, mittelwert=float(np.mean(scores)),
                 n_bilder=len(d.test), personen=list(d.test_personen))
+    # P1 and P2 are separately reported, but never used to select a model.
+    if set(d.test_personen) == {'P1', 'P2'}:
+        result['gruppenwerte'] = {}
+        for gruppe in ('P1', 'P2'):
+            ids = d.test[d.personen[d.test] == gruppe]
+            werte = [float(r['netz'].score(d.X[ids], d.y[ids])) for r in runs]
+            result['gruppenwerte'][gruppe] = dict(n_bilder=len(ids), scores=werte,
+                                                  mittelwert=float(np.mean(werte)))
     exp['test']=result;d.test_verwendet=True
     print(d.modus,'· Abschlusstest:',len(d.test),'Bilder von',len(d.test_personen),'Datengruppen')
     for r,s in zip(runs,scores):print(f'Lauf {r["seed"]}: {s:.1%}')
@@ -304,6 +312,10 @@ def abschlusstest(exp, variante='B', begruendung='', freigabe=False):
         print(f'Mittelwert: {np.mean(scores):.1%}; Spanne: {min(scores):.1%}–{max(scores):.1%}')
     else:
         print('Ein festgelegter Lauf; keine Aussage über die Schwankung zwischen Startwerten.')
+    if 'gruppenwerte' in result:
+        for gruppe, wert in result['gruppenwerte'].items():
+            print(f"{gruppe}: {wert['mittelwert']:.1%} ({wert['n_bilder']} Bilder)")
+        print('P1 und P2 enthalten neue Exemplare. Bei eigenen Fotos wird für P2 zusätzlich die Umgebung verändert. Eine Differenz isoliert den Hintergrundeffekt nicht.')
     fig,ax=plt.subplots(figsize=(6,5))
     pred=runs[0]['netz'].predict(d.X[d.test])
     ConfusionMatrixDisplay(confusion_matrix(d.y[d.test],pred,labels=np.arange(len(d.klassen))),display_labels=d.klassen).plot(ax=ax,cmap=__import__('matplotlib.colors', fromlist=['LinearSegmentedColormap']).LinearSegmentedColormap.from_list('test', ['white', DATENFARBEN['Test']]),colorbar=False)
