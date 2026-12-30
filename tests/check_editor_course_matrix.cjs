@@ -85,6 +85,24 @@ const server=http.createServer((req,res)=>{
         console.log("PASS "+slug+": theory chapters"+(profile.teacherArea===false?" without teacher area":" and private solutions")+" (no AVIVA plan)");
         continue;
       }
+      if(slug==="bok/1-klasse"){
+        await page.locator("#section").selectOption("basis-daten");
+        const start=root+"/kursseiten/basis-daten/000-start.md";
+        await page.locator("#chapters button").filter({has:page.locator(".chapter-file",{hasText:"000-start.md"})}).first().click();
+        await page.waitForFunction(start=>document.querySelector("#path")?.textContent===start,start);
+        await page.locator("#editGeneratedPlan").waitFor({state:"visible"});
+        await page.locator("#editGeneratedPlan").click();
+        await page.waitForFunction(root=>document.querySelector("#path")?.textContent===root+"/kursseiten/basis-daten/planung.json",root);
+        await page.locator("#planLesson").selectOption("1");
+        assert(!(await page.locator("#planFields").getByLabel("Lernziele").inputValue()).includes("4. Klasse"));
+        const recap=page.locator("#planFields").getByLabel("Rückblick (optional)");
+        const original=await recap.inputValue();
+        await recap.fill("Rückblick für den Regressionstest.");
+        await page.frameLocator("#preview").getByText("Rückblick für den Regressionstest.",{exact:false}).waitFor();
+        assert.equal(JSON.parse(await page.locator("#source").inputValue()).lessons[1].rueckblick,"Rückblick für den Regressionstest.");
+        await recap.fill(original);
+        assert(await page.locator("#editGeneratedPlan").isHidden());
+      }
       await page.locator("#section").selectOption(section.id);
       await page.locator("#chapters button").first().click();
       await page.waitForFunction(root=>document.querySelector("#path")?.textContent?.startsWith(root+"/kursseiten/"),root);

@@ -33,7 +33,8 @@ export function createPlanner(panel,onChange,onSelect=()=>{}){
     picker.value=String(selected);fields.replaceChildren();phases.replaceChildren();
     const overview=el("div",undefined,"plan-overview");
     for(const [key,title,multiline] of [
-      ["title","Titel",false],["goal","Lernziele",true],["question","Leitfrage",true],
+      ["title","Titel",false],["rueckblick","Rückblick (optional)",true],
+      ["goal","Lernziele",true],["question","Leitfrage",true],
       ["motivation","Motivation",true],["product","Erwartetes Lernergebnis",true],
       ["zeit","Zeitliche Hinweise (optional)",true]
     ])input(overview,title,lesson[key]||"",{multiline},v=>{lesson[key]=v;});

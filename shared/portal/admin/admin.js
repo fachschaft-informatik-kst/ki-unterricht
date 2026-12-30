@@ -719,6 +719,7 @@ function useFile(path,sha,content,original=content){
   if(isNotebook){renderNotebookCells();openRuntimeNotebook(content,path);}
   $("previewButton").hidden=isNotebook;
   $("previewHeading").hidden=isNotebook;
+  $("editGeneratedPlan").hidden=true;
   $("preview").hidden=isNotebook;
   $("codeEditor").hidden=isPlan||isNotebook||isGlossary||worksheet;
   // Every course editor has the same resizable two-column workspace.
@@ -1013,6 +1014,7 @@ function prepareNotebookPreview(content){
 }
 function preview(){
   saveDraft();
+  $("editGeneratedPlan").hidden=true;
   if(isWorksheet(state.current?.path)) { previewWorksheet().catch(error); return; }
   const isGlossary=state.current?.path===courseGlossaryPath();
   const isBasis=courseGrade()===1;
@@ -1020,6 +1022,17 @@ function preview(){
   applyCourseTheme();
   const previewBase=coursePreviewBase();
   let content=isGlossary?glossaryPreviewHtml(isBasis?"basis":"vertieft"):$("source").value;
+  // Generated lesson cards belong to the AVIVA plan, not the chapter source.
+  // Keep the action outside the script-free sandbox; only render a hint inside it.
+  const generatedSection=state.current?.path.split("/")[4];
+  if(chapterPath(state.current?.path||"")&&generatedSection===$("section").value){
+    const marker=/<!--\s*LESSONS:([a-z0-9-]+)\s*-->[\s\S]*?<!--\s*\/LESSONS:\1\s*-->/g;
+    content=content.replace(marker,(block,view)=>{
+      if(view!==generatedSection)return block;
+      $("editGeneratedPlan").hidden=false;
+      return '<p class="callout"><strong>Automatisch aus dem AVIVA-Plan erzeugt:</strong> Rückblick, Lernziele, Leitfrage und Motivation. Zum Bearbeiten die Schaltfläche über der Vorschau wählen.</p>';
+    });
+  }
   if(isGlossary){
     // Same semantic elements and stylesheet as scripts/glossary.py on the published pages.
   }else if(state.current?.path.endsWith("/planung.json")){
@@ -1046,7 +1059,7 @@ function preview(){
           '<td class="was">'+esc(step.text||"")+'</td>'+
           '<td class="min">'+(step.min?Number(step.min):"")+'</td></tr>';
       })).join("");
-      const detail=[["Leitfrage",lesson.question],["Motivation",lesson.motivation],["Lernergebnis",lesson.product]]
+      const detail=[["Rückblick",lesson.rueckblick],["Leitfrage",lesson.question],["Motivation",lesson.motivation],["Lernergebnis",lesson.product]]
         .filter(([name,value])=>value).map(([name,value])=>'<p><strong>'+name+':</strong> '+esc(value)+'</p>').join("");
       const sum=lesson.phases.reduce((total,phase)=>total+Number(phase.minutes||0),0);
       content='<span class="section-label">Unterrichtsplanung · '+(isBasis?"1.":"4.")+' Kurzgymnasium</span>'+
@@ -1718,6 +1731,7 @@ document.addEventListener("keydown",event=>{
 $("createLesson").addEventListener("click",addLesson);
 $("createLessonHere").addEventListener("click",addLessonToCurrentSection);
 $("editPlan").addEventListener("click",editPlan);
+$("editGeneratedPlan").addEventListener("click",editPlan);
 $("editMaterials").addEventListener("click",editMaterials);
 $("editWorksheets").addEventListener("click",()=>load(worksheetPath()));
 $("editWorksheetSolutions").addEventListener("click",()=>load(worksheetPath(true)));

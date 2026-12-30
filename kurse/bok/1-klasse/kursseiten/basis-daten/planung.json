@@ -109,7 +109,7 @@
       "view": "basis-daten",
       "title": "Bildprojekt: A/B-Versuch und Abschluss",
       "rueckblick": "Ergebnisse des vorherigen Versuchs aufgreifen.",
-      "goal": "Mit demselben Forschungsablauf wie in der 4. Klasse zwei Bildklassifikatoren fair vergleichen, die Auswahl auf V1 begründen und einmal auf P1/P2 testen.",
+      "goal": "Zwei Bildklassifikatoren fair vergleichen, die Modellwahl begründen und das gewählte Modell mit unabhängigen Testbildern prüfen.",
       "question": "Helfen vielfältigere Trainingsbilder bei unbekannten Beispielen?",
       "motivation": "Wir untersuchen eine nachvollziehbare Frage statt die höchste Trefferquote zu jagen.",
       "product": "Dokumentierte Datenquelle, fairer A/B-Vergleich, begründete Auswahl, unabhängiger Test, fünf kurze Reflexionen und eingereichtes Projekt-ZIP.",
