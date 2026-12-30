@@ -38,7 +38,10 @@ assert soup.select_one("#sprache-4 aside.turing-activity")
 assert soup.select_one("#memory-pairs[type='application/json']")
 for attr, values in contract["tags"].items():
     current = [tag.get(attr) for tag in soup.select(f"[{attr}]")]
-    assert len(current) == len(set(current)), f"Duplicate persistent key: {attr}"
+    # Notebook launchers are references, not persistent answer keys. The same
+    # notebook may be opened from multiple chapters (e.g. both Fremdmodell stages).
+    if attr != "data-lab":
+        assert len(current) == len(set(current)), f"Duplicate persistent key: {attr}"
     assert set(values) <= set(current), f"Removed or renamed saved state keys: {attr}"
 chapters = [tag["id"] for tag in soup.select("details.kapitel")]
 assert set(contract["chapters"]) <= set(chapters), "Existing lesson chapter removed"
