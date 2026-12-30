@@ -11,7 +11,7 @@
 
 <p class="callout"><strong>Bewertet wird Ihre Untersuchung, nicht die höchste Trefferquote.</strong> Journal, Notebook-Ausgaben und Versuchsprotokoll bilden gemeinsam den Leistungsnachweis.</p>
 
-**Ein geführtes Bildprojekt, individuelle Fachgespräche und ein unbenoteter Fremdcheck.** Die Untersuchung entspricht methodisch der 4. Klasse: T1/T2 für Training, V1 für die Modellauswahl, P1/P2 für den einmaligen unabhängigen Abschlusstest. Der Unterschied ist die stärkere Anleitung mit Kontrollpunkten und einem vorbereiteten Ersatzdatenweg.
+**Ein geführtes Bildprojekt, individuelle Fachgespräche und ein unbenoteter Fremdcheck.** T1/T2 dienen dem Training, V1 der Modellauswahl und P1/P2 dem einmaligen unabhängigen Abschlusstest. Kontrollpunkte und ein vorbereiteter Ersatzdatenweg unterstützen die Durchführung.
 
 ## Pflichtnachweise
 

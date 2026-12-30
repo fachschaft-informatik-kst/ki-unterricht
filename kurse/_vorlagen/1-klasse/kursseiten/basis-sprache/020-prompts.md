@@ -1,4 +1,3 @@
-<!-- Originalinhalt der 4. Klasse, für die 1. Klasse als Kern- bzw. Wahlstation übernommen. -->
 <details class="kapitel" id="basis-sprache-papagei" data-kurz="Das Papagei-Modell sagt das nächste Wort aus Häufigkeiten voraus." open>
   <summary><span class="kapitel-nr">2</span>
     <h2 class="kapitel-titel">Mit der Lernstrecke: Papagei-Modell</h2>

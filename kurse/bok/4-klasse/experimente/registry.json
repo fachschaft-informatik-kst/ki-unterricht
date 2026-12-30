@@ -1,19 +1,19 @@
 [
   {
     "source": "basis_neuron.ipynb",
-    "title": "1. Klasse: Neuron"
+    "title": "Grundlagen · Neuron"
   },
   {
     "source": "basis_netze.ipynb",
-    "title": "1. Klasse: Netze"
+    "title": "Grundlagen · Neuronale Netze"
   },
   {
     "source": "basis_bildmodell.ipynb",
-    "title": "1. Klasse: Bildprojekt"
+    "title": "Grundlagen · Ziffern und Buchstaben"
   },
   {
     "source": "basis_fotoprojekt.ipynb",
-    "title": "1. Klasse: Eigene Fotos"
+    "title": "Grundlagen · Fotoexperiment"
   },
   {
     "source": "perzeptron_und_neuronale_netze.ipynb",
