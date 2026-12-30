@@ -53,11 +53,18 @@ const server=http.createServer((req,res)=>{
     });
     const url="http://127.0.0.1:"+server.address().port+"/projekt/admin/";
     await page.goto(url);
-    await page.locator("#courseSelect option").first().waitFor({state:"attached"});
+    // The static HTML already contains course options before the async API startup.
+    // Wait for the completed editor initialization, not just those placeholders.
+    await page.waitForFunction(()=>document.querySelector("#notice")?.textContent.startsWith("Angemeldet. Kapitel auswählen."));
     assert.equal(await page.locator("#courseSelect option").count(),4);
     for(const profile of registry){
       const slug=profile.slug,root=profile.courseRoot;
-      await page.locator("#courseSelect").selectOption(keys[slug]);
+      const coursePicker=page.locator("#courseSelect");
+      if(await coursePicker.inputValue()!==keys[slug]){
+        await coursePicker.selectOption(keys[slug]);
+        const ready="Kurs gewechselt: "+profile.teacher+" · "+profile.grade+". Klasse.";
+        await page.waitForFunction(ready=>document.querySelector("#notice")?.textContent.startsWith(ready),ready);
+      }
       const manifest=JSON.parse(fs.readFileSync(path.join(ROOT,profile.manifest),"utf8"));
       const section=manifest.sections.find(section=>section.teaching);
       if(!section){
@@ -88,7 +95,9 @@ const server=http.createServer((req,res)=>{
       if(slug==="bok/1-klasse"){
         await page.locator("#section").selectOption("basis-daten");
         const start=root+"/kursseiten/basis-daten/000-start.md";
-        await page.locator("#chapters button").filter({has:page.locator(".chapter-file",{hasText:"000-start.md"})}).first().click();
+        // The full path is the editor’s stable chapter identity.
+        assert(chapters.some(chapter=>chapter.path===start),"Generated lesson chapter missing: "+start);
+        await page.locator(`#chapters button[title="${start}"]`).click();
         await page.waitForFunction(start=>document.querySelector("#path")?.textContent===start,start);
         await page.locator("#editGeneratedPlan").waitFor({state:"visible"});
         await page.locator("#editGeneratedPlan").click();
