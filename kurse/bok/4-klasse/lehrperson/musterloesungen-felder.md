@@ -73,7 +73,7 @@
 | `projekt_datencheck` | 1. V1 für den A/B-Vergleich. 2. P1 und P2 für den unabhängigen Abschlusstest nach der Wahl. 3. Nein: Dieselbe Person in T2 und P2 wäre ein Datenleck; neue Personen verwenden. |
 | `datenleck_versuch` | Beispiel (100 Trainingsbilder): mit Kopien etwa 96 %, mit neuen Bildern etwa 84 %; bei 40 Bildern etwa 100 % gegen 67 %, bei 400 etwa 96 % gegen 94 %. Der Wert mit Kopien misst das Wiedererkennen bekannter Bilder, nicht das Lernen; je weniger Trainingsbilder, desto stärker täuscht das Leck. Die Zahlen können abweichen, die Richtung nicht. |
 | `names` | Beispiel: Mia Muster · Luca Beispiel (fiktive Namen). |
-| `class` | Beispiel: 4a · Apfel oder Birne? |
+| `class` | Referenz-Probelauf · Leopard/Jaguar |
 | `purpose` | Referenz-Probelauf: Leopard und Jaguar unterscheiden. Ein solches Netz könnte beim Vorsortieren von Wildtieraufnahmen helfen, müsste aber mit weiteren unabhängigen Daten geprüft werden. |
 | `hypothesis` | B könnte auf V1 besser abschneiden, weil die Trainingsbilder aus T1 und T2 stammen. Bei den automatisch gebildeten Referenzgruppen ist die Exemplaridentität nicht geprüft; ein Unterschied beweist keinen Effekt der Exemplarvielfalt. |
 | `groups` | Wikimedia Commons, Quellen und Lizenzen stehen in den Referenzdateien. Licht, Perspektive und Hintergrund variieren. Die Dateien sind in Trainings-, Validierungs- und Testgruppen getrennt; die Identität der Tiere ist nicht gesichert. Bei eigenen Fotos konkrete Exemplare und Herkunft nennen. Nur eine unabhängige Aufteilung erlaubt eine aussagekräftige Prüfung der Übertragbarkeit. |

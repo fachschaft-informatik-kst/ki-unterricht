@@ -17,19 +17,14 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
 COURSES = tuple(f"{owner}/{grade}-klasse" for owner in ("bok", "_vorlagen") for grade in (1, 4))
 FILENAME = "musterloesungen.json"
-HINT = "Musterlösungen für Lehrpersonen. Beispielwerte und Texte aus Versuchen sind illustrativ, keine tatsächlichen Messungen. Die Datei enthält Textfelder; Import ersetzt den bisherigen Antwortstand. Nur in einem separaten Browserprofil verwenden."
+HINT = "Musterlösungen für Lehrpersonen. Die als Referenzlauf bezeichneten Werte stammen aus dem Commons-Lauf vom 13.12.2026 bzw. dem bezeichneten lokalen Nachlauf. Andere Beispielwerte sind illustrativ. Eigene Ergebnisse verwenden. Die Datei enthält Textfelder; Import ersetzt den bisherigen Antwortstand. Nur in einem separaten Browserprofil verwenden. Modellwahl einmal im Notebook begründen; die Beispiele im Journal zeigen Deutungen."
+HINT_GRADE_4 = " Neue Parametererkundung und Stabilitätsvergleich anhand der eigenen Ausgaben beantworten."
 SHORT = {
     "lr_005": "18 (Beispiel)",
     "lr_02": "7 (Beispiel)",
     "lr_05": "4 (Beispiel)",
     "lr_10": "4 (Beispiel)",
     "iris_richtig": "27 von 30 (Beispiel)",
-    "fremd_c_1": "23 (Beispiel)",
-    "fremd_c_2": "17 (Beispiel)",
-    "fremd_d_1": "19 (Beispiel)",
-    "fremd_d_2": "21 (Beispiel)",
-    "fremd_trenn": "55 % (Beispiel, keine Trefferquote)",
-    "fremd_wert": "64 % (Beispiel)",
     "video_zeit": "Zeitmarke aus dem Film (mm:ss)",
     "zif_2": "55 % (Beispiel)",
     "zif_4": "69 % (Beispiel)",
@@ -108,7 +103,7 @@ def payload(course: str) -> tuple[dict, list[str]]:
     else:
         schema = "ki-kursantworten-v1" if slug.startswith("bok/") else "ki-" + slug.replace("/", "-") + "-antworten-v1"
         data = {"schema": schema, "course": slug, "journal": values(journal_fields),
-                "answers": values(answer_fields), "progress": None, "_hinweis": HINT}
+                "answers": values(answer_fields), "progress": None, "_hinweis": HINT + HINT_GRADE_4}
     return data, missing
 
 
