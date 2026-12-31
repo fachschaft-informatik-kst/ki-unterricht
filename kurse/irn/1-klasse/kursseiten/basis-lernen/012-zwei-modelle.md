@@ -32,7 +32,7 @@ Ein **Entscheidungsbaum** ordnet etwas mit einer Reihe von Fragen ein. Jede Frag
             </thead>
             <tbody>
               <tr>
-                <td>Der Baum mit seinen Fragen und Blättern</td>
+                <td>Der ganze Baum</td>
                 <td>Ein Tier wird falsch eingeordnet: Der Baum bekommt eine neue Frage und ein neues Blatt.</td>
               </tr>
             </tbody>
