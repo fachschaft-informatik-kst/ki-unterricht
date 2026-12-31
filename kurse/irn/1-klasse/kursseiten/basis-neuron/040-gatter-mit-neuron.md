@@ -26,13 +26,42 @@ Jetzt sind Sie dran. Klicken Sie im Bild auf die Gewichte und den Bias und ände
 <!-- MD:END -->
     <div class="basis-neuron-viz" data-basis-gate data-edit="true" data-gate="NAND" data-soll="1,1,1,0" data-w="0,0" data-b="0"><p class="small muted">Das interaktive Neuron braucht JavaScript.</p></div>
     <details class="lernart-detail">
-      <summary>Tipp: Bedingungen aufstellen</summary>
+      <summary>Vier Bedingungen</summary>
       <div class="lernart-detail-body">
-      <p>Weil die Eingaben nur <span class="tex">0</span> oder <span class="tex">1</span> sind, wird <span class="tex">\Sigma + b</span> in jeder Zeile sehr einfach. Aus jeder Zeile der Wahrheitstabelle entsteht eine <strong>Bedingung</strong>, hier für NAND:</p>
+      <p>Weil die Eingaben nur <span class="tex">0</span> oder <span class="tex">1</span> sind, wird <span class="tex">\Sigma + b</span> in jeder Zeile sehr einfach. Aus jeder Zeile der Wahrheitstabelle entsteht eine <strong>Bedingung</strong>:</p>
+      <p><strong>AND</strong></p>
       <div class="table-scroll-plain">
         <table class="truth-table">
           <thead>
-            <tr><th><span class="tex">x_1</span></th><th><span class="tex">x_2</span></th><th><span class="tex">\Sigma + b</span> vereinfacht</th><th><span class="tex">\text{soll}</span></th><th>Bedingung</th></tr>
+            <tr><th><span class="tex">x_1</span></th><th><span class="tex">x_2</span></th><th><span class="tex">\Sigma + b</span></th><th><span class="tex">\text{soll}</span></th><th>Bedingung</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="tex">0</span></td><td><span class="tex">0</span></td><td><span class="tex">b</span></td><td><span class="tex">0</span></td><td><span class="tex">b < 0</span></td></tr>
+            <tr><td><span class="tex">0</span></td><td><span class="tex">1</span></td><td><span class="tex">w_2 + b</span></td><td><span class="tex">0</span></td><td><span class="tex">w_2 + b < 0</span></td></tr>
+            <tr><td><span class="tex">1</span></td><td><span class="tex">0</span></td><td><span class="tex">w_1 + b</span></td><td><span class="tex">0</span></td><td><span class="tex">w_1 + b < 0</span></td></tr>
+            <tr><td><span class="tex">1</span></td><td><span class="tex">1</span></td><td><span class="tex">w_1 + w_2 + b</span></td><td><span class="tex">1</span></td><td><span class="tex">w_1 + w_2 + b \ge 0</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>OR</strong></p>
+      <div class="table-scroll-plain">
+        <table class="truth-table">
+          <thead>
+            <tr><th><span class="tex">x_1</span></th><th><span class="tex">x_2</span></th><th><span class="tex">\Sigma + b</span></th><th><span class="tex">\text{soll}</span></th><th>Bedingung</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="tex">0</span></td><td><span class="tex">0</span></td><td><span class="tex">b</span></td><td><span class="tex">0</span></td><td><span class="tex">b < 0</span></td></tr>
+            <tr><td><span class="tex">0</span></td><td><span class="tex">1</span></td><td><span class="tex">w_2 + b</span></td><td><span class="tex">1</span></td><td><span class="tex">w_2 + b \ge 0</span></td></tr>
+            <tr><td><span class="tex">1</span></td><td><span class="tex">0</span></td><td><span class="tex">w_1 + b</span></td><td><span class="tex">1</span></td><td><span class="tex">w_1 + b \ge 0</span></td></tr>
+            <tr><td><span class="tex">1</span></td><td><span class="tex">1</span></td><td><span class="tex">w_1 + w_2 + b</span></td><td><span class="tex">1</span></td><td><span class="tex">w_1 + w_2 + b \ge 0</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>NAND</strong></p>
+      <div class="table-scroll-plain">
+        <table class="truth-table">
+          <thead>
+            <tr><th><span class="tex">x_1</span></th><th><span class="tex">x_2</span></th><th><span class="tex">\Sigma + b</span></th><th><span class="tex">\text{soll}</span></th><th>Bedingung</th></tr>
           </thead>
           <tbody>
             <tr><td><span class="tex">0</span></td><td><span class="tex">0</span></td><td><span class="tex">b</span></td><td><span class="tex">1</span></td><td><span class="tex">b \ge 0</span></td></tr>
@@ -42,10 +71,9 @@ Jetzt sind Sie dran. Klicken Sie im Bild auf die Gewichte und den Bias und ände
           </tbody>
         </table>
       </div>
-      <p>Jede Wahl von <span class="tex">w_1</span>, <span class="tex">w_2</span> und <span class="tex">b</span>, die alle vier Bedingungen erfüllt, realisiert das Gatter. Für OR gehen Sie genau gleich vor.</p>
+      <p>Jede Wahl von <span class="tex">w_1</span>, <span class="tex">w_2</span> und <span class="tex">b</span>, die alle vier Bedingungen erfüllt, realisiert das Gatter.</p>
       </div>
     </details>
-    <p><strong>Was bewirkt der Bias?</strong> Der Bias legt die Grundhaltung fest. Ist er positiv oder null, sagt das Neuron schon ohne aktive Eingabe Ja. Ist er negativ, braucht es genügend starke Eingaben, bis <span class="tex">\Sigma + b \ge 0</span> gilt.</p>
     <p><strong>Eine Grenze:</strong> Nicht jedes Gatter lässt sich mit einem einzigen Neuron bauen. Für XOR («entweder oder», Ausgabe <span class="tex">1</span> bei genau einer aktiven Eingabe) gibt es keine passenden Gewichte. Dafür braucht es mehrere Neuronen, die zusammenarbeiten: ein künstliches neuronales Netz.</p>
   </div>
 </details>
