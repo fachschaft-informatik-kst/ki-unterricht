@@ -53,11 +53,18 @@ const server=http.createServer((req,res)=>{
     });
     const url="http://127.0.0.1:"+server.address().port+"/projekt/admin/";
     await page.goto(url);
-    await page.locator("#courseSelect option").first().waitFor({state:"attached"});
+    // The static HTML already contains course options before the async API startup.
+    // Wait for the completed editor initialization, not just those placeholders.
+    await page.waitForFunction(()=>document.querySelector("#notice")?.textContent.startsWith("Angemeldet. Kapitel auswählen."));
     assert.equal(await page.locator("#courseSelect option").count(),4);
     for(const profile of registry){
       const slug=profile.slug,root=profile.courseRoot;
-      await page.locator("#courseSelect").selectOption(keys[slug]);
+      const coursePicker=page.locator("#courseSelect");
+      if(await coursePicker.inputValue()!==keys[slug]){
+        await coursePicker.selectOption(keys[slug]);
+        const ready="Kurs gewechselt: "+profile.teacher+" · "+profile.grade+". Klasse.";
+        await page.waitForFunction(ready=>document.querySelector("#notice")?.textContent.startsWith(ready),ready);
+      }
       const manifest=JSON.parse(fs.readFileSync(path.join(ROOT,profile.manifest),"utf8"));
       const section=manifest.sections.find(section=>section.teaching);
       if(!section){
@@ -84,6 +91,26 @@ const server=http.createServer((req,res)=>{
         assert.equal(await page.locator("#pendingCount").textContent(),"0");
         console.log("PASS "+slug+": theory chapters"+(profile.teacherArea===false?" without teacher area":" and private solutions")+" (no AVIVA plan)");
         continue;
+      }
+      if(slug==="bok/1-klasse"){
+        await page.locator("#section").selectOption("basis-daten");
+        const start=root+"/kursseiten/basis-daten/000-start.md";
+        // The full path is the editor’s stable chapter identity.
+        assert(chapters.some(chapter=>chapter.path===start),"Generated lesson chapter missing: "+start);
+        await page.locator(`#chapters button[title="${start}"]`).click();
+        await page.waitForFunction(start=>document.querySelector("#path")?.textContent===start,start);
+        await page.locator("#editGeneratedPlan").waitFor({state:"visible"});
+        await page.locator("#editGeneratedPlan").click();
+        await page.waitForFunction(root=>document.querySelector("#path")?.textContent===root+"/kursseiten/basis-daten/planung.json",root);
+        await page.locator("#planLesson").selectOption("1");
+        assert(!(await page.locator("#planFields").getByLabel("Lernziele").inputValue()).includes("4. Klasse"));
+        const recap=page.locator("#planFields").getByLabel("Rückblick (optional)");
+        const original=await recap.inputValue();
+        await recap.fill("Rückblick für den Regressionstest.");
+        await page.frameLocator("#preview").getByText("Rückblick für den Regressionstest.",{exact:false}).waitFor();
+        assert.equal(JSON.parse(await page.locator("#source").inputValue()).lessons[1].rueckblick,"Rückblick für den Regressionstest.");
+        await recap.fill(original);
+        assert(await page.locator("#editGeneratedPlan").isHidden());
       }
       await page.locator("#section").selectOption(section.id);
       await page.locator("#chapters button").first().click();

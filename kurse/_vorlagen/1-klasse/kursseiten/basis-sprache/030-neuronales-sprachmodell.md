@@ -1,4 +1,3 @@
-<!-- Originalinhalt der 4. Klasse, für die 1. Klasse als Kern- bzw. Wahlstation übernommen. -->
 <details class="kapitel" id="basis-sprache-netz" data-kurz="Vom Zählen zum Rechnen: Warum ein neuronales Netz mehr ist als eine Häufigkeitstabelle." open>
   <summary><span class="kapitel-nr">3</span>
     <h2 class="kapitel-titel">Vom Papagei zum neuronalen Netz</h2>

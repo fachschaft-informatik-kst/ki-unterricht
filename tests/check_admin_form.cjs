@@ -320,7 +320,10 @@ const server=http.createServer((req,res)=>{
       "wer-t":"rgb(225, 242, 230)","wer-r":"rgb(241, 243, 244)",
       "wer-k":"rgb(236, 230, 246)"
     },"AVIVA legend colours must match the published lesson plan in the live preview");
-    assert.equal(await page.frameLocator("#preview").locator(".wer-legende span").count(),5);
+    // The iframe can reload between assertions. Wait for the complete legend.
+    const legendItems=page.frameLocator("#preview").locator(".wer-legende span");
+    await legendItems.nth(4).waitFor({state:"attached"});
+    await page.frameLocator("#preview").locator(".wer-legende:has(> span:nth-child(5):last-child)").waitFor({state:"attached"});
     const planHeights=await page.locator("#splitEditor").evaluate(el=>[
       el.querySelector("#formEditor").getBoundingClientRect().height,
       el.querySelector("#previewFrame").getBoundingClientRect().height

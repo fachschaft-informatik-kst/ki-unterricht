@@ -1,4 +1,3 @@
-<!-- Originalinhalt der 4. Klasse, für die 1. Klasse als Kern- bzw. Wahlstation übernommen. -->
 <details class="kapitel basis-optional" id="basis-sprache-turing" data-kurz="Mensch oder KI? Ein kurzes Chat-Spiel, nur nach Freigabe.">
   <summary><span class="kapitel-nr">7</span>
     <h2 class="kapitel-titel">Turing-Test: Mensch oder KI?</h2>

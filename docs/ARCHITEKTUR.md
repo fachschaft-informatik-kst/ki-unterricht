@@ -109,7 +109,7 @@ Etappen, jede Etappe hat eine Seite (`dl8-warum`, `dl8-vorbereiten`, `reprodukti
 Browser; `progress.js` hebt in jedem Fahrplan (`.roadmap`) die nächste offene
 Etappe hervor. Die Fortschrittsanzeige des Projekts zählt nur Häkchen ohne das
 Präfix `dl8-`. `tests/check_project_pages.cjs` prüft das Verhalten beider Bereiche
-im Browser (`make test-browser` und der nächtliche CI-Lauf).
+im Browser (`make test-browser` und der manuell gestartete CI-Lauf).
 
 ## Build und Veröffentlichung
 

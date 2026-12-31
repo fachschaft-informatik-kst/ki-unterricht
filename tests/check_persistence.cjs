@@ -1,7 +1,7 @@
 // End-to-end storage contract: local reload, all seven notebooks, a fresh browser,
 // binary attachments, real widget outputs/uploads and replacement without leaks.
 const {chromium}=require('playwright-core');
-const {spawn}=require('node:child_process');
+const {spawn,execFileSync}=require('node:child_process');
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict');
 (async()=>{
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'ki-persistence-'));
@@ -13,7 +13,7 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),asse
   {id:'setup',cell_type:'code',metadata:{jupyter:{source_hidden:false}},source:"raise RuntimeError('Imported code must stay manual')",execution_count:null,outputs:[]},
   {id:'result',cell_type:'code',metadata:{},source:"print('Mein Ergebnis')",execution_count:3,outputs:[{output_type:'stream',name:'stdout',text:'Mein Ergebnis\n'},{output_type:'display_data',data:{'image/png':png},metadata:{}}]}
  ]});
- const state={schema:'ki-kursportal-v1',journal:{names:'Ada & Alan',class:'4f',purpose:'Äpfel erkennen'},answers:{ki_ordnung:'Meine eigene Erklärung'},files:[{id:'original',name:'äpfel.png',type:'image/png'}],progress:{schema:'ki-projekt-seitenstand-v1',scores:{k1:'2'}},notebooks:['versuch.ipynb',...names.map(n=>'notebooks/'+n)]};
+ const state={schema:'ki-kursportal-v1',journal:{names:'Ada & Alan',class:'4f',purpose:'Äpfel erkennen'},answers:{perzeptron:'Meine eigene Erklärung'},files:[{id:'original',name:'äpfel.png',type:'image/png'}],progress:{schema:'ki-projekt-seitenstand-v1',scores:{k1:'2'}},notebooks:['versuch.ipynb',...names.map(n=>'notebooks/'+n)]};
  const entries=[{name:'kursstand.json',data:JSON.stringify(state)},{name:'daten/original__pfel.png',data:Buffer.from(png,'base64')},{name:'versuch.ipynb',data:JSON.stringify(doc('Projekt'))},...names.map(n=>({name:'notebooks/'+n,data:JSON.stringify(doc(n))}))];
  async function zipFile(entries,name){const file=path.join(tmp,name);fs.writeFileSync(file,Buffer.from(await (await archive.makeZip(entries)).arrayBuffer()));return file;}
  const fixture=await zipFile(entries,'alle-daten.zip');
@@ -98,7 +98,7 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),asse
     for(const el of document.querySelectorAll('[data-answer], [data-journal]')){
       const kind=el.hasAttribute('data-answer')?'answers':'journal';
       const key=el.getAttribute(kind==='answers'?'data-answer':'data-journal');
-      if(kind==='answers'&&key==='ki_ordnung'){
+      if(kind==='answers'&&key==='perzeptron'){
         saved.answers[key]=el.value;
         continue; // preserve the fixture's existing answer
       }
@@ -114,8 +114,41 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),asse
     }
     return saved;
   });
-  assert(Object.keys(formSnapshot.answers).length>=140,'Not all course answer fields found');
-  assert(Object.keys(formSnapshot.journal).length>=15,'Not all project journal fields found');
+  // Derive expected ONLINE fields from source, excluding only tasks explicitly
+  // assigned to worksheets or oral work by the curriculum's alignment rules.
+  // Do not derive expectations from the browser itself: accidental losses must fail.
+  const expected=JSON.parse(execFileSync('python',['-c',`
+import json, sys
+from pathlib import Path
+from bs4 import BeautifulSoup
+sys.path.insert(0, str(Path("scripts").resolve()))
+from worksheet_alignment import paper_task, oral_task
+root = Path("kurse/bok/4-klasse/kursseiten")
+manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+expected = {"answers": set(), "journal": set()}
+for section in manifest["sections"]:
+    view = section["id"]
+    for file in sorted((root / view).glob("[0-9][0-9][0-9]-*.md")):
+        soup = BeautifulSoup(file.read_text(encoding="utf-8"), "html.parser")
+        if view == "einstieg":
+            for block in soup.select("details.ki-sort-legacy"):
+                block.decompose()
+        for field in soup.select("textarea[data-answer], input[data-answer], select[data-answer], textarea[data-journal], input[data-journal], select[data-journal]"):
+            if field.has_attr("data-journal"):
+                expected["journal"].add(field["data-journal"])
+            else:
+                key = field["data-answer"]
+                if paper_task(4, view, key) is None and not oral_task(4, view, key):
+                    expected["answers"].add(key)
+print(json.dumps({kind: sorted(keys) for kind, keys in expected.items()}))
+`],{cwd:path.resolve(__dirname,'..'),encoding:'utf8'}));
+  assert(!Object.hasOwn(formSnapshot.answers,'neuron_wozu'),'Worksheet-only neuron field must not be rendered');
+  assert(!Object.hasOwn(formSnapshot.answers,'drei_werte'),'Worksheet-only data field must not be rendered');
+  for(const kind of ['answers','journal']){
+    assert(expected[kind].length>0,'No authored online '+kind+' fields');
+    for(const key of expected[kind])assert(Object.hasOwn(formSnapshot[kind],key),'Missing authored online '+kind+' field: '+key);
+    console.log('Checked '+Object.keys(formSnapshot[kind]).length+' rendered '+kind+' fields against '+expected[kind].length+' authored online fields');
+  }
   // Immediate export must include edits even before the background save delay.
   await edit(p,cells.nth(1),"print('zuletzt geändert – noch nicht ausgeführt')");
   const exported=await download(p,'export.zip'),manifest=JSON.parse(await exported.files.get('kursstand.json').text());
@@ -127,7 +160,7 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),asse
   for(const [key,value] of Object.entries(formSnapshot.answers))assert.equal(manifest.answers[key],value,'ZIP answer: '+key);
   for(const [key,value] of Object.entries(formSnapshot.journal))assert.equal(manifest.journal[key],value,'ZIP journal: '+key);
   assert.equal(manifest.notebooks.length,7);
-  assert.equal(manifest.answers.ki_ordnung,state.answers.ki_ordnung);
+  assert.equal(manifest.answers.perzeptron,state.answers.perzeptron);
   const uploaded=manifest.files.find(f=>f.name==='daten..json');assert(uploaded,'Notebook upload missing');
   assert.equal(await exported.files.get('daten/'+uploaded.id+'_daten_json').text(),'{"meine_daten":[1,2,3],"text":"Äpfel"}');
   assert.deepEqual(Buffer.from(await exported.files.get('daten/original__pfel.png').arrayBuffer()),Buffer.from(png,'base64'));
@@ -215,18 +248,19 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),asse
   await q.waitForFunction(()=>document.querySelector('#project-frame').dataset.ready==='yes'&&document.querySelector('#project-frame').dataset.path==='portal/bok/4-klasse/xor_einzelne_neuronen.ipynb',null,{timeout:240000});
   const xorOutput=q.frameLocator('#project-frame').locator('.jp-CodeCell').nth(1);
   await xorOutput.locator('img[alt^="Neuron: Eingaben"]').first().waitFor({state:'visible'});
-  assert.equal(await xorOutput.locator('img[alt^="Neuron: Eingaben"]').count(),4,'DL4 must start with four XOR neurons');
-  assert((await xorOutput.innerText()).includes('Gatter: XOR'));
+  assert.equal(await xorOutput.locator('img[alt^="Neuron: Eingaben"]').count(),4,'DL4 must start with four OR cases');
+  await xorOutput.getByText('Gatter: OR · 4/4 richtig.',{exact:true}).waitFor({state:'visible'});
   const xorChooser=xorOutput.locator('.widget-dropdown select');
-  await xorChooser.selectOption({label:'OR'});
-  await xorOutput.getByText('Gatter: OR',{exact:false}).first().waitFor({state:'visible',timeout:30000});
+  assert.equal(await xorChooser.inputValue(),'OR');
+  await xorChooser.selectOption({label:'XOR'});
+  await xorOutput.getByText('Gatter: XOR · 3/4 richtig.',{exact:true}).waitFor({state:'visible',timeout:30000});
   await q.waitForFunction(async()=>{
     const db=await new Promise(resolve=>{const r=indexedDB.open('kst-ki-kursportal',1);r.onsuccess=()=>resolve(r.result);});
     const req=db.transaction('artifacts').objectStore('artifacts').get('project');
     const value=await new Promise(resolve=>{req.onsuccess=()=>resolve(req.result);});db.close();
     const nb=value?.others?.['xor_einzelne_neuronen.ipynb'];
     return nb?.cells?.filter(c=>c.cell_type==='code')?.some(c=>
-      JSON.stringify(c.outputs||[]).includes('Gatter: OR') &&
+      JSON.stringify(c.outputs||[]).includes('Gatter: XOR') &&
       JSON.stringify(c.outputs||[]).includes('Fall 4'));
   },null,{timeout:60000});
   // A forced export must capture the latest visible widget state, not an old
@@ -236,10 +270,10 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),asse
   const savedCell=dl4Saved.cells.find(c=>c.cell_type==='code' &&
       JSON.stringify(c.outputs||[]).includes('Fall 4'));
   assert(savedCell,'DL4 XOR neuron output missing from ZIP');
-  assert(JSON.stringify(savedCell.outputs).includes('Gatter: OR'),'DL4 XOR selection must be portable and saved');
+  assert(JSON.stringify(savedCell.outputs).includes('Gatter: XOR'),'DL4 XOR selection must be portable and saved');
   const beforeReload=(await localArtifacts(q))?.others?.['xor_einzelne_neuronen.ipynb'];
   assert(beforeReload?.cells?.some(c=>c.cell_type==='code' &&
-    JSON.stringify(c.outputs||[]).includes('Gatter: OR') && JSON.stringify(c.outputs||[]).includes('Fall 4')),
+    JSON.stringify(c.outputs||[]).includes('Gatter: XOR') && JSON.stringify(c.outputs||[]).includes('Fall 4')),
     'Latest DL4 XOR neuron state missing before reload');
   await q.reload();await q.locator('.nav a[href="#netze"]').click();
   await q.locator('[data-lab="xor_einzelne_neuronen.ipynb"]').click();
@@ -248,12 +282,12 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),asse
   const savedXor=q.frameLocator('#project-frame').locator('.jp-CodeCell').nth(1).locator('.jp-OutputArea');
   // JupyterLab renders restored output asynchronously after the portal announces
   // "ready", so wait for the actual HTML view (as in the DL3 restore test).
-  await savedXor.getByText('Gatter: OR',{exact:false}).first().waitFor({state:'visible',timeout:45000})
+  await savedXor.getByText('Gatter: XOR',{exact:false}).first().waitFor({state:'visible',timeout:45000})
     .catch(async error=>{console.error('RESTORED DL4 OUTPUT',await savedXor.innerText());
       console.error('STORED DL4 STATE',JSON.stringify((await localArtifacts(q))?.others?.['xor_einzelne_neuronen.ipynb']?.cells?.[4]?.outputs||[]).slice(0,1800));throw error;});
-  assert((await savedXor.innerText()).includes('Gatter: OR'),'DL4 saved Gatter choice must survive page reload');
+  assert((await savedXor.innerText()).includes('Gatter: XOR'),'DL4 saved Gatter choice must survive page reload');
   await savedXor.locator('.widget-dropdown select').waitFor({state:'visible',timeout:120000});
-  assert.equal(await savedXor.locator('.widget-dropdown select').inputValue(),'OR',
+  assert.equal(await savedXor.locator('.widget-dropdown select').inputValue(),'XOR',
     'Edited DL4 dropdown must survive reload as a working control');
   await savedXor.locator('img[alt^="Neuron: Eingaben"]').first().waitFor({state:'visible'});
   assert.equal(await savedXor.locator('img[alt^="Neuron: Eingaben"]').count(),4,'Four DL4 cases survive refresh');

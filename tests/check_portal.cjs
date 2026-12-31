@@ -52,7 +52,10 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   await p.reload();
   assert.equal(await p.locator('#lernziele [data-skill="fremd_reproduktion"]').inputValue(),'sicher');
   assert.equal(await p.locator('#lernziele [data-skill="fremd_kritik"]').inputValue(),'hilfe');
-  await p.locator('#lernziele a[href="#bewertung"]').click();const scoring=p.locator('[data-score]');assert.equal(await scoring.count(),11);
+  // The assessment belongs to the project journal, not the learning goals.
+  await p.locator('.sidebar-bottom a[href="#journal"]').click();
+  await p.locator('#journal a[href="#bewertung"]').first().click();
+  const scoring=p.locator('#bewertung [data-score]');assert.equal(await scoring.count(),11);
   assert((await p.locator('#grade-result').innerText()).includes('Noch keine Gesamtnote'));
   for(let i=0;i<11;i++)await scoring.nth(i).selectOption(i<6?'3':'0');assert((await p.locator('#grade-result').innerText()).includes('18 / 30 Punkte → Note 4.00'));
   // The four conversation criteria still accept 0–3 raw points each.
@@ -181,8 +184,14 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     assert.equal(await p.locator('#journal #studio-frame').count(),0,'Do not duplicate photo studio on the journal page');
     assert.equal(await p.locator('#journal #start-studio').count(),0,'Journal is for the model experiment, not photo preparation');
     assert.equal(await p.locator('#journal #projekt-reflexionen .journal-step').count(),5,'All five saved reflections remain available');
-    assert.equal(await p.locator('#projekt-reflexionen [data-journal]:not([data-optional])').count(),10,'Two required fields per reflection');
-    assert.equal(await p.locator('#projekt-reflexionen [data-journal][data-optional]').count(),3,'Optional legacy fields remain available');
+    const reflectionFields=p.locator('#projekt-reflexionen [data-journal]');
+    assert((await reflectionFields.count())>0,'Project reflections must contain editable journal fields');
+    assert.equal(await p.locator('#projekt-reflexionen [data-journal][data-optional]').count(),0,'Project reflections are no longer optional');
+    for(const step of await p.locator('#projekt-reflexionen .journal-step').all()){
+      const fields=step.locator('[data-journal]');
+      assert((await fields.count())>0,'Each reflection must have a saved field');
+      assert.equal(await step.locator('.completion').innerText(),'0 / '+await fields.count(),'Completion matches current required fields');
+    }
 
 
 
@@ -284,6 +293,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 
   await p.locator('#lernarten [data-answer="lernart_sicherung"]').fill('Labels, Ähnlichkeit und Rückmeldungen sind unterschiedliche Lernsignale.');
   await p.locator('.nav a[href="#perzeptron"]').click();
+  assert.equal(await p.locator('#perzeptron [data-answer="neuron_wozu"]').count(),0,'Worksheet-only task must not reappear as an online field');
   await p.locator('#perzeptron [data-answer="perzeptron"]').fill('0.5');await p.locator('.nav a[href="#netze"]').click();await p.locator('#netze [data-answer="xornetz_1"]').selectOption('3');
   await p.locator('.nav a[href="#sprache"]').click();
   await p.locator('#sprache [data-answer="pst_beob"]').fill('Am Samstag gehe ich Brot');await p.locator('#sprache [data-answer="netz_kennt"]').selectOption('ja');
@@ -487,9 +497,14 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     const xorCells=p.frameLocator('#project-frame').locator('.jp-CodeCell');
     const xorCell=xorCells.nth(1);
     await xorCell.locator(smallNeuron).first().waitFor({state:'visible'});
-    assert.equal(await xorCell.locator(smallNeuron).count(),4,'DL4 starts with four XOR decisions');
-    assert((await xorCell.innerText()).includes('Gatter: XOR'),'DL4 must expose the new XOR challenge');
-    assert.equal(await xorCell.locator('.widget-dropdown option:text-is("XOR")').count(),1,'XOR should be selectable in DL4');
+    assert.equal(await xorCell.locator(smallNeuron).count(),4,'DL4 starts with four OR decisions');
+    await xorCell.getByText('Gatter: OR · 4/4 richtig.',{exact:true}).waitFor({state:'visible'});
+    const dl4Gate=xorCell.locator('.widget-dropdown select');
+    assert.equal(await dl4Gate.inputValue(),'OR','The published experiment starts with OR');
+    assert.equal(await dl4Gate.locator('option:text-is("XOR")').count(),1,'XOR should be selectable in DL4');
+    await dl4Gate.selectOption('XOR');
+    await xorCell.getByText('Gatter: XOR · 3/4 richtig.',{exact:true}).waitFor({state:'visible',timeout:30000});
+    assert.equal(await xorCell.locator(smallNeuron).count(),4,'Switching to XOR must retain all four cases');
     assert((await xorCell.locator('.jp-OutputArea').innerText()).includes('Ziel'));
     // Network experiment is another notebook, not the XOR single-neuron cell.
     await dismissNotebook();await p.locator('#netze-3 [data-lab="mehrschichtige_netze.ipynb"]').click();

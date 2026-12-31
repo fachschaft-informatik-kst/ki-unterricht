@@ -1,4 +1,3 @@
-<!-- Originalinhalt der 4. Klasse, für die 1. Klasse als Kern- bzw. Wahlstation übernommen. -->
 <details class="kapitel" id="basis-sprache-papier" data-kurz="Reihum Wörter schreiben und das Blatt falten: Wie entsteht ein plausibler Text?" open>
   <summary><span class="kapitel-nr">1</span>
     <h2 class="kapitel-titel">Ohne Computer: Papierexperiment</h2>

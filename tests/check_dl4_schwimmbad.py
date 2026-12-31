@@ -16,7 +16,9 @@ for root in roots:
         content = json.dumps(notebook, ensure_ascii=False)
         assert "merhschichtiges_netzwerk.png" not in content
         assert "merhschichtiges_netzwerk_xor.png" not in content
-        assert "schwimmbad_labor(modus=" in content
+        labor = "schwimmbad_labor_kompakt" if root.name == "1-klasse" else "schwimmbad_labor"
+        for modus in ("eingaben", "gewichte"):
+            assert f"{labor}(modus='{modus}')" in content, (root, name, modus)
         assert "xor_lernen_regler" in content
         assert "ki-autostart" in content
     expected = (root / "assets/grafiken/schwimmbad_xor_netz.svg").read_bytes()

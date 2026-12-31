@@ -540,7 +540,7 @@
   "07": [
     "Modellwahl und Begründung vor Test festgehalten; P1/P2 unberührt; keine Optimierung nach Test. Fehlende Belege vor dem Test ergänzen.",
     {
-      "text": "Fiktives Beispiel: 26/32 richtige Vorhersagen = 81,25 %. Apfel → Apfel (richtig), Birne → Apfel (falsch), Birne → Birne (richtig). Nur die tatsächlich beobachteten Bilder und Zahlen verwenden. Keine weitere Optimierung nach Testeinsicht.",
+      "text": "Fiktives Beispiel: 26/32 richtige Vorhersagen = 81,25 %. Apfel → Apfel (richtig), Birne → Apfel (falsch). Nur die tatsächlich beobachteten Bilder und Zahlen verwenden. Keine weitere Optimierung nach Testeinsicht.",
       "tables": [
         [
           [
@@ -557,11 +557,6 @@
             "",
             "Birne → Apfel",
             "Falsch"
-          ],
-          [
-            "",
-            "Birne → Birne",
-            "Richtig"
           ]
         ]
       ]

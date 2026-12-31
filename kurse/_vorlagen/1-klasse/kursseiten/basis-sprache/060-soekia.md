@@ -1,4 +1,3 @@
-<!-- Originalinhalt der 4. Klasse, für die 1. Klasse als Kern- bzw. Wahlstation übernommen. -->
 <details class="kapitel basis-optional" id="basis-sprache-soekia" data-kurz="Mit Soekia Kontext und Wortwahl verändern und Texte vergleichen.">
   <summary><span class="kapitel-nr">6</span>
     <h2 class="kapitel-titel">Übertragen: Soekia</h2>

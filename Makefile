@@ -26,7 +26,7 @@ help:
 		'make serve         Bereits gebaute App aus dist/ anzeigen' \
 		'make test          Build und lokale Struktur-/Funktionstests (Browser-CI separat)' \
 		'make test-browser  Build und alle Browserpruefungen inklusive Python, Training und ZIP' \
-		'make test-all      Alle Pruefungen nacheinander (entspricht dem Nachtlauf der CI)' \
+		'make test-all      Alle Pruefungen nacheinander (inkl. Browsertests)' \
 		'make new-chapter SECTION=einstieg NUMMER=3a TITLE="..." AFTER=030' \
 		'make dokumente     BOK/Vorlagen: HTML je DL; IRN: Word je AVIVA-Phase (DOKUMENTE_KURS=bok/1-klasse)' \
 		'make musterloesungen  Importierbare JSON-Dateien für BOK/Vorlagen erzeugen' \

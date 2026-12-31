@@ -1,6 +1,6 @@
 # KI-Block · Planung für Lehrpersonen · 1. Klasse
 
-**8 Doppellektionen à 90 Minuten.** Das 4.-Klasse-Bildprojekt dient als methodisches Vorbild, die 1. Klasse arbeitet stärker geführt. Die verbindlichen AVIVA-Minutenpläne stammen aus den `kursseiten/<bereich>/planung.json` und werden automatisch auf der Website gerendert.
+**8 Doppellektionen à 90 Minuten.** Das Bildprojekt wird mit klaren Etappen und Kontrollpunkten angeleitet. Die verbindlichen AVIVA-Minutenpläne stammen aus den `kursseiten/<bereich>/planung.json` und werden automatisch auf der Website gerendert.
 
 ## Überblick
 
@@ -17,7 +17,7 @@
 
 **Verschoben bzw. freiwillig:** Ausführliche KI-Geschichte, NIM, algebraische XOR-Herleitung, zusätzliche Ziffernarchitekturen und vollständiges Buchstaben-Fine-Tuning. Sprachmodelle und Gesellschaft bleiben **zwei eigenständige DL**.
 
-## Projekt der 4. Klasse übernehmen, aber führen
+## Geführtes Bildprojekt
 
 Training mit Labels, Gruppen T1/T2 – V1 – P1/P2, Vergleich A/B mit gleicher Bildzahl, Modellwahl **vor** Testeinsicht und einmaliger Abschlusstest bleiben fachlich verbindlich. Es werden **fünf kurze Reflexionen** statt eines langen Berichts beantwortet: Frage, Daten, Vergleich, Test, Fazit. Für den Probelauf stehen Leopard/Jaguar-Referenzfotos bereit. Eigene Fotos sind der reguläre Projektweg; ein Ersatz ist nach Absprache gleichwertig. Die Exemplaridentität der Referenzgruppen ist nicht geprüft; daraus folgt kein Nachweis des Effekts von Exemplarvielfalt.
 

@@ -39,7 +39,7 @@ Profil 2: KLASSEN = ['Violine', 'Bratsche']. Passende JSON auswählen. Nach sich
 
 ## 4. A/B und Abschlusstest
 
-- A/B-Zelle ausführen: A acht T1-Bilder je Klasse, B je vier T1/T2. Beide 16 Trainingsbilder, 16 Neuronen, 60 Epochen.
+- A/B-Zelle ausführen: A acht T1-Bilder je Klasse, B je vier T1/T2. Beide 16 Trainingsbilder, 16 Neuronen, Lernrate 0.003, Startwert 11, 60 Epochen (in Klasse 1 vorgegeben).
 - Konkrete Vorhersagen A/B ansehen; V1-Werte notieren. Nur 4. Klasse: Wiederholungszelle mit Startwerten 11, 22, 33 ausführen und Unterschiede notieren.
 - Variante anhand V1 wählen, Reflexion 3 ausfüllen. Bei Gleichstand begründen; B muss nicht besser sein. Im folgenden Code B ggf. durch A ersetzen und Begründung mit tatsächlichen Werten ergänzen (mind. 30 Zeichen).
 
@@ -50,14 +50,14 @@ TEST_FREIGEBEN = True
 test = foto.projekt_test(experiment, AUSGEWAEHLT, BEGRUENDUNG, TEST_FREIGEBEN)
 ```
 
-- Test zeigt 32 Bilder in der Auswertung. Danach nicht optimieren. Reflexion 4 mit zwei konkreten Vorhersagen (1. Klasse) bzw. drei (4. Klasse) ausfüllen. Richtige Beispiele sind zulässig.
+- Test zeigt 32 Bilder in der Gesamtauswertung sowie P1 und P2 mit je 16 Bildern. Danach nicht optimieren. Reflexion 4 mit einer konkreten Vorhersage (1. Klasse) bzw. zwei (4. Klasse) ausfüllen. Richtige Beispiele sind zulässig.
 - Reflexion 5: Erkenntnis, Grenzen, nächster Versuch. Protokollzelle ausführen, Versuchsprotokoll.json herunterladen. Notebook sichern.
 
 ## 5. Eigene Abgabe sichern
 
 In «Notizen & Projekt» die Fotostudio-JSON und die Originalfotos hinzufügen bzw. prüfen, ob sie bereits vorhanden sind. «Ganzes Projekt als ZIP sichern» verwenden. Die beiden ZIPs eindeutig benennen (z.B. Wildtiere-1klasse.zip, Instrumente-1klasse.zip).
 
-Entpacken und kontrollieren: Journal.html, Projekt-Notebook, Versuchsprotokoll.json und Fotostudio-JSON (1. Klasse: fotodaten/, 4. Klasse: daten/), Originalfotos und Quellen separat bzw. im Paket. Bei fehlendem Protokoll die Datei aus dem Notebook zusätzlich sichern. ZIP nicht im produktiven Moodle-Kurs einreichen. Ein Probeupload ist nur in einem Testabgabekanal sinnvoll.
+Entpacken und kontrollieren: Journal.html, Projekt-Notebook, Versuchsprotokoll.json und Fotostudio-JSON (1. Klasse: daten/notebook-uploads/ bzw. fotodaten/, 4. Klasse: daten/), Originalfotos und Quellen separat bzw. im Paket. Bei fehlendem Protokoll die Datei aus dem Notebook zusätzlich sichern. ZIP nicht im produktiven Moodle-Kurs einreichen. Ein Probeupload ist nur in einem Testabgabekanal sinnvoll.
 
 ## 6. Fremdmodell prüfen (DL 6 bzw. DL 8)
 
@@ -66,7 +66,7 @@ Beispiel: Du bist Tandem Wildtiere und prüfst das Instrumenten-Modell.
 1. Eigene Wildtiere-JSON aus dem eigenen ZIP bereithalten.
 2. Fremdes Instrumenten-ZIP entpacken. Ursprüngliche V1-Werte, Variante und Testresultat aus dem Protokoll lesen.
 3. Privates Fenster öffnen, Kursseite der gleichen Klassenstufe öffnen, «Notizen & Projekt» → «ZIP wiederherstellen ↑» und Instrumenten-ZIP wählen. Nur in diesem Fenster arbeiten.
-4. Journal → «Notebook hier öffnen». Fremde Instrumenten-JSON laden, ursprüngliche Einstellungen und Startwert 11 verwenden. A/B neu ausführen, ursprüngliche Variante und Begründung übernehmen, ursprünglichen Test wiederholen. In 4. Klasse Werte mit Original vergleichen. Nicht neu auswählen oder optimieren.
+4. Im separaten Fremdmodell-Notebook die fremde Instrumenten-JSON und das originale Versuchsprotokoll.json hochladen. Die Prüfsumme, Klassenreihenfolge, Netzparameter, Bildauswahl und Modellwahl werden automatisch übernommen. V1 und Abschlusstest mit Original vergleichen. Nicht neu auswählen oder optimieren.
 5. Im Abschnitt Fremdauswertung **eigene** Klassen eintragen:
 
 ```python
@@ -87,7 +87,7 @@ Diese Werte stammen aus dem erfolgreichen Workflow vom 13.12.2026, nicht aus ein
 | Leopard/Jaguar | 50 % | 62,5 % | 50 % |
 | Violine/Bratsche | 43,75 % | 50 % | 43,75 % |
 
-Fremdprüfung Wildtier-Modell auf Instrumenten: [[20,20],[21,19]], Trennschärfe 51,25 %. Instrumenten-Modell auf Tieren: [[2,38],[0,40]], Trennschärfe 52,5 %. 36 von 80 Tierbildern erhielten einen Modellwert von mindestens 90 %, obwohl das Modell nur Instrumente kennt. Technisch funktioniert der Ablauf; fachlich sind die niedrigen Werte Anlass zur Diskussion, kein Beleg für Exemplarvielfalt. Die Wiederholungswerte der 4. Klasse stehen in den heruntergeladenen Protokollen.
+Fremdprüfung Wildtier-Modell auf Instrumenten: [[20,20],[21,19]], Trennschärfe 51,25 %. Instrumenten-Modell auf Tieren: [[2,38],[0,40]], Trennschärfe 52,5 %. 36 von 80 Tierbildern erhielten einen Modellwert von mindestens 90 %, obwohl das Modell nur Instrumente kennt. Technisch funktioniert der Ablauf; fachlich sind die niedrigen Werte Anlass zur Diskussion, kein Beleg für Exemplarvielfalt. Die historischen Wiederholungswerte der 4. Klasse stammen noch aus dem alten Auswahlmodus. Für neue Vergleiche bei allen Startwerten dieselbe Bildauswahl verwenden.
 
 ## 8. Vor Unterrichtsstart abhaken
 
@@ -102,3 +102,7 @@ Fremdprüfung Wildtier-Modell auf Instrumenten: [[20,20],[21,19]], Trennschärfe
 - [ ] Referenz-ZIPs für Notfall lokal gesichert.
 
 Bei Problemen Fehlermeldung und betreffenden Schritt notieren; keine Resultate erfinden. Die automatisierten Python-Tests ersetzen diesen Browserdurchlauf nicht.
+
+## 9. Kontrollierte Lehrpersonenreferenz (zusätzlich)
+
+Leopard/Jaguar und Violine/Bratsche bleiben schwierige Commons-Demos. Für einen echten Exemplarvergleich siehe [kontrollierte Lehrpersonenreferenz](LEHRPERSON-KONTROLLIERTE-REFERENZ.md). Die Fotos werden erst nach Aufnahme bzw. rechtmässigem Bezug importiert; es gibt keine vorgetäuschten Messwerte.

@@ -4,9 +4,21 @@ const {spawn}=require("node:child_process");
 const path=require("node:path");
 const {chromium}=require("playwright");
 const fs=require("node:fs");
-// Courses whose page has no notebooks (IRN 1: only the theory page «Was ist KI?») are skipped.
-const hasNotebookPage=c=>JSON.parse(fs.readFileSync(path.resolve(__dirname,"..",c.manifest),"utf8"))
-  .sections.some(s=>s.id===(c.grade===1?"basis-neuron":"perzeptron"));
+// A published theory section does not necessarily contain a notebook launcher (e.g. IRN 1).
+// Keep the BOK runtime coverage mandatory; include other courses when the lesson has a launcher.
+const hasNotebookPage=c=>{
+  const manifest=path.resolve(__dirname,"..",c.manifest);
+  const section=c.grade===1?"basis-neuron":"perzeptron";
+  if(!JSON.parse(fs.readFileSync(manifest,"utf8")).sections.some(s=>s.id===section)){
+    assert(!["basis","projekt"].includes(c.source),c.slug+": missing neuron section");
+    return false;
+  }
+  const folder=path.join(path.dirname(manifest),section);
+  const hasLauncher=fs.readdirSync(folder).filter(name=>name.endsWith(".md")).some(name=>
+    /\bdata-notebook\s*=|\bdata-lab\s*=/.test(fs.readFileSync(path.join(folder,name),"utf8")));
+  assert(hasLauncher||!["basis","projekt"].includes(c.source),c.slug+": missing neuron notebook launcher");
+  return hasLauncher;
+};
 const courses=require("../shared/course-sites.json").courses.filter(c=>c.status==="published"&&hasNotebookPage(c)&&(!process.argv[2]||c.slug===process.argv[2]));
 assert(courses.length,"No published courses selected");
 const site=process.env.PORTAL_SITE||path.resolve(__dirname,"../dist");
@@ -61,7 +73,7 @@ assert(Number.isInteger(repeats)&&repeats>0,"KI_RUNTIME_REPEATS must be a positi
         page.on("pageerror",error=>errors.push(error.message));
         const basic=course.grade===1;
         const section=basic?"basis-neuron":"perzeptron";
-        const name=basic?"basis_neuron.ipynb":"perzeptron_und_neuronale_netze.ipynb";
+        const name="perzeptron_und_neuronale_netze.ipynb";
         const frame=basic?"#basis-lab-frame":"#project-frame";
         const loader=basic?"#basis-lab-loading":"#project-lab-loading";
         await page.goto(base+"/"+course.slug+"/#"+section);
@@ -95,7 +107,7 @@ assert(Number.isInteger(repeats)&&repeats>0,"KI_RUNTIME_REPEATS must be a positi
         };
         const initialCell=await editAndRun("ki_cache_test_value = 7319\nprint('cache value created')");
         await initialCell.getByText("cache value created",{exact:true}).waitFor({timeout:20000});
-        const second="xor_einzelne_neuronen.ipynb";
+        const second=basic?"mehrschichtige_netze.ipynb":"xor_einzelne_neuronen.ipynb";
         const launch=nb=>page.locator(`.ki-notebook-block[data-notebook$="/${nb}"] .ki-notebook-launch`).first().evaluate(el=>el.click());
         await launch(second);
         await page.waitForFunction(([selector,notebook])=>{

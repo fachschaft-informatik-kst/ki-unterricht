@@ -20,12 +20,12 @@ open: false
   <li>
     <div class="dl8-step-top"><span class="dl8-step-num" aria-hidden="true">01</span><span class="dl8-step-time">1 Min.</span></div>
     <h4>Eigenes ZIP zuerst entpacken</h4>
-    <div class="dl8-step-copy"><p>Merken Sie sich die Fotostudio-JSON im Ordner <code>fotodaten/</code>. Diese Datei brauchen Sie erst in <a href="#fremdtest">Etappe 3 (Eigene Bilder testen)</a>. Importieren Sie Ihr eigenes ZIP hier <strong>nicht</strong>.</p></div>
+    <div class="dl8-step-copy"><p>Merken Sie sich die Fotostudio-JSON im Ordner <code>daten/notebook-uploads/</code> (oder <code>fotodaten/</code>, falls Sie die Datei zusätzlich unter «Notizen &amp; Projekt» hinzugefügt haben). Diese Datei brauchen Sie erst in <a href="#fremdtest">Etappe 3 (Eigene Bilder testen)</a>. Importieren Sie Ihr eigenes ZIP hier <strong>nicht</strong>.</p></div>
   </li>
   <li>
     <div class="dl8-step-top"><span class="dl8-step-num" aria-hidden="true">02</span><span class="dl8-step-time">1 Min.</span></div>
     <h4>Fremdes ZIP entpacken</h4>
-    <div class="dl8-step-copy"><p>Suchen Sie <code>Versuchsprotokoll.json</code> (Originalwerte) und die Fotostudio-JSON unter <code>fotodaten/</code>. Notieren Sie die beiden Klassen des fremden Projekts.</p></div>
+    <div class="dl8-step-copy"><p>Suchen Sie <code>Versuchsprotokoll.json</code> (Originalwerte) und die Fotostudio-JSON unter <code>daten/notebook-uploads/</code> (oder <code>fotodaten/</code>). Notieren Sie die beiden Klassen des fremden Projekts.</p></div>
   </li>
   <li>
     <div class="dl8-step-top"><span class="dl8-step-num" aria-hidden="true">03</span><span class="dl8-step-time">2 Min.</span></div>

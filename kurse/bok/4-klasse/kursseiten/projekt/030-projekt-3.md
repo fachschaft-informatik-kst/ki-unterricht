@@ -57,7 +57,7 @@ Tragen Sie für **beide Klassen** je fünf voneinander unabhängige Exemplare ei
 
 Rechnen Sie nach: **2 Klassen × 5 Gruppen × 8 Fotos = 80 Bilder**. Insgesamt sind **32 Trainings-, 16 Validierungs- und 32 Testbilder** vorgesehen. Die beiden Klassen sollen unter vergleichbaren Aufnahmebedingungen fotografiert werden.
 
-**Stresstest:** Nehmen Sie P2 für **beide Klassen** an einem anderen Ort oder vor einem anderen Hintergrund auf als T1, T2, V1 und P1. So prüft der Abschlusstest auch, ob das Netz nur Hintergrund und Licht gelernt hat. Innerhalb von P2 bleiben die Bedingungen für beide Klassen gleich.
+**Stresstest (freiwillig):** Sie können P2 für **beide Klassen** an einem anderen Ort oder vor einem anderen Hintergrund aufnehmen als T1, T2, V1 und P1. So prüft der Abschlusstest auch, ob das Netz nur Hintergrund und Licht gelernt hat. Innerhalb von P2 bleiben die Bedingungen für beide Klassen gleich. Halten Sie in Reflexion 2 fest, ob P2 an einem anderen Ort entstanden ist.
 
 **Abschlusskontrolle:**
 1. Steht kein realer Gegenstand oder keine Person in mehr als einer Gruppe?
@@ -68,7 +68,7 @@ Rechnen Sie nach: **2 Klassen × 5 Gruppen × 8 Fotos = 80 Bilder**. Insgesamt s
 
 Wenn etwas noch nicht stimmt, korrigieren Sie zuerst Ihren Plan. Halten Sie das Ergebnis in **Reflexion 2 des bestehenden Journals** fest – kein neues Formular und keine zusätzliche Abgabe (Reflexion 2 darf in DL 6 abgeschlossen werden). Sichern Sie Ihre Arbeit unter «Notizen &amp; Projekt» als ZIP. Bei offenen Fragen benutzen Sie zuerst die Musterlösung und die Notebook-Erklärungen im Lernpfad [«Datenregeln lernen»](#projekt-regeln).
 
-**Abnahme vor dem Fotografieren:** Lassen Sie die Exemplarliste von der Lehrperson oder einem Nachbartandem anhand dieser fünf Fragen abnehmen (ca. 2 Minuten). **Erst danach fotografieren.** Richtwerte: Ende DL 5 Liste abgenommen und Fotos begonnen, Mitte DL 6 Fotos importiert. Testen Sie den Übertragungsweg Handy → Laptop vorab mit einem einzigen Foto. Fehlen Fotos noch in der Mitte von DL 6, melden Sie sich bei der Lehrperson: Nachfotografieren oder der Modus `ERSATZ` mit offen gekennzeichneten Übungsformen.
+**Abnahme vor dem Fotografieren:** Lassen Sie die Exemplarliste von der Lehrperson oder einem Nachbartandem anhand dieser fünf Fragen abnehmen (ca. 2 Minuten). **Erst danach fotografieren.** Richtwerte: Ende DL 5 Liste abgenommen und Fotos begonnen, Mitte DL 6 Fotos importiert. Testen Sie den Übertragungsweg Handy → Laptop vorab mit einem einzigen Foto. Fehlen Fotos noch in der Mitte von DL 6, melden Sie sich bei der Lehrperson: Nachfotografieren oder der Modus `ERSATZ` mit offen gekennzeichneten Commons-Referenzfotos (Exemplaridentität nicht geprüft).
 <!-- MD:END -->
       <p><a href="#journal">Zur Reflexion im Journal →</a> · <a href="#sicherung">Stand als ZIP sichern →</a></p>
     </div>
