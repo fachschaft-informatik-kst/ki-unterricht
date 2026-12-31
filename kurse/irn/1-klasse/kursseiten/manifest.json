@@ -1,6 +1,7 @@
 {
   "version": 2,
   "navLabelsPlain": true,
+  "hideJournalLinks": true,
   "course": "basis",
   "title": "Künstliche Intelligenz · 1. Kurzgymnasium",
   "sections": [

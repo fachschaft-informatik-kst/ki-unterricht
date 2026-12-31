@@ -681,3 +681,6 @@ body .nav .nav-sub a.nav-sub-tief{padding-left:24px;font-size:12px}
 .nav-sub a.nav-sub-tief span{width:32px}
 /* IRN: breitere Darstellung einzelner Grafiken (z. B. «Regelbasierter vs. datengetriebener Ansatz») */
 .concept-figure.figur-breit img{max-width:920px}
+/* Tabelle nur so breit wie nötig und zentriert (z. B. IRN 1, 3.1). */
+.table-scroll.tabelle-kompakt{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+.table-scroll.tabelle-kompakt>table{width:auto}

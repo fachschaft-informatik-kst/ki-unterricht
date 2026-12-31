@@ -144,6 +144,13 @@ def assemble(manifest_path: str = "kurse/bok/1-klasse/kursseiten/manifest.json",
                 if f'id="{rubric_view}"' in piece:
                     pieces[i] = piece.removesuffix('</section>') + ( '<details class="card" id="basis-bewertung"><summary>Bewertungsraster</summary>' + MARKDOWN.render(rubric.read_text(encoding="utf-8")) + '</details></section>')
                     break
+    # IRN 1 (hideJournalLinks): Seitenleiste wie IRN 4 nur mit «Kursauswahl»; Journal und Projekt
+    # bleiben im Template und lassen sich später wieder einblenden.
+    if manifest.get("hideJournalLinks"):
+        for link in ('<a href="#basis-journal">✎ Unser Journal</a>', '<a href="#basis-sicherung">Notizen &amp; Projekt</a>'):
+            assert link in template
+            template = template.replace(link, "")
+        template = template.replace('<div class="basis-mobile-links"></div>', "")
     assert template.count("<!-- COURSE -->") == template.count("<!-- NAVIGATION -->") == 1
     return template.replace("<!-- COURSE -->", "".join(pieces)).replace("<!-- NAVIGATION -->", "".join(nav)), lessons
 

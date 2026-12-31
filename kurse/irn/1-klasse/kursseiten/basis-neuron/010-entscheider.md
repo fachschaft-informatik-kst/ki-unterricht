@@ -65,7 +65,7 @@ Eingaben können beliebige Zahlen sein, auch negative oder Dezimalzahlen. Im Bei
       <p class="small muted">Das interaktive Neuron braucht JavaScript.</p>
     </div>
     <p><strong>Und in der KI, die wir benutzen?</strong> Auch dort werden ständig solche Entscheidungen gefällt. Der Unterschied zum See-Beispiel: Es sind nicht drei, sondern oft Tausende Eingaben, und die Gewichte schreibt niemand von Hand. Das Neuron <strong>lernt</strong> sie (<a href="#lernendes-neuron">Unterkapitel 3.5</a>).</p>
-    <div class="table-scroll">
+    <div class="table-scroll tabelle-kompakt">
       <table class="typen">
         <thead>
           <tr>
