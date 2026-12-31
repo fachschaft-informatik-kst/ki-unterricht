@@ -21,7 +21,23 @@ Ein **Entscheidungsbaum** ordnet etwas mit einer Reihe von Fragen ein. Jede Frag
           <img src="grafiken/entscheidungsbaum_tiere.svg" alt="Entscheidungsbaum für fünf Tiere: Kann es fliegen? Ja: Adler. Nein: Lebt es im Wasser? Ja: Hat es Kiemen? Ja: Fisch, nein: Frosch. Nein: Bellt es? Ja: Hund, nein: Katze." loading="lazy"/>
           <figcaption>Ein Entscheidungsbaum für fünf Tiere: Hund, Katze, Fisch, Adler und Frosch.</figcaption>
         </figure>
-        <p><strong>Als lernendes System:</strong> Der Baum selbst ist der Erfahrungsschatz. Er kennt nur die Tiere, die beim Bau vorkamen. Ein unbekanntes Tier ordnet er trotzdem einem bekannten Blatt zu, falsch, aber ohne Warnung. Aus einem solchen Fehler kann das System lernen, indem es den Baum um eine neue Frage und ein neues Blatt erweitert. Echte Lernverfahren bauen den Baum automatisch aus einer Tabelle mit vielen Beispielen auf.</p>
+        <p><strong>Als lernendes System:</strong></p>
+        <div class="table-scroll tabelle-kompakt">
+          <table class="typen">
+            <thead>
+              <tr>
+                <th>Erfahrungsschatz</th>
+                <th>Lernschritt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Der Baum mit seinen Fragen und Blättern</td>
+                <td>Ein Tier wird falsch eingeordnet: Der Baum bekommt eine neue Frage und ein neues Blatt.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </details>
     <details class="kapitel unterkapitel" id="lineare-regression" data-kurz="Eine Gerade passt zu Datenpunkten und sagt neue Werte voraus; Startwert und Steigung sind der Erfahrungsschatz.">
@@ -48,7 +64,23 @@ Bei der **linearen Regression** sucht man eine **Gerade**, die möglichst gut zu
         <p>Die Punkte liegen fast auf einer Geraden:</p>
         <div class="formula-box"><span class="tex tex-block">\text{Preis} \approx 675 - 9.9 \cdot \text{Alter}</span></div>
         <p>In Worten: Ein neues Smartphone kostet etwa <span class="tex">675</span> CHF, und pro Monat verliert es etwa <span class="tex">10</span> CHF an Wert. Für ein Gerät, das <span class="tex">20</span> Monate alt ist, sagt die Gerade <span class="tex">675 - 9.9 \cdot 20 = 477</span> CHF voraus. Die Vorhersage ist nur im Bereich der Trainingsdaten verlässlich: Verlängert man die Gerade weit über <span class="tex">48</span> Monate hinaus, sagt sie irgendwann sogar einen negativen Preis voraus.</p>
-        <p><strong>Als lernendes System:</strong> Startwert und Steigung sind der Erfahrungsschatz. Kommt ein neuer Verkauf dazu, vergleicht das System den echten Preis mit der Vorhersage. Den Unterschied nennt man <strong>Fehler</strong>. Je nach Fehler wird die Gerade ein wenig verschoben und gekippt, aber nur um einen kleinen Teil des Fehlers. So passt sie mit jedem neuen Beispiel etwas besser zu den Daten.</p>
+        <p><strong>Als lernendes System:</strong></p>
+        <div class="table-scroll tabelle-kompakt">
+          <table class="typen">
+            <thead>
+              <tr>
+                <th>Erfahrungsschatz</th>
+                <th>Lernschritt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Startwert und Steigung der Geraden</td>
+                <td>Ein neuer Verkauf zeigt den <strong>Fehler</strong> (echter Preis minus Vorhersage): Die Gerade wird um einen kleinen Teil davon verschoben und gekippt.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </details>
   </div>
