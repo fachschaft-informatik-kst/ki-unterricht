@@ -26,42 +26,42 @@
             </thead>
             <tbody>
               <tr>
-                <th>① Bias in den Daten<br/><small>Daten sammeln</small></th>
+                <th>1. Bias in den Daten<br/><small>Daten sammeln</small></th>
                 <td>Sind die Daten alt, fehlerhaft oder nicht repräsentativ, übernimmt das System diese Verzerrung. Es lernt die Welt so, wie sie in den Daten aussieht, nicht wie sie wirklich ist.</td>
                 <td>Eine Gesichtserkennung wurde vor allem mit Fotos hellhäutiger Menschen trainiert und erkennt dunkelhäutige Menschen schlechter.</td>
               </tr>
               <tr>
-                <th>② Datenbeschaffung legal?<br/><small>Daten sammeln</small></th>
+                <th>2. Datenbeschaffung legal?<br/><small>Daten sammeln</small></th>
                 <td>Für viele Daten gelten Urheberrecht und Datenschutz. Nicht alles, was im Internet steht, darf zum Trainieren verwendet werden.</td>
                 <td>Fotos aus sozialen Netzwerken werden ohne Einwilligung der abgebildeten Personen gesammelt.</td>
               </tr>
               <tr>
-                <th>③ Falsche oder aufwendige Labels<br/><small>Daten labeln</small></th>
+                <th>3. Falsche oder aufwendige Labels<br/><small>Daten labeln</small></th>
                 <td>Jedes Beispiel muss von Menschen mit der richtigen Antwort versehen werden. Das kostet viel Zeit, und falsche Labels lernt das System mit: Es kann nie besser sein als seine Labels.</td>
                 <td>Tausende Röntgenbilder müssen von Fachärztinnen und Fachärzten beschriftet werden; ein falsch beschriftetes Bild verwirrt das Training.</td>
               </tr>
               <tr>
-                <th>④ Verfahren wählen und anpassen<br/><small>Training</small></th>
+                <th>4. Verfahren wählen und anpassen<br/><small>Training</small></th>
                 <td>Es gibt viele Lernverfahren, zum Beispiel Entscheidungsbaum, Gerade oder neuronales Netz. Oft passen mehrere Regeln zu denselben Trainingsdaten. Lernt das System zu viele Spezialfälle auswendig, spricht man von <strong>Overfitting</strong>: Es passt perfekt zu den Trainingsdaten, aber schlecht zu neuen Daten.</td>
                 <td>Aus acht Spielkarten errät das System die Regel «rote Karten», gemeint war aber «Karten über 7».</td>
               </tr>
               <tr>
-                <th>⑤ Qualitätsermittlung<br/><small>Test</small></th>
+                <th>5. Qualitätsermittlung<br/><small>Test</small></th>
                 <td>Mit Testdaten, die beim Training nicht vorkamen, wird gemessen, wie oft das System richtig liegt. Man muss festlegen, wann es gut genug ist und welche Fehler besonders schlimm sind.</td>
                 <td>Ein Spamfilter liegt bei 95 von 100 Testmails richtig. Ist er gut genug, wenn eine wichtige Mail im Spam landet?</td>
               </tr>
               <tr>
-                <th>⑥ Unbekannte Fälle<br/><small>Anwendung</small></th>
+                <th>6. Unbekannte Fälle<br/><small>Anwendung</small></th>
                 <td>Das System kennt nur, was in den Trainingsdaten vorkam. Unbekanntes ordnet es trotzdem ein, oft falsch, aber ohne Warnung.</td>
                 <td>Ein Entscheidungsbaum für fünf Tiere ordnet einen Pinguin als Frosch ein. Eine Preisvorhersage für Smartphones liefert für ein sehr altes Gerät einen negativen Preis.</td>
               </tr>
               <tr>
-                <th>⑦ Fehlfunktion und Diskriminierung<br/><small>Anwendung</small></th>
+                <th>7. Fehlfunktion und Diskriminierung<br/><small>Anwendung</small></th>
                 <td>Steckt ein Bias in den Daten, trifft das System im Einsatz systematisch falsche oder unfaire Entscheidungen, oft ohne dass es jemand merkt.</td>
                 <td>Ein Programm, das Bewerbungen mit früheren Einstellungsentscheiden gelernt hat, bevorzugt Männer, weil früher vor allem Männer eingestellt wurden.</td>
               </tr>
               <tr>
-                <th>⑧ Ergebnisse nachvollziehbar?<br/><small>Anwendung</small></th>
+                <th>8. Ergebnisse nachvollziehbar?<br/><small>Anwendung</small></th>
                 <td>Viele lernende Systeme können nicht erklären, warum sie so entschieden haben. Betroffene können eine Entscheidung dann kaum überprüfen oder anfechten.</td>
                 <td>Ein Kreditantrag wird automatisch abgelehnt, und niemand kann sagen, welches Merkmal den Ausschlag gab.</td>
               </tr>
@@ -92,32 +92,32 @@
             </thead>
             <tbody>
               <tr>
-                <th>① Welche Merkmale zählen?</th>
+                <th>1. Welche Merkmale zählen?</th>
                 <td>Bevor gruppiert wird, müssen Menschen festlegen, welche Eigenschaften der Daten verglichen werden. Andere Merkmale führen zu ganz anderen Gruppen.</td>
                 <td>Spielkarten lassen sich nach Farbe, nach Zahlenwert oder nach Bild- und Zahlenkarten gruppieren.</td>
               </tr>
               <tr>
-                <th>② Wie viele Gruppen?</th>
+                <th>2. Wie viele Gruppen?</th>
                 <td>Bei vielen Verfahren muss die Anzahl Gruppen vorher festgelegt werden. Das Ergebnis hängt stark davon ab.</td>
                 <td>Zwölf Karten in drei Gruppen ergibt eine Einteilung nach Wert, in zwei Gruppen vielleicht rot und schwarz.</td>
               </tr>
               <tr>
-                <th>③ Ausreisser?</th>
+                <th>3. Ausreisser?</th>
                 <td>Einzelne Daten passen zu keiner Gruppe. Man muss entscheiden, ob sie ein Messfehler sind, eine eigene Gruppe bilden oder gerade das Interessante sind.</td>
                 <td>Eine einzelne, ungewöhnlich hohe Buchung in einem Unternehmen kann ein Tippfehler oder ein Betrug sein.</td>
               </tr>
               <tr>
-                <th>④ Datenschutz bei Personendaten?</th>
+                <th>4. Datenschutz bei Personendaten?</th>
                 <td>Oft werden Daten über Menschen gruppiert. Dafür braucht es eine Erlaubnis, und schon die Einteilung in Gruppen kann Menschen in Schubladen stecken.</td>
                 <td>Ein Onlineshop teilt Kundinnen und Kunden anhand ihres Klickverhaltens in Gruppen ein und zeigt ihnen unterschiedliche Preise.</td>
               </tr>
               <tr>
-                <th>⑤ Keine richtige Lösung</th>
+                <th>5. Keine richtige Lösung</th>
                 <td>Ohne Labels gibt es keine richtige Antwort, mit der man das Ergebnis vergleichen könnte. Ob eine Gruppierung nützlich ist, hängt vom Zweck ab.</td>
                 <td>Beim Jassen ist die Einteilung nach Farbe sinnvoll, beim Pokern eher die nach Wert. Beide sind gleich «richtig».</td>
               </tr>
               <tr>
-                <th>⑥ Was bedeuten die Gruppen?</th>
+                <th>6. Was bedeuten die Gruppen?</th>
                 <td>Das System findet Gruppen, weiss aber nicht, was sie bedeuten. Menschen müssen sie deuten und benennen, und dabei kann man sich auch täuschen.</td>
                 <td>Eine Fotos-App gruppiert Bilder nach Gesichtern; erst eine Person gibt der Gruppe den Namen «Oma».</td>
               </tr>
@@ -148,27 +148,27 @@
             </thead>
             <tbody>
               <tr>
-                <th>① Ausprobieren oder Bewährtes nutzen?</th>
+                <th>1. Ausprobieren oder Bewährtes nutzen?</th>
                 <td>Wer immer die bisher beste Aktion wählt, findet vielleicht nie eine noch bessere. Wer zu lange ausprobiert, verschenkt Punkte. Das System muss beides abwägen.</td>
                 <td>Im Kartenspiel bringt eine Karte zuverlässig 2 Punkte. Lohnt es sich, eine unbekannte Karte zu probieren, die vielleicht 5 Punkte bringt?</td>
               </tr>
               <tr>
-                <th>② Ausprobieren in der echten Welt riskant?</th>
+                <th>2. Ausprobieren in der echten Welt riskant?</th>
                 <td>Verstärkendes Lernen braucht viele Fehlversuche. In der echten Welt können Fehler teuer oder gefährlich sein; darum wird oft zuerst in einer Simulation trainiert.</td>
                 <td>Ein selbstfahrendes Auto darf nicht durch Unfälle lernen, wie man bremst.</td>
               </tr>
               <tr>
-                <th>③ Belohnung kommt erst spät</th>
+                <th>3. Belohnung kommt erst spät</th>
                 <td>Kommt die Rückmeldung erst nach vielen Aktionen, ist unklar, welche Aktion gut oder schlecht war. Das Lernen wird dadurch deutlich schwieriger.</td>
                 <td>Beim Schach gibt es die Belohnung erst am Ende der Partie: Welcher der vielen Züge hat den Sieg gebracht?</td>
               </tr>
               <tr>
-                <th>④ Misst die Belohnung das eigentliche Ziel?</th>
+                <th>4. Misst die Belohnung das eigentliche Ziel?</th>
                 <td>Das System lernt, die Belohnung möglichst gross zu machen, nicht das, was Menschen eigentlich wollen. Findet es eine Lücke in der Belohnung, nutzt es sie aus. Man spricht von <strong>Reward Hacking</strong>.</td>
                 <td>Ein Saugroboter erhält für jedes aufgesaugte Stück Schmutz einen Punkt. Er lernt, seinen Behälter auszukippen und den Schmutz erneut aufzusaugen.</td>
               </tr>
               <tr>
-                <th>⑤ Sehr viele Durchgänge nötig</th>
+                <th>5. Sehr viele Durchgänge nötig</th>
                 <td>Die Rückmeldung sagt nur, wie gut eine Aktion war, nicht warum. Darum braucht das System sehr viele Durchgänge, bis eine gute Strategie entsteht.</td>
                 <td>Ein Programm, das ein Videospiel lernt, spielt es Millionen Mal, bevor es besser ist als ein Mensch.</td>
               </tr>

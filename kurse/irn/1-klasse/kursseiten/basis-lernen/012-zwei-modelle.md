@@ -42,7 +42,6 @@ Ein **Entscheidungsbaum** ordnet etwas mit einer Reihe von Fragen ein. Jede Frag
         <ul>
           <li><strong>Bank:</strong> Kreditvergabe</li>
           <li><strong>Medizin:</strong> Einschätzung des Krankheitsrisikos</li>
-          <li><strong>Kundendienst:</strong> Weiterleitung von Anfragen</li>
         </ul>
       </div>
     </details>
@@ -91,7 +90,6 @@ Bei der **linearen Regression** sucht man eine **Gerade**, die möglichst gut zu
         <ul>
           <li><strong>Immobilien:</strong> Wohnungspreis aus der Fläche</li>
           <li><strong>Energie:</strong> Stromverbrauch aus der Aussentemperatur</li>
-          <li><strong>Verkauf:</strong> Glacé-Verkäufe aus der Tagestemperatur</li>
         </ul>
       </div>
     </details>
