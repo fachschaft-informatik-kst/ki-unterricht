@@ -62,8 +62,8 @@ Bei der **linearen Regression** sucht man eine **Gerade**, die möglichst gut zu
           <figcaption>Verkaufspreise eines gebrauchten Smartphone-Modells und eine passende Gerade.</figcaption>
         </figure>
         <p>Die Punkte liegen fast auf einer Geraden:</p>
-        <div class="formula-box"><span class="tex tex-block">\text{Preis} \approx 675 - 9.9 \cdot \text{Alter}</span></div>
-        <p>In Worten: Ein neues Smartphone kostet etwa <span class="tex">675</span> CHF, und pro Monat verliert es etwa <span class="tex">10</span> CHF an Wert. Für ein Gerät, das <span class="tex">20</span> Monate alt ist, sagt die Gerade <span class="tex">675 - 9.9 \cdot 20 = 477</span> CHF voraus. Die Vorhersage ist nur im Bereich der Trainingsdaten verlässlich: Verlängert man die Gerade weit über <span class="tex">48</span> Monate hinaus, sagt sie irgendwann sogar einen negativen Preis voraus.</p>
+        <div class="formula-box"><span class="tex tex-block">\text{Preis} \approx 675 - 10 \cdot \text{Alter}</span></div>
+        <p>In Worten: Ein neues Smartphone kostet etwa <span class="tex">675</span> CHF, und pro Monat verliert es <span class="tex">10</span> CHF an Wert. Für ein Gerät, das <span class="tex">20</span> Monate alt ist, sagt die Gerade <span class="tex">675 - 10 \cdot 20 = 475</span> CHF voraus. Die Vorhersage ist nur im Bereich der Trainingsdaten verlässlich: Verlängert man die Gerade weit über <span class="tex">48</span> Monate hinaus, sagt sie irgendwann sogar einen negativen Preis voraus.</p>
         <p><strong>Als lernendes System:</strong></p>
         <div class="table-scroll tabelle-kompakt">
           <table class="typen">
