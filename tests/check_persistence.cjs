@@ -1,7 +1,7 @@
 // End-to-end storage contract: local reload, all seven notebooks, a fresh browser,
 // binary attachments, real widget outputs/uploads and replacement without leaks.
 const {chromium}=require('playwright-core');
-const {spawn}=require('node:child_process');
+const {spawn,execFileSync}=require('node:child_process');
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict');
 (async()=>{
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'ki-persistence-'));
@@ -13,7 +13,7 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),asse
   {id:'setup',cell_type:'code',metadata:{jupyter:{source_hidden:false}},source:"raise RuntimeError('Imported code must stay manual')",execution_count:null,outputs:[]},
   {id:'result',cell_type:'code',metadata:{},source:"print('Mein Ergebnis')",execution_count:3,outputs:[{output_type:'stream',name:'stdout',text:'Mein Ergebnis\n'},{output_type:'display_data',data:{'image/png':png},metadata:{}}]}
  ]});
- const state={schema:'ki-kursportal-v1',journal:{names:'Ada & Alan',class:'4f',purpose:'Äpfel erkennen'},answers:{neuron_wozu:'Meine eigene Erklärung'},files:[{id:'original',name:'äpfel.png',type:'image/png'}],progress:{schema:'ki-projekt-seitenstand-v1',scores:{k1:'2'}},notebooks:['versuch.ipynb',...names.map(n=>'notebooks/'+n)]};
+ const state={schema:'ki-kursportal-v1',journal:{names:'Ada & Alan',class:'4f',purpose:'Äpfel erkennen'},answers:{perzeptron:'Meine eigene Erklärung'},files:[{id:'original',name:'äpfel.png',type:'image/png'}],progress:{schema:'ki-projekt-seitenstand-v1',scores:{k1:'2'}},notebooks:['versuch.ipynb',...names.map(n=>'notebooks/'+n)]};
  const entries=[{name:'kursstand.json',data:JSON.stringify(state)},{name:'daten/original__pfel.png',data:Buffer.from(png,'base64')},{name:'versuch.ipynb',data:JSON.stringify(doc('Projekt'))},...names.map(n=>({name:'notebooks/'+n,data:JSON.stringify(doc(n))}))];
  async function zipFile(entries,name){const file=path.join(tmp,name);fs.writeFileSync(file,Buffer.from(await (await archive.makeZip(entries)).arrayBuffer()));return file;}
  const fixture=await zipFile(entries,'alle-daten.zip');
@@ -98,7 +98,7 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),asse
     for(const el of document.querySelectorAll('[data-answer], [data-journal]')){
       const kind=el.hasAttribute('data-answer')?'answers':'journal';
       const key=el.getAttribute(kind==='answers'?'data-answer':'data-journal');
-      if(kind==='answers'&&key==='neuron_wozu'){
+      if(kind==='answers'&&key==='perzeptron'){
         saved.answers[key]=el.value;
         continue; // preserve the fixture's existing answer
       }
@@ -114,23 +114,40 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),asse
     }
     return saved;
   });
-  // Check source-authored field IDs rather than an obsolete fixed count.
-  // The export/restore assertions below still cover every rendered field.
-  const courseRoot=path.join(__dirname,'../kurse/bok/4-klasse/kursseiten');
-  const courseManifest=JSON.parse(fs.readFileSync(path.join(courseRoot,'manifest.json'),'utf8'));
-  const expected={answers:new Set(),journal:new Set()};
-  for(const section of courseManifest.sections){
-    const directory=path.join(courseRoot,section.id);
-    for(const file of fs.readdirSync(directory).filter(name=>/^\d{3}-.*\.md$/.test(name))){
-      const source=fs.readFileSync(path.join(directory,file),'utf8');
-      for(const match of source.matchAll(/<(?:textarea|input|select)\b[^>]*\bdata-(answer|journal)="([^"]+)"/g))
-        expected[match[1]==='answer'?'answers':'journal'].add(match[2]);
-    }
-  }
+  // Derive expected ONLINE fields from source, excluding only tasks explicitly
+  // assigned to worksheets or oral work by the curriculum's alignment rules.
+  // Do not derive expectations from the browser itself: accidental losses must fail.
+  const expected=JSON.parse(execFileSync('python',['-c',`
+import json, sys
+from pathlib import Path
+from bs4 import BeautifulSoup
+sys.path.insert(0, str(Path("scripts").resolve()))
+from worksheet_alignment import paper_task, oral_task
+root = Path("kurse/bok/4-klasse/kursseiten")
+manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+expected = {"answers": set(), "journal": set()}
+for section in manifest["sections"]:
+    view = section["id"]
+    for file in sorted((root / view).glob("[0-9][0-9][0-9]-*.md")):
+        soup = BeautifulSoup(file.read_text(encoding="utf-8"), "html.parser")
+        if view == "einstieg":
+            for block in soup.select("details.ki-sort-legacy"):
+                block.decompose()
+        for field in soup.select("textarea[data-answer], input[data-answer], select[data-answer], textarea[data-journal], input[data-journal], select[data-journal]"):
+            if field.has_attr("data-journal"):
+                expected["journal"].add(field["data-journal"])
+            else:
+                key = field["data-answer"]
+                if paper_task(4, view, key) is None and not oral_task(4, view, key):
+                    expected["answers"].add(key)
+print(json.dumps({kind: sorted(keys) for kind, keys in expected.items()}))
+`],{cwd:path.resolve(__dirname,'..'),encoding:'utf8'}));
+  assert(!Object.hasOwn(formSnapshot.answers,'neuron_wozu'),'Worksheet-only neuron field must not be rendered');
+  assert(!Object.hasOwn(formSnapshot.answers,'drei_werte'),'Worksheet-only data field must not be rendered');
   for(const kind of ['answers','journal']){
-    assert(expected[kind].size>0,'No authored '+kind+' fields');
-    for(const key of expected[kind])assert(Object.hasOwn(formSnapshot[kind],key),'Missing authored '+kind+' field: '+key);
-    console.log('Checked '+Object.keys(formSnapshot[kind]).length+' rendered '+kind+' fields against '+expected[kind].size+' authored fields');
+    assert(expected[kind].length>0,'No authored online '+kind+' fields');
+    for(const key of expected[kind])assert(Object.hasOwn(formSnapshot[kind],key),'Missing authored online '+kind+' field: '+key);
+    console.log('Checked '+Object.keys(formSnapshot[kind]).length+' rendered '+kind+' fields against '+expected[kind].length+' authored online fields');
   }
   // Immediate export must include edits even before the background save delay.
   await edit(p,cells.nth(1),"print('zuletzt geändert – noch nicht ausgeführt')");
@@ -143,7 +160,7 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),asse
   for(const [key,value] of Object.entries(formSnapshot.answers))assert.equal(manifest.answers[key],value,'ZIP answer: '+key);
   for(const [key,value] of Object.entries(formSnapshot.journal))assert.equal(manifest.journal[key],value,'ZIP journal: '+key);
   assert.equal(manifest.notebooks.length,7);
-  assert.equal(manifest.answers.neuron_wozu,state.answers.neuron_wozu);
+  assert.equal(manifest.answers.perzeptron,state.answers.perzeptron);
   const uploaded=manifest.files.find(f=>f.name==='daten..json');assert(uploaded,'Notebook upload missing');
   assert.equal(await exported.files.get('daten/'+uploaded.id+'_daten_json').text(),'{"meine_daten":[1,2,3],"text":"Äpfel"}');
   assert.deepEqual(Buffer.from(await exported.files.get('daten/original__pfel.png').arrayBuffer()),Buffer.from(png,'base64'));

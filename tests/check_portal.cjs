@@ -293,7 +293,8 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 
   await p.locator('#lernarten [data-answer="lernart_sicherung"]').fill('Labels, Ähnlichkeit und Rückmeldungen sind unterschiedliche Lernsignale.');
   await p.locator('.nav a[href="#perzeptron"]').click();
-  await p.locator('#perzeptron [data-answer="neuron_wozu"]').fill('0.5');await p.locator('.nav a[href="#netze"]').click();await p.locator('#netze [data-answer="xornetz_1"]').selectOption('3');
+  assert.equal(await p.locator('#perzeptron [data-answer="neuron_wozu"]').count(),0,'Worksheet-only task must not reappear as an online field');
+  await p.locator('#perzeptron [data-answer="perzeptron"]').fill('0.5');await p.locator('.nav a[href="#netze"]').click();await p.locator('#netze [data-answer="xornetz_1"]').selectOption('3');
   await p.locator('.nav a[href="#sprache"]').click();
   await p.locator('#sprache [data-answer="pst_beob"]').fill('Am Samstag gehe ich Brot');await p.locator('#sprache [data-answer="netz_kennt"]').selectOption('ja');
   await p.locator('.nav a[href="#gesellschaft"]').click();
@@ -323,18 +324,18 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   const answerFile=await answersDownload;await answerFile.saveAs('/tmp/ki-portal-answers.json');
   const answerJSON=JSON.parse(fs.readFileSync('/tmp/ki-portal-answers.json','utf8'));
   assert.equal(answerJSON.schema,'ki-kursantworten-v1');
-  assert.equal(answerJSON.answers.neuron_wozu,'0.5');
+  assert.equal(answerJSON.answers.perzeptron,'0.5');
   assert.equal(answerJSON.answers.xornetz_1,'3','Select answers must be exported');
   assert.match(answerJSON.journal.names,/Ada/);
   await p.locator('.sidebar-bottom a[href="#journal"]').click();
   await p.locator('[data-journal="names"]').fill('Wird durch JSON ersetzt');
   await p.locator('.nav a[href="#perzeptron"]').click();
-  await p.locator('[data-answer="neuron_wozu"]').fill('9.0');
+  await p.locator('[data-answer="perzeptron"]').fill('9.0');
   await p.locator('a[href="#sicherung"]').first().click();
   await p.locator('#restore-answers').setInputFiles('/tmp/ki-portal-answers.json');
   await p.waitForFunction(()=>document.querySelector('#answers-transfer-status')?.textContent?.includes('wiederhergestellt'));
   await p.locator('.nav a[href="#perzeptron"]').click();
-  assert.equal(await p.locator('[data-answer="neuron_wozu"]').inputValue(),'0.5');
+  assert.equal(await p.locator('[data-answer="perzeptron"]').inputValue(),'0.5');
   assert.equal(await p.locator('[data-answer="xornetz_1"]').inputValue(),'3');
   await p.locator('.sidebar-bottom a[href="#journal"]').click();
   assert.match(await p.locator('[data-journal="names"]').inputValue(),/Ada/);
@@ -348,7 +349,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   await p.locator('#restore-package').setInputFiles('/tmp/ki-portal-backup.zip');await p.waitForFunction(()=>document.querySelector('#download-status').textContent.includes('Projektstand wiederhergestellt'));
   await p.locator('.sidebar-bottom a[href="#journal"]').click();assert((await p.locator('[data-journal="names"]').inputValue()).includes('Ada'));
   await p.locator('.nav a[href="#perzeptron"]').click();
-  assert.equal(await p.locator('#perzeptron [data-answer="neuron_wozu"]').inputValue(),'0.5');await p.locator('.nav a[href="#netze"]').click();assert.equal(await p.locator('#netze [data-answer="xornetz_1"]').inputValue(),'3');
+  assert.equal(await p.locator('#perzeptron [data-answer="perzeptron"]').inputValue(),'0.5');await p.locator('.nav a[href="#netze"]').click();assert.equal(await p.locator('#netze [data-answer="xornetz_1"]').inputValue(),'3');
   await p.locator('.nav a[href="#sprache"]').click();
   assert.equal(await p.locator('#sprache [data-answer="pst_beob"]').inputValue(),'Am Samstag gehe ich Brot');assert.equal(await p.locator('#sprache [data-answer="netz_kennt"]').inputValue(),'ja');
   await p.locator('.nav a[href="#gesellschaft"]').click();
