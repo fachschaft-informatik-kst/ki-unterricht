@@ -9,10 +9,10 @@
 
 Ein Neuron **realisiert** ein Gatter, wenn es für **alle vier** Eingabekombinationen den Soll-Wert ausgibt. Schon **eine** falsche Zeile genügt für ein Nein.
 
-**Beispiel AND** mit den festen Werten <span class="tex">w_1 = 1</span>, <span class="tex">w_2 = 1</span> und <span class="tex">b = -1.5</span>. Klicken Sie nacheinander auf alle vier Zeilen der Wahrheitstabelle und beobachten Sie, was das Neuron ausgibt.
+**Beispiel AND** mit den festen Werten <span class="tex">w_1 = 1</span>, <span class="tex">w_2 = 1</span> und <span class="tex">b = -2</span>. Klicken Sie nacheinander auf alle vier Zeilen der Wahrheitstabelle und beobachten Sie, was das Neuron ausgibt.
 <!-- MD:END -->
-    <div class="basis-neuron-viz" data-basis-gate data-gate="AND" data-soll="0,0,0,1" data-w="1,1" data-b="-1.5"><p class="small muted">Das interaktive Neuron braucht JavaScript.</p></div>
-    <p>Nur wenn beide Eingaben <span class="tex">1</span> sind, gilt <span class="tex">\Sigma + b \ge 0</span>: <span class="tex">\Sigma + b = 1\cdot 1 + 1\cdot 1 + (-1.5) = 0.5</span>. In allen anderen Zeilen gilt <span class="tex">\Sigma + b < 0</span>. Alle vier Zeilen stimmen: Dieses Neuron realisiert ein AND-Gatter.</p>
+    <div class="basis-neuron-viz" data-basis-gate data-gate="AND" data-soll="0,0,0,1" data-w="1,1" data-b="-2"><p class="small muted">Das interaktive Neuron braucht JavaScript.</p></div>
+    <p>Nur wenn beide Eingaben <span class="tex">1</span> sind, gilt <span class="tex">\Sigma + b \ge 0</span>: <span class="tex">\Sigma + b = 1\cdot 1 + 1\cdot 1 + (-2) = 0</span>. In allen anderen Zeilen gilt <span class="tex">\Sigma + b < 0</span>. Alle vier Zeilen stimmen: Dieses Neuron realisiert ein AND-Gatter.</p>
     <!-- MD:START -->
 ### Selbst einstellen: OR und NAND
 
