@@ -245,6 +245,7 @@ body .lab-loading-spinner{border-color:#d1dffa;border-top-color:var(--accent)}
 /* IRN 1 (data-collapse-chapters): Neuron weiss statt grün, damit Grün eindeutig «Ja» bedeutet; «Nein» rötlich;
    gewählte Tabellenzeile im Blau der Eingabekreise. */
 body[data-collapse-chapters] .nv-neuron{fill:#fff}
+body[data-collapse-chapters] .nv-input{fill:#fff;stroke:#263b43;stroke-width:3}
 body[data-collapse-chapters] .neuron-truth tbody tr.selected td{background:#e8f0fa}
 body[data-collapse-chapters] .nv-box.off{fill:#fbe4dc;stroke:#c0572b}
 body[data-collapse-chapters] .nv-answer.off{fill:#a8441c}
