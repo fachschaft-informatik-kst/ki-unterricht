@@ -61,6 +61,22 @@
       "lessonWithoutPlan": {
         "number": 3
       }
+    },
+    {
+      "id": "basis-sprachmodelle",
+      "class": "section",
+      "navigation": {
+        "order": 5,
+        "label": "4",
+        "title": "Sprachmodelle"
+      },
+      "overview": {
+        "title": "Sprachmodelle",
+        "summary": "In Vorbereitung"
+      },
+      "lessonWithoutPlan": {
+        "number": 4
+      }
     }
   ]
 }

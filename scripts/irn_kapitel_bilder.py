@@ -249,7 +249,8 @@ def sprachmodelle(acc):
 
 COURSES = {"1-klasse": "#69419b", "4-klasse": "#1371a0"}
 BILDER = {"1-klasse": {"kapitel_was_ist_ki": was_ist_ki, "kapitel_wie_lernt_ki": wie_lernt_ki,
-                       "kapitel_deep_learning": deep_learning},
+                       "kapitel_deep_learning": deep_learning,
+                       "kapitel_sprachmodelle": sprachmodelle},
           "4-klasse": {"kapitel_was_ist_ki": was_ist_ki, "kapitel_wie_lernt_ki": wie_lernt_ki,
                        "kapitel_sprachmodelle": sprachmodelle}}
 
