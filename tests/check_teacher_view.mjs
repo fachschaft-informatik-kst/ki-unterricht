@@ -129,7 +129,7 @@ assert.deepEqual((await loadTeacherCourses("token",courseMock,"example/repo")).m
 // IRN 4 keeps only «01 Was ist KI?», «02 Lernende Systeme» and «03 Sprachmodelle» (theory pages without plan) plus the glossary;
 // IRN 1 keeps only «01 Was ist KI?» and «02 Lernende Systeme» (theory pages without plan).
 const irnShape={
-  1:{removedAllBut:["basis-start","basis-ki","basis-lernen","basis-neuron"],withoutPlan:[1,2,3],lessons:3},
+  1:{removedAllBut:["basis-start","basis-ki","basis-lernen","basis-neuron","basis-sprachmodelle"],withoutPlan:[1,2,3,4],lessons:4},
   4:{removedAllBut:["start","einstieg","lernarten","sprachmodelle"],withoutPlan:[1,2,3],lessons:3}
 };
 for(const grade of [1,4]){
