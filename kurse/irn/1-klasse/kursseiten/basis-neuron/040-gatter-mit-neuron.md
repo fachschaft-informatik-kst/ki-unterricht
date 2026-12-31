@@ -16,7 +16,7 @@ Ein Neuron **realisiert** ein Gatter, wenn es für **alle vier** Eingabekombinat
     <!-- MD:START -->
 ### Selbst einstellen: OR und NAND
 
-Jetzt sind Sie dran. Klicken Sie im Bild auf die Gewichte und den Bias und ändern Sie die Werte, bis in der Wahrheitstabelle **alle vier Zeilen** ein ✓ haben. Die Tabelle rechnet bei jeder Änderung alle Zeilen sofort neu. Es gibt viele richtige Lösungen.
+Jetzt sind Sie dran. Klicken Sie im Bild auf die Gewichte und den Bias und ändern Sie die Werte, bis in der Wahrheitstabelle **alle vier Zeilen** ein <span class="haken">✓</span> haben. Die Tabelle rechnet bei jeder Änderung alle Zeilen sofort neu. Es gibt viele richtige Lösungen.
 
 #### Aufgabe 1: OR
 <!-- MD:END -->

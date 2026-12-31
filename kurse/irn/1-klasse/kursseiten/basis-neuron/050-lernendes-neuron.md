@@ -57,7 +57,7 @@ Ein Neuron soll vier Trainingspunkte richtig einordnen: <span class="tex">(1, 2)
     <!-- MD:START -->
 ### Ausprobieren: Lernschritte und Epochen
 
-Führen Sie mit «Ein Lernschritt» einzelne Lernschritte aus und vergleichen Sie die Rechnung mit dem Beispiel oben. Mit «Eine Epoche» rechnet das Neuron alle restlichen Trainingspunkte der aktuellen Epoche. Beobachten Sie, wie sich die Gewichte, der Bias und die ✓ in der Tabelle verändern. Sie können Gewichte, Bias und Lernrate auch selbst ändern und das Training mit anderen Startwerten wiederholen.
+Führen Sie mit «Ein Lernschritt» einzelne Lernschritte aus und vergleichen Sie die Rechnung mit dem Beispiel oben. Mit «Eine Epoche» rechnet das Neuron alle restlichen Trainingspunkte der aktuellen Epoche. Beobachten Sie, wie sich die Gewichte, der Bias und die <span class="haken">✓</span> in der Tabelle verändern. Sie können Gewichte, Bias und Lernrate auch selbst ändern und das Training mit anderen Startwerten wiederholen.
 <!-- MD:END -->
     <div class="basis-neuron-viz" data-basis-learn data-points="1,2,0;3,1,1;2,3,0;3,2,1" data-w="0,0" data-b="0" data-rate="0.5"><p class="small muted">Das interaktive Neuron braucht JavaScript.</p></div>
     <!-- MD:START -->
