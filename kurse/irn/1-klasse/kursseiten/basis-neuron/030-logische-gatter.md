@@ -3,7 +3,7 @@
     <h2 class="kapitel-titel">Logische Gatter: AND, OR, NAND</h2>
   </summary>
   <div class="kapitel-body">
-    <p>Computer rechnen im Innersten mit nur zwei Werten: <span class="tex">1</span> bedeutet «ja / ein / wahr», <span class="tex">0</span> bedeutet «nein / aus / falsch». Ein <strong>logisches Gatter</strong> ist ein Baustein, der aus zwei solchen Eingaben <span class="tex">x_1</span> und <span class="tex">x_2</span> nach einer festen Regel eine Ausgabe <span class="tex">0</span> oder <span class="tex">1</span> macht.</p>
+    <p>Computer rechnen im Innersten mit nur zwei Werten: <span class="tex">1</span> bedeutet «ja / ein / wahr», <span class="tex">0</span> bedeutet «nein / aus / falsch». Ein <strong>logisches Gatter</strong> ist ein Baustein, der <strong>aus zwei solchen Eingaben <span class="tex">x_1</span> und <span class="tex">x_2</span></strong> nach einer festen Regel <strong>eine Ausgabe <span class="tex">0</span> oder <span class="tex">1</span></strong> macht.</p>
     <div class="table-scroll">
       <table class="typen">
         <thead>
