@@ -76,7 +76,7 @@ Bei der **linearen Regression** sucht man eine **Gerade**, die möglichst gut zu
             <tbody>
               <tr>
                 <td>Startwert und Steigung der Geraden</td>
-                <td>Ein neuer Verkauf zeigt den <strong>Fehler</strong> (echter Preis minus Vorhersage): Die Gerade wird um einen kleinen Teil davon verschoben und gekippt.</td>
+                <td>Ein neuer Verkauf mit Alter und Preis kommt dazu. Die Gerade wird um einen kleinen Teil des <strong>Fehlers</strong> (echter Preis minus Vorhersage) verschoben und gekippt.</td>
               </tr>
             </tbody>
           </table>
