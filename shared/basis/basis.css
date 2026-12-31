@@ -257,4 +257,4 @@ body[data-collapse-chapters] .neuron-truth tbody tr.selected td{background:#e8f0
 body[data-collapse-chapters] .nv-box.off{fill:#fbe4dc;stroke:#c0572b}
 body[data-collapse-chapters] .nv-answer.off{fill:#a8441c}
 /* IRN 1: Schwierigkeiten in «Die drei Lernarten» leicht rötlich, passend zu den Sprechblasen der Grafiken. */
-body[data-collapse-chapters] .lernart-probleme tbody th{background:#fbe4dc}
+body[data-collapse-chapters] .lernart-probleme tbody th{background:#fdf2ee}
