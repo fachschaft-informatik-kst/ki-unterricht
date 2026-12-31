@@ -497,9 +497,14 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     const xorCells=p.frameLocator('#project-frame').locator('.jp-CodeCell');
     const xorCell=xorCells.nth(1);
     await xorCell.locator(smallNeuron).first().waitFor({state:'visible'});
-    assert.equal(await xorCell.locator(smallNeuron).count(),4,'DL4 starts with four XOR decisions');
-    assert((await xorCell.innerText()).includes('Gatter: XOR'),'DL4 must expose the new XOR challenge');
-    assert.equal(await xorCell.locator('.widget-dropdown option:text-is("XOR")').count(),1,'XOR should be selectable in DL4');
+    assert.equal(await xorCell.locator(smallNeuron).count(),4,'DL4 starts with four OR decisions');
+    await xorCell.getByText('Gatter: OR · 4/4 richtig.',{exact:true}).waitFor({state:'visible'});
+    const dl4Gate=xorCell.locator('.widget-dropdown select');
+    assert.equal(await dl4Gate.inputValue(),'OR','The published experiment starts with OR');
+    assert.equal(await dl4Gate.locator('option:text-is("XOR")').count(),1,'XOR should be selectable in DL4');
+    await dl4Gate.selectOption('XOR');
+    await xorCell.getByText('Gatter: XOR · 3/4 richtig.',{exact:true}).waitFor({state:'visible',timeout:30000});
+    assert.equal(await xorCell.locator(smallNeuron).count(),4,'Switching to XOR must retain all four cases');
     assert((await xorCell.locator('.jp-OutputArea').innerText()).includes('Ziel'));
     // Network experiment is another notebook, not the XOR single-neuron cell.
     await dismissNotebook();await p.locator('#netze-3 [data-lab="mehrschichtige_netze.ipynb"]').click();

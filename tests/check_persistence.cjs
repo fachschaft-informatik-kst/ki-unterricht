@@ -248,18 +248,19 @@ print(json.dumps({kind: sorted(keys) for kind, keys in expected.items()}))
   await q.waitForFunction(()=>document.querySelector('#project-frame').dataset.ready==='yes'&&document.querySelector('#project-frame').dataset.path==='portal/bok/4-klasse/xor_einzelne_neuronen.ipynb',null,{timeout:240000});
   const xorOutput=q.frameLocator('#project-frame').locator('.jp-CodeCell').nth(1);
   await xorOutput.locator('img[alt^="Neuron: Eingaben"]').first().waitFor({state:'visible'});
-  assert.equal(await xorOutput.locator('img[alt^="Neuron: Eingaben"]').count(),4,'DL4 must start with four XOR neurons');
-  assert((await xorOutput.innerText()).includes('Gatter: XOR'));
+  assert.equal(await xorOutput.locator('img[alt^="Neuron: Eingaben"]').count(),4,'DL4 must start with four OR cases');
+  await xorOutput.getByText('Gatter: OR · 4/4 richtig.',{exact:true}).waitFor({state:'visible'});
   const xorChooser=xorOutput.locator('.widget-dropdown select');
-  await xorChooser.selectOption({label:'OR'});
-  await xorOutput.getByText('Gatter: OR',{exact:false}).first().waitFor({state:'visible',timeout:30000});
+  assert.equal(await xorChooser.inputValue(),'OR');
+  await xorChooser.selectOption({label:'XOR'});
+  await xorOutput.getByText('Gatter: XOR · 3/4 richtig.',{exact:true}).waitFor({state:'visible',timeout:30000});
   await q.waitForFunction(async()=>{
     const db=await new Promise(resolve=>{const r=indexedDB.open('kst-ki-kursportal',1);r.onsuccess=()=>resolve(r.result);});
     const req=db.transaction('artifacts').objectStore('artifacts').get('project');
     const value=await new Promise(resolve=>{req.onsuccess=()=>resolve(req.result);});db.close();
     const nb=value?.others?.['xor_einzelne_neuronen.ipynb'];
     return nb?.cells?.filter(c=>c.cell_type==='code')?.some(c=>
-      JSON.stringify(c.outputs||[]).includes('Gatter: OR') &&
+      JSON.stringify(c.outputs||[]).includes('Gatter: XOR') &&
       JSON.stringify(c.outputs||[]).includes('Fall 4'));
   },null,{timeout:60000});
   // A forced export must capture the latest visible widget state, not an old
@@ -269,10 +270,10 @@ print(json.dumps({kind: sorted(keys) for kind, keys in expected.items()}))
   const savedCell=dl4Saved.cells.find(c=>c.cell_type==='code' &&
       JSON.stringify(c.outputs||[]).includes('Fall 4'));
   assert(savedCell,'DL4 XOR neuron output missing from ZIP');
-  assert(JSON.stringify(savedCell.outputs).includes('Gatter: OR'),'DL4 XOR selection must be portable and saved');
+  assert(JSON.stringify(savedCell.outputs).includes('Gatter: XOR'),'DL4 XOR selection must be portable and saved');
   const beforeReload=(await localArtifacts(q))?.others?.['xor_einzelne_neuronen.ipynb'];
   assert(beforeReload?.cells?.some(c=>c.cell_type==='code' &&
-    JSON.stringify(c.outputs||[]).includes('Gatter: OR') && JSON.stringify(c.outputs||[]).includes('Fall 4')),
+    JSON.stringify(c.outputs||[]).includes('Gatter: XOR') && JSON.stringify(c.outputs||[]).includes('Fall 4')),
     'Latest DL4 XOR neuron state missing before reload');
   await q.reload();await q.locator('.nav a[href="#netze"]').click();
   await q.locator('[data-lab="xor_einzelne_neuronen.ipynb"]').click();
@@ -281,12 +282,12 @@ print(json.dumps({kind: sorted(keys) for kind, keys in expected.items()}))
   const savedXor=q.frameLocator('#project-frame').locator('.jp-CodeCell').nth(1).locator('.jp-OutputArea');
   // JupyterLab renders restored output asynchronously after the portal announces
   // "ready", so wait for the actual HTML view (as in the DL3 restore test).
-  await savedXor.getByText('Gatter: OR',{exact:false}).first().waitFor({state:'visible',timeout:45000})
+  await savedXor.getByText('Gatter: XOR',{exact:false}).first().waitFor({state:'visible',timeout:45000})
     .catch(async error=>{console.error('RESTORED DL4 OUTPUT',await savedXor.innerText());
       console.error('STORED DL4 STATE',JSON.stringify((await localArtifacts(q))?.others?.['xor_einzelne_neuronen.ipynb']?.cells?.[4]?.outputs||[]).slice(0,1800));throw error;});
-  assert((await savedXor.innerText()).includes('Gatter: OR'),'DL4 saved Gatter choice must survive page reload');
+  assert((await savedXor.innerText()).includes('Gatter: XOR'),'DL4 saved Gatter choice must survive page reload');
   await savedXor.locator('.widget-dropdown select').waitFor({state:'visible',timeout:120000});
-  assert.equal(await savedXor.locator('.widget-dropdown select').inputValue(),'OR',
+  assert.equal(await savedXor.locator('.widget-dropdown select').inputValue(),'XOR',
     'Edited DL4 dropdown must survive reload as a working control');
   await savedXor.locator('img[alt^="Neuron: Eingaben"]').first().waitFor({state:'visible'});
   assert.equal(await savedXor.locator('img[alt^="Neuron: Eingaben"]').count(),4,'Four DL4 cases survive refresh');
