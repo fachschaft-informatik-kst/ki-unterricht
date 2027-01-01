@@ -24,7 +24,41 @@
         <li><b>5</b><span>Eigene Gruppen planen</span></li>
       </ol>
       <!-- MD:START -->
-Die Lehrperson bespricht die drei Datenrollen und das Apfelbeispiel mit Ihnen. Lösen Sie danach den Selbstcheck zu zweit und überprüfen Sie die Regeln im Notebook. Bei Fehlern: Erklärung nochmals lesen und die Lösung verbessern.
+Die Lehrperson bespricht das Ziffernmodell, die drei Datenrollen und das Apfelbeispiel mit Ihnen. Lösen Sie danach den Selbstcheck zu zweit und überprüfen Sie die Regeln im Notebook. Bei Fehlern: Erklärung nochmals lesen und die Lösung verbessern.
+<!-- MD:END -->
+    </div>
+    <div class="card data-path-panel">
+      <!-- MD:START -->
+### Einstieg · Was erkennt das Ziffernmodell?
+
+Ein Ziffernmodell soll handgeschriebene Ziffern von 0 bis 9 erkennen. Es erhält jeweils ein kleines Graustufenbild mit 8 × 8 Bildpunkten (64 Helligkeitswerte) als Eingabe. Seine Ausgabe ist eine vorhergesagte Ziffer.
+
+Beim Training erhält das neuronale Netz viele solcher Bilder zusammen mit der richtigen Ziffer (dem Label). Wie beim Neuron passt es seine Gewichte an, wenn seine Vorhersage nicht zur richtigen Lösung passt. Danach kann es auch für neue Bilder eine Ziffer vorhersagen.
+<!-- MD:END -->
+      <div class="lesson-steps" aria-label="Drei Beispielbilder und Vorhersagen">
+        <article>
+          <figure style="margin:0;text-align:center">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" width="88" height="88" role="img" aria-label="Handgeschriebene Ziffer 3, 8 mal 8 Bildpunkte" shape-rendering="crispEdges"><rect width="8" height="8" fill="#ffffff"/><rect x="2" y="0" width="1" height="1" fill="#9f9f9f"/><rect x="3" y="0" width="1" height="1" fill="#303030"/><rect x="4" y="0" width="1" height="1" fill="#000000"/><rect x="5" y="0" width="1" height="1" fill="#606060"/><rect x="1" y="1" width="1" height="1" fill="#bfbfbf"/><rect x="2" y="1" width="1" height="1" fill="#303030"/><rect x="3" y="1" width="1" height="1" fill="#afafaf"/><rect x="4" y="1" width="1" height="1" fill="#bfbfbf"/><rect x="5" y="1" width="1" height="1" fill="#000000"/><rect x="3" y="2" width="1" height="1" fill="#efefef"/><rect x="4" y="2" width="1" height="1" fill="#606060"/><rect x="5" y="2" width="1" height="1" fill="#808080"/><rect x="3" y="3" width="1" height="1" fill="#404040"/><rect x="4" y="3" width="1" height="1" fill="#000000"/><rect x="5" y="3" width="1" height="1" fill="#cfcfcf"/><rect x="3" y="4" width="1" height="1" fill="#cfcfcf"/><rect x="4" y="4" width="1" height="1" fill="#8f8f8f"/><rect x="5" y="4" width="1" height="1" fill="#101010"/><rect x="6" y="4" width="1" height="1" fill="#efefef"/><rect x="5" y="5" width="1" height="1" fill="#707070"/><rect x="6" y="5" width="1" height="1" fill="#808080"/><rect x="2" y="6" width="1" height="1" fill="#808080"/><rect x="3" y="6" width="1" height="1" fill="#9f9f9f"/><rect x="4" y="6" width="1" height="1" fill="#cfcfcf"/><rect x="5" y="6" width="1" height="1" fill="#505050"/><rect x="6" y="6" width="1" height="1" fill="#8f8f8f"/><rect x="2" y="7" width="1" height="1" fill="#bfbfbf"/><rect x="3" y="7" width="1" height="1" fill="#202020"/><rect x="4" y="7" width="1" height="1" fill="#000000"/><rect x="5" y="7" width="1" height="1" fill="#505050"/><rect x="6" y="7" width="1" height="1" fill="#efefef"/></svg>
+            <figcaption><strong>Vorhersage: 3</strong><br>Richtige Ziffer (Label): 3<br>✓ Richtig</figcaption>
+          </figure>
+        </article>
+        <article>
+          <figure style="margin:0;text-align:center">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" width="88" height="88" role="img" aria-label="Handgeschriebene Ziffer 7, 8 mal 8 Bildpunkte" shape-rendering="crispEdges"><rect width="8" height="8" fill="#ffffff"/><rect x="2" y="0" width="1" height="1" fill="#707070"/><rect x="3" y="0" width="1" height="1" fill="#303030"/><rect x="4" y="0" width="1" height="1" fill="#000000"/><rect x="5" y="0" width="1" height="1" fill="#000000"/><rect x="6" y="0" width="1" height="1" fill="#bfbfbf"/><rect x="1" y="1" width="1" height="1" fill="#dfdfdf"/><rect x="2" y="1" width="1" height="1" fill="#404040"/><rect x="3" y="1" width="1" height="1" fill="#afafaf"/><rect x="4" y="1" width="1" height="1" fill="#bfbfbf"/><rect x="5" y="1" width="1" height="1" fill="#202020"/><rect x="6" y="1" width="1" height="1" fill="#bfbfbf"/><rect x="4" y="2" width="1" height="1" fill="#afafaf"/><rect x="5" y="2" width="1" height="1" fill="#303030"/><rect x="3" y="3" width="1" height="1" fill="#cfcfcf"/><rect x="4" y="3" width="1" height="1" fill="#303030"/><rect x="5" y="3" width="1" height="1" fill="#404040"/><rect x="6" y="3" width="1" height="1" fill="#afafaf"/><rect x="3" y="4" width="1" height="1" fill="#303030"/><rect x="4" y="4" width="1" height="1" fill="#202020"/><rect x="5" y="4" width="1" height="1" fill="#404040"/><rect x="6" y="4" width="1" height="1" fill="#808080"/><rect x="3" y="5" width="1" height="1" fill="#303030"/><rect x="4" y="5" width="1" height="1" fill="#9f9f9f"/><rect x="2" y="6" width="1" height="1" fill="#bfbfbf"/><rect x="3" y="6" width="1" height="1" fill="#202020"/><rect x="4" y="6" width="1" height="1" fill="#efefef"/><rect x="2" y="7" width="1" height="1" fill="#202020"/><rect x="3" y="7" width="1" height="1" fill="#8f8f8f"/></svg>
+            <figcaption><strong>Vorhersage: 7</strong><br>Richtige Ziffer (Label): 7<br>✓ Richtig</figcaption>
+          </figure>
+        </article>
+        <article>
+          <figure style="margin:0;text-align:center">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" width="88" height="88" role="img" aria-label="Handgeschriebene Ziffer 8, 8 mal 8 Bildpunkte" shape-rendering="crispEdges"><rect width="8" height="8" fill="#ffffff"/><rect x="2" y="0" width="1" height="1" fill="#bfbfbf"/><rect x="3" y="0" width="1" height="1" fill="#505050"/><rect x="4" y="0" width="1" height="1" fill="#202020"/><rect x="5" y="0" width="1" height="1" fill="#bfbfbf"/><rect x="1" y="1" width="1" height="1" fill="#afafaf"/><rect x="2" y="1" width="1" height="1" fill="#303030"/><rect x="3" y="1" width="1" height="1" fill="#bfbfbf"/><rect x="4" y="1" width="1" height="1" fill="#707070"/><rect x="5" y="1" width="1" height="1" fill="#8f8f8f"/><rect x="1" y="2" width="1" height="1" fill="#8f8f8f"/><rect x="2" y="2" width="1" height="1" fill="#606060"/><rect x="3" y="2" width="1" height="1" fill="#606060"/><rect x="4" y="2" width="1" height="1" fill="#303030"/><rect x="5" y="2" width="1" height="1" fill="#dfdfdf"/><rect x="1" y="3" width="1" height="1" fill="#efefef"/><rect x="2" y="3" width="1" height="1" fill="#707070"/><rect x="3" y="3" width="1" height="1" fill="#000000"/><rect x="4" y="3" width="1" height="1" fill="#101010"/><rect x="5" y="3" width="1" height="1" fill="#dfdfdf"/><rect x="2" y="4" width="1" height="1" fill="#808080"/><rect x="3" y="4" width="1" height="1" fill="#8f8f8f"/><rect x="4" y="4" width="1" height="1" fill="#707070"/><rect x="5" y="4" width="1" height="1" fill="#404040"/><rect x="2" y="5" width="1" height="1" fill="#404040"/><rect x="4" y="5" width="1" height="1" fill="#efefef"/><rect x="5" y="5" width="1" height="1" fill="#202020"/><rect x="6" y="5" width="1" height="1" fill="#afafaf"/><rect x="2" y="6" width="1" height="1" fill="#505050"/><rect x="3" y="6" width="1" height="1" fill="#9f9f9f"/><rect x="5" y="6" width="1" height="1" fill="#8f8f8f"/><rect x="6" y="6" width="1" height="1" fill="#808080"/><rect x="2" y="7" width="1" height="1" fill="#dfdfdf"/><rect x="3" y="7" width="1" height="1" fill="#101010"/><rect x="4" y="7" width="1" height="1" fill="#000000"/><rect x="5" y="7" width="1" height="1" fill="#101010"/><rect x="6" y="7" width="1" height="1" fill="#bfbfbf"/></svg>
+            <figcaption><strong>Vorhersage: 3</strong><br>Richtige Ziffer (Label): 8<br>✗ Falsch</figcaption>
+          </figure>
+        </article>
+      </div>
+      <!-- MD:START -->
+Die richtige Ziffer kennen wir und können sie mit der Vorhersage vergleichen. In diesen drei Beispielen aus einem Modelllauf sind zwei Vorhersagen richtig und eine falsch. Die Trefferquote gibt an, welcher Anteil der Bilder richtig erkannt wird.
+
+**Überlegen Sie:** Wenn das Netz alle Bilder wiedererkennt, mit denen es gelernt hat, erkennt es dann auch neue Handschriften zuverlässig? Um das herauszufinden, brauchen wir getrennte Daten zum Lernen, Auswählen und Prüfen. Genau das untersuchen Sie im folgenden Ziffernversuch, bevor Sie die Regeln auf Ihre eigenen Fotos übertragen.
 <!-- MD:END -->
     </div>
     <div class="card data-path-panel">
@@ -117,7 +151,7 @@ Vergleichen Sie Ihre Antworten erst, wenn Sie alle drei gelöst haben.
       <!-- MD:START -->
 ### 4 · Interaktiver Versuch: Datenleck erkennen
 
-Notieren Sie jeweils zuerst eine Vermutung und führen Sie dann die Zelle aus. Bearbeiten Sie die drei Abschnitte in dieser Reihenfolge:
+Notieren Sie jeweils zuerst eine Vermutung und führen Sie dann die Zelle aus. Lesen Sie zuerst den Einstieg zum Ziffernmodell im Notebook. Bearbeiten Sie dann die drei Versuchsabschnitte in dieser Reihenfolge:
 
 1. **Drei Aufgaben für Daten**
 2. **Ein Datenleck entdecken** – ein Durchlauf mit der voreingestellten Bildzahl genügt.
