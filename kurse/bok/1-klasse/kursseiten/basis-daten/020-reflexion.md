@@ -89,35 +89,10 @@ Ein Tandem fotografiert einen roten Apfel **achtmal** mit verschiedenen Hintergr
     </div>
     <div class="card data-path-panel">
       <!-- MD:START -->
-### 3 · Selbstcheck: Drei Entscheidungen
 
-Ordnen Sie zunächst ohne Hilfe zu und begründen Sie kurz:
+### 3 · Interaktiver Versuch: Datenleck erkennen
 
-1. Sie probieren zwei Netzwerkvarianten aus. Mit welchen Bildern entscheiden Sie, welche besser geeignet ist: T1, V1 oder P1?
-2. Nach der Modellwahl fotografieren Sie einen bisher unbekannten Gegenstand. In welchen Bereich gehört der unabhängige Abschlusstest?
-3. Eine Person wurde für T2 fotografiert und zeigt dieselbe Geste nochmals für P2. Darf das als unabhängiger Test verwendet werden?
-
-Vergleichen Sie Ihre Antworten erst, wenn Sie alle drei gelöst haben.
-<!-- MD:END -->
-      <label class="field answer"><span>Selbstcheck: Notieren Sie Ihre drei Entscheidungen zu V1/P1, unabhängigem Abschlusstest und Datenleck – jeweils mit kurzer Begründung.</span><textarea data-answer="projekt_datencheck" rows="4" maxlength="10000" placeholder="1. Zur Modellwahl … / 2. Der Abschlusstest … / 3. Dieselbe Person …"></textarea></label>
-      <details>
-        <summary>Musterlösung und Begründungen anzeigen</summary>
-        <div class="detail-body">
-          <!-- MD:START -->
-1. **V1 (Validierung):** Mit V1 vergleichen Sie A und B, ohne den Abschlusstest zu verbrauchen.
-2. **P1/P2 (Test):** Die ausgewählte Variante wird mit neuen, bislang ungesehenen Exemplaren geprüft.
-3. **Nein:** Dieselbe Person in T2 und P2 ist ein Datenleck. Für die Testgruppen braucht es andere Personen. Bei Gesten sind fünf unterschiedliche Personen nötig, die jeweils beide Gesten zeigen.
-
-**Merksatz:** Trainingsdaten helfen beim Lernen, Validierungsdaten bei der Auswahl und Testdaten prüfen am Schluss unabhängig.
-<!-- MD:END -->
-        </div>
-      </details>
-    </div>
-    <div class="card data-path-panel">
-      <!-- MD:START -->
-### 4 · Interaktiver Versuch: Datenleck erkennen
-
-Notieren Sie jeweils zuerst eine Vermutung und führen Sie dann die Zelle aus. Bearbeiten Sie die drei Abschnitte in dieser Reihenfolge:
+Bearbeiten Sie die drei Abschnitte in dieser Reihenfolge:
 
 1. **Drei Aufgaben für Daten**
 2. **Ein Datenleck entdecken** – ein Durchlauf mit der voreingestellten Bildzahl genügt.
@@ -149,9 +124,10 @@ Die Python-Zellen hier öffnen, bearbeiten und mit Shift + Enter ausführen.
     </div>
     <div class="card data-path-panel">
       <!-- MD:START -->
-### 5 · Übertragen: Eigene Gruppen planen
 
-Nutzen Sie die Datenregeln anschliessend für Ihren eigenen Datenplan auf der Seite [«Daten &amp; Fotos»](#projekt-3). Wählen Sie zuerst Ihr Thema.
+### 4 · Übertragen: Eigene Gruppen planen
+
+Planen Sie für **jede der zwei von Ihnen gewählten Klassen** T1, T2, V1, P1, P2 mit je acht Bildern von je einem **anderen Exemplar**. Das ergibt **80 Fotos**. Bei Gesten verwenden Sie beispielsweise fünf verschiedene Personen. Nutzen Sie die **Abschlusskontrolle** auf der Seite [«Daten &amp; Fotos»](#projekt-3) und halten Sie Ihren Plan in **Reflexion 2** des bestehenden Journals fest. Sichern Sie anschliessend Ihren Stand als ZIP.
 <!-- MD:END -->
     </div>
     </div>
