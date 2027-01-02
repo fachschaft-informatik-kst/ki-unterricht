@@ -83,9 +83,19 @@ Die folgenden Projektwerte stammen aus dem Commons-Referenzlauf vom 13.12.2026. 
 
 Training passt Gewichte an, V1 dient der Auswahl, P1/P2 dem unabhängigen Abschlusstest. Dasselbe Exemplar in T1 und P1 wäre ein Datenleck; beim Daten-Notebook ist der Wert mit Kopien daher zu optimistisch.
 
-Reflexion 1: Referenz-Probelauf: Leopard und Jaguar unterscheiden. Ein solches Netz könnte beim Vorsortieren von Wildtieraufnahmen helfen, müsste aber mit weiteren unabhängigen Daten geprüft werden. B könnte auf V1 besser abschneiden, weil die Trainingsbilder aus T1 und T2 stammen. Bei den automatisch gebildeten Referenzgruppen ist die Exemplaridentität nicht geprüft; ein Unterschied beweist keinen Effekt der Exemplarvielfalt.
+Reflexion 1:
 
-Reflexion 2: Die Wildtierbilder stammen aus Wikimedia Commons. Die Dateien sind getrennt in T1/T2, V1 und P1/P2; die Identität der Tiere ist aber nicht geprüft. Bei eigenen Fotos werden pro Gruppe die konkreten verschiedenen Exemplare genannt. So wird geprüft, ob das Netz auf neue Exemplare überträgt, statt dieselben Tiere wiederzuerkennen.
+- a) Referenz-Probelauf: Leopard und Jaguar unterscheiden.
+- b) Ein solches Netz könnte beim Vorsortieren von Wildtieraufnahmen helfen, müsste aber mit weiteren unabhängigen Daten geprüft werden.
+- c) B könnte auf V1 besser abschneiden als A.
+- d) Die Trainingsbilder von B stammen aus T1 und T2; mehr verschiedene Tiere könnten helfen, neue Exemplare zu erkennen. Bei den automatisch gebildeten Referenzgruppen ist die Exemplaridentität nicht geprüft; ein Unterschied beweist keinen Effekt der Exemplarvielfalt.
+
+Reflexion 2:
+
+- a) Die Dateien sind getrennt in T1/T2, V1 und P1/P2; die Identität der Tiere ist aber nicht geprüft. Bei eigenen Fotos werden pro Gruppe die konkreten verschiedenen Exemplare genannt. So wird geprüft, ob das Netz auf neue Exemplare überträgt, statt dieselben Tiere wiederzuerkennen.
+- b) Die Wildtierbilder stammen aus Wikimedia Commons.
+- c) Beispiel: Licht, Hintergrund und Perspektive unterscheiden sich von Bild zu Bild, und die Fellzeichnungen sind ähnlich. Die Referenzgruppen wurden automatisch gebildet; ob Tiere in mehreren Gruppen vorkommen, ist nicht gesichert.
+- d) Das Netz könnte fälschlicherweise Hintergrund oder Licht statt Merkmale des Tiers mit der Klasse verbinden.
 
 ### DL 5 · A/B, Test und Fazit
 
@@ -93,11 +103,25 @@ Beispiel für eine Parameterwahl: 16 Neuronen als überschaubare Netzgrösse, Le
 
 MobileNet bleibt unverändert und liefert Merkmale; nur das kleine Netz lernt anhand der Labels. Beide Varianten erhalten gleich viele Bilder, dieselben Einstellungen und dieselbe Validierung. Nur die Vielfalt der Exemplare unterscheidet sich.
 
-Reflexion 3: 16 Neuronen und Lernrate 0.003 sind ein überschaubarer, vorsichtiger Ausgangspunkt. Im historischen Referenzlauf erreichen A und B im Training 100 %, auf V1 aber deutlich weniger. B erkennt zwei V1-Bilder mehr. Das Netz kann Gesehenes gut erkennen, ohne neue Bilder zuverlässig zu unterscheiden. Die Lernkurve des eigenen Laufs nutzen, um eine Auffälligkeit zu erklären; keine Werte erfinden. A und B erhalten gleich viele Bilder, dieselben Netzparameter und dieselben V1-Bilder. Nur die Auswahl der Trainingsgruppen ändert sich. Zwei Bilder Unterschied sind bei dieser kleinen Validierungsgruppe kein sicherer Beleg. Auch Licht und Hintergrund könnten mitwirken. Die konkrete Modellwahl wird nur im Notebook begründet.
+Reflexion 3:
 
-Reflexion 4: Im historischen Referenzlauf fällt B von 62,5 % auf V1 auf 50 % im Test. Das spricht gegen eine zuverlässige Übertragbarkeit. P1/P2 bleiben bis zur Wahl unbenutzt, damit sie nicht indirekt die Einstellung oder Auswahl bestimmen. Nach der Testeinsicht würde weiteres Optimieren diesen unabhängigen Nachweis entwerten. Testbild 13 aus dem lokalen Referenz-Nachlauf: Leopard wird mit 95 % als Jaguar vorhergesagt. Ähnliche Fellzeichnungen könnten eine Ursache sein; ohne kontrollierten Folgeversuch wissen wir das nicht. Hohe Modellwerte garantieren keine richtige Vorhersage. Eigenes tatsächliches Testbild verwenden.
+- a) A und B erhalten gleich viele Bilder, dieselben Netzparameter und dieselben V1-Bilder. Nur die Auswahl der Trainingsgruppen ändert sich.
+- b) Im historischen Referenzlauf erreichen A und B im Training 100 %, auf V1 aber deutlich weniger. B erkennt zwei V1-Bilder mehr. Das Netz kann Gesehenes gut erkennen, ohne neue Bilder zuverlässig zu unterscheiden. Die Lernkurve des eigenen Laufs nutzen, um eine Auffälligkeit zu erklären; keine Werte erfinden.
+- c) Zwei Bilder Unterschied sind bei dieser kleinen Validierungsgruppe kein sicherer Beleg. Auch Licht und Hintergrund könnten mitwirken. Die konkrete Modellwahl wird nur im Notebook begründet.
 
-Reflexion 5: Der historische Referenzlauf stützt die Vermutung auf V1, aber der Test ist schwach. Wir können nicht behaupten, dass Bildvielfalt allein die Ursache ist. Nächster Versuch: fünf sicher verschiedene Tiere je Klasse mit je acht Bildern sammeln, vergleichbare Aufnahmebedingungen und unabhängige Gruppen sicherstellen. Dieselbe Bildzahl und dieselben Netzeinstellungen beibehalten.
+Reflexion 4:
+
+- a) Im historischen Referenzlauf fällt B von 62,5 % auf V1 auf 50 % im Test mit P1/P2. Das spricht gegen eine zuverlässige Übertragbarkeit.
+- b) P1/P2 bleiben bis zur Wahl unbenutzt, damit sie nicht indirekt die Einstellung oder Auswahl bestimmen. Nach der Testeinsicht würde weiteres Optimieren diesen unabhängigen Nachweis entwerten.
+- c) Testbild 13 aus dem lokalen Referenz-Nachlauf: Leopard wird mit 95 % als Jaguar vorhergesagt. Hohe Modellwerte garantieren keine richtige Vorhersage. Eigenes tatsächliches Testbild verwenden.
+- d) Ähnliche Fellzeichnungen könnten eine Ursache sein; ohne kontrollierten Folgeversuch wissen wir das nicht.
+
+Reflexion 5:
+
+- a) Der historische Referenzlauf stützt die Vermutung auf V1: B erkennt dort zwei Bilder mehr.
+- b) Der Test ist schwach. Wir können nicht behaupten, dass Bildvielfalt allein die Ursache ist.
+- c) Nächster Versuch: fünf sicher verschiedene Tiere je Klasse mit je acht Bildern sammeln, vergleichbare Aufnahmebedingungen und unabhängige Gruppen sicherstellen. Dieselbe Bildzahl und dieselben Netzeinstellungen beibehalten, damit sich der Einfluss der Bildvielfalt klarer prüfen lässt.
+- d) Beispiel (fiktiv): Mia übernahm Fotos und Datenplan, Luca Notebook und Auswertung; das Journal entstand gemeinsam.
 
 ### DL 6 · Fachgespräch und Fremdmodell
 

@@ -1108,7 +1108,7 @@ def datenplan(leck=False):
     ax.set(xlim=(-.55,2.55),ylim=(0,1))
     if leck:ax.annotate('Dasselbe Objekt erneut fotografiert: Datenleck!',xy=(2,.25),xytext=(0,.05),arrowprops=dict(arrowstyle='->',color='#b84d27'),color='#b84d27')
     plt.tight_layout();plt.show()
-    print('Jede Gruppe enthält ein anderes Exemplar jeder Klasse; bei Gesten eine andere Person.')
+    print('Jede Gruppe enthält ein anderes Exemplar jeder Klasse.')
     print('Ein neues Foto desselben Gegenstands ist kein neues Exemplar.')
 
 
@@ -1283,7 +1283,6 @@ def drei_rollen(trainingsbilder=100, neuronen=16):
     plt.tight_layout(); plt.show()
     print(f'Training {werte[0]:.0%} · Validierung {werte[1]:.0%} (100 Bilder) · Test {werte[2]:.0%} ({len(test)} Bilder, {len(wrong)} Fehler).')
     print('Training ist fast immer hoch: Diese Bilder kennt das Netz. Nur Validierung und Test sind neue Bilder.')
-    print('Achtung: Auch die neuen Bilder stammen von denselben Schreibern. Bei Fotos wäre das ein Datenleck, hier ein leichter Test.')
 
 
 def _leck_werte(trainingsbilder, neuronen):
