@@ -187,17 +187,48 @@ Insgesamt **80 Bilder**, davon **32 im Trainingspool**, **16 in der Validierung*
 
 ### Konkreter Referenz-Probelauf · Leopard/Jaguar
 
-Wikimedia Commons, Quellen und Lizenzen stehen in den Referenzdateien. Licht, Perspektive und Hintergrund variieren. Die Dateien sind in Trainings-, Validierungs- und Testgruppen getrennt; die Identität der Tiere ist nicht gesichert. Bei eigenen Fotos konkrete Exemplare und Herkunft nennen. Nur eine unabhängige Aufteilung erlaubt eine aussagekräftige Prüfung der Übertragbarkeit.
+Reflexion 1:
 
-Beim Parametervergleich eine konkrete Änderung und ihre beobachtete Wirkung auf Lernfehler und V1 erklären; die Resultate der neuen Erkundung sind hier nicht vorweggenommen. 16 Neuronen und Lernrate 0.003 sind ein plausibler Ausgangspunkt, aber keine erwiesene optimale Wahl. Historischer Referenzlauf: A und B erreichen 100 % im Training, auf V1 jedoch 50 % bzw. 62,5 %. Das spricht für begrenzte Übertragbarkeit. V1-Bild 0 (Leopard) wurde in einem lokalen Nachlauf von B mit 59 % als Jaguar eingeordnet. MobileNet liefert feste Merkmale; das kleine Netz lernt Gewichte und Bias. Eine Aktivierung entsteht aus den gewichteten Eingaben und ReLU, ist aber kein eindeutiger Nachweis für ein sichtbares Fellmerkmal. Eigene konkrete Lernkurven und Bildwerte einsetzen.
+- a) Das Modell soll Leoparden und Jaguare auf Fotos unterscheiden.
+- b) Es könnte beim Vorsortieren von Wildtieraufnahmen helfen. Beispiel für einen Grenzfall: Ein Tier ist teilweise verdeckt und die Fellzeichnung kaum sichtbar; das Netz entscheidet sich trotzdem für eine der beiden Klassen. Vor einem Einsatz müsste es mit weiteren unabhängigen Daten geprüft werden.
+- c) B könnte auf V1 besser abschneiden, weil die Trainingsbilder aus T1 und T2 stammen. Bei den automatisch gebildeten Referenzgruppen ist die Exemplaridentität nicht geprüft; ein Unterschied beweist keinen Effekt der Exemplarvielfalt.
+- d) Beispiel (fiktiv): Daten und Datenplan, A/B-Vergleich und Auswahl, Abschlusstest, Fazit. Mia verantwortet Daten und Quellen, Luca das Notebook; das Journal entsteht gemeinsam. Eine Lektion bleibt als Reserve für Probleme und Sicherung.
 
-Die drei Startwerte mit identischer Trainingsbildauswahl aus dem eigenen Notebook vergleichen: Bleibt der Vorteil bestehen oder ändert sich die Reihenfolge? Ein wechselnder Vorteil spricht gegen eine robuste Aussage. Die Trainingsbildauswahl muss gleich bleiben, damit Unterschiede nicht zugleich durch andere Bilder entstehen. Auch ähnliche Hintergründe oder Beleuchtung können V1 beeinflussen. Die historische Messung verwendete bei weiteren Startwerten andere Bildauswahlen; daraus keine neuen Stabilitätswerte ableiten. Die konkrete Modellwahl und Begründung stehen im Notebook.
+Reflexion 2:
 
-Im historischen Referenzlauf fällt B von 62,5 % auf V1 auf 50 % im Test. Das spricht gegen eine zuverlässige Übertragbarkeit. P1/P2 bleiben bis zur Wahl unbenutzt, damit sie nicht indirekt die Einstellung oder Auswahl bestimmen. Nach der Testeinsicht würde weiteres Optimieren diesen unabhängigen Nachweis entwerten.
+- a) Die Referenzbilder stammen aus Wikimedia Commons und wurden automatisch auf die Gruppen T1, T2, V1, P1 und P2 verteilt; die Identität der Tiere ist nicht gesichert. Bei eigenen Fotos konkrete Exemplare und Herkunft nennen.
+- b) Die Dateien sind in Trainings-, Validierungs- und Testgruppen getrennt, denn nur eine unabhängige Aufteilung erlaubt eine aussagekräftige Prüfung der Übertragbarkeit. Licht, Perspektive und Hintergrund variieren. Für Wildtierbilder ist kein Einverständnis abgebildeter Personen nötig.
+- c) Quellen und Lizenzen stehen in den Referenzdateien.
+- d) Beispiel: Licht, Hintergrund und Perspektive unterscheiden sich von Bild zu Bild, und die Fellzeichnungen sind ähnlich. Die Referenzgruppen wurden automatisch gebildet; ob Tiere in mehreren Gruppen vorkommen, ist nicht gesichert.
+- e) Das Netz könnte Hintergrund oder Licht statt Merkmale des Tiers mit der Klasse verbinden.
+- f) Vor einem anderen Hintergrund oder bei anderem Licht könnte es Leoparden und Jaguare häufiger verwechseln.
 
-Im lokalen Referenz-Nachlauf wird Testbild 3 (Jaguar) richtig als Jaguar mit 79 % erkannt, Bild 13 (Leopard) hingegen mit 95 % als Jaguar. Das falsche Bild erhält sogar den höheren Modellwert. Eine ähnliche Fellzeichnung, Perspektive oder Hintergrund könnten eine Ursache sein; anhand der Werte allein lässt sich das nicht feststellen. Eigene Bilder konkret vergleichen, sichtbare Eigenschaften beschreiben und Vermutungen als solche kennzeichnen.
+Reflexion 3:
 
-Der Vorteil von B auf V1 reicht nicht aus, um zuverlässige Übertragbarkeit oder einen kausalen Effekt von Exemplarvielfalt zu behaupten. Das Netz ist keine verlässliche Artbestimmung. Als Folgeversuch bei gesicherter Exemplaridentität gezielt den Hintergrund zwischen den Gruppen kontrollieren, Bildzahl, Netzparameter und Datenrollen konstant halten und auf neuen Exemplaren prüfen: Bleibt der Vorteil bestehen, spricht das eher für den untersuchten Faktor; verschwindet er, war der Hintergrund eine plausible alternative Erklärung.
+- a) Beim Parametervergleich eine konkrete Änderung und ihre beobachtete Wirkung auf Lernfehler und V1 erklären; die Resultate der neuen Erkundung sind hier nicht vorweggenommen. 16 Neuronen und Lernrate 0.003 sind ein plausibler Ausgangspunkt, aber keine erwiesene optimale Wahl.
+- b) Historischer Referenzlauf: A und B erreichen 100 % im Training, auf V1 jedoch 50 % bzw. 62,5 %. Das spricht für begrenzte Übertragbarkeit.
+- c) V1-Bild 0 (Leopard) wurde in einem lokalen Nachlauf von B mit 59 % als Jaguar eingeordnet. MobileNet liefert feste Merkmale; das kleine Netz lernt Gewichte und Bias. Eine Aktivierung entsteht aus den gewichteten Eingaben und ReLU, ist aber kein eindeutiger Nachweis für ein sichtbares Fellmerkmal. Eigene konkrete Lernkurven und Bildwerte einsetzen.
+- d) Die drei Startwerte mit identischer Trainingsbildauswahl aus dem eigenen Notebook vergleichen: Bleibt der Vorteil bestehen oder ändert sich die Reihenfolge? Ein wechselnder Vorteil spricht gegen eine robuste Aussage. Die historische Messung verwendete bei weiteren Startwerten andere Bildauswahlen; daraus keine neuen Stabilitätswerte ableiten.
+- e) Trainingsbildauswahl und Netzparameter müssen gleich bleiben, damit Unterschiede nicht zugleich durch andere Bilder oder Einstellungen entstehen.
+- f) Auch ähnliche Hintergründe oder Beleuchtung können V1 beeinflussen. Die konkrete Modellwahl und Begründung stehen im Notebook.
+
+Reflexion 4:
+
+- a) Im historischen Referenzlauf fällt B von 62,5 % auf V1 auf 50 % im Test. Die getrennten P1- und P2-Werte aus dem eigenen Notebook nennen. Unterschiede könnten an den abgebildeten Tieren, am Licht oder am Hintergrund liegen; weil sich mehrere Bedingungen zugleich ändern und die Gruppen klein sind, lässt sich keine Ursache eindeutig belegen.
+- b) Das Ergebnis spricht gegen eine zuverlässige Übertragbarkeit auf neue Bilder.
+- c) P1/P2 bleiben bis zur Wahl unbenutzt, damit sie nicht indirekt die Einstellung oder Auswahl bestimmen. Nach der Testeinsicht würde weiteres Optimieren diesen unabhängigen Nachweis entwerten.
+- d) Im lokalen Referenz-Nachlauf wird Testbild 3 (Jaguar) richtig als Jaguar mit 79 % erkannt, Bild 13 (Leopard) hingegen mit 95 % als Jaguar. Eigene Bilder konkret vergleichen.
+- e) Beobachtet sind die Vorhersagen und Modellwerte. Eine ähnliche Fellzeichnung, Perspektive oder Hintergrund könnten eine Ursache sein; anhand der Werte allein lässt sich das nicht feststellen. Sichtbare Eigenschaften der eigenen Bilder beschreiben und Vermutungen als solche kennzeichnen.
+- f) Ein hoher Modellwert zeigt nur, wie stark das Netz eine Klasse bevorzugt, nicht ob sie stimmt: Das falsch erkannte Bild 13 erhält sogar den höheren Wert als das richtig erkannte Bild 3.
+- g) Verdeckte Tiere, Nachtaufnahmen oder andere Kameras wurden nicht gezielt geprüft; eine sichere Artbestimmung würde weitere unabhängige Tests erfordern.
+
+Reflexion 5:
+
+- a) Der Vorteil von B auf V1 reicht angesichts von 50 % im Test nicht aus, um zuverlässige Übertragbarkeit oder einen kausalen Effekt von Exemplarvielfalt zu behaupten. Das Netz ist keine verlässliche Artbestimmung.
+- b) Bei gesicherter Exemplaridentität gezielt den Hintergrund zwischen den Gruppen kontrollieren, Bildzahl, Netzparameter und Datenrollen konstant halten und auf neuen Exemplaren prüfen.
+- c) Bleibt der Vorteil von B bestehen, stützt das die Erklärung durch Bildvielfalt; verschwindet er, war der Hintergrund eine plausible alternative Erklärung.
+- d) Beispiel (fiktiv): Mia kontrollierte Daten und Quellen, Luca den Notebook-Lauf; die Ergebnisse wurden gemeinsam geprüft.
+- e) Beispiel (fiktiv): Weil die Bildauswahl länger dauerte, nutzten wir die Zeitreserve. Nach dem Lauf zu A tauschten wir die Rollen.
 
 ### Fremdauswertung (Doppellektion 8)
 

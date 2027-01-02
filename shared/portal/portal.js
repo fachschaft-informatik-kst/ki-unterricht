@@ -105,8 +105,7 @@ function missing(){
  const items=[];
  if(!state.journal.names?.trim())items.push('Namen');
  if(!state.journal.class?.trim())items.push('Klasse / Projekttitel');
- const required=['purpose','hypothesis','groups','sources','data_limits','comparison','selection','test','examples','limits','conclusion','contribution'];
- const absent=required.filter(k=>!journalFields.some(e=>e.dataset.journal===k&&e.hasAttribute('data-optional'))&&!state.journal[k]?.trim()).length;if(absent)items.push(absent+' Journalfelder');
+ const absent=all('.journal-step [data-journal]:not([data-optional])').filter(e=>e.dataset.journal!=='ki_nutzung'&&!state.journal[e.dataset.journal]?.trim()).length;if(absent)items.push(absent+' Journalfelder');
  if(!notebook)items.push('Versuchsnotebook');
  if(!protocol?.abschlusstest)items.push('Protokoll mit Abschlusstest');
  if(!state.files.some(f=>/\.json$/i.test(f.name)))items.push('Fotostudio-JSON');
